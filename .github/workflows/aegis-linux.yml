@@ -1,10 +1,13 @@
 name: AEGIS Linux
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:
   linux:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -18,5 +21,7 @@ jobs:
       - run: python3 -m unittest discover -s aegis-linux/tests -v
       - run: node --test aegis-linux/tests/medication.test.cjs
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
-      - run: npx playwright install --with-deps chromium
+      - run: google-chrome --version
       - run: python3 aegis-linux/tests/browser.py
+        env:
+          AEGIS_CHROME: /usr/bin/google-chrome
