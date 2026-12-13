@@ -4,10 +4,10 @@
 
 ![Identidade visual AEGIS — escudo laranja e nome completo](docs/assets/aegis-intro-logo.webp)
 
-Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **Protótipo de terminal v0.1.0 + interface Linux com calculadora — não validado clinicamente.**
+Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.2.0 · uso educacional experimental, sem validação clínica.**
 
 ## Objetivo
-Preservar localmente acesso a materiais educativos e referências em saúde em contextos de conectividade instável. A biblioteca de terminal usa Python e SQLite. O protótipo gráfico em `aegis-linux/` usa Chromium/Chrome para abrir arquivos locais, sem servidor web nem dependência de nuvem durante o uso. As duas interfaces ainda não compartilham o acervo.
+Preservar localmente acesso a materiais educativos e referências em saúde em contextos de conectividade instável. O terminal e a interface Linux compartilham um banco SQLite local. O lançador abre o Chromium com um serviço Python restrito a 127.0.0.1 durante a sessão. A pesquisa, os favoritos e os cálculos funcionam sem internet.
 
 Site de divulgação (independente do aplicativo): https://aegis-offline.leoulson.chatgpt.site
 
@@ -21,62 +21,46 @@ Site de divulgação (independente do aplicativo): https://aegis-offline.leoulso
 ### Arquitetura técnica
 ![Fluxo de dados local](docs/assets/aegis-architecture.svg)
 
-## Funcionalidades da versão 0.1.0
-- Importar catálogo JSON local para SQLite.
-- Buscar documentos por título, categoria ou texto.
-- Ler conteúdo pelo terminal sem conexão à internet.
-- Executar testes automatizados com a biblioteca padrão Python.
+## AEGIS Linux 0.2.0
 
-## Executar no Raspberry Pi 2 ou Linux
-Requer Python 3 com módulo SQLite (biblioteca padrão).
+[Baixar pacote Linux](downloads/AEGIS-Linux-atualizado.zip) · [Instalação, atualização e recuperação](aegis-linux/LEIA-ME.md)
 
-```bash
-git clone https://github.com/leoulson/AEGIS.git
-cd AEGIS
-python3 -m aegis init
-python3 -m aegis search offline
-python3 -m aegis read welcome
-python3 -m unittest discover -s tests -v
-```
-
-Banco padrão: `~/.local/share/aegis/library.sqlite3`. Opcionalmente, use `python3 -m aegis --db /caminho/banco.sqlite3 init`. Somente o clone inicial precisa da internet.
-
-## Interface Linux e calculadora recuperadas
-
-**Pacote para download:** [AEGIS-Linux-atualizado.zip](https://github.com/leoulson/AEGIS/raw/refs/heads/main/downloads/AEGIS-Linux-atualizado.zip). Inclui a interface, o lançador, a calculadora, os guias e os testes. Extraia em uma nova pasta para conferir; o download não substitui automaticamente a instalação existente na VM.
-
-Os arquivos locais da conversa “Editar Linux проекта” foram acrescentados em [`aegis-linux/`](aegis-linux/LEIA-ME.md), preservando a biblioteca de terminal existente:
-
-- Interface demonstrativa offline com pesquisa, filtros e salvos temporários.
-- Lançador Python, janela própria/tela cheia, instalação por usuário e XDG Autostart após login.
-- Botão **Calculadora**: dose prescrita em mg/dose, mg/kg/dose ou mg/kg/dia e conversão para mL conforme concentração informada.
-- Cadastro já implementado de paracetamol e ibuprofeno (MSF) e cetirizina (NHS), com fonte, datas, precauções e bloqueios de escopo/limites. Nenhuma dose foi acrescentada ou alterada nesta publicação.
-
-Para visualizar, abra `aegis-linux/app/index.html`. No Linux com sessão gráfica, Python 3.9+ e Chromium/Chrome:
+Extraia o pacote completo ou use a raiz do repositório. No Linux, use uma conta comum, Python 3.9+ com SQLite, desktop e Chromium/Chrome. O primeiro início cria o catálogo de demonstração se o banco estiver ausente.
 
 ```bash
 python3 aegis-linux/aegis.py --check
 python3 aegis-linux/aegis.py
 ```
 
-Instalação e início após login: consulte o [guia Linux](aegis-linux/LEIA-ME.md). A opção `--install` recusa substituir uma instalação existente; baixar esta versão não atualiza automaticamente a cópia instalada.
+Para instalar pela primeira vez, use `python3 aegis-linux/aegis.py --install`. Para substituir uma instalação anterior, feche o aplicativo e execute `python3 aegis-linux/aegis.py --upgrade` a partir da nova cópia. A atualização preserva a versão anterior e cria um backup do banco existente.
 
-O alvo continua sendo Raspberry Pi 2 / Raspberry Pi OS de 32 bits. A conversa registra o protótipo anterior funcionando no Debian da VM; esta publicação foi verificada no Windows. **Não foram lidos nem copiados arquivos internos da VM**, nem aplicada esta atualização nela. O funcionamento no Pi 2 físico continua pendente.
+O início após login aceita XDG ou labwc. A tela mostra diagnóstico, busca por conteúdo, filtros de categoria, leitura, fontes e favoritos persistentes. Abrir diretamente o HTML ativa uma prévia com exemplos temporários.
 
-Veja [validação e procedência](aegis-linux/VALIDACAO.md) e [manifesto dos arquivos recuperados](docs/linux-source-manifest.json).
+## Terminal
 
-## Estrutura
-```text
-aegis/           aplicação de terminal
-aegis-linux/     protótipo gráfico, lançador e calculadora offline
-content/         dados demonstrativos
-docs/assets/     identidade visual, arquitetura e imagem do Raspberry Pi 2
-tests/           testes automatizados
+```bash
+python3 -m aegis init
+python3 -m aegis search offline
+python3 -m aegis read welcome
 ```
 
-## Limites e próximos passos
-Não estão implementados: imagem Linux customizada, integração do acervo SQLite com a interface gráfica, rede Wi-Fi local, mapas offline, bateria, sincronização, recursos de IA, biblioteca clínica curada ou arquivo CAD imprimível. Os próximos passos são testar em Raspberry Pi 2 físico, medir desempenho e alimentação, construir um projeto mecânico dimensionado e definir processo de curadoria e licenciamento da literatura.
+O banco padrão fica em `~/.local/share/aegis/library.sqlite3`. Use `--db CAMINHO` nas duas interfaces para selecionar outro arquivo. A importação com `init --source catalogo.json` atualiza documentos com o mesmo ID. Veja o [formato de exemplo](content/demo.json).
 
-**Aviso:** biblioteca demonstrativa e calculadora experimental para conferência aritmética, com referências internacionais que exigem revisão profissional antes de uso clínico. O AEGIS não é dispositivo médico, não oferece diagnóstico, triagem ou prescrição. Materiais clínicos futuros exigem avaliação e atualização editorial.
+## Calculadora e validação
+
+A calculadora aceita dose prescrita e referências experimentais de paracetamol, ibuprofeno e cetirizina. O [cadastro](aegis-linux/app/medication-sources.js) identifica fontes e datas. O [motor aritmético](aegis-linux/app/medication-core.js) bloqueia resultados abaixo da precisão de exibição na apresentação. Referências internacionais exigem revisão profissional antes do uso clínico.
+
+O acervo incluído é demonstrativo. Permanecem pendentes a validação física no Raspberry Pi 2 com Raspberry Pi OS 32 bits, a curadoria clínica, a distribuição assinada e a imagem do sistema. O [histórico anterior](aegis-linux/VALIDACAO.md) registra os ensaios do protótipo inicial.
+
+## Testes
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s aegis-linux/tests -v
+node --test aegis-linux/tests/medication.test.cjs
+python3 aegis-linux/tests/browser.py
+```
+
+O último comando usa Playwright com Chromium em um banco temporário e bloqueia requisições externas. Consulte o [fluxo de testes Linux](.github/workflows/aegis-linux.yml) para as dependências de desenvolvimento.
 
 Código sob licença MIT. Elementos visuais são conceituais.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AEGIS 0.1: launcher for the existing offline interface prototype."""
+"""AEGIS Linux launcher."""
 import argparse
 import json
 import os
@@ -9,8 +9,17 @@ import shlex
 import shutil
 import subprocess
 import sys
+import sqlite3
+import tempfile
+import time
+from uuid import uuid4
+from hashlib import sha256
 
 ROOT = Path(__file__).resolve().parent
+BASE = ROOT if (ROOT / "aegis/__init__.py").exists() else ROOT.parent
+sys.path.insert(0, str(BASE))
+from aegis import __version__, library, local
+
 APP_ID = "aegis-prototipo"
 BROWSERS = ("chromium", "chromium-browser", "google-chrome", "google-chrome-stable")
 
@@ -24,7 +33,16 @@ def locations():
 
 
 def browser_path():
-    return next((path for name in BROWSERS if (path := shutil.which(name))), None)
+    for name in BROWSERS:
+        path = shutil.which(name)
+        if path:
+            try:
+                probe = subprocess.run([path, "--version"], timeout=5, capture_output=True)
+                if probe.returncode == 0 and b"chrom" in probe.stdout.lower():
+                    return path
+            except (OSError, subprocess.TimeoutExpired):
+                continue
+    return None
 
 
 def require_linux():
@@ -55,26 +73,75 @@ def desktop_entry(root, kiosk=False):
             "X-AEGIS-Prototype=true\n")
 
 
-def install():
+def payload():
+    files = {name: ROOT / name for name in ("aegis.py", "LEIA-ME.md", "origem.json")}
+    for name in (*local.ASSETS, "vendor/LICENSE-lucide"):
+        files["app/" + name] = ROOT / "app" / name
+    for name in ("__init__.py", "__main__.py", "library.py", "local.py"):
+        files["aegis/" + name] = BASE / "aegis" / name
+    files["content/demo.json"] = library.DEMO
+    return files
+
+
+def stage(folder, target):
+    hashes = {}
+    for name, source in payload().items():
+        destination = folder / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, destination)
+        hashes[name] = sha256(destination.read_bytes()).hexdigest()
+    manifest = {"version": __version__, "files": hashes}
+    (folder / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    command = shlex.join([sys.executable, str(target / "aegis.py"), "--kiosk"])
+    (folder / "inicio-labwc.txt").write_text(command + " &\n", encoding="utf-8")
+    subprocess.run([sys.executable, str(folder / "aegis.py"), "--version"],
+                   check=True, timeout=15, capture_output=True)
+
+
+def install(upgrade=False, database=None):
     require_linux()
     if not browser_path():
-        raise RuntimeError("Chromium/Chrome não encontrado. Instale o navegador pelo gerenciador da sua distribuição.")
+        raise RuntimeError("Instale um Chromium/Chrome funcional.")
     target, menu, _ = locations()
-    if target.exists() or target.is_symlink() or menu.exists() or menu.is_symlink():
-        raise RuntimeError("Já existem arquivos de instalação AEGIS. Nada foi substituído.")
-    entry = desktop_entry(target)
+    if target.is_symlink() or menu.is_symlink():
+        raise RuntimeError("Destino simbólico. Instalação cancelada.")
+    if upgrade:
+        if ROOT == target.resolve() or not (target / "aegis.py").is_file():
+            raise RuntimeError("Execute --upgrade a partir da nova cópia, com o AEGIS já instalado.")
+        if ("X-AEGIS-Prototype=true" not in menu.read_text(encoding="utf-8").splitlines()
+                or desktop_arg(target / "aegis.py") not in menu.read_text(encoding="utf-8")):
+            raise RuntimeError("Atalho de instalação desconhecido.")
+    elif target.exists() or menu.exists():
+        raise RuntimeError("Instalação existente. Use --upgrade para atualizar.")
     target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(ROOT / "app", target / "app")
-    for filename in ("aegis.py", "LEIA-ME.md", "origem.json"):
-        shutil.copy2(ROOT / filename, target / filename)
     menu.parent.mkdir(parents=True, exist_ok=True)
-    with menu.open("x", encoding="utf-8", newline="\n") as stream:
-        stream.write(entry)
-    command = shlex.join([sys.executable, str(target / "aegis.py"), "--kiosk"]) + " &\n"
-    (target / "inicio-labwc.txt").write_text(command, encoding="utf-8")
-    print("Instalado para o usuário atual:", target)
-    print("Abra AEGIS — Protótipo no menu de aplicativos.")
-    print("A inicialização automática permanece desativada.")
+    with tempfile.TemporaryDirectory(dir=target.parent) as scratch:
+        staged = Path(scratch) / "release"
+        stage(staged, target)
+        if upgrade:
+            database = database or library.DB_DEFAULT
+            if database.exists():
+                backup = database.with_name("backup-" + uuid4().hex + ".sqlite3")
+                library.snapshot(database, backup)
+                print("Backup do acervo em", backup)
+            previous = target.with_name(target.name + "-anterior-" + uuid4().hex)
+            target.rename(previous)
+            try:
+                staged.rename(target)
+            except OSError:
+                previous.rename(target)
+                raise
+            print("Instalação anterior em", previous)
+        else:
+            with menu.open("x", encoding="utf-8", newline="\n") as stream:
+                try:
+                    stream.write(desktop_entry(target))
+                    stream.flush()
+                    staged.rename(target)
+                except OSError:
+                    menu.unlink()
+                    raise
+    print("AEGIS", __version__, "instalado em", target)
 
 
 def autostart(enable):
@@ -83,6 +150,9 @@ def autostart(enable):
     if entry.is_symlink():
         raise RuntimeError("A entrada de inicialização é um link simbólico; nada foi alterado.")
     if enable:
+        labwc_path = entry.parent.parent / "labwc" / "autostart"
+        if labwc_path.exists() and str(target / "aegis.py") in labwc_path.read_text(encoding="utf-8"):
+            raise RuntimeError("Desative o início labwc antes de ativar XDG.")
         if not (target / "aegis.py").is_file():
             raise RuntimeError("Execute --install antes de ativar a inicialização automática.")
         if entry.exists():
@@ -102,60 +172,177 @@ def autostart(enable):
         print("Não há entrada XDG deste protótipo para desativar.")
 
 
-def command(root, browser, kiosk, profile):
+def labwc(enable):
+    """Maintain only the marked line in the user's compositor configuration."""
+    require_linux()
+    target, _, xdg = locations()
+    config = xdg.parent.parent / "labwc" / "autostart"
+    if config.is_symlink():
+        raise RuntimeError("Configuração labwc simbólica. Edição cancelada.")
+    marker = " # AEGIS-autostart"
+    content = config.read_text(encoding="utf-8") if config.exists() else ""
+    lines = content.splitlines(keepends=True)
+    kept = [line for line in lines if not line.rstrip().endswith(marker)]
+    if enable:
+        if xdg.exists():
+            raise RuntimeError("Desative o início XDG antes de ativar labwc.")
+        if not (target / "aegis.py").is_file():
+            raise RuntimeError("Execute --install primeiro.")
+        if any(str(target / "aegis.py") in line for line in kept):
+            raise RuntimeError("Já existe uma entrada manual no labwc.")
+        command = shlex.join([sys.executable, str(target / "aegis.py"), "--kiosk"])
+        if kept and not kept[-1].endswith("\n"):
+            kept.append("\n")
+        kept.append(command + " &" + marker + "\n")
+    elif kept == lines:
+        return
+    config.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=config.parent) as folder:
+        new = Path(folder) / "autostart"
+        new.write_text("".join(kept), encoding="utf-8")
+        if config.exists():
+            shutil.copymode(config, new)
+        os.replace(new, config)
+    print("Configuração labwc atualizada em", config)
+
+
+def command(root, browser, kiosk, profile, url=None):
     entry = root / "app/index.html"
     if not entry.is_file():
         raise RuntimeError("Interface app/index.html não encontrada.")
+    url = url or entry.as_uri()
     args = [browser, "--user-data-dir=" + str(profile), "--no-first-run", "--no-default-browser-check"]
     if kiosk:
-        args += ["--kiosk", entry.as_uri()]
+        args += ["--kiosk", url]
     else:
-        args += ["--app=" + entry.as_uri(), "--start-maximized"]
+        args += ["--app=" + url, "--start-maximized"]
     return args
 
 
-def launch(kiosk):
-    require_linux()
-    if not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
-        raise RuntimeError("Abra este lançador dentro da sessão gráfica do Linux.")
+def temperature():
+    try:
+        return round(int(Path("/sys/class/thermal/thermal_zone0/temp").read_text()) / 1000, 1)
+    except (ValueError, OSError):
+        return None
+
+
+def diagnostics(database):
+    errors = []
     browser = browser_path()
+    graphical = bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
+    if not graphical:
+        errors.append("Sessão gráfica ausente")
     if not browser:
-        raise RuntimeError("Chromium/Chrome não encontrado no PATH.")
+        errors.append("Chromium/Chrome indisponível")
+    if platform.system() != "Linux" or sys.version_info < (3, 9) or getattr(os, "geteuid", lambda: 0)() == 0:
+        errors.append("Use Linux, Python 3.9+ e usuário comum")
+    files = payload()
+    try:
+        manifest = ROOT / "manifest.json"
+        hashes = {}
+        if ROOT == BASE:
+            hashes = json.loads(manifest.read_text(encoding="utf-8"))["files"]
+        for name, path in files.items():
+            if not path.is_file() or (ROOT == BASE and sha256(path.read_bytes()).hexdigest() != hashes.get(name)):
+                errors.append("Reinstale o pacote AEGIS — " + name)
+    except (OSError, KeyError, ValueError, TypeError, AttributeError):
+        errors.append("Falha ao verificar o manifesto da instalação")
+    count = None
+    state = "Inicialização pendente"
+    if database.exists():
+        try:
+            count = library.inspect_db(database)
+            state = "Íntegro"
+        except (sqlite3.Error, ValueError, OSError):
+            state = "Falha de leitura ou integridade"
+            errors.append("Verifique o acervo ou use --restore")
+    base = next(p for p in database.parents if p.exists())
+    if not os.access(base, os.W_OK) or (database.exists() and not os.access(database, os.W_OK)):
+        errors.append("Sem permissão de escrita no acervo")
+    try:
+        memory = next(int(line.split()[1]) // 1024 for line in Path("/proc/meminfo").read_text().splitlines()
+                      if line.startswith("MemAvailable:"))
+    except (OSError, ValueError, StopIteration, IndexError):
+        memory = None
+    return {"versao": __version__, "sistema": platform.system(), "arquitetura": platform.machine(),
+            "python": platform.python_version(), "navegador": browser,
+            "sessao_grafica_linux": graphical, "interface_encontrada": (ROOT / "app/index.html").is_file(),
+            "acervo": state, "documentos": count, "temperatura_c": temperature(),
+            "memoria_livre_mib": memory, "disco_livre_mib": shutil.disk_usage(base).free // 1048576,
+            "erros": errors}
+
+
+def launch(kiosk, database):
+    require_linux()
+    report = diagnostics(database)
+    if report["erros"]:
+        raise RuntimeError(" | ".join(report["erros"]))
+    library.prepare(database)
     target, _, _ = locations()
     profile = target.parent / (APP_ID + "-perfil")
-    args = command(ROOT, browser, kiosk, profile)
     profile.mkdir(parents=True, exist_ok=True)
-    return subprocess.call(args)  # No shell; preserve the browser's sandbox.
+    with local.session(ROOT / "app", database, lambda: diagnostics(database)) as url:
+        args = command(ROOT, report["navegador"], kiosk, profile, url)
+        attempts = 3 if kiosk else 1
+        for attempt in range(attempts):
+            result = subprocess.call(args)
+            if result == 0:
+                return 0
+            print("Chromium encerrou com código", result, file=sys.stderr)
+            if attempt + 1 < attempts:
+                time.sleep(2)
+        raise RuntimeError("Falha ao abrir o AEGIS. Execute --check e verifique o registro do Linux.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=__version__)
+    parser.add_argument("--db", type=Path, default=library.DB_DEFAULT)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--check", action="store_true", help="Diagnóstico sem alterar arquivos")
     group.add_argument("--install", action="store_true", help="Instala o protótipo para o usuário atual")
     group.add_argument("--enable-autostart", action="store_true", help="Ativa início após login via XDG")
     group.add_argument("--disable-autostart", action="store_true", help="Desativa início via XDG")
+    group.add_argument("--enable-labwc", action="store_true", help="Ativa início no labwc")
+    group.add_argument("--disable-labwc", action="store_true", help="Desativa início no labwc")
     group.add_argument("--kiosk", action="store_true", help="Abre em tela cheia; Alt+F4 para sair")
+    group.add_argument("--upgrade", action="store_true", help="Atualiza a instalação por usuário")
+    group.add_argument("--backup", type=Path, help="Exporta o banco para um arquivo novo")
+    group.add_argument("--restore", type=Path, help="Recupera o banco e preserva o anterior")
     args = parser.parse_args()
+    database = args.db.resolve()
     if args.check:
-        report = {"sistema": platform.system(), "arquitetura": platform.machine(),
-                  "python": platform.python_version(), "navegador": browser_path(),
-                  "sessao_grafica_linux": bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")),
-                  "interface_encontrada": (ROOT / "app/index.html").is_file(),
-                  "estado": "Protótipo de interface; acervo e IA não conectados"}
+        report = diagnostics(database)
         print(json.dumps(report, ensure_ascii=False, indent=2))
-    elif args.install:
-        install()
-    elif args.enable_autostart or args.disable_autostart:
-        autostart(args.enable_autostart)
-    else:
-        return launch(args.kiosk)
+        return int(bool(report["erros"]))
+    require_linux()
+    target, _, _ = locations()
+    with library.exclusive(target.parent / (APP_ID + ".lock")):
+        if args.install or args.upgrade:
+            install(args.upgrade, database)
+        elif args.enable_autostart or args.disable_autostart:
+            autostart(args.enable_autostart)
+        elif args.enable_labwc or args.disable_labwc:
+            labwc(args.enable_labwc)
+        elif args.backup:
+            if args.backup.exists() or args.backup.is_symlink():
+                raise RuntimeError("Escolha um arquivo novo para o backup.")
+            library.snapshot(database, args.backup)
+            print("Backup verificado em", args.backup)
+        elif args.restore:
+            with library.exclusive(database.with_suffix(".lock")):
+                previous = library.restore(database, args.restore)
+            print("Banco restaurado em", database)
+            if previous:
+                print("Cópia anterior em", previous)
+        else:
+            return launch(args.kiosk, database)
     return 0
 
 
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (RuntimeError, OSError) as error:
+    except (RuntimeError, OSError, ValueError, sqlite3.Error, subprocess.SubprocessError) as error:
         print("AEGIS:", error, file=sys.stderr)
         sys.exit(1)

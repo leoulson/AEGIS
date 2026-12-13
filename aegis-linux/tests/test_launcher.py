@@ -76,6 +76,22 @@ class LauncherTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             aegis.desktop_arg("path\nExec=bad")
 
+    def test_labwc_preserves_user_lines_and_avoids_duplicates(self):
+        aegis.install()
+        config = self.base / "labwc/autostart"
+        config.parent.mkdir()
+        config.write_text("other-program &\n")
+        aegis.labwc(True)
+        aegis.labwc(True)
+        self.assertEqual(config.read_text().count("--kiosk"), 1)
+        with self.assertRaises(RuntimeError):
+            aegis.autostart(True)
+        aegis.labwc(False)
+        self.assertEqual(config.read_text(), "other-program &\n")
+        aegis.autostart(True)
+        with self.assertRaises(RuntimeError):
+            aegis.labwc(True)
+
     def test_windows_install_is_rejected(self):
         with patch.object(aegis.platform, "system", return_value="Windows"):
             with self.assertRaisesRegex(RuntimeError, "Execute esta operação no Linux"):

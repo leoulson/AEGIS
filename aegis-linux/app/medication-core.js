@@ -1,10 +1,7 @@
 (function (root) {
  'use strict';
- const sources = {
-  paracetamol: {name:'MSF — Essential drugs',url:'https://medicalguidelines.msf.org/en/viewport/EssDr/english/paracetamol-acetaminophen-oral-16684400.html',updated:'Outubro de 2024',dateKind:'Última atualização declarada',consulted:'2026-11-03',indication:'Dor leve ou febre; via oral',summary:'A partir de 1 mês: 15 mg/kg por dose, 3–4 tomadas/dia; máximo 60 mg/kg/dia. Adultos: 1.000 mg por dose, 3–4 tomadas/dia; máximo 4.000 mg/dia.',cautions:'Hepatopatia, desnutrição aguda grave e dengue com sinais de alarme exigem avaliação e esquemas específicos. Somar paracetamol de todos os produtos. Superdose pode causar lesão hepática grave.'},
-  ibuprofen: {name:'MSF — Essential drugs',url:'https://medicalguidelines.msf.org/en/viewport/EssDr/english/ibuprofen-oral-16683877.html',updated:null,dateKind:'Atualização da monografia',consulted:'2026-11-03',indication:'Dor leve a moderada ou febre; via oral (exclui doenças reumáticas)',summary:'Crianças acima de 3 meses e menores de 12 anos: 5–10 mg/kg por dose, 3–4 tomadas/dia; máximo 30 mg/kg/dia. A partir de 12 anos: 200–400 mg por dose, 3–4 tomadas/dia; máximo 1.200 mg/dia.',cautions:'Não usar em alergia a AINE, úlcera, sangramento, distúrbio de coagulação, insuficiência renal/hepática grave, insuficiência cardíaca grave, desnutrição, desidratação/hipovolemia ou infecção grave. Evitar na gestação; contraindicado a partir do 6º mês. Interações relevantes: anticoagulantes, metotrexato, outros AINE, diuréticos e IECA. Cautela em idosos e asmáticos.'},
-  cetirizine: {name:'NHS — Medicines',url:'https://www.nhs.uk/medicines/cetirizine/how-and-when-to-take-cetirizine/',updated:'18/02/2025',dateKind:'Última revisão declarada',consulted:'2026-11-03',indication:'Sintomas alérgicos, como rinite e urticária; via oral',summary:'De 2 a menos de 6 anos: 2,5 mg duas vezes/dia. De 6 a menos de 12 anos: 5 mg duas vezes/dia. A partir de 12 anos: 10 mg uma vez/dia.',cautions:'Doença renal pode exigir redução da dose. Menores de 2 anos ficam fora deste módulo. Alergia ao medicamento e condições especiais exigem avaliação. A frequência pediátrica segue especificamente o NHS; não combinar esquemas de fontes diferentes.'}
- };
+ const sources = typeof module === 'object' && module.exports
+  ? require('./medication-sources.js') : root.AegisSources;
  function number(value, label, zero=false) {
   const s=String(value ?? '').trim();
   if(!/^(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(s)) throw Error('Informe '+label+' com número válido, sem separador de milhar.');
@@ -58,7 +55,13 @@
   if(result.mg>maxDose+1e-9||result.daily>maxDay+1e-9) throw Error('Esquema excede o limite desta referência ('+maxDose+' mg/dose; '+maxDay+' mg/24 h). Revise dose/frequência. Nenhuma dose foi reduzida automaticamente.');
   return {dose,unit,frequency:freq,maxDose,maxDay,source:sources[id]};
  }
- const api={sources,number,calculate,reference};
+ function format(value) {
+  if (!Number.isFinite(value) || (value > 0 && value < 0.000001)) {
+   throw Error('Resultado fora da precisão de exibição. Confira valores e unidades.');
+  }
+  return value.toLocaleString('pt-BR', {maximumFractionDigits: 6});
+ }
+ const api={sources,number,calculate,reference,format};
  if(typeof module==='object'&&module.exports) module.exports=api;
  else root.AegisMedication=api;
 })(globalThis);

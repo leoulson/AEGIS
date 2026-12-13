@@ -8,7 +8,7 @@
  open.type='button';open.textContent='▦ Calculadora';open.setAttribute('aria-pressed','false');open.id='open-medication';
  nav.insertBefore(open,nav.querySelector('.nav-label'));
  const panel=document.createElement('section');panel.hidden=true;panel.id='medication';
- panel.innerHTML=`<div class="eyebrow">FERRAMENTAS OFFLINE · VERSÃO 0.2</div>
+ panel.innerHTML=`<div class="eyebrow">FERRAMENTAS OFFLINE</div>
  <h1 tabindex="-1">Calculadora de medicamentos</h1>
  <p class="muted">Adultos e pediatria · dose por tomada, total em 24 horas e volume oral.</p>
  <p class="med-notice">Protótipo para conferência de cálculos. Exige revisão profissional antes de uso clínico. As referências não substituem a prescrição e a bula da apresentação utilizada.</p>
@@ -30,8 +30,8 @@
  </form><aside class="med-result" aria-live="polite" aria-atomic="true"><h2>Conferência do cálculo</h2><div id="med-result">Preencha os dados e selecione Calcular. Nenhum dado de paciente é gravado.</div></aside></div>
  <details class="med-sources"><summary>Fontes, datas e escopo do cadastro</summary><div id="med-all-sources"></div><p class="meta">Regras de implementação: menores de 1 mês ficam fora das referências; paracetamol em adultos abaixo de 50 kg requer prescrição individualizada. Em pediatria, o teto adulto funciona como limite adicional conservador. Se excedido, o cálculo é bloqueado, sem ajuste automático. Cetirizina segue o esquema NHS, que pode diferir de outras diretrizes. Não há atualização automática: o cadastro é uma fotografia da consulta indicada. Fontes internacionais não substituem a bula aprovada pela Anvisa.</p></details>`;
  main.append(panel);
- const $=id=>panel.querySelector('#med-'+id), fmt=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:6});
- function sourceHtml(s){return `<h2>${s.indication}</h2><p>${s.summary}</p><p class="med-caution">${s.cautions}</p><p><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name} ↗</a></p><p class="meta">${s.dateKind}: ${s.updated||'não informada na página consultada'}. Consulta: 03/11/2026.</p>`;}
+ const $=id=>panel.querySelector('#med-'+id), fmt=core.format;
+ function sourceHtml(s){return `<h2>${s.indication}</h2><p>${s.summary}</p><p class="med-caution">${s.cautions}</p><p><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name} ↗</a></p><p class="meta">${s.dateKind}: ${s.updated||'não informada na página consultada'}. Consulta: ${s.consulted.split('-').reverse().join('/')}.</p>`;}
  $('all-sources').innerHTML=Object.values(core.sources).map(s=>'<article>'+sourceHtml(s)+'</article>').join('');
  function update(){
   $('result').textContent='Dados alterados. Calcule novamente para conferir.';
@@ -70,7 +70,7 @@
    line(p.unit==='mg-kg-day'?'Fórmula: dose em mg/kg/dia × peso em kg ÷ tomadas/dia.':p.unit==='mg-kg-dose'?'Fórmula: dose em mg/kg/dose × peso em kg.':'Fórmula: dose prescrita em mg por tomada.');
    if(r){line('Dentro dos limites aritméticos deste cadastro: '+fmt(r.maxDose)+' mg/dose e '+fmt(r.maxDay)+' mg/24 h. Isso não confirma adequação clínica.');const d=document.createElement('div');d.className='med-source';d.innerHTML=sourceHtml(r.source);box.append(d);}
    else line('Limites clínicos não verificados. Dose e frequência são os valores informados pelo usuário.','med-caution');
-  }catch(err){const p=document.createElement('p');p.className='med-error';p.textContent=err.message;$('result').append(p);}
+  }catch(err){$('result').replaceChildren();const p=document.createElement('p');p.className='med-error';p.textContent=err.message;$('result').append(p);}
  };
  update();$('result').textContent='Preencha os dados e selecione Calcular. Nenhum dado de paciente é gravado.';
 })();

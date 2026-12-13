@@ -1,0 +1,27 @@
+name: AEGIS Linux
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 -m unittest discover -s aegis-linux/tests -v
+      - run: node --test aegis-linux/tests/medication.test.cjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: google-chrome --version
+      - run: python3 aegis-linux/tests/browser.py
+        env:
+          AEGIS_CHROME: /usr/bin/google-chrome

@@ -50,42 +50,22 @@
 @media(max-width:850px){#aegis-library .shell{grid-template-columns:160px minmax(0,1fr)}#aegis-library main{padding:24px 20px}}
 @media(max-width:540px){#aegis-library .shell{display:block}#aegis-library nav{margin:12px 12px 0;padding:8px}#aegis-library main{padding:24px 16px}#aegis-library h1{font-size:26px}#aegis-library .search{padding:14px}#aegis-library .assistant{padding:18px}}
 
+#aegis-library .metric{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}
+#aegis-library .document-body{white-space:pre-wrap;line-height:1.75}
+#aegis-library .detail,#aegis-library .book,#aegis-library .filters{overflow-wrap:anywhere;min-width:0}
 </style>
 <div id="aegis-library" lang="pt-BR" aria-label="Proposta de biblioteca médica AEGIS">
  <header><div><div class="brand">AEGIS<span style="color:var(--accent)">.</span></div><div class="subbrand">Biblioteca médica</div></div><span class="offline"><i data-lucide="hard-drive" aria-hidden="true"></i> Acesso offline</span></header>
  <div class="shell">
-  <nav aria-label="Navegação principal"><button class="cursor-interaction" data-nav="all" aria-pressed="true"><i data-lucide="library" aria-hidden="true"></i> Biblioteca</button><button class="cursor-interaction" data-nav="saved" aria-pressed="false"><i data-lucide="bookmark" aria-hidden="true"></i> Salvos</button><button class="cursor-interaction" data-nav="sources" aria-pressed="false"><i data-lucide="file-check-2" aria-hidden="true"></i> Fontes</button><div class="nav-label">ESPECIALIDADES</div><button class="cursor-interaction" data-category="Anatomia">Anatomia</button><button class="cursor-interaction" data-category="Fisiologia">Fisiologia</button><button class="cursor-interaction" data-category="Clínica">Clínica médica</button><p class="aside-note">Conhecimento acessível.<br>Mesmo sem conexão.</p></nav>
-  <main><div class="eyebrow">SEU ACERVO, SEMPRE POR PERTO</div><h1>Por onde vamos começar?</h1><p class="muted">Explore a biblioteca ou peça ajuda para encontrar uma referência.</p>
-   <label class="search"><i data-lucide="search" aria-hidden="true"></i><input id="aegis-search" type="search" aria-label="Buscar na biblioteca" placeholder="Busque por tema, obra ou autor"></label>
-   <div class="columns"><section aria-label="Acervo"><h2 id="aegis-list-title">Explore o acervo</h2><div class="filters"><button class="cursor-interaction" data-category="Todos" aria-pressed="true">Todos</button><button class="cursor-interaction" data-category="Anatomia" aria-pressed="false">Anatomia</button><button class="cursor-interaction" data-category="Fisiologia" aria-pressed="false">Fisiologia</button><button class="cursor-interaction" data-category="Clínica" aria-pressed="false">Clínica</button></div><div id="aegis-books" aria-live="polite"></div></section>
-   <aside class="assistant"><h2><i data-lucide="sparkles" aria-hidden="true"></i> Guia do acervo</h2><p class="muted" style="font-size:13px">Encontre obras e trechos relacionados ao que você está estudando.</p><button class="suggestion cursor-interaction" data-prompt="Anatomia">Quero estudar anatomia <i data-lucide="arrow-up-right" aria-hidden="true"></i></button><button class="suggestion cursor-interaction" data-prompt="Fisiologia">Onde encontro fisiologia? <i data-lucide="arrow-up-right" aria-hidden="true"></i></button><div id="aegis-answer" class="answer" role="status"></div><form class="composer"><input aria-label="Pergunte ao guia" placeholder="O que você procura?" required><button type="submit" aria-label="Enviar pergunta" class="cursor-interaction"><i data-lucide="arrow-up" aria-hidden="true"></i></button></form><p class="meta" style="margin-top:10px">Navegação com referências à obra e à página.</p></aside></div>
+  <nav aria-label="Navegação principal"><button class="cursor-interaction" data-nav="all" aria-pressed="true"><i data-lucide="library" aria-hidden="true"></i> Biblioteca</button><button class="cursor-interaction" data-nav="saved" aria-pressed="false"><i data-lucide="bookmark" aria-hidden="true"></i> Salvos</button><button class="cursor-interaction" data-nav="sources" aria-pressed="false"><i data-lucide="file-check-2" aria-hidden="true"></i> Fontes</button><div class="nav-label">AEGIS</div></nav>
+  <main><div class="eyebrow">SEU ACERVO, SEMPRE POR PERTO</div><h1>Por onde vamos começar?</h1><p class="muted">Pesquise no texto dos documentos ou filtre por categoria.</p>
+   <label class="search"><i data-lucide="search" aria-hidden="true"></i><input id="aegis-search" type="search" aria-label="Buscar na biblioteca" placeholder="Busque por tema, título ou fonte"></label>
+   <div class="columns"><section aria-label="Acervo"><h2 id="aegis-list-title">Explore o acervo</h2><div class="filters"></div><div id="aegis-books" aria-live="polite"></div></section>
+   <aside class="assistant"><h2>Diagnóstico do dispositivo</h2>
+    <div id="device-status" role="status"></div><button id="refresh" class="suggestion">Verificar novamente</button></aside></div>
    <section class="detail" id="aegis-detail" hidden aria-live="polite"></section>
   </main>
- </div><footer><span>PROPOSTA INTERATIVA · Conteúdos ilustrativos</span><span>IA e acervo ainda não conectados</span></footer>
+ </div><footer><span>Protótipo educacional · Acervo local</span><span>Calculadora experimental</span></footer>
 </div>
-<script>
-(()=>{
- const root=document.getElementById('aegis-library');
- const books=[{id:0,name:'Atlas de anatomia humana',category:'Anatomia',letter:'A'},{id:1,name:'Princípios de fisiologia',category:'Fisiologia',letter:'F'},{id:2,name:'Compêndio de clínica médica',category:'Clínica',letter:'C'}];
- const saved=new Set();let category='Todos',view='all';
- const list=root.querySelector('#aegis-books'),search=root.querySelector('#aegis-search'),detail=root.querySelector('#aegis-detail');
- const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- function render(){
- root.querySelector('#aegis-list-title').textContent=view==='saved'?'Suas referências salvas':view==='sources'?'Origem e direitos das obras':'Explore o acervo';
- root.querySelectorAll('[data-nav]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.nav===view)));
- root.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===category)));
- const rows=books.filter(b=>(category==='Todos'||b.category===category)&&(view!=='saved'||saved.has(b.id))&&norm(b.name+' '+b.category).includes(norm(search.value)));
- list.replaceChildren();
- if(view==='sources'){const p=document.createElement('p');p.className='muted';p.textContent='Cada obra terá autoria, edição, ano, instituição de origem e registro da verificação de domínio público. Os títulos desta prévia são ilustrativos.';list.append(p);return;}
- rows.forEach(b=>{const item=document.createElement('article');item.className='book';item.innerHTML='<div class="cover" aria-hidden="true">'+b.letter+'</div><div><div class="book-name">'+b.name+'</div><p class="meta">'+b.category+' · Obra de exemplo</p><button class="cursor-interaction" type="button">Explorar referência →</button></div>';item.querySelector('button').onclick=()=>openBook(b);list.append(item);});
- if(!rows.length){const p=document.createElement('p');p.className='empty';p.textContent=view==='saved'?'Suas referências salvas aparecerão aqui.':'Nenhuma referência encontrada. Tente outro termo.';list.append(p);}
- }
- function openBook(b){detail.hidden=false;detail.innerHTML='<div class="eyebrow">PRÉVIA DA REFERÊNCIA</div><h2>'+b.name+'</h2><p class="muted">O leitor exibirá o texto original, o sumário e a página citada pela IA.</p><p class="meta" style="margin-top:12px">Autor, edição, data e origem: a preencher com os dados da obra real. Domínio público: verificação pendente.</p><button class="cursor-interaction" data-save></button><button class="cursor-interaction" data-close>Fechar referência</button>';const button=detail.querySelector('[data-save]');function label(){button.textContent=saved.has(b.id)?'Remover dos salvos':'Salvar referência';}label();button.onclick=()=>{saved.has(b.id)?saved.delete(b.id):saved.add(b.id);label();render();};detail.querySelector('[data-close]').onclick=()=>{detail.hidden=true;};}
- root.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{category=b.dataset.category;view='all';render();});
- root.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{view=b.dataset.nav;category='Todos';search.value='';detail.hidden=true;render();});search.oninput=render;
- function ask(text){const found=books.find(b=>norm(text).includes(norm(b.category)));const answer=root.querySelector('#aegis-answer');answer.textContent=found?'Exemplo de navegação: esta pergunta levaria às referências de '+found.category.toLowerCase()+'. Abra a obra abaixo para conhecer o espaço de leitura.':'Na versão conectada, o guia pesquisará o acervo local e apresentará os trechos com obra, edição e página. Esta prévia demonstra apenas a navegação.';if(found){category=found.category;view='all';search.value='';render();const btn=document.createElement('button');btn.className='cursor-interaction';btn.textContent='Ver referência →';btn.onclick=()=>openBook(found);answer.append(btn);}}
- root.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>ask(b.dataset.prompt));root.querySelector('form').onsubmit=e=>{e.preventDefault();const input=e.currentTarget.querySelector('input');if(input.value.trim())ask(input.value.trim());input.value='';};render();
- if(globalThis.Tweak){const state={compact:false};const tweak=new Tweak({container:root,onChange:()=>{root.querySelector('main').style.padding=state.compact?'20px':'';}});tweak.addToggle(state,'compact',{label:'Espaçamento compacto'});}
-})();
-</script>
-<script src="vendor/icons.js"></script><script src="medication-core.js"></script><script src="medication-ui.js"></script></body></html>
+<script src="library.js"></script>
+<script src="vendor/icons.js"></script><script src="medication-sources.js"></script><script src="medication-core.js"></script><script src="medication-ui.js"></script></body></html>
