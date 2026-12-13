@@ -1,30 +1,44 @@
 const fs = require('fs');
 const path = require('path');
-const {pathToFileURL} = require('url');
+const localURL = process.env.AEGIS_TEST_URL;
+if (!localURL) throw Error('Execute python3 aegis-linux/tests/browser.py');
 const assert = require('assert/strict');
 const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
 
 (async () => {
-  const root = path.resolve(__dirname, '..');
   const browser = await chromium.launch({executablePath:process.env.AEGIS_CHROME, headless:true});
   try {
-    const context = await browser.newContext({offline:true, colorScheme:'dark', viewport:{width:1440,height:810}});
+    const context = await browser.newContext({colorScheme:'dark', viewport:{width:1440,height:810}});
     const page = await context.newPage();
     const errors=[], external=[];
     page.on('pageerror',error=>errors.push(String(error)));
-    page.on('request',request=>{if(/^https?:/.test(request.url()))external.push(request.url());});
-    await page.goto(pathToFileURL(path.join(root,'app/index.html')).href);
+    await context.route('**/*', route => {
+      if (new URL(route.request().url()).origin === new URL(localURL).origin) {
+        return route.continue();
+      }
+      external.push(route.request().url());
+      return route.abort();
+    });
+    await page.goto(localURL);
+    await page.locator('.book').nth(2).waitFor();
     assert.equal(await page.locator('.book').count(),3);
     assert.ok(await page.locator('svg').count()>0);
-    await page.getByRole('searchbox').fill('fisiologia');
-    assert.equal(await page.locator('.book').count(),1);
+    await page.getByRole('searchbox').fill('SQLite');
+    await page.waitForFunction(() => document.querySelectorAll('.book').length === 1);
     await page.locator('.book button').click();
     await page.getByRole('button',{name:'Salvar referência',exact:true}).click();
+    await page.getByText('Referência salva.', {exact:true}).waitFor();
+    await page.reload();
+    await page.locator('.book').nth(2).waitFor();
     await page.getByRole('button',{name:'Salvos',exact:true}).click();
-    assert.equal(await page.locator('.book').count(),1);
+    await page.waitForFunction(() => document.querySelectorAll('.book').length === 1);
+    assert.match(await page.locator('.book').innerText(), /modo offline/);
     await page.getByRole('button',{name:'Fontes',exact:true}).click();
-    assert.match(await page.locator('#aegis-books').innerText(),/ilustrativos/);
+    await page.getByText(/Documentação interna demonstrativa/).waitFor();
     await page.getByRole('button',{name:'Biblioteca',exact:true}).click();
+    await page.getByRole('button',{name:'Governança',exact:true}).click();
+    await page.waitForFunction(() => document.querySelectorAll('.book').length === 1);
+    assert.match(await page.locator('.book').innerText(), /curadoria/);
     await page.locator('#open-medication').click();
     assert.equal(await page.locator('#medication').isVisible(),true);
     await page.locator('#med-age').fill('5');
@@ -56,9 +70,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     assert.equal(await page.locator('#med-result .med-error').count(),1);
     assert.equal(await page.locator('#med-result .med-big').count(),0);
     await page.getByRole('button',{name:'Biblioteca',exact:true}).click();
-    await page.getByRole('button',{name:'Quero estudar anatomia'}).click();
-    assert.match(await page.locator('#aegis-answer').innerText(),/Exemplo de navegação/);
-    await page.getByRole('button',{name:'Biblioteca',exact:true}).click();
+    await page.locator('#device-status .metric').first().waitFor();
     await page.locator('#open-medication').click();
     const shots = process.env.AEGIS_QA;
     if(shots){fs.mkdirSync(shots,{recursive:true});await page.screenshot({path:path.join(shots,'desktop.png'),fullPage:true});}
@@ -71,6 +83,6 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     assert.deepEqual(external,[]);
     await page.getByRole('button',{name:'Biblioteca',exact:true}).click();
     assert.equal(await page.locator('#medication').isVisible(),false);
-    console.log(JSON.stringify({browser:'Chrome/Windows',offline:true,search:true,filters:true,saved:true,sources:true,guide_demo:true,icons:true,medication_manual:true,medication_reference:true,medication_blocks:true,external_requests:external,js_errors:errors,responsive_widths:[1440,1024,390]}));
+    console.log(JSON.stringify({browser:browser.version(),loopbackOnly:true,search:true,filters:true,saved:true,sources:true,diagnostics:true,icons:true,medication_manual:true,medication_reference:true,medication_blocks:true,external_requests:external,js_errors:errors,responsive_widths:[1440,1024,390]}));
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

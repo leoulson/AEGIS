@@ -1,35 +1,9 @@
 """Offline terminal interface for AEGIS — no network or third-party dependencies."""
 import argparse
-import json
 import sqlite3
+import sys
 from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-DB_DEFAULT = Path.home() / '.local' / 'share' / 'aegis' / 'library.sqlite3'
-
-
-def initialize(database, source):
-    database = Path(database)
-    database.parent.mkdir(parents=True, exist_ok=True)
-    docs = json.loads(Path(source).read_text(encoding='utf-8'))
-    with sqlite3.connect(str(database)) as db:
-        db.execute('CREATE TABLE IF NOT EXISTS documents (id TEXT PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL, source TEXT NOT NULL, reviewed TEXT NOT NULL, body TEXT NOT NULL)')
-        for doc in docs:
-            db.execute('INSERT OR REPLACE INTO documents VALUES (?, ?, ?, ?, ?, ?)', tuple(doc[k] for k in ('id', 'title', 'category', 'source', 'reviewed', 'body')))
-    return len(docs)
-
-
-def search(database, query):
-    with sqlite3.connect(str(database)) as db:
-        db.row_factory = sqlite3.Row
-        return [dict(r) for r in db.execute('SELECT id, title, category, source, reviewed FROM documents WHERE title LIKE ? OR body LIKE ? OR category LIKE ? ORDER BY title LIMIT 50', ['%' + query + '%'] * 3)]
-
-
-def read(database, document_id):
-    with sqlite3.connect(str(database)) as db:
-        db.row_factory = sqlite3.Row
-        result = db.execute('SELECT * FROM documents WHERE id = ?', (document_id,)).fetchone()
-        return dict(result) if result else None
+from .library import DB_DEFAULT, DEMO, exclusive, initialize, search, read
 
 
 def main():
@@ -37,14 +11,26 @@ def main():
     p.add_argument('--db', default=str(DB_DEFAULT), help='Caminho do banco SQLite local')
     sub = p.add_subparsers(dest='command', required=True)
     boot = sub.add_parser('init', help='Importa o catálogo de demonstração')
-    boot.add_argument('--source', default=str(ROOT / 'content' / 'demo.json'))
+    boot.add_argument('--source', default=str(DEMO))
     q = sub.add_parser('search', help='Busca em documentos armazenados')
     q.add_argument('query')
     r = sub.add_parser('read', help='Lê documento armazenado')
     r.add_argument('id')
     args = p.parse_args()
+    try:
+        execute(args, p)
+    except (OSError, sqlite3.Error, ValueError, RuntimeError) as error:
+        p.error(f"Acervo indisponível ({error}). Verifique o catálogo ou restaure um backup com --restore.")
+
+
+def execute(args, p):
     if args.command == 'init':
-        print('Documentos importados:', initialize(args.db, args.source))
+        if sys.platform.startswith('linux'):
+            with exclusive(Path(args.db).resolve().with_suffix('.lock')):
+                count = initialize(args.db, args.source)
+        else:
+            count = initialize(args.db, args.source)
+        print('Documentos importados:', count)
     elif args.command == 'search':
         if not Path(args.db).exists():
             p.error('Banco não encontrado; execute init primeiro.')

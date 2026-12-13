@@ -44,3 +44,9 @@ test('todas as referências têm fonte e data de consulta; atualização desconh
  for(const s of Object.values(c.sources)){a.match(s.url,/^https:/);a.equal(s.consulted,'2026-11-03');a.ok(s.indication);}
  a.equal(c.sources.ibuprofen.updated,null);
 });
+
+test('valores positivos abaixo da precisão nunca aparecem como zero', () => {
+  a.throws(() => c.format(1e-7), /precisão/);
+  a.equal(c.format(1e-6), '0,000001');
+  a.equal(c.format(12.5), '12,5');
+});
