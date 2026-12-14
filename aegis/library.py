@@ -7,6 +7,7 @@ import shutil
 import sqlite3
 import tempfile
 from uuid import uuid4
+from . import cards, lookup
 
 DB_DEFAULT = Path.home() / ".local/share/aegis/library.sqlite3"
 DEMO = Path(__file__).resolve().parents[1] / "content/demo.json"
@@ -28,6 +29,7 @@ def exclusive(path):
 
 def connect(path, mode="ro"):
     connection = sqlite3.connect(Path(path).resolve().as_uri() + "?mode=" + mode, uri=True)
+    connection.execute("PRAGMA foreign_keys=ON")
     connection.row_factory = sqlite3.Row
     return connection
 
@@ -46,17 +48,30 @@ def initialize(database, source=DEMO):
         if doc["id"] in seen:
             raise ValueError("Identificador duplicado no catálogo.")
         seen.add(doc["id"])
+    return write(path, docs=docs)
+
+
+def write(path, *, docs=None, package=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     with closing(connect(path, "rwc")) as db, db:
         db.execute("BEGIN IMMEDIATE")
         db.execute("""CREATE TABLE IF NOT EXISTS documents (
             id TEXT PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL,
             source TEXT NOT NULL, reviewed TEXT NOT NULL, body TEXT NOT NULL)""")
+        cards.migrate(db)
+        db.execute("CREATE TABLE IF NOT EXISTS favorites (id TEXT PRIMARY KEY)")
+        if package is not None:
+            changed = cards.store(db, package)
+            lookup.refresh(db)
+            return changed
+        if any(db.execute("SELECT 1 FROM cards WHERE id=?", (doc["id"],)).fetchone() for doc in docs):
+            raise ValueError("Use o importador de fichas para atualizar documentos estruturados.")
         db.executemany("""INSERT INTO documents (id,title,category,source,reviewed,body)
             VALUES (?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET
             title=excluded.title, category=excluded.category, source=excluded.source,
             reviewed=excluded.reviewed, body=excluded.body""",
             [tuple(doc[k] for k in FIELDS) for doc in docs])
+        lookup.refresh(db)
     return len(docs)
 
 
@@ -75,21 +90,30 @@ def prepare(path):
         initialize(path)
     inspect_db(path)
     with closing(connect(path, "rw")) as db, db:
+        db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS favorites (id TEXT PRIMARY KEY)")
+        cards.migrate(db)
+        lookup.refresh(db)
 
 
 def search(database, query):
     with closing(connect(database)) as db:
-        return [dict(r) for r in db.execute("""
-            SELECT id,title,category,source,reviewed FROM documents
-            WHERE title LIKE ? OR body LIKE ? OR category LIKE ?
-            ORDER BY title LIMIT 50""", ["%" + query + "%"] * 3)]
+        db.execute("BEGIN")
+        return lookup.find(db, query, 50)
 
 
 def read(database, document_id):
     with closing(connect(database)) as db:
+        db.execute("BEGIN")
         row = db.execute("SELECT * FROM documents WHERE id=?", (document_id,)).fetchone()
-        return dict(row) if row else None
+        if not row:
+            return None
+        result = dict(row)
+        if lookup.exists(db, "cards"):
+            card = cards.details(db, document_id)
+            if card:
+                result["card"] = card
+        return result
 
 
 def favorite(path, identifier, saved):

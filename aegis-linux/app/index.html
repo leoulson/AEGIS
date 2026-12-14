@@ -53,16 +53,35 @@
 #aegis-library .metric{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}
 #aegis-library .document-body{white-space:pre-wrap;line-height:1.75}
 #aegis-library .detail,#aegis-library .book,#aegis-library .filters{overflow-wrap:anywhere;min-width:0}
+#aegis-library #card-import{border-top:1px solid var(--line);margin-top:22px;padding-top:18px;overflow-wrap:anywhere;min-width:0}
+#aegis-library #card-file{margin:12px 0;font-size:13px}
+#aegis-library #card-file::file-selector-button,#aegis-library #card-submit{color:var(--accent);border:1px solid var(--line);border-radius:9px;background:var(--wash);padding:10px;cursor:pointer}
+#aegis-library #card-submit{margin-top:10px}
+#aegis-library .card-review{color:var(--accent);font-weight:600;font-size:13px;margin:6px 0}
+#aegis-library .reader details{border-top:1px solid var(--line);margin-top:14px;padding-top:8px}
+#aegis-library .reader summary{padding:10px 0;cursor:pointer;font-weight:600}
+#aegis-library .reader a{color:var(--accent);text-underline-offset:3px}
+#aegis-library .reader .meta{margin-top:10px}
+#aegis-library .reader .choices{display:flex;flex-wrap:wrap;gap:8px}
+#aegis-library .reader .choices button{background:var(--wash);color:var(--accent)}
+#aegis-library .reader .document-body{max-width:78ch}
+#aegis-library .reader summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <div id="aegis-library" lang="pt-BR" aria-label="Proposta de biblioteca médica AEGIS">
  <header><div><div class="brand">AEGIS<span style="color:var(--accent)">.</span></div><div class="subbrand">Biblioteca médica</div></div><span class="offline"><i data-lucide="hard-drive" aria-hidden="true"></i> Acesso offline</span></header>
  <div class="shell">
   <nav aria-label="Navegação principal"><button class="cursor-interaction" data-nav="all" aria-pressed="true"><i data-lucide="library" aria-hidden="true"></i> Biblioteca</button><button class="cursor-interaction" data-nav="saved" aria-pressed="false"><i data-lucide="bookmark" aria-hidden="true"></i> Salvos</button><button class="cursor-interaction" data-nav="sources" aria-pressed="false"><i data-lucide="file-check-2" aria-hidden="true"></i> Fontes</button><div class="nav-label">AEGIS</div></nav>
   <main><div class="eyebrow">SEU ACERVO, SEMPRE POR PERTO</div><h1>Por onde vamos começar?</h1><p class="muted">Pesquise no texto dos documentos ou filtre por categoria.</p>
-   <label class="search"><i data-lucide="search" aria-hidden="true"></i><input id="aegis-search" type="search" aria-label="Buscar na biblioteca" placeholder="Busque por tema, título ou fonte"></label>
+   <label class="search"><i data-lucide="search" aria-hidden="true"></i><input id="aegis-search" type="search" maxlength="512" aria-label="Buscar na biblioteca" placeholder="Busque por tema, título ou fonte"></label>
    <div class="columns"><section aria-label="Acervo"><h2 id="aegis-list-title">Explore o acervo</h2><div class="filters"></div><div id="aegis-books" aria-live="polite"></div></section>
    <aside class="assistant"><h2>Diagnóstico do dispositivo</h2>
-    <div id="device-status" role="status"></div><button id="refresh" class="suggestion">Verificar novamente</button></aside></div>
+    <div id="device-status" role="status"></div><button id="refresh" class="suggestion">Verificar novamente</button><section id="card-import" hidden>
+     <h2>Importar fichas</h2>
+     <p class="meta">Escolha um JSON de origem confiável no dispositivo ou pendrive. Limite de 4 MiB.</p>
+     <input id="card-file" type="file" accept=".json,application/json" aria-label="Pacote de fichas">
+     <p class="meta" id="card-info" role="status"></p>
+     <button type="button" id="card-submit" hidden>Importar pacote</button>
+    </section></aside></div>
    <section class="detail" id="aegis-detail" hidden aria-live="polite"></section>
   </main>
  </div><footer><span>Protótipo educacional · Acervo local</span><span>Calculadora experimental</span></footer>

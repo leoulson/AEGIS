@@ -71,7 +71,22 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     assert.equal(await page.locator('#med-result .med-big').count(),0);
     await page.getByRole('button',{name:'Biblioteca',exact:true}).click();
     await page.locator('#device-status .metric').first().waitFor();
-    await page.locator('#open-medication').click();
+    const sample = path.resolve(__dirname, '../../content/exemplo-fichas.json');
+    await page.locator('#card-file').setInputFiles(sample);
+    await page.locator('#card-submit').click();
+    await page.getByText('Fichas adicionadas ou atualizadas: 1').waitFor();
+    await page.getByRole('searchbox').fill('medica navegacao');
+    await page.waitForFunction(() => document.querySelectorAll('.book').length === 1 &&
+      document.querySelector('.book').textContent.includes('Como consultar'));
+    await page.locator('.book button').click();
+    await page.locator('.reader .card-review').waitFor();
+    assert.equal(await page.locator('.reader .card-review').innerText(), 'Revisão pendente');
+    const link = page.locator('.reader a').first();
+    assert.match(await link.getAttribute('href'), /^https:\/\/github.com\/leoulson\/AEGIS/);
+    await page.getByRole('button',{name:'Explorar ferramentas'}).click();
+    await page.getByRole('button',{name:'Abrir calculadora'}).click();
+    assert.equal(await page.locator('#med-dose').inputValue(), '');
+    assert.equal(await page.locator('#medication').isVisible(), true);
     const shots = process.env.AEGIS_QA;
     if(shots){fs.mkdirSync(shots,{recursive:true});await page.screenshot({path:path.join(shots,'desktop.png'),fullPage:true});}
     for (const width of [1440,1024,390]) {
@@ -83,6 +98,6 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     assert.deepEqual(external,[]);
     await page.getByRole('button',{name:'Biblioteca',exact:true}).click();
     assert.equal(await page.locator('#medication').isVisible(),false);
-    console.log(JSON.stringify({browser:browser.version(),loopbackOnly:true,search:true,filters:true,saved:true,sources:true,diagnostics:true,icons:true,medication_manual:true,medication_reference:true,medication_blocks:true,external_requests:external,js_errors:errors,responsive_widths:[1440,1024,390]}));
+    console.log(JSON.stringify({browser:browser.version(),cards:true,loopbackOnly:true,search:true,filters:true,saved:true,sources:true,diagnostics:true,icons:true,medication_manual:true,medication_reference:true,medication_blocks:true,external_requests:external,js_errors:errors,responsive_widths:[1440,1024,390]}));
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

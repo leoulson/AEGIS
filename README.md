@@ -4,7 +4,7 @@
 
 ![Identidade visual AEGIS — escudo laranja e nome completo](docs/assets/aegis-intro-logo.webp)
 
-Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.2.0 · uso educacional experimental, sem validação clínica.**
+Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.3.0 · uso educacional experimental, sem validação clínica.**
 
 ## Objetivo
 Preservar localmente acesso a materiais educativos e referências em saúde em contextos de conectividade instável. O terminal e a interface Linux compartilham um banco SQLite local. O lançador abre o Chromium com um serviço Python restrito a 127.0.0.1 durante a sessão. A pesquisa, os favoritos e os cálculos funcionam sem internet.
@@ -21,7 +21,7 @@ Site de divulgação (independente do aplicativo): https://aegis-offline.leoulso
 ### Arquitetura técnica
 ![Fluxo de dados local](docs/assets/aegis-architecture.svg)
 
-## AEGIS Linux 0.2.0
+## AEGIS Linux 0.3.0
 
 [Baixar pacote Linux](downloads/AEGIS-Linux-atualizado.zip) · [Instalação, atualização e recuperação](aegis-linux/LEIA-ME.md)
 
@@ -35,6 +35,20 @@ python3 aegis-linux/aegis.py
 Para instalar pela primeira vez, use `python3 aegis-linux/aegis.py --install`. Para substituir uma instalação anterior, feche o aplicativo e execute `python3 aegis-linux/aegis.py --upgrade` a partir da nova cópia. A atualização preserva a versão anterior e cria um backup do banco existente.
 
 O início após login aceita XDG ou labwc. A tela mostra diagnóstico, busca por conteúdo, filtros de categoria, leitura, fontes e favoritos persistentes. Abrir diretamente o HTML ativa uma prévia com exemplos temporários.
+
+## Biblioteca médica
+
+O [pacote de exemplo](content/exemplo-fichas.json) demonstra seções expansíveis, referências por seção, navegação por escolhas e acesso à calculadora. É um tutorial sem condutas médicas. A importação é opcional e mantém o acervo anterior.
+
+Na tela principal, escolha **Importar fichas** e selecione o JSON extraído do pacote. No terminal, execute a partir da raiz:
+
+```bash
+python3 -m aegis import-cards content/exemplo-fichas.json
+python3 -m aegis search "medica navegacao"
+python3 -m aegis read aegis.tutorial.leitura
+```
+
+O [guia de operação](aegis-linux/LEIA-ME.md#biblioteca-médica) explica como preparar e atualizar fichas versionadas, importar via HTTPS e interpretar os estados de revisão.
 
 ## Terminal
 

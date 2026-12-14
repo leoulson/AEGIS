@@ -3,6 +3,7 @@ import argparse
 import sqlite3
 import sys
 from pathlib import Path
+from . import cards, library
 from .library import DB_DEFAULT, DEMO, exclusive, initialize, search, read
 
 
@@ -12,6 +13,9 @@ def main():
     sub = p.add_subparsers(dest='command', required=True)
     boot = sub.add_parser('init', help='Importa o catálogo de demonstração')
     boot.add_argument('--source', default=str(DEMO))
+    importer = sub.add_parser('import-cards', help='Instala fichas de arquivo ou HTTPS')
+    importer.add_argument('source')
+    importer.add_argument('--sha256', help='Hash esperado, obrigatório para HTTPS')
     q = sub.add_parser('search', help='Busca em documentos armazenados')
     q.add_argument('query')
     r = sub.add_parser('read', help='Lê documento armazenado')
@@ -24,7 +28,16 @@ def main():
 
 
 def execute(args, p):
-    if args.command == 'init':
+    if args.command == 'import-cards':
+        package = cards.load(args.source, args.sha256)
+        path = Path(args.db).resolve()
+        if sys.platform.startswith('linux'):
+            with exclusive(path.with_suffix('.lock')):
+                count = library.write(path, package=package)
+        else:
+            count = library.write(path, package=package)
+        print('Fichas adicionadas ou atualizadas:', count)
+    elif args.command == 'init':
         if sys.platform.startswith('linux'):
             with exclusive(Path(args.db).resolve().with_suffix('.lock')):
                 count = initialize(args.db, args.source)

@@ -64,6 +64,113 @@
     return response.json();
   }
 
+  function reviewLabel(status) {
+    return status === 'reviewed' ? 'Revisão declarada pelo editor' : 'Revisão pendente';
+  }
+
+  function reader(doc) {
+    const card = doc.card;
+    const panel = element('div', '', 'reader');
+    const review = reviewLabel(card.status) + (card.reviewer ? ' · ' + card.reviewer + ' · ' + doc.reviewed : '');
+    panel.append(element('p', review, 'card-review'),
+      element('p', doc.category + ' · Ficha v' + card.version + ' · ' + card.package
+        + ' v' + card.package_version + ' · ' + card.license, 'meta'),
+      element('p', card.summary, 'document-body'));
+
+    const sections = new Map();
+    const sources = new Map(card.sources.map(ref => [ref.id, ref]));
+    for (const section of card.sections) {
+      const block = element('details', '');
+      sections.set(section.id, block);
+      block.open = sections.size === 1;
+      block.append(element('summary', section.title), element('p', section.body, 'document-body'));
+      const controls = element('div', '', 'choices');
+      for (const choice of section.choices) {
+        controls.append(button(choice.label, () => {
+          const target = sections.get(choice.target);
+          target.open = true;
+          target.querySelector('summary').focus();
+          target.scrollIntoView({block: 'start'});
+        }));
+      }
+      if (section.calculator) {
+        controls.append(button('Abrir calculadora', () => {
+          root.querySelector('#med-form').reset();
+          root.querySelector('#open-medication').click();
+        }));
+      }
+      block.append(controls);
+      for (const key of section.sources) {
+        const ref = sources.get(key);
+        const source = element('p', ref.citation + ' · Consulta em ' + ref.accessed + ' · ', 'meta');
+        if (ref.url.startsWith('https://')) {
+          const link = element('a', 'Abrir fonte online ↗');
+          link.href = ref.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          source.append(link);
+        }
+        block.append(source);
+      }
+      panel.append(block);
+    }
+    return panel;
+  }
+
+  function setupImport() {
+    const input = root.querySelector('#card-file');
+    const info = root.querySelector('#card-info');
+    const submit = root.querySelector('#card-submit');
+    root.querySelector('#card-import').hidden = false;
+    let selected;
+    input.onchange = async () => {
+      const file = input.files[0];
+      selected = null;
+      submit.hidden = true;
+      info.textContent = '';
+      if (!file) return;
+      if (file.size > 4 * 1024 * 1024) {
+        info.textContent = 'O pacote excede 4 MiB.';
+        return;
+      }
+      try {
+        const raw = await file.arrayBuffer();
+        if (file !== input.files[0]) return;
+        const data = JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(raw));
+        if (data.format !== 'aegis.cards.v1' || !Array.isArray(data.cards)) throw Error();
+        info.textContent = data.package + ' · versão ' + data.version + ' · fichas ' + data.cards.length;
+        selected = raw;
+        submit.hidden = false;
+      } catch {
+        info.textContent = 'Selecione um pacote de fichas JSON válido.';
+      }
+    };
+    submit.onclick = async () => {
+      if (!selected) return;
+      input.disabled = submit.disabled = true;
+      try {
+        const response = await fetch('import', {
+          method: 'POST', headers: {'Content-Type': 'application/json'}, body: selected
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          info.textContent = data.error || 'Importação indisponível. Confira o banco e tente novamente.';
+          return;
+        }
+        info.textContent = data.changed ? 'Fichas adicionadas ou atualizadas: ' + data.changed : 'Pacote já atualizado.';
+        selected = null;
+        input.value = '';
+        submit.hidden = true;
+        nav.querySelector('[data-nav="all"]').click();
+        refresh();
+      } catch {
+        info.textContent = 'Confira o acervo antes de repetir a importação.';
+      } finally {
+        input.disabled = submit.disabled = false;
+      }
+    };
+  }
+
   async function openBook(book) {
     const current = ++revision;
     detail.hidden = false;
@@ -89,8 +196,9 @@
       });
       const heading = element('h2', doc.title);
       heading.tabIndex = -1;
-      detail.replaceChildren(heading, element('p', doc.body, 'document-body'),
-        element('p', doc.source + ' · Revisão em ' + doc.reviewed, 'meta'), save, message,
+      const contents = doc.card ? [reader(doc)] : [element('p', doc.body, 'document-body'),
+        element('p', doc.source + ' · Revisão em ' + doc.reviewed, 'meta')];
+      detail.replaceChildren(heading, ...contents, save, message,
         button('Fechar referência', () => { detail.hidden = true; search.focus(); }));
       heading.focus();
     } catch {
@@ -104,6 +212,9 @@
     info.append(element('div', book.title, 'book-name'),
       element('p', view === 'sources' ? book.source + ' · ' + book.reviewed : book.category, 'meta'),
       button('Ler referência →', () => openBook(book)));
+    if (book.status) {
+      info.insertBefore(element('p', reviewLabel(book.status), 'card-review'), info.lastChild);
+    }
     article.append(element('div', book.title[0], 'cover'), info);
     list.append(article);
   }
@@ -115,6 +226,10 @@
     nav.querySelectorAll('[data-nav]').forEach(node =>
       node.setAttribute('aria-pressed', String(node.dataset.nav === view)));
     title.textContent = {all: 'Explore o acervo', saved: 'Suas referências salvas', sources: 'Fontes e revisões'}[view];
+    if (search.value.trim().split(/\s+/).length > 32) {
+      list.textContent = 'Use no máximo 32 termos na busca.';
+      return;
+    }
     const params = new URLSearchParams({q: search.value.trim(), category, view, offset});
     try {
       const data = await request('books?' + params);
@@ -175,6 +290,7 @@
     status.textContent = 'Prévia HTML · exemplos e favoritos temporários. Abra pelo lançador para consultar o SQLite.';
     root.querySelector('#refresh').hidden = true;
   } else {
+    setupImport();
     root.querySelector('#refresh').onclick = refresh;
     refresh();
   }
