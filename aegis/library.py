@@ -6,11 +6,13 @@ from pathlib import Path
 import shutil
 import sqlite3
 import tempfile
+import warnings
 from uuid import uuid4
 from . import cards, lookup
 
 DB_DEFAULT = Path.home() / ".local/share/aegis/library.sqlite3"
 DEMO = Path(__file__).resolve().parents[1] / "content/demo.json"
+DENGUE = DEMO.parent / "infectologia" / "dengue.json"
 FIELDS = ("id", "title", "category", "source", "reviewed", "body")
 
 
@@ -85,7 +87,7 @@ def inspect_db(path):
         return db.execute("SELECT count(*) FROM documents").fetchone()[0]
 
 
-def prepare(path):
+def prepare(path, *, bundled=()):
     if not path.exists():
         initialize(path)
     inspect_db(path)
@@ -93,6 +95,22 @@ def prepare(path):
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS favorites (id TEXT PRIMARY KEY)")
         cards.migrate(db)
+        for source in bundled:
+            package = cards.load(source)
+            # A separate import may already have installed a newer editorial revision.
+            current = db.execute("SELECT version FROM packages WHERE id=?",
+                                 (package["package"],)).fetchone()
+            if current and current["version"] >= package["version"]:
+                continue
+            try:
+                # A legacy document or another package may already own a card ID.
+                db.execute("SAVEPOINT bundled_content")
+                cards.store(db, package)
+            except ValueError as error:
+                db.execute("ROLLBACK TO bundled_content")
+                warnings.warn(f"Pacote {package['package']} ignorado: {error}", RuntimeWarning)
+            finally:
+                db.execute("RELEASE bundled_content")
         lookup.refresh(db)
 
 

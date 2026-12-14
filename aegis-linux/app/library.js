@@ -79,6 +79,28 @@
 
     const sections = new Map();
     const sources = new Map(card.sources.map(ref => [ref.id, ref]));
+    function goToSection(id) {
+      const target = sections.get(id);
+      target.open = true;
+      target.querySelector('summary').focus();
+      target.scrollIntoView({block: 'start'});
+    }
+
+    if (card.sections.length > 5) {
+      const label = element('label', 'Ir para a seção', 'section-picker');
+      const picker = element('select', '');
+      picker.append(new Option('Escolha um tópico', ''));
+      for (const section of card.sections) {
+        picker.append(new Option(section.title, section.id));
+      }
+      picker.onchange = () => {
+        if (picker.value) goToSection(picker.value);
+        picker.value = '';
+      };
+      label.append(picker);
+      panel.append(label);
+    }
+
     for (const section of card.sections) {
       const block = element('details', '');
       sections.set(section.id, block);
@@ -86,12 +108,7 @@
       block.append(element('summary', section.title), element('p', section.body, 'document-body'));
       const controls = element('div', '', 'choices');
       for (const choice of section.choices) {
-        controls.append(button(choice.label, () => {
-          const target = sections.get(choice.target);
-          target.open = true;
-          target.querySelector('summary').focus();
-          target.scrollIntoView({block: 'start'});
-        }));
+        controls.append(button(choice.label, () => goToSection(choice.target)));
       }
       if (section.calculator) {
         controls.append(button('Abrir calculadora', () => {
@@ -111,6 +128,13 @@
           source.append(link);
         }
         block.append(source);
+      }
+      if (card.sections.length > 5) {
+        block.append(button('Voltar ao índice', () => {
+          const index = panel.querySelector('select');
+          index.focus();
+          index.scrollIntoView({block: 'center'});
+        }));
       }
       panel.append(block);
     }

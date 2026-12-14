@@ -4,7 +4,7 @@
 
 ![Identidade visual AEGIS — escudo laranja e nome completo](docs/assets/aegis-intro-logo.webp)
 
-Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.3.0 · uso educacional experimental, sem validação clínica.**
+Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.3.1 · uso educacional experimental, sem validação clínica.**
 
 ## Objetivo
 Preservar localmente acesso a materiais educativos e referências em saúde em contextos de conectividade instável. O terminal e a interface Linux compartilham um banco SQLite local. O lançador abre o Chromium com um serviço Python restrito a 127.0.0.1 durante a sessão. A pesquisa, os favoritos e os cálculos funcionam sem internet.
@@ -21,7 +21,7 @@ Site de divulgação (independente do aplicativo): https://aegis-offline.leoulso
 ### Arquitetura técnica
 ![Fluxo de dados local](docs/assets/aegis-architecture.svg)
 
-## AEGIS Linux 0.3.0
+## AEGIS Linux 0.3.1
 
 [Baixar pacote Linux](downloads/AEGIS-Linux-atualizado.zip) · [Instalação, atualização e recuperação](aegis-linux/LEIA-ME.md)
 
@@ -37,6 +37,14 @@ Para instalar pela primeira vez, use `python3 aegis-linux/aegis.py --install`. P
 O início após login aceita XDG ou labwc. A tela mostra diagnóstico, busca por conteúdo, filtros de categoria, leitura, fontes e favoritos persistentes. Abrir diretamente o HTML ativa uma prévia com exemplos temporários.
 
 ## Biblioteca médica
+
+### Infectologia · dengue
+
+Ao abrir o AEGIS pelo lançador Linux, pesquise **dengue**. A [ficha educacional](content/infectologia/dengue.json) inclui 24 seções, referências vinculadas, um roteiro dos grupos A a D e um caso para revisão. Use o índice da ficha para saltar para um tópico pelo teclado. O conteúdo aguarda revisão clínica independente e serve para estudo.
+
+A ficha acompanha a instalação e pode ser [importada separadamente](aegis-linux/LEIA-ME.md#dengue) em equipamentos com a versão 0.3.0. A consulta funciona sem rede. Abertura das publicações externas requer internet.
+
+### Teste do formato
 
 O [pacote de exemplo](content/exemplo-fichas.json) demonstra seções expansíveis, referências por seção, navegação por escolhas e acesso à calculadora. É um tutorial sem condutas médicas. A importação é opcional e mantém o acervo anterior.
 
@@ -64,7 +72,7 @@ O banco padrão fica em `~/.local/share/aegis/library.sqlite3`. Use `--db CAMINH
 
 A calculadora aceita dose prescrita e referências experimentais de paracetamol, ibuprofeno e cetirizina. O [cadastro](aegis-linux/app/medication-sources.js) identifica fontes e datas. O [motor aritmético](aegis-linux/app/medication-core.js) bloqueia resultados abaixo da precisão de exibição na apresentação. Referências internacionais exigem revisão profissional antes do uso clínico.
 
-O acervo incluído é demonstrativo. Permanecem pendentes a validação física no Raspberry Pi 2 com Raspberry Pi OS 32 bits, a curadoria clínica, a distribuição assinada e a imagem do sistema. O [histórico anterior](aegis-linux/VALIDACAO.md) registra os ensaios do protótipo inicial.
+O acervo contém um módulo educacional de dengue e exemplos de navegação. Permanecem pendentes a validação física no Raspberry Pi 2 com Raspberry Pi OS 32 bits, a curadoria clínica, a distribuição assinada e a imagem do sistema. O [histórico anterior](aegis-linux/VALIDACAO.md) registra os ensaios do protótipo inicial.
 
 ## Testes
 
