@@ -59,3 +59,37 @@ A restauração verifica o esquema e a integridade do backup e preserva o banco 
 5. Exporte um backup e restaure em outro caminho com `--db`. Confirme a leitura dos documentos restaurados.
 
 O histórico de testes da versão inicial está em [VALIDACAO.md](VALIDACAO.md). A execução física da versão atual ainda requer validação.
+
+## Biblioteca médica
+
+### Consulta e importação
+
+A tela inicial apresenta **Importar fichas** quando aberta pelo lançador. Selecione um arquivo JSON local ou no pendrive. Confira o identificador, a versão e a quantidade de fichas antes de confirmar. Use somente arquivos de procedência conhecida. A revisão é informada pelo editor do pacote e o aplicativo não autentica a identidade do revisor.
+
+Para experimentar, extraia o ZIP e escolha `content/exemplo-fichas.json`. Pesquise `medica navegacao`, abra a ficha e selecione **Explorar ferramentas**. O atalho da calculadora reinicia o formulário, sem transferir dose ou dados pessoais. Os links de fontes usam internet somente quando abertos. A descrição bibliográfica permanece disponível offline.
+
+Também é possível importar pela linha de comando, na raiz do projeto. Para testar em um banco separado:
+
+```bash
+python3 -m aegis --db ~/teste-aegis.sqlite3 import-cards content/exemplo-fichas.json
+python3 aegis-linux/aegis.py --db ~/teste-aegis.sqlite3
+```
+
+Para download explícito, use `python3 -m aegis import-cards "$URL_HTTPS" --sha256 "$HASH_ESPERADO"`. Defina as variáveis com o endereço HTTPS do JSON e o SHA-256 hexadecimal obtido por um canal confiável. Esse hash verifica os bytes do arquivo. A assinatura digital do editor ainda está pendente. O mesmo parâmetro é opcional para arquivos locais.
+
+### Formato aegis.cards.v1
+
+Use o [exemplo completo](../content/exemplo-fichas.json) como modelo. O limite por arquivo é 4 MiB em UTF-8. As versões são números inteiros positivos. Cada identificador usa até 96 caracteres entre letras minúsculas sem acentos, algarismos, ponto, hífen e sublinhado, começando com letra ou algarismo.
+
+| Registro | Campos e regras |
+|---|---|
+| Pacote | `format` igual a `aegis.cards.v1`, identificador `package`, `version` e lista `cards` |
+| Ficha | `id` global estável, `version`, título `title`, especialidade `category`, resumo `summary`, licença `license`, `status`, `sources` e `sections` |
+| Revisão | Use `pending` até concluir a revisão. Para `reviewed`, inclua `reviewer` e data `reviewed` em AAAA-MM-DD. Reavalie o estado após cada edição. |
+| Fonte | `id`, referência `citation` com autoria, edição e página ou seção, `url` HTTPS e data `accessed` em AAAA-MM-DD |
+| Seção | `id`, `title`, texto simples `body` e lista `sources` com pelo menos um ID de fonte da mesma ficha |
+| Navegação opcional | `choices` contém objetos com rótulo `label` e destino `target` apontando para uma seção da ficha. `calculator: true` exibe o atalho. |
+
+Aumente a versão da ficha alterada e a do pacote. Reimportar o mesmo pacote não duplica registros. Se um ID conflitar, uma versão regredir ou uma fonte estiver ausente, a operação inteira é cancelada. Fichas omitidas em atualizações permanecem instaladas. Os favoritos usam o ID da ficha.
+
+A busca combina até 32 termos em 512 caracteres e ignora maiúsculas e acentos. O índice FTS5 usa trigramas quando disponíveis. Termos curtos ou instalações sem esse recurso usam varredura local. A primeira abertura após atualizar prepara as novas tabelas. O formato anterior continua disponível em `init --source` para documentos simples.

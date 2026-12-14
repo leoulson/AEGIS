@@ -1,0 +1,49 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.tutorial",
+  "version": 1,
+  "cards": [
+    {
+      "id": "aegis.tutorial.leitura",
+      "version": 1,
+      "title": "Como consultar uma ficha médica",
+      "category": "Guia do acervo",
+      "summary": "Exemplo de navegação sem recomendações clínicas. Escolha uma seção para conhecer os recursos da biblioteca.",
+      "license": "MIT · exemplo do projeto AEGIS",
+      "status": "pending",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Por onde começar",
+          "body": "Consulte a versão e o estado de revisão no topo. A ficha fica disponível sem internet após a importação. Escolha o que deseja explorar.",
+          "sources": ["guia"],
+          "choices": [
+            {"label": "Conferir a procedência", "target": "fontes"},
+            {"label": "Explorar ferramentas", "target": "ferramentas"}
+          ]
+        },
+        {
+          "id": "fontes",
+          "title": "Origem e revisão",
+          "body": "Cada seção indica as fontes que a sustentam. A data de consulta da fonte é independente da data de revisão da ficha. A referência permanece visível offline. Abrir a publicação original exige conexão.",
+          "sources": ["guia"]
+        },
+        {
+          "id": "ferramentas",
+          "title": "Ferramentas relacionadas",
+          "body": "O atalho abre a calculadora com o formulário reiniciado. Para voltar à ficha, selecione Biblioteca e abra a referência novamente.",
+          "sources": ["guia"],
+          "calculator": true
+        }
+      ],
+      "sources": [
+        {
+          "id": "guia",
+          "citation": "Projeto AEGIS. Guia de operação do AEGIS Linux, seção Biblioteca médica.",
+          "url": "https://github.com/leoulson/AEGIS/blob/main/aegis-linux/LEIA-ME.md#biblioteca-médica",
+          "accessed": "2026-12-14"
+        }
+      ]
+    }
+  ]
+}

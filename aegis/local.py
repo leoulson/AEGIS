@@ -5,10 +5,9 @@ import json
 from secrets import token_urlsafe
 import sqlite3
 from threading import Thread
-from unicodedata import normalize, combining
 from urllib.parse import parse_qs, urlsplit
 
-from . import library
+from . import library, cards, lookup
 
 ASSETS = {
     "index.html": "text/html",
@@ -21,25 +20,14 @@ ASSETS = {
 }
 
 
-def fold(value):
-    return "".join(c for c in normalize("NFD", value.casefold()) if not combining(c))
-
-
 def catalog(path, args):
     offset = max(0, int(args.get("offset", "0")))
     category = args.get("category", "")
     saved = args.get("view") == "saved"
     with closing(library.connect(path)) as db:
-        db.create_function("fold", 1, fold)
+        db.execute("BEGIN")
         categories = [r[0] for r in db.execute("SELECT DISTINCT category FROM documents ORDER BY category")]
-        rows = db.execute("""
-            SELECT d.id,title,category,source,reviewed,f.id IS NOT NULL AS saved
-            FROM documents d LEFT JOIN favorites f ON d.id=f.id
-            WHERE (?='' OR category=?) AND (?=0 OR f.id IS NOT NULL)
-              AND (?='' OR instr(fold(title || ' ' || category || ' ' || source || ' ' || body),?)>0)
-            ORDER BY title,d.id LIMIT 31 OFFSET ?""",
-            (category, category, saved, args.get("q", ""), fold(args.get("q", "")), offset))
-        results = [dict(row) for row in rows]
+        results = lookup.find(db, args.get("q", ""), 31, offset, category, saved)
         return {"categories": categories, "rows": results[:30], "more": len(results) > 30}
 
 
@@ -77,13 +65,22 @@ def session(app, database, diagnostics):
             endpoint = parts.path[len(prefix):]
             args = {k: v[0] for k, v in parse_qs(parts.query).items()}
             if self.command == "POST":
-                if (endpoint != "favorite" or self.headers.get("Origin") != origin
+                if (endpoint not in ("favorite", "import") or self.headers.get("Origin") != origin
                         or self.headers.get_content_type() != "application/json"):
                     return self.reply({}, 403)
                 length = int(self.headers.get("Content-Length", 0))
-                if not 0 < length <= 16384:
+                if not 0 < length <= (cards.LIMIT if endpoint == "import" else 16384):
                     return self.reply({}, 400)
-                body = json.loads(self.rfile.read(length))
+                raw = self.rfile.read(length)
+                if endpoint == "import":
+                    try:
+                        package = cards.decode(raw)
+                        with library.exclusive(database.with_suffix(".lock")):
+                            changed = library.write(database, package=package)
+                    except ValueError as error:
+                        return self.reply({"error": str(error)}, 400)
+                    return self.reply({"changed": changed})
+                body = json.loads(raw)
                 if not isinstance(body, dict):
                     return self.reply({}, 400)
                 library.favorite(database, body.get("id"), body.get("saved"))

@@ -77,7 +77,7 @@ def payload():
     files = {name: ROOT / name for name in ("aegis.py", "LEIA-ME.md", "origem.json")}
     for name in (*local.ASSETS, "vendor/LICENSE-lucide"):
         files["app/" + name] = ROOT / "app" / name
-    for name in ("__init__.py", "__main__.py", "library.py", "local.py"):
+    for name in ("__init__.py", "__main__.py", "library.py", "local.py", "cards.py", "lookup.py"):
         files["aegis/" + name] = BASE / "aegis" / name
     files["content/demo.json"] = library.DEMO
     return files

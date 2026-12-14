@@ -49,6 +49,23 @@ class IntegrationTests(unittest.TestCase):
         library.prepare(self.db)
         self.assertEqual(local.catalog(self.db, {"view": "saved"})["rows"][0]["id"], "welcome")
 
+    def test_card_endpoint_rejects_foreign_origin_and_invalid_updates(self):
+        with local.session(SOURCE / "app", self.db, lambda: {}) as url:
+            base = url.rsplit("/", 1)[0] + "/"
+            sample = (SOURCE.parent / "content/exemplo-fichas.json").read_bytes()
+            headers = {"Content-Type": "application/json", "Origin": "https://example.org"}
+            with self.assertRaises(HTTPError) as error:
+                urlopen(Request(base + "import", sample, headers))
+            self.assertEqual(error.exception.code, 403)
+            headers["Origin"] = "http://" + urlsplit(url).netloc
+            with urlopen(Request(base + "import", sample, headers)) as response:
+                self.assertEqual(json.load(response)["changed"], 1)
+            with self.assertRaises(HTTPError) as error:
+                urlopen(Request(base + "import", sample.replace(b"pending", b"reviewed"), headers))
+            self.assertEqual(error.exception.code, 400)
+            with urlopen(base + "read?id=aegis.tutorial.leitura") as response:
+                self.assertEqual(json.load(response)["card"]["status"], "pending")
+
     def test_snapshot_restore_preserves_bad_database_and_favorites(self):
         library.favorite(self.db, "offline", True)
         backup = self.root / "backup.db"
