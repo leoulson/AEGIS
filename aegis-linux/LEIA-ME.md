@@ -62,6 +62,24 @@ O histórico de testes da versão inicial está em [VALIDACAO.md](VALIDACAO.md).
 
 ## Biblioteca médica
 
+### Dengue
+
+O lançador 0.3.1 inclui `content/infectologia/dengue.json` ao preparar o banco. Para atualizar a instalação do aplicativo, feche o AEGIS e execute `python3 aegis-linux/aegis.py --upgrade` a partir da nova pasta extraída. Abra pelo lançador e procure **dengue** ou filtre por **Infectologia**. Um pacote local de versão igual ou superior é mantido. Um documento antigo com o mesmo ID é preservado e o lançador emite um aviso no terminal.
+
+Na versão 0.3.0, copie apenas o JSON para o dispositivo, escolha **Importar fichas**, selecione o arquivo e confirme **Importar pacote**. Também é possível importar pelo terminal a partir de uma cópia do projeto com a ficha presente.
+
+```bash
+python3 -m aegis import-cards content/infectologia/dengue.json
+python3 -m aegis search "dengue hemoconcentracao"
+python3 -m aegis read infectologia.dengue
+```
+
+No leitor 0.3.1, use Tab para chegar ao índice, selecione um tópico com o teclado e use Enter para ativar os botões de navegação. O caso fictício permite comparar grupos C e D. A tela usa links internos sem registrar dados de pacientes. A ficha não preenche a calculadora.
+
+**Revisão clínica pendente.** Os grupos de manejo e as janelas diagnósticas seguem as referências brasileiras indicadas em cada seção. Os textos resumem o raciocínio para estudo. O atendimento individual requer avaliação profissional e consulta aos protocolos vigentes. As datas de acesso identificam a consulta bibliográfica.
+
+A síntese adapta material dos manuais do Ministério da Saúde, com reorganização, paráfrase e roteiro de estudo original. A ficha é disponibilizada sob [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), separadamente do código MIT. As publicações independentes referenciadas mantêm as próprias licenças.
+
 ### Consulta e importação
 
 A tela inicial apresenta **Importar fichas** quando aberta pelo lançador. Selecione um arquivo JSON local ou no pendrive. Confira o identificador, a versão e a quantidade de fichas antes de confirmar. Use somente arquivos de procedência conhecida. A revisão é informada pelo editor do pacote e o aplicativo não autentica a identidade do revisor.

@@ -20,16 +20,38 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
       return route.abort();
     });
     await page.goto(localURL);
-    await page.locator('.book').nth(2).waitFor();
-    assert.equal(await page.locator('.book').count(),3);
+    await page.locator('.book').nth(3).waitFor();
+    assert.equal(await page.locator('.book').count(),4);
     assert.ok(await page.locator('svg').count()>0);
+    await page.getByRole('searchbox').fill('dengue hemoconcentracao');
+    await page.waitForFunction(() => document.querySelectorAll('.book').length === 1 &&
+      document.querySelector('.book').textContent.includes('Dengue'));
+    await page.locator('.book button').click();
+    const reader = page.locator('.reader');
+    await reader.getByText('Revisão pendente', {exact:true}).waitFor();
+    await reader.getByRole('button',{name:'Estudar os grupos A a D'}).click();
+    await reader.getByRole('button',{name:'Alarme e grupo C'}).click();
+    await reader.getByRole('button',{name:'Alarme sem gravidade · grupo C'}).click();
+    await reader.getByText(/Urgência hospitalar/).waitFor();
+    await reader.getByRole('combobox').selectOption('caso');
+    const answer = reader.getByRole('button',{name:'Conferir resposta comentada'});
+    await answer.focus();
+    await page.keyboard.press('Enter');
+    await reader.getByText(/Os sintomas abdominais/).waitFor();
+    assert.equal(await reader.locator('a[href^="https://pubmed.ncbi.nlm.nih.gov/"]').count() >= 3, true);
+    for (const width of [390,800,1440]) {
+      await page.setViewportSize({width,height:810});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        'Ficha de dengue com rolagem horizontal em ' + width);
+    }
     await page.getByRole('searchbox').fill('SQLite');
-    await page.waitForFunction(() => document.querySelectorAll('.book').length === 1);
+    await page.waitForFunction(() => document.querySelectorAll('.book').length === 1 &&
+      document.querySelector('.book').textContent.includes('modo offline'));
     await page.locator('.book button').click();
     await page.getByRole('button',{name:'Salvar referência',exact:true}).click();
     await page.getByText('Referência salva.', {exact:true}).waitFor();
     await page.reload();
-    await page.locator('.book').nth(2).waitFor();
+    await page.locator('.book').nth(3).waitFor();
     await page.getByRole('button',{name:'Salvos',exact:true}).click();
     await page.waitForFunction(() => document.querySelectorAll('.book').length === 1);
     assert.match(await page.locator('.book').innerText(), /modo offline/);
@@ -98,6 +120,6 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     assert.deepEqual(external,[]);
     await page.getByRole('button',{name:'Biblioteca',exact:true}).click();
     assert.equal(await page.locator('#medication').isVisible(),false);
-    console.log(JSON.stringify({browser:browser.version(),cards:true,loopbackOnly:true,search:true,filters:true,saved:true,sources:true,diagnostics:true,icons:true,medication_manual:true,medication_reference:true,medication_blocks:true,external_requests:external,js_errors:errors,responsive_widths:[1440,1024,390]}));
+    console.log(JSON.stringify({browser:browser.version(),cards:true,loopbackOnly:true,dengue:true,search:true,filters:true,saved:true,sources:true,diagnostics:true,icons:true,medication_manual:true,medication_reference:true,medication_blocks:true,external_requests:external,js_errors:errors,responsive_widths:[1440,1024,390]}));
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

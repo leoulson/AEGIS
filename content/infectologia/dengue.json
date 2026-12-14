@@ -1,0 +1,639 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.infectologia.dengue",
+  "version": 1,
+  "cards": [
+    {
+      "id": "infectologia.dengue",
+      "version": 1,
+      "title": "Dengue · fases, diagnóstico e manejo no Brasil",
+      "category": "Infectologia",
+      "summary": "Material educacional com revisão clínica pendente. Em caso de sinais de alarme ou gravidade, procure atendimento de urgência imediatamente. A ficha não substitui avaliação ou prescrição individual.",
+      "status": "pending",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional adaptada dos manuais do Ministério da Saúde. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Roteiro de estudo e sinais de urgência",
+          "body": "A queda da febre pode coincidir com o início da fase crítica. Dor abdominal intensa e contínua, vômitos persistentes, sangramento, desmaio, sonolência anormal, redução da urina ou dificuldade para respirar exigem atendimento imediato. Na suspeita de choque, procure emergência mesmo com pressão arterial ainda normal.\n\nPara estudar o fluxograma brasileiro, verifique primeiro a gravidade, depois os sinais de alarme e, por último, os fatores que exigem observação. A classificação pode mudar durante a evolução. Os botões abrem tópicos de estudo e não classificam pacientes.",
+          "sources": [
+            "fluxo",
+            "cdc"
+          ],
+          "choices": [
+            {
+              "label": "Estudar os grupos A a D",
+              "target": "classificacao"
+            },
+            {
+              "label": "Entender a queda da febre",
+              "target": "fases"
+            },
+            {
+              "label": "Escolher o exame por dia",
+              "target": "diagnostico"
+            },
+            {
+              "label": "Revisar a fisiopatologia",
+              "target": "mecanismo"
+            },
+            {
+              "label": "Resolver um caso",
+              "target": "caso"
+            }
+          ]
+        },
+        {
+          "id": "transmissao",
+          "title": "Etiologia, transmissão e epidemiologia",
+          "body": "A dengue é uma arbovirose causada por quatro sorotipos de vírus de RNA da família Flaviviridae, DENV-1 a DENV-4. No Brasil, o principal vetor urbano é a fêmea do Aedes aegypti. Durante a viremia, uma pessoa infectada pode transmitir o vírus ao mosquito que a pica. Após um período de incubação no vetor, este pode infectar outras pessoas.\n\nNo Brasil há transmissão endêmica com períodos epidêmicos. A circulação dos sorotipos e a suscetibilidade da população mudam entre regiões e anos. O histórico de residência, viagens e exposição local ajuda a estimar a probabilidade de infecção. Muitas infecções são assintomáticas.\n\nA imunidade costuma ser duradoura contra o sorotipo da infecção anterior. A proteção contra outros sorotipos é mais curta, de modo que é possível adoecer novamente.",
+          "sources": [
+            "ms",
+            "yellow",
+            "oms"
+          ],
+          "choices": [
+            {
+              "label": "Por que uma reinfecção pode ser mais grave?",
+              "target": "mecanismo"
+            },
+            {
+              "label": "Prevenção e vigilância",
+              "target": "vigilancia"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Fisiopatologia do extravasamento plasmático",
+          "body": "A resposta do hospedeiro à infecção pode alterar transitoriamente a barreira dos pequenos vasos. Mediadores inflamatórios e efeitos da proteína viral NS1 sobre o glicocálix endotelial são mecanismos propostos. A contribuição exata de cada via ainda é investigada.\n\nSe a permeabilidade aumenta, líquido e proteínas passam do espaço vascular para os tecidos e cavidades. Como as hemácias permanecem predominantemente na circulação, o hematócrito pode subir. Podem surgir ascite, derrame pleural e redução do volume circulante efetivo. Menor retorno venoso reduz o débito cardíaco e pode comprometer a perfusão antes de aparecer hipotensão.\n\nNa amplificação dependente de anticorpos (ADE), anticorpos de uma infecção anterior podem ligar-se ao vírus sem neutralizá-lo adequadamente e facilitar sua entrada em células com receptores Fc. Uma coorte pediátrica encontrou maior risco em uma faixa específica de títulos prévios. Reinfecção não determina gravidade individual, e formas graves também podem ocorrer na primeira infecção.",
+          "sources": [
+            "endotelio",
+            "imune",
+            "yellow"
+          ],
+          "choices": [
+            {
+              "label": "Interpretar o hematócrito",
+              "target": "hemograma"
+            },
+            {
+              "label": "Reconhecer o choque",
+              "target": "gravidade"
+            }
+          ]
+        },
+        {
+          "id": "fases",
+          "title": "Evolução clínica e defervescência",
+          "body": "Fase febril. Após a incubação, a febre costuma começar de modo abrupto e durar de dois a sete dias. Cefaleia, dor retro-orbitária, mialgia, artralgia, prostração, náuseas e exantema podem acompanhar o quadro.\n\nFase crítica. Na transição para a defervescência, geralmente entre o 3º e o 7º dia, parte dos pacientes desenvolve aumento da permeabilidade vascular. A janela crítica costuma durar 24 a 48 horas. Piora da perfusão, novos sintomas abdominais e elevação progressiva do hematócrito merecem atenção mesmo após a temperatura baixar.\n\nRecuperação. O líquido extravasado retorna à circulação, o apetite e a diurese melhoram e o hematócrito pode cair por diluição. A recuperação das plaquetas pode ocorrer depois da dos leucócitos. Excesso de fluidos nessa fase aumenta o risco de congestão pulmonar.",
+          "sources": [
+            "clinica",
+            "cdc",
+            "yellow"
+          ],
+          "choices": [
+            {
+              "label": "Conferir sinais de alarme",
+              "target": "alarme"
+            },
+            {
+              "label": "Avaliar recuperação",
+              "target": "alta"
+            }
+          ]
+        },
+        {
+          "id": "suspeita",
+          "title": "Quando suspeitar e quais diagnósticos comparar",
+          "body": "Considere o contexto epidemiológico, inclusive permanência em área com transmissão nos 14 dias anteriores. O padrão típico combina febre de dois a sete dias com pelo menos duas manifestações entre náuseas ou vômitos, exantema, dores musculares ou articulares, cefaleia ou dor atrás dos olhos, petéquias ou prova do laço positiva e leucopenia. Crianças com febre aguda sem foco aparente também podem preencher a definição de suspeita em contexto compatível.\n\nNa chikungunya, dor articular muito intensa e edema articular chamam atenção. Na Zika, exantema pruriginoso precoce e hiperemia conjuntival com pouca febre são pistas. Há sobreposição clínica. Investigue exposições relevantes, como contato com água de enchente para leptospirose. Considere também malária após viagem a área de transmissão, sepse e outras causas de febre aguda conforme o quadro. Instabilidade exige atendimento imediato.",
+          "sources": [
+            "clinica",
+            "fluxo",
+            "ms"
+          ],
+          "choices": [
+            {
+              "label": "Janelas dos exames",
+              "target": "diagnostico"
+            },
+            {
+              "label": "Comparar grupos",
+              "target": "classificacao"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Diagnóstico específico por dia de doença",
+          "body": "Conte o primeiro dia dos sintomas como dia 1. No fluxo brasileiro, a escolha do método depende do momento da coleta.\n\nDo 1º ao 5º dia, a pesquisa de RNA viral por RT-PCR ou de antígeno NS1 pode identificar a infecção aguda. Um teste rápido NS1 negativo não exclui dengue. Diante de suspeita persistente, reavalie a clínica e considere confirmação por outro método adequado à janela.\n\nA partir do 6º dia, a sorologia IgM por ELISA ganha importância. Uma amostra muito precoce pode ser negativa. A reatividade cruzada com outros flavivírus pode dificultar a interpretação. IgG isolada em uma única amostra não estabelece infecção aguda.\n\nO hemograma ajuda a acompanhar a evolução. A confirmação etiológica não deve atrasar o manejo nem a notificação. Em C e D, solicite os exames específicos previstos no protocolo mesmo quando o tratamento já foi iniciado.",
+          "sources": [
+            "ms",
+            "ns1",
+            "sorologia",
+            "fluxo"
+          ],
+          "choices": [
+            {
+              "label": "Interpretar exames seriados",
+              "target": "hemograma"
+            },
+            {
+              "label": "Notificar a suspeita",
+              "target": "vigilancia"
+            }
+          ]
+        },
+        {
+          "id": "hemograma",
+          "title": "Hematócrito, plaquetas e perfusão",
+          "body": "Leia o hematócrito em série, comparando com o basal, a hidratação recebida e a perfusão. Leucopenia e trombocitopenia (plaquetopenia) podem ocorrer. O número de plaquetas isolado não define o grupo de manejo.\n\n• Hematócrito em elevação progressiva com piora da perfusão sugere perda de plasma para o espaço extravascular.\n• Hematócrito em queda com melhora clínica pode acompanhar a reposição ou a reabsorção de líquidos.\n• Hematócrito em queda com choque persistente exige investigar sangramento oculto e outras causas de instabilidade.\n\nA pergunta decisiva é como o paciente está perfundindo. Compare estado mental, pulsos, extremidades, enchimento capilar, pressão arterial e diurese antes de interpretar uma variação isolada.",
+          "sources": [
+            "cd",
+            "cdc",
+            "endotelio"
+          ],
+          "choices": [
+            {
+              "label": "Rever mecanismos",
+              "target": "mecanismo"
+            },
+            {
+              "label": "Estudar complicações",
+              "target": "complicacoes"
+            }
+          ]
+        },
+        {
+          "id": "classificacao",
+          "title": "Fluxograma de estudo dos grupos A, B, C e D",
+          "body": "O Ministério da Saúde organiza o atendimento em quatro grupos. A e B correspondem a quadros sem sinais de alarme, separados pelo risco adicional. C reúne sinais de alarme sem critérios de gravidade. D corresponde à dengue grave.\n\n1. Procure choque, extravasamento com comprometimento respiratório, hemorragia grave ou disfunção grave de órgãos. Qualquer um conduz ao grupo D.\n2. Na ausência de gravidade, verifique todos os sinais de alarme. Um único sinal já indica grupo C.\n3. Sem os anteriores, pesquise sangramento cutâneo, condições especiais, comorbidades e risco social para distinguir B de A.\n\nReavalie a cada mudança clínica. Dados ausentes não devem ser tratados como achados negativos.",
+          "sources": [
+            "fluxo",
+            "enf"
+          ],
+          "choices": [
+            {
+              "label": "Gravidade e grupo D",
+              "target": "gravidade"
+            },
+            {
+              "label": "Alarme e grupo C",
+              "target": "alarme"
+            },
+            {
+              "label": "Distinguir B de A",
+              "target": "risco"
+            }
+          ]
+        },
+        {
+          "id": "gravidade",
+          "title": "Dengue grave e reconhecimento do choque",
+          "body": "A gravidade pode resultar de extravasamento com choque ou insuficiência respiratória, de hemorragia grave ou de lesão grave de órgãos. Exemplos incluem alteração da consciência por comprometimento neurológico, miocardite e dano hepático acentuado.\n\nNo choque compensado, observe pulso acelerado e fraco, mãos e pés frios, enchimento capilar superior a dois segundos, taquipneia e redução da diurese. O estreitamento da diferença entre as pressões sistólica e diastólica é um alerta. A hipotensão pode surgir tarde.\n\nAscite ou derrame sem insuficiência respiratória são sinais de alarme. Se o extravasamento causar insuficiência respiratória, há gravidade. Sangramento importante ou falência de órgão também definem gravidade mesmo sem choque.",
+          "sources": [
+            "fluxo",
+            "cdc",
+            "cd"
+          ],
+          "choices": [
+            {
+              "label": "Estudar o manejo intensivo",
+              "target": "grupo-d"
+            },
+            {
+              "label": "Rever o fluxograma",
+              "target": "classificacao"
+            }
+          ]
+        },
+        {
+          "id": "alarme",
+          "title": "Sinais de alarme",
+          "body": "Procure ativamente os oito achados do fluxograma clínico do Ministério da Saúde.\n\n• Dor abdominal forte e contínua, espontânea ou à palpação.\n• Vômitos que persistem.\n• Evidência de líquido em cavidades, como ascite ou derrame pleural ou pericárdico.\n• Queda de pressão ao levantar ou sensação de desmaio.\n• Fígado palpável mais de 2 cm abaixo do rebordo costal.\n• Sangramento de mucosas.\n• Letargia ou irritabilidade.\n• Elevação progressiva do hematócrito.\n\nQualquer sinal exige atendimento urgente. Na presença simultânea de gravidade, prevalece o grupo D. Diferencie petéquias isoladas na pele de sangramento de mucosa e de hemorragia grave.",
+          "sources": [
+            "fluxo",
+            "cd"
+          ],
+          "choices": [
+            {
+              "label": "Alarme sem gravidade · grupo C",
+              "target": "grupo-c"
+            },
+            {
+              "label": "Rever gravidade",
+              "target": "gravidade"
+            },
+            {
+              "label": "Sem alarme ou gravidade · grupos A e B",
+              "target": "risco"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Sem alarme ou gravidade · distinguir A e B",
+          "body": "O grupo B inclui sangramento espontâneo restrito à pele ou induzido pela prova do laço, condições especiais, comorbidades relevantes ou vulnerabilidade social. Exemplos incluem lactentes menores de 24 meses, gestantes, pessoas com mais de 65 anos, diabetes, hipertensão, asma, obesidade, doença renal crônica e cardiopatias.\n\nQuando esses fatores e os sinais de alarme e gravidade estão ausentes, o quadro se enquadra em A. Dificuldade de acesso ao retorno ou impossibilidade de hidratação podem mudar o local de acompanhamento. A classificação precisa incluir as condições reais de cuidado.",
+          "sources": [
+            "fluxo",
+            "enf",
+            "alta"
+          ],
+          "choices": [
+            {
+              "label": "Com risco adicional · grupo B",
+              "target": "grupo-b"
+            },
+            {
+              "label": "Sem risco adicional · grupo A",
+              "target": "grupo-a"
+            },
+            {
+              "label": "Populações especiais",
+              "target": "especiais"
+            }
+          ]
+        },
+        {
+          "id": "grupo-a",
+          "title": "Grupo A · acompanhamento ambulatorial",
+          "body": "Após avaliação clínica, o acompanhamento pode ser ambulatorial. O hemograma fica a critério médico. O plano inclui hidratação oral precoce, alimentação conforme tolerância, repouso e registro dos sinais de retorno no cartão de acompanhamento.\n\nPrograme reavaliação no dia em que a febre melhorar. Se a febre persistir, a referência para retorno é o 5º dia da doença. Qualquer sangramento, piora ou sinal de alarme exige reavaliação imediata, sem aguardar a data marcada.",
+          "sources": [
+            "ab",
+            "enf"
+          ],
+          "choices": [
+            {
+              "label": "Estudar hidratação oral",
+              "target": "oral"
+            },
+            {
+              "label": "Cuidados com medicamentos",
+              "target": "medicamentos"
+            },
+            {
+              "label": "Rever sinais de alarme",
+              "target": "alarme"
+            }
+          ]
+        },
+        {
+          "id": "grupo-b",
+          "title": "Grupo B · observação e reclassificação",
+          "body": "O hemograma completo é obrigatório. A hidratação oral começa enquanto se aguardam os resultados, sob observação. Avalie a tendência do hematócrito, as condições associadas e a possibilidade de acompanhamento seguro.\n\nSe houver hemoconcentração ou sinal de alarme, siga o manejo do grupo C, desde que não existam critérios de D. Se o hematócrito for normal e o paciente estiver estável, com retorno garantido, o seguimento pode ser ambulatorial. Reavalie clínica e laboratório diariamente até 48 horas depois da queda da febre. Diante de piora, o retorno é imediato.",
+          "sources": [
+            "ab",
+            "enf"
+          ],
+          "choices": [
+            {
+              "label": "Hemoconcentração · grupo C",
+              "target": "grupo-c"
+            },
+            {
+              "label": "Rever gravidade",
+              "target": "gravidade"
+            },
+            {
+              "label": "Condições para internação",
+              "target": "alta"
+            }
+          ]
+        },
+        {
+          "id": "oral",
+          "title": "Hidratação oral nos grupos A e B",
+          "body": "Referência educacional do quadro 3 do manual brasileiro. O profissional ajusta o plano ao peso, à idade, à tolerância oral e às doenças associadas. Em cardiopatia, doença renal ou maior risco de sobrecarga, o volume precisa de individualização.\n\nPara adultos sem restrição hídrica, o quadro indica 60 mL/kg ao longo do dia, com um terço em solução de reidratação oral e o restante em outros líquidos adequados. Para menores de 13 anos, o quadro diferencia três faixas de peso. Até 10 kg, 130 mL/kg/dia. Acima de 10 até 20 kg, 100 mL/kg/dia. Acima de 20 kg, 80 mL/kg/dia. Cada faixa se aplica ao peso total, sem somar faixas. Manter o aleitamento.\n\nVômitos persistentes, recusa de líquidos ou piora clínica exigem reavaliação urgente. A via oral isolada é inadequada diante de sinais de alarme ou choque.",
+          "sources": [
+            "ab",
+            "enf"
+          ],
+          "choices": [
+            {
+              "label": "Reavaliar sinais",
+              "target": "alarme"
+            },
+            {
+              "label": "Rever riscos específicos",
+              "target": "especiais"
+            }
+          ]
+        },
+        {
+          "id": "grupo-c",
+          "title": "Grupo C · internação e reposição monitorada",
+          "body": "Urgência hospitalar. A equipe inicia reposição venosa imediatamente, inclusive se houver transferência, sem aguardar exames. O protocolo prevê internação por pelo menos 48 horas e até estabilização.\n\nPara estudo do esquema inicial em adultos e crianças, o manual prevê solução de cloreto de sódio a 0,9%, 10 mL/kg na primeira hora. Reavaliar perfusão, sinais vitais e diurese em uma hora. Se mantida a expansão indicada, a segunda hora utiliza 10 mL/kg/h, com nova avaliação do hematócrito em duas horas. O esquema exige individualização e vigilância de sobrecarga, especialmente em idosos, cardiopatas e pessoas com disfunção renal.\n\nObter hemograma, albumina e transaminases. Quando indicado, imagem ajuda a detectar derrames. Melhora clínica com diurese adequada e queda do hematócrito orienta a transição para manutenção. Se a resposta for insuficiente, reavaliar a expansão conforme protocolo. Gravidade ou persistência de resposta inadequada exige manejo como D.",
+          "sources": [
+            "cd",
+            "enf"
+          ],
+          "choices": [
+            {
+              "label": "Grupo D e choque",
+              "target": "grupo-d"
+            },
+            {
+              "label": "Interpretar a resposta",
+              "target": "hemograma"
+            },
+            {
+              "label": "Critérios de alta",
+              "target": "alta"
+            }
+          ]
+        },
+        {
+          "id": "grupo-d",
+          "title": "Grupo D · emergência e terapia intensiva",
+          "body": "Atendimento imediato em ambiente de emergência, monitorização contínua e encaminhamento à terapia intensiva. A equipe trata o mecanismo predominante e organiza suporte aos órgãos comprometidos.\n\nNo choque por extravasamento, o esquema inicial brasileiro prevê expansão rápida com soro fisiológico a 0,9%, 20 mL/kg em até 20 minutos, sob supervisão. A equipe reavalia a clínica a cada 15 a 30 minutos e o hematócrito a cada duas horas. Evitar repetição automática de volume. Reexaminar a perfusão, procurar sangramento e avaliar a função cardíaca e o risco de sobrecarga.\n\nPersistência de choque com hematócrito ascendente sugere extravasamento em curso. Se o hematócrito cair e o choque persistir, investigar hemorragia e coagulopatia com urgência. Dispneia após melhora circulatória exige avaliação de sobrecarga e disfunção miocárdica. Este resumo cobre o raciocínio inicial. A sequência terapêutica completa requer o protocolo hospitalar.",
+          "sources": [
+            "cd",
+            "enf",
+            "cdc"
+          ],
+          "choices": [
+            {
+              "label": "Complicações",
+              "target": "complicacoes"
+            },
+            {
+              "label": "Hematócrito seriado",
+              "target": "hemograma"
+            }
+          ]
+        },
+        {
+          "id": "medicamentos",
+          "title": "Sintomas, medicamentos e precauções",
+          "body": "O tratamento é de suporte. Para dor ou febre, o manual brasileiro menciona paracetamol ou dipirona após avaliação de contraindicações. A escolha e a dose dependem da prescrição, da apresentação e das características do paciente.\n\nEvitar ácido acetilsalicílico (AAS) como sintomático e anti-inflamatórios não esteroides, como ibuprofeno, pelo risco de sangramento. Corticoides não fazem parte do tratamento rotineiro da dengue. Quem já usa antiagregante ou anticoagulante precisa de avaliação individualizada. Não interromper nem ajustar por conta própria.\n\nA calculadora geral do AEGIS não avalia a adequação de um medicamento à dengue. A presença de um produto no catálogo não constitui indicação.",
+          "sources": [
+            "ab",
+            "antitromboticos",
+            "oms"
+          ],
+          "choices": [
+            {
+              "label": "Rever atendimento ambulatorial",
+              "target": "grupo-a"
+            },
+            {
+              "label": "Rever condições especiais",
+              "target": "especiais"
+            }
+          ]
+        },
+        {
+          "id": "especiais",
+          "title": "Crianças, gestação, idosos e comorbidades",
+          "body": "Em crianças pequenas, irritabilidade, choro persistente, sonolência, recusa alimentar e redução da ingestão podem ser as primeiras pistas de piora. A dificuldade de comunicar dor torna a observação do comportamento particularmente importante.\n\nNa gestação, considerar riscos maternos e fetais e outras causas de dor ou sangramento. As alterações fisiológicas podem dificultar a interpretação do hematócrito. A vigilância deve ser próxima, inclusive quando o quadro parece leve.\n\nEm idosos, cardiopatas e pacientes com doença renal, perda de volume circulante e sobrecarga de fluidos podem ocorrer em momentos diferentes. Reavaliar diurese, perfusão e sinais respiratórios ao longo do tratamento.",
+          "sources": [
+            "clinica",
+            "fluxo",
+            "cd"
+          ],
+          "choices": [
+            {
+              "label": "Estudar o grupo B",
+              "target": "grupo-b"
+            },
+            {
+              "label": "Critérios de internação",
+              "target": "alta"
+            }
+          ]
+        },
+        {
+          "id": "complicacoes",
+          "title": "Complicações e recuperação",
+          "body": "O choque prolongado pode causar acidose e lesão de múltiplos órgãos. Entre as complicações estão hemorragia digestiva, coagulopatia, lesão renal aguda, hepatite grave, miocardite, encefalite e insuficiência respiratória.\n\nNa recuperação, a reabsorção de líquido extravascular pode somar-se aos fluidos administrados. Se surgirem dispneia ou crepitações, reavaliar prontamente o balanço hídrico e a função cardíaca. A queda do hematócrito deve ser interpretada junto com a evolução hemodinâmica.",
+          "sources": [
+            "alta",
+            "cd",
+            "cdc"
+          ],
+          "choices": [
+            {
+              "label": "Estudar alta hospitalar",
+              "target": "alta"
+            },
+            {
+              "label": "Rever grupo D",
+              "target": "grupo-d"
+            }
+          ]
+        },
+        {
+          "id": "alta",
+          "title": "Internação, alta e acompanhamento",
+          "body": "Além dos grupos C e D, podem exigir internação a incapacidade de ingerir líquidos, o comprometimento respiratório, a descompensação de doenças associadas e a impossibilidade de acompanhamento seguro.\n\nA seção 6.10 do manual clínico brasileiro reúne cinco requisitos simultâneos para a equipe considerar alta hospitalar.\n\n• Estabilidade da circulação por 48 horas.\n• Pelo menos 24 horas sem febre.\n• Melhora clínica evidente.\n• Hematócrito normal e estável por 24 horas.\n• Tendência de recuperação da contagem de plaquetas.\n\nApós a alta, organizar reavaliação conforme o seguimento do grupo B, registrar orientações e retornar imediatamente se houver piora.",
+          "sources": [
+            "alta",
+            "cd",
+            "ab"
+          ],
+          "choices": [
+            {
+              "label": "Seguimento do grupo B",
+              "target": "grupo-b"
+            },
+            {
+              "label": "Prevenção e notificação",
+              "target": "vigilancia"
+            }
+          ]
+        },
+        {
+          "id": "vigilancia",
+          "title": "Notificação no Brasil e prevenção",
+          "body": "Todo caso suspeito ou confirmado deve ser notificado à vigilância epidemiológica municipal e registrado no Sinan por meio da ficha de dengue e chikungunya. A suspeita clínica já desencadeia a notificação.\n\nÓbito suspeito por dengue exige comunicação imediata às esferas municipal, estadual e federal, pelo canal mais rápido disponível, em até 24 horas do conhecimento. O registro no Sinan vem em seguida.\n\nPara reduzir a transmissão, eliminar recipientes com água parada, manter reservatórios protegidos, usar telas, roupas que reduzam a exposição e repelente adequado. Proteger também a pessoa doente contra picadas durante a viremia. Conferir a elegibilidade vacinal nas orientações vigentes do Programa Nacional de Imunizações e da rede local.",
+          "sources": [
+            "notifica",
+            "ns1",
+            "oms",
+            "ms"
+          ],
+          "choices": [
+            {
+              "label": "Rever transmissão",
+              "target": "transmissao"
+            },
+            {
+              "label": "Voltar ao início",
+              "target": "inicio"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso para revisão · a febre cedeu",
+          "body": "Caso fictício. No quarto dia de uma doença febril compatível com dengue, uma pessoa relata que a febre diminuiu. Agora apresenta dor abdominal intensa e contínua e vômitos persistentes. A pressão arterial está preservada, a perfusão é adequada e não há sangramento grave, insuficiência respiratória ou disfunção grave de órgãos.\n\nQual grupo de manejo corresponde aos achados descritos? Por que a queda da temperatura não basta para indicar recuperação? Como mudaria o raciocínio se surgissem extremidades frias e pulso filiforme com enchimento capilar lento?",
+          "sources": [
+            "fluxo",
+            "cdc"
+          ],
+          "choices": [
+            {
+              "label": "Conferir resposta comentada",
+              "target": "resposta"
+            },
+            {
+              "label": "Consultar o fluxograma",
+              "target": "classificacao"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resolução do caso",
+          "body": "Os sintomas abdominais e os vômitos persistentes são sinais de alarme. Sem critérios de gravidade descritos, o caso corresponde ao grupo C. A defervescência coincide com o período em que o extravasamento pode se tornar mais evidente. A indicação é de atendimento hospitalar imediato.\n\nA associação de extremidades frias, pulso filiforme e reperfusão capilar lenta sugere choque, inclusive com pressão ainda preservada. Nesse cenário, o atendimento passa a seguir o grupo D, em caráter emergencial.",
+          "sources": [
+            "fluxo",
+            "cd",
+            "cdc"
+          ],
+          "choices": [
+            {
+              "label": "Revisar o grupo C",
+              "target": "grupo-c"
+            },
+            {
+              "label": "Revisar o grupo D",
+              "target": "grupo-d"
+            },
+            {
+              "label": "Voltar ao início",
+              "target": "inicio"
+            }
+          ]
+        },
+        {
+          "id": "leitura",
+          "title": "Como interpretar as referências",
+          "body": "O manejo e as janelas de coleta seguem os documentos brasileiros citados nas seções. As fontes internacionais complementam a discussão de mecanismos e apresentação clínica. O capítulo do Harrison e a revisão do New England Journal of Medicine são sugestões de aprofundamento. O acesso ao texto integral pode depender de assinatura.\n\nEsta síntese foi preparada para estudo e aguarda revisão por profissional habilitado. Datas de consulta registram a pesquisa bibliográfica. O acesso a links externos exige conexão.",
+          "sources": [
+            "fluxo",
+            "ns1",
+            "revisao",
+            "harrison"
+          ],
+          "choices": [
+            {
+              "label": "Voltar ao início",
+              "target": "inicio"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "clinica",
+          "citation": "Ministério da Saúde. Dengue: diagnóstico e manejo clínico, adulto e criança. 6ª ed., 2024. Caps. 2 e 3, pp. 10–21. Fases, populações especiais e diagnóstico diferencial.",
+          "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/dengue/dengue-diagnostico-e-manejo-clinico-adulto-e-crianca#page=11",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "fluxo",
+          "citation": "Ministério da Saúde. Dengue: diagnóstico e manejo clínico, adulto e criança. 6ª ed., 2024. Figura 2, p. 27. Fluxograma de manejo clínico.",
+          "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/dengue/dengue-diagnostico-e-manejo-clinico-adulto-e-crianca#page=28",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "ab",
+          "citation": "Ministério da Saúde. Dengue: diagnóstico e manejo clínico, adulto e criança. 6ª ed., 2024. Seções 6.1 e 6.2, pp. 28–32. Grupos A e B e quadro 3.",
+          "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/dengue/dengue-diagnostico-e-manejo-clinico-adulto-e-crianca#page=29",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "cd",
+          "citation": "Ministério da Saúde. Dengue: diagnóstico e manejo clínico, adulto e criança. 6ª ed., 2024. Seções 6.3 e 6.4, pp. 32–39. Grupos C e D, exames e reposição volêmica.",
+          "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/dengue/dengue-diagnostico-e-manejo-clinico-adulto-e-crianca#page=33",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "alta",
+          "citation": "Ministério da Saúde. Dengue: diagnóstico e manejo clínico, adulto e criança. 6ª ed., 2024. Seções 6.8 a 6.10, pp. 42–43. Complicações, internação e alta.",
+          "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/dengue/dengue-diagnostico-e-manejo-clinico-adulto-e-crianca#page=43",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "antitromboticos",
+          "citation": "Ministério da Saúde. Dengue: diagnóstico e manejo clínico, adulto e criança. 6ª ed., 2024. Cap. 11. Antiagregantes plaquetários e anticoagulantes.",
+          "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/dengue/dengue-diagnostico-e-manejo-clinico-adulto-e-crianca#page=59",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "enf",
+          "citation": "Ministério da Saúde. Dengue: manual de enfermagem. 3ª ed., 2026. Figuras 5 a 8 e quadro 4.",
+          "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2026/dengue-manual-de-enfermagem.pdf#page=29",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "ms",
+          "citation": "Ministério da Saúde. Saúde de A a Z. Dengue. Epidemiologia, diagnóstico e prevenção.",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dengue",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "notifica",
+          "citation": "Ministério da Saúde. Dengue. Notificações de casos suspeitos.",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dengue/casos-suspeitos",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "ns1",
+          "citation": "Ministério da Saúde. Nota Técnica Conjunta nº 10/2025-SVSA/SAPS/MS, itens 2.7 a 2.9. Teste rápido de NS1.",
+          "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2025/nota-tecnica-conjunta-n-10-2025-svsa-saps-ms.pdf/%40%40download/file#page=3",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "oms",
+          "citation": "OMS. Dengue. Ficha informativa de 21 ago. 2025. Transmissão e prevenção.",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "yellow",
+          "citation": "Sánchez-González L, Adams LE, Paz-Bailey G. Dengue. CDC Yellow Book, edição 2026. Transmissão e apresentação clínica.",
+          "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/dengue.html",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "cdc",
+          "citation": "CDC. Clinical Features of Dengue. Fases crítica e de recuperação e critérios de gravidade.",
+          "url": "https://www.cdc.gov/dengue/hcp/clinical-signs/index.html",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "sorologia",
+          "citation": "CDC. Clinical Testing Guidance for Dengue. Interpretação sorológica e reatividade cruzada. Janelas de coleta desta ficha seguem o Ministério da Saúde brasileiro.",
+          "url": "https://www.cdc.gov/dengue/hcp/diagnosis-testing/index.html",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "imune",
+          "citation": "Katzelnick LC et al. Antibody-dependent enhancement of severe dengue disease in humans. Science. 2017;358:929–932. DOI 10.1126/science.aan6836. PMID 29097492.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29097492/",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "endotelio",
+          "citation": "Malavige GN, Ogg GS. Pathogenesis of vascular leak in dengue virus infection. Immunology. 2017;151:261–269. DOI 10.1111/imm.12748. PMID 28437586.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28437586/",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "revisao",
+          "citation": "Simmons CP, Farrar JJ, Nguyen VV, Wills B. Dengue. N Engl J Med. 2012;366:1423–1432. DOI 10.1056/NEJMra1110265. PMID 22494122. Leitura complementar.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22494122/",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "harrison",
+          "citation": "Kuhn JH, Crozier I. Arthropod-Borne and Rodent-Borne Virus Infections. Harrison’s Principles of Internal Medicine, 22ª ed., cap. 215. Leitura complementar, acesso integral sujeito a assinatura.",
+          "url": "https://accessmedicine.mhmedical.com/content.aspx?bookid=3541&sectionid=294820266",
+          "accessed": "2026-12-14"
+        }
+      ]
+    }
+  ]
+}
