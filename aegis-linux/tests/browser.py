@@ -11,7 +11,7 @@ from aegis import library, local, __version__
 
 with TemporaryDirectory() as temporary:
     database = Path(temporary) / "test.db"
-    library.prepare(database, bundled=(library.DENGUE,))
+    library.prepare(database, bundled=library.BUNDLED)
     status = {"versao": __version__, "acervo": "Íntegro", "documentos": library.inspect_db(database), "erros": []}
     with local.session(ROOT / "app", database, lambda: status) as url:
         result = subprocess.run(["node", str(ROOT / "tests/verify-interface.cjs")],
