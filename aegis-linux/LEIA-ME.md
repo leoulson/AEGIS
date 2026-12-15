@@ -31,6 +31,20 @@ O modo labwc gerencia uma linha marcada em `~/.config/labwc/autostart`. Remova q
 
 ## Atualização
 
+### Pelo aplicativo instalado
+
+1. Quem usa a versão 0.3.2 ou anterior deve fazer a atualização manual abaixo uma vez. Depois, abra o AEGIS pelo menu do Linux ou pelo início automático. A execução direta na pasta extraída exibe o botão desativado para preservar o código-fonte.
+2. Em **Atualizações**, selecione **Atualizar AEGIS**. O aplicativo procura uma versão superior na branch pública `main` de `leoulson/AEGIS`, baixa o ZIP e confere tamanho, SHA-256 e estrutura. A tela continua disponível durante a consulta.
+3. Para automatizar, marque **Atualizar automaticamente quando houver internet**. A preferência fica no diretório `aegis-prototipo-updates` ao lado da instalação. O aplicativo consulta ao ativar, em cada abertura e a cada seis horas de uso. Se o GitHub estiver indisponível, tenta novamente a cada cinco minutos enquanto estiver aberto. Uma busca manual também permite repetir até reconectar ou cancelar a nova tentativa. A preferência vem desativada.
+4. Aguarde a confirmação da versão verificada. Feche a janela normalmente com Alt+F4 e aguarde a instalação antes de reabrir. Se desistir, selecione **Cancelar instalação** antes de fechar. Desmarcar a automação interrompe buscas futuras. Para cancelar também um pacote pronto, use o botão de cancelamento. Fechar durante o download descarta a transferência incompleta.
+5. Na próxima abertura, verifique a versão no diagnóstico. Se a instalação falhar, confira o espaço livre, a data e a hora do dispositivo e as permissões de escrita. Para falhas de conexão, verifique também os certificados do sistema e o acesso a `raw.githubusercontent.com`.
+
+Somente o processo Python acessa pela rede os caminhos fixos `downloads/update.json` e `downloads/AEGIS-Linux-atualizado.zip`. Não são enviados termos de busca, dados da calculadora ou informações do acervo. A versão instalada permanece ativa durante a leitura. O instalador testa o pacote em diretório temporário antes de trocar a pasta e conserva a instalação anterior e um backup do banco. Não desligue o aparelho durante a instalação.
+
+**Limite de confiança.** O manifesto e o ZIP vêm do mesmo repositório via HTTPS. O hash verifica a integridade da transferência. Não há assinatura independente contra alteração da origem. Quem precisa operar sem essa confiança deve manter a automação desativada e conferir a procedência da cópia usada manualmente.
+
+### Atualização manual por arquivo ou Git
+
 Obtenha a nova versão do repositório com `git pull --ff-only` na branch desejada ou extraia o novo pacote de uma fonte confiável, inclusive via USB. Feche o AEGIS. Execute na nova cópia:
 
 ```bash
@@ -38,6 +52,10 @@ python3 aegis-linux/aegis.py --upgrade
 ```
 
 O instalador prepara os arquivos, testa a importação do lançador, cria uma cópia verificada do banco padrão existente e move a instalação anterior para um diretório com sufixo único. O atalho continua apontando para a pasta habitual. Se a troca da pasta falhar, o instalador tenta repor a anterior. Para reverter manualmente, feche o AEGIS, renomeie a pasta instalada e devolva à anterior o nome `aegis-prototipo`. Confira os caminhos impressos durante a atualização. O manifesto local detecta alterações acidentais nos arquivos instalados. A distribuição ainda depende de conferência manual da origem do pacote.
+
+### Publicar a próxima versão
+
+Na cópia limpa do repositório, incremente a versão em `aegis/__init__.py` e as versões editoriais dos pacotes e fichas alterados. Execute os testes e `python3 aegis-linux/package.py`. Envie o ZIP e `downloads/update.json` no mesmo commit. O aplicativo instalado só encontra versões disponíveis na `main` pública. Um PR aberto não habilita a distribuição.
 
 ## Backup e recuperação do SQLite
 
@@ -62,9 +80,15 @@ O histórico de testes da versão inicial está em [VALIDACAO.md](VALIDACAO.md).
 
 ## Biblioteca médica
 
+### Cardiologia
+
+O lançador 0.3.3 inclui cinco fichas de Cardiologia e as cinco de Infectologia. Para transferir apenas Cardiologia, copie `content/cardiologia/cardiologia.json` e importe `aegis.cardiologia` v1 pela interface ou com `python3 -m aegis import-cards content/cardiologia/cardiologia.json`. Para conferir a busca offline, experimente `hipertensao avental` ou `gasping compressoes`.
+
+As fichas de adultos abrangem hipertensão arterial, insuficiência cardíaca, síndrome coronariana aguda, fibrilação atrial e parada cardiorrespiratória. O conteúdo é educacional, aguarda revisão clínica independente e não preenche a calculadora. Em emergência no Brasil, ligue 192.
+
 ### Infectologia
 
-Para atualizar uma instalação anterior, feche o AEGIS e execute `python3 aegis-linux/aegis.py --upgrade` na pasta extraída da versão 0.3.2. Abra o aplicativo pelo lançador. As cinco fichas aparecem no filtro **Infectologia**. Versões iguais ou superiores dos pacotes locais são preservadas. Se um documento de outra origem ocupar o mesmo identificador, o pacote em conflito é ignorado por inteiro e o lançador emite um aviso no terminal.
+Para atualizar uma instalação anterior, feche o AEGIS e execute `python3 aegis-linux/aegis.py --upgrade` na pasta extraída da versão 0.3.3. Abra o aplicativo pelo lançador. As cinco fichas de Infectologia aparecem no filtro **Infectologia**. Versões iguais ou superiores dos pacotes locais são preservadas. Se um documento de outra origem ocupar o mesmo identificador, o pacote em conflito é ignorado por inteiro e o lançador emite um aviso no terminal.
 
 Para atualizar apenas o acervo, transfira os arquivos JSON por pendrive. Em **Importar fichas**, confira os dados e confirme **Importar pacote** para cada arquivo necessário.
 

@@ -14,7 +14,8 @@ DB_DEFAULT = Path.home() / ".local/share/aegis/library.sqlite3"
 DEMO = Path(__file__).resolve().parents[1] / "content/demo.json"
 DENGUE = DEMO.parent / "infectologia" / "dengue.json"
 INFECTOLOGIA = DENGUE.with_name("infectologia.json")
-BUNDLED = (DENGUE, INFECTOLOGIA)
+CARDIOLOGIA = DEMO.parent / "cardiologia" / "cardiologia.json"
+BUNDLED = (DENGUE, INFECTOLOGIA, CARDIOLOGIA)
 FIELDS = ("id", "title", "category", "source", "reviewed", "body")
 
 

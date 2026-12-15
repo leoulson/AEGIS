@@ -53,7 +53,11 @@
 #aegis-library .metric{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}
 #aegis-library .document-body{white-space:pre-wrap;line-height:1.75}
 #aegis-library .detail,#aegis-library .book,#aegis-library .filters{overflow-wrap:anywhere;min-width:0}
-#aegis-library #card-import{border-top:1px solid var(--line);margin-top:22px;padding-top:18px;overflow-wrap:anywhere;min-width:0}
+#aegis-library #updates,#aegis-library #card-import{border-top:1px solid var(--line);margin-top:22px;padding-top:18px;overflow-wrap:anywhere;min-width:0}
+#aegis-library #updates label{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.4;cursor:pointer}
+#aegis-library #updates input{flex:none;width:18px;height:18px;accent-color:var(--accent)}
+#aegis-library #update-now{display:block;width:100%;font-weight:600;color:var(--panel);background:var(--accent);border:none;border-radius:10px;min-height:44px;margin:12px 0;padding:10px;cursor:pointer}
+#aegis-library #update-now:disabled{opacity:.7;cursor:default}
 #aegis-library #card-file{margin:12px 0;font-size:13px}
 #aegis-library #card-file::file-selector-button,#aegis-library #card-submit{color:var(--accent);border:1px solid var(--line);border-radius:9px;background:var(--wash);padding:10px;cursor:pointer}
 #aegis-library #card-submit{margin-top:10px}
@@ -77,7 +81,15 @@
    <label class="search"><i data-lucide="search" aria-hidden="true"></i><input id="aegis-search" type="search" maxlength="512" aria-label="Buscar na biblioteca" placeholder="Busque por tema, título ou fonte"></label>
    <div class="columns"><section aria-label="Acervo"><h2 id="aegis-list-title">Explore o acervo</h2><div class="filters"></div><div id="aegis-books" aria-live="polite"></div></section>
    <aside class="assistant"><h2>Diagnóstico do dispositivo</h2>
-    <div id="device-status" role="status"></div><button id="refresh" class="suggestion">Verificar novamente</button><section id="card-import" hidden>
+    <div id="device-status" role="status"></div><button id="refresh" class="suggestion">Verificar novamente</button>
+    <section id="updates" hidden aria-label="Atualizações do AEGIS">
+     <h2>Atualizações</h2>
+     <p class="meta" id="update-info" role="status" aria-live="polite"></p>
+     <button type="button" id="update-now">Atualizar AEGIS</button>
+     <button type="button" class="suggestion" id="update-stop" hidden>Cancelar nova tentativa</button>
+     <label><input id="update-auto" type="checkbox">Atualizar automaticamente quando houver internet</label>
+    </section>
+    <section id="card-import" hidden>
      <h2>Importar fichas</h2>
      <p class="meta">Escolha um JSON de origem confiável no dispositivo ou pendrive. Limite de 4 MiB.</p>
      <input id="card-file" type="file" accept=".json,application/json" aria-label="Pacote de fichas">

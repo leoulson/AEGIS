@@ -1,0 +1,1431 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.cardiologia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "cardiologia.hipertensao",
+      "version": 1,
+      "title": "Hipertensão arterial sistêmica · medida e risco",
+      "category": "Cardiologia",
+      "summary": "Estudo em adultos · revisão clínica pendente. Critérios brasileiros de 2025 para adultos fora da gestação. Não substitui avaliação profissional. No Brasil, em emergência, ligue 192.",
+      "status": "pending",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As referências mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Prioridades e roteiro de estudo",
+          "body": "Dor torácica, falta de ar intensa, confusão, perda súbita de visão ou déficit neurológico exigem atendimento imediato. Ligue 192. Não espere a pressão baixar para buscar ajuda.\n\nEm situação estável, separe três perguntas. A medida é confiável? A elevação persiste fora do consultório? Qual é o risco cardiovascular?",
+          "sources": [
+            "has",
+            "hmsc",
+            "br0"
+          ],
+          "choices": [
+            {
+              "target": "medida",
+              "label": "Conferir a técnica"
+            },
+            {
+              "target": "classificacao",
+              "label": "Classificar a pressão"
+            },
+            {
+              "target": "emergencia",
+              "label": "Reconhecer emergência"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Débito cardíaco e resistência vascular",
+          "body": "A pressão arterial média depende do débito cardíaco e da resistência vascular sistêmica. Retenção de sódio, atividade simpática e ativação do sistema renina-angiotensina-aldosterona podem sustentar a elevação. Com a idade, menor complacência da aorta favorece hipertensão sistólica isolada.\n\nA sobrecarga crônica aumenta o trabalho ventricular e pode causar hipertrofia, mesmo sem sintomas.",
+          "sources": [
+            "hp",
+            "has"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Pesquisar dano crônico"
+            }
+          ]
+        },
+        {
+          "id": "medida",
+          "title": "Antes de interpretar uma medida",
+          "body": "Usar aparelho validado de braço e manguito adequado à circunferência. Deixar a pessoa sentada em repouso por pelo menos cinco minutos, costas apoiadas, pés no chão, pernas descruzadas e braço apoiado à altura do coração. Evitar conversa durante a aferição.\n\nNa primeira avaliação, medir nos dois braços. Repetir as medidas e usar o braço com maior pressão nas avaliações seguintes. Dor, exercício recente, cafeína e manguito pequeno podem elevar a leitura.",
+          "sources": [
+            "has",
+            "hp"
+          ],
+          "choices": [
+            {
+              "target": "classificacao",
+              "label": "Interpretar a medida"
+            }
+          ]
+        },
+        {
+          "id": "classificacao",
+          "title": "Classificação brasileira em consultório",
+          "body": "Na diretriz brasileira de 2025, PA normal exige sistólica abaixo de 120 e diastólica abaixo de 80 mmHg. Pré-hipertensão corresponde a 120–139 ou 80–89 mmHg, se nenhum componente atingir a faixa de hipertensão.\n\nEstágio 1 corresponde a 140–159 ou 90–99. Estágio 2, a 160–179 ou 100–109. Estágio 3, a pelo menos 180 ou 110 mmHg. Prevalece a categoria mais alta. Em geral, confirmar em ocasiões distintas, de preferência também fora do consultório.",
+          "sources": [
+            "has",
+            "hp"
+          ],
+          "choices": [
+            {
+              "target": "mapa",
+              "label": "Comparar MAPA e MRPA"
+            },
+            {
+              "target": "emergencia",
+              "label": "Diferenciar estágio de emergência"
+            }
+          ]
+        },
+        {
+          "id": "mapa",
+          "title": "MAPA, MRPA e fenótipos",
+          "body": "A MAPA registra a pressão durante as atividades e o sono. A MRPA usa medidas residenciais padronizadas por vários dias. Para a média da MAPA de 24 horas ou da MRPA, a referência brasileira para hipertensão é sistólica ≥130 ou diastólica ≥80 mmHg. Esses limites não se aplicam a uma leitura avulsa.\n\nEm quem não usa anti-hipertensivo, elevação restrita ao consultório sugere hipertensão do avental branco. Elevação apenas fora dele sugere hipertensão mascarada.",
+          "sources": [
+            "has",
+            "hp"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Avaliar risco global"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Risco e lesão de órgão-alvo",
+          "body": "Rever tabagismo, diabetes, lipídios, doença renal, história familiar e eventos cardiovasculares prévios. Creatinina com estimativa da filtração, potássio, glicemia, perfil lipídico, avaliação urinária de albuminúria e ECG ajudam a identificar comorbidades e repercussões.\n\nHipertrofia ventricular e albuminúria podem indicar dano crônico. Uma lesão aguda muda a prioridade do atendimento.",
+          "sources": [
+            "has",
+            "hp"
+          ],
+          "choices": [
+            {
+              "target": "secundaria",
+              "label": "Suspeitar de causa secundária"
+            },
+            {
+              "target": "manejo",
+              "label": "Planejar tratamento"
+            }
+          ]
+        },
+        {
+          "id": "secundaria",
+          "title": "Hipertensão secundária e pseudorresistência",
+          "body": "Início abrupto ou muito precoce, piora inesperada ou controle difícil justificam investigar causas secundárias. Hipocalemia pode sugerir aldosteronismo primário. Ronco e sonolência diurna levantam a hipótese de apneia obstrutiva do sono.\n\nAntes de concluir resistência, revisar técnica, medida fora do consultório, adesão, esquema utilizado e substâncias que aumentam a pressão, como alguns anti-inflamatórios.",
+          "sources": [
+            "has",
+            "hp"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Reavaliar resposta"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Quem precisa de intervenção?",
+          "body": "Orientar alimentação rica em alimentos in natura, menor consumo de sódio, atividade física compatível com a condição clínica, controle do peso, redução do álcool e cessação do tabagismo.\n\nEm hipertensão confirmada a partir de 140 ou 90 mmHg, a diretriz recomenda associar tratamento medicamentoso. Na faixa de 130–139 ou 80–89 mmHg com alto risco cardiovascular, considera-se a indicação após três meses de mudanças de hábitos se a pressão continuar elevada.",
+          "sources": [
+            "has",
+            "hp"
+          ],
+          "choices": [
+            {
+              "target": "classes",
+              "label": "Revisar classes"
+            },
+            {
+              "target": "seguimento",
+              "label": "Definir metas"
+            }
+          ]
+        },
+        {
+          "id": "classes",
+          "title": "Classes e precauções",
+          "body": "Entre as classes iniciais estão diuréticos tiazídicos ou similares, bloqueadores dos canais de cálcio, inibidores da ECA e bloqueadores do receptor de angiotensina. Combinar mecanismos diferentes pode melhorar o controle.\n\nEvitar associar inibidor da ECA com bloqueador do receptor de angiotensina. Ambos são contraindicados na gestação. Função renal, potássio, comorbidades e tolerância orientam a escolha e o seguimento.",
+          "sources": [
+            "has",
+            "hp"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Rever mecanismos"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Meta e tolerabilidade",
+          "body": "A meta geral proposta é abaixo de 130/80 mmHg quando tolerada. Meta durante o tratamento e limiar para diagnóstico são conceitos distintos. Fragilidade, tontura, quedas e hipotensão ortostática exigem individualização.\n\nRever medidas domiciliares, acesso aos medicamentos, eventos adversos e exames pertinentes após ajustes. Evitar mudar o esquema por uma medida isolada.",
+          "sources": [
+            "has",
+            "hp"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Aplicar os critérios"
+            }
+          ]
+        },
+        {
+          "id": "emergencia",
+          "title": "Elevação importante e lesão aguda",
+          "body": "Emergência hipertensiva envolve elevação da pressão com lesão aguda de órgão-alvo, como encefalopatia, edema agudo de pulmão ou síndrome aórtica. Requer atendimento hospitalar monitorado. Velocidade e meta de redução dependem do órgão afetado.\n\nValores muito altos persistentes exigem avaliação rápida mesmo sem sintomas. Evitar doses extras por conta própria ou queda brusca da pressão. A ausência de sintomas não exclui dano.",
+          "sources": [
+            "hmsc",
+            "has",
+            "br0"
+          ],
+          "choices": [
+            {
+              "target": "classificacao",
+              "label": "Rever estágios"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Adulto sem tratamento apresenta médias de 148/94 mmHg no consultório em duas visitas. A MAPA de 24 horas, tecnicamente adequada, mostra 124/76 mmHg. O padrão é sustentado ou de avental branco?",
+          "sources": [
+            "has",
+            "hp"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O padrão sugere hipertensão do avental branco. As medidas de consultório estão elevadas, mas a média de 24 horas fica abaixo de 130/80 mmHg. Avaliar técnica, risco global e lesões de órgão-alvo e manter seguimento. O resultado não equivale a risco cardiovascular nulo.",
+          "sources": [
+            "has",
+            "hp"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "has",
+          "url": "https://abccardiol.org/wp-content/uploads/articles_xml/0066-782X-abc-122-09-e20250624/0066-782X-abc-122-09-e20250624.pdf#page=52",
+          "citation": "SBC, SBH e SBN. Diretriz Brasileira de Hipertensão Arterial – 2025. Arq Bras Cardiol. 122, e20250624. Diagnóstico e tratamento.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "hmsc",
+          "url": "https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-cardiovasculares/hipertens%C3%A3o/emerg%C3%AAncias-hipertensivas",
+          "citation": "Manual MSD, edição profissional. Emergências hipertensivas.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "br0",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192",
+          "citation": "Ministério da Saúde. Serviço de Atendimento Móvel de Urgência, SAMU 192.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "hp",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41294179/",
+          "citation": "Brandão et al. Brazilian Guidelines of Hypertension – 2025. Arq Bras Cardiol. PMID 41294179.",
+          "accessed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "cardiologia.insuficiencia-cardiaca",
+      "version": 1,
+      "title": "Insuficiência cardíaca · congestão e fração de ejeção",
+      "category": "Cardiologia",
+      "summary": "Estudo em adultos · revisão clínica pendente. Reconhecimento, investigação e tratamento longitudinal. Não substitui avaliação profissional. No Brasil, em emergência, ligue 192.",
+      "status": "pending",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As referências mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Prioridades e roteiro de estudo",
+          "body": "Falta de ar intensa em repouso, cianose, dor torácica, desmaio ou confusão podem sinalizar descompensação grave. Acione o SAMU 192. Dispneia progressiva, necessidade de mais travesseiros e edema novo merecem avaliação precoce.",
+          "sources": [
+            "ip2",
+            "ic5",
+            "br0"
+          ],
+          "choices": [
+            {
+              "target": "congestao",
+              "label": "Examinar congestão e perfusão"
+            },
+            {
+              "target": "fenotipo",
+              "label": "Interpretar a fração de ejeção"
+            },
+            {
+              "target": "pilares",
+              "label": "Estudar o tratamento"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "fisiologia",
+          "title": "Pressões de enchimento e remodelamento",
+          "body": "Na insuficiência cardíaca (IC), alterações estruturais ou funcionais podem elevar pressões de enchimento ou limitar o débito, sobretudo no esforço. A ativação simpática e do sistema renina-angiotensina ajuda inicialmente a manter a perfusão, mas favorece retenção de sódio e remodelamento.\n\nA fração de ejeção é a proporção do volume diastólico ejetada a cada batimento. Um ventrículo rígido pode ejetar uma proporção normal de um volume pequeno e ainda ter pressão de enchimento alta.",
+          "sources": [
+            "ic5",
+            "ip2"
+          ],
+          "choices": [
+            {
+              "target": "fenotipo",
+              "label": "Comparar fenótipos"
+            }
+          ]
+        },
+        {
+          "id": "congestao",
+          "title": "Sinais de congestão e baixo débito",
+          "body": "Ortopneia é dispneia ao deitar. Dispneia paroxística noturna desperta a pessoa após algum tempo de sono. Estertores sugerem congestão pulmonar. Turgência jugular, edema e ascite apontam para congestão sistêmica.\n\nExtremidades frias, oligúria e alteração do nível de consciência sugerem hipoperfusão. Congestão e hipoperfusão podem coexistir. A combinação aumenta a urgência.",
+          "sources": [
+            "ic5",
+            "ip2"
+          ],
+          "choices": [
+            {
+              "target": "aguda",
+              "label": "Procurar precipitantes"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Organizar a investigação"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Da suspeita ao ecocardiograma",
+          "body": "Investigar cardiopatia isquêmica, hipertensão, valvopatias e outras causas. O ECG avalia ritmo, condução e indícios de lesão prévia. O ecocardiograma examina cavidades, válvulas e função ventricular. Hemograma, função renal, eletrólitos, tireoide e perfil de ferro ajudam a identificar agravantes.\n\nDispneia e edema também ocorrem em doença pulmonar, anemia e doença renal. Sintomas isolados não confirmam IC.",
+          "sources": [
+            "ip2",
+            "ic5"
+          ],
+          "choices": [
+            {
+              "target": "peptideos",
+              "label": "Interpretar BNP e NT-proBNP"
+            },
+            {
+              "target": "fenotipo",
+              "label": "Classificar pela FEVE"
+            }
+          ]
+        },
+        {
+          "id": "peptideos",
+          "title": "Peptídeos natriuréticos",
+          "body": "A distensão das câmaras estimula a liberação de peptídeos natriuréticos. Valores baixos de BNP ou NT-proBNP reduzem a probabilidade de IC, com limites diferentes no cenário agudo e ambulatorial.\n\nObesidade pode reduzir os níveis. Idade avançada, disfunção renal e fibrilação atrial podem elevá-los. Interpretar o resultado no contexto do exame e da imagem.",
+          "sources": [
+            "ip2",
+            "ic5"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Integrar os achados"
+            }
+          ]
+        },
+        {
+          "id": "fenotipo",
+          "title": "Fração de ejeção do ventrículo esquerdo",
+          "body": "Em pessoas com IC, a FEVE reduzida é ≤40%, a levemente reduzida é 41–49% e a preservada é ≥50%. Com FEVE acima de 40%, procurar evidência objetiva de pressões de enchimento elevadas, em repouso ou provocadas, e alterações estruturais ou funcionais compatíveis.\n\nFEVE previamente ≤40% e agora acima de 40% é classificada como melhorada pela AHA/ACC/HFSA. A melhora não justifica retirar automaticamente o tratamento.",
+          "sources": [
+            "ic4",
+            "ic6",
+            "ip2"
+          ],
+          "choices": [
+            {
+              "target": "fisiologia",
+              "label": "Entender FEVE preservada"
+            },
+            {
+              "target": "preservada",
+              "label": "Tratar FEVE acima de 40%"
+            }
+          ]
+        },
+        {
+          "id": "aguda",
+          "title": "O que precipitou a descompensação?",
+          "body": "Síndrome coronariana, arritmia, infecção, crise hipertensiva, embolia pulmonar e deterioração renal podem precipitar piora. Rever também interrupção de medicamentos, excesso de sódio e uso de anti-inflamatórios.\n\nNa avaliação de urgência, integrar oxigenação, pressão, perfusão e congestão. Choque ou edema pulmonar exigem suporte imediato e tratamento da causa.",
+          "sources": [
+            "ip2",
+            "ic5"
+          ],
+          "choices": [
+            {
+              "target": "congestao",
+              "label": "Comparar perfis clínicos"
+            }
+          ]
+        },
+        {
+          "id": "pilares",
+          "title": "Quatro classes na IC com FEVE reduzida",
+          "body": "Na IC crônica sintomática com FEVE reduzida, a terapia de base reúne quatro classes quando toleradas e indicadas.\n\n1. Sacubitril/valsartana ou, quando inadequado, um inibidor da ECA ou bloqueador do receptor de angiotensina.\n2. Betabloqueador com benefício comprovado na IC.\n3. Antagonista do receptor mineralocorticoide.\n4. Inibidor de SGLT2, inclusive sem diabetes.\n\nA escolha e o momento de introdução dependem de estabilidade clínica, pressão, função renal e potássio.",
+          "sources": [
+            "ic4",
+            "ic6"
+          ],
+          "choices": [
+            {
+              "target": "seguranca",
+              "label": "Monitorar efeitos"
+            },
+            {
+              "target": "diuretico",
+              "label": "Entender diuréticos"
+            }
+          ]
+        },
+        {
+          "id": "diuretico",
+          "title": "Alívio da congestão",
+          "body": "Diuréticos de alça ajudam a reduzir edema e dispneia quando há retenção de líquido. Monitorar peso, sintomas, pressão arterial, creatinina e eletrólitos. Diurese excessiva pode causar hipovolemia.\n\nMelhora rápida da congestão não garante controle da doença de base. Reavaliar a terapia que reduz hospitalizações e mortalidade conforme o fenótipo.",
+          "sources": [
+            "ic6",
+            "ip2"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Planejar retorno"
+            }
+          ]
+        },
+        {
+          "id": "preservada",
+          "title": "FEVE levemente reduzida e preservada",
+          "body": "A atualização da ESC de 2023 recomenda dapagliflozina ou empagliflozina nessas formas sintomáticas para reduzir o risco combinado de hospitalização por IC ou morte cardiovascular. A indicação requer revisão de contraindicações e função renal.\n\nTratar congestão e abordar hipertensão, obesidade, arritmias, diabetes e doença renal. Procurar causas específicas que exijam outra abordagem.",
+          "sources": [
+            "ip",
+            "ic3"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Comparar os fenótipos"
+            }
+          ]
+        },
+        {
+          "id": "seguranca",
+          "title": "Revisão de segurança",
+          "body": "Avaliar potássio e função renal durante bloqueio do sistema renina-angiotensina e uso de antagonista mineralocorticoide. Não associar sacubitril/valsartana a inibidor da ECA. A transição requer intervalo de segurança supervisionado.\n\nAvaliar frequência cardíaca e estabilidade antes de iniciar ou aumentar betabloqueador. Não ajustar doses usando apenas o peso ou a FEVE.",
+          "sources": [
+            "ic6",
+            "ip2"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Reavaliar após a alta"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Após a alta",
+          "body": "Após internação, organizar retorno precoce para rever congestão residual, adesão, pressão, função renal e tolerância. Acompanhamento próximo nas primeiras semanas permite ajustar a terapia.\n\nComparar peso em condições semelhantes, tolerância aos esforços e necessidade de travesseiros. Aumento rápido de peso com edema ou falta de ar pede contato precoce com a equipe.",
+          "sources": [
+            "ic3",
+            "ip",
+            "ic5"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Pessoa hipertensa com ortopneia, turgência jugular e edema tem FEVE de 58%. O eco mostra átrio esquerdo aumentado e índices de pressão de enchimento elevada. A fração preservada exclui IC?",
+          "sources": [
+            "ip2",
+            "ic4",
+            "ic5"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A fração preservada não exclui insuficiência cardíaca. Há sintomas, sinais e evidência de pressão de enchimento elevada. O conjunto favorece IC com FEVE preservada. A avaliação deve considerar outras causas de dispneia e pesquisar precipitantes da congestão.",
+          "sources": [
+            "ip2",
+            "ic4",
+            "ic5"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ip2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34447992/",
+          "citation": "McDonagh et al. ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. 2021. PMID 34447992.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "ic5",
+          "url": "https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-cardiovasculares/insufici%C3%AAncia-card%C3%ADaca/insufici%C3%AAncia-card%C3%ADaca-cr%C3%B4nica",
+          "citation": "Manual MSD, edição profissional. Insuficiência cardíaca crônica.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "br0",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192",
+          "citation": "Ministério da Saúde. Serviço de Atendimento Móvel de Urgência, SAMU 192.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "ic4",
+          "url": "https://www.acc.org/About-ACC/Press-Releases/2022/04/01/15/22/ACC-AHA-HFSA-Issue-Heart-Failure-Guideline",
+          "citation": "ACC, AHA e HFSA. Classificação e tratamento da insuficiência cardíaca. Síntese da diretriz de 2022.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "ic6",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35363499/",
+          "citation": "Heidenreich et al. AHA/ACC/HFSA Guideline for the Management of Heart Failure. 2022. PMID 35363499.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "ip",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37622666/",
+          "citation": "McDonagh et al. Atualização da diretriz de insuficiência cardíaca da ESC. 2023. PMID 37622666.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "ic3",
+          "url": "https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2023/08/29/14/58/2023-focused-update-esc-guidelines-hf-esc-2023",
+          "citation": "ACC. 2023 Focused Update of ESC Guidelines for Heart Failure. Principais recomendações.",
+          "accessed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "cardiologia.sindrome-coronariana",
+      "version": 1,
+      "title": "Síndrome coronariana aguda · ECG e troponina",
+      "category": "Cardiologia",
+      "summary": "Estudo em adultos · revisão clínica pendente. Avaliação inicial e princípios de reperfusão. Não substitui avaliação profissional. No Brasil, em emergência, ligue 192.",
+      "status": "pending",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As referências mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Prioridades e roteiro de estudo",
+          "body": "Aperto no peito, dor irradiada para braço, mandíbula ou dorso, suor frio, náusea ou dispneia podem indicar infarto. Acione imediatamente o SAMU 192. Não dirija e não espere completar um tempo mínimo de dor. Em colapso sem respiração normal, iniciar ressuscitação seguindo a orientação da central.",
+          "sources": [
+            "br2",
+            "sca5",
+            "br0"
+          ],
+          "choices": [
+            {
+              "target": "ecg",
+              "label": "Primeiros minutos"
+            },
+            {
+              "target": "troponina",
+              "label": "Interpretar troponina"
+            },
+            {
+              "target": "reperfusao",
+              "label": "Quando a reperfusão é imediata?"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Isquemia, trombose e infarto",
+          "body": "A ruptura ou erosão de placa aterosclerótica pode desencadear agregação plaquetária e trombose coronária. A queda do fluxo provoca isquemia. A persistência da isquemia pode causar morte de cardiomiócitos e elevação da troponina.\n\nInfarto tipo 1 decorre de aterotrombose aguda. No tipo 2 há desequilíbrio entre oferta e demanda de oxigênio sem aterotrombose aguda, por exemplo em anemia grave ou taquicardia, com evidência de isquemia.",
+          "sources": [
+            "sp",
+            "sca2",
+            "ami"
+          ],
+          "choices": [
+            {
+              "target": "troponina",
+              "label": "Diferenciar lesão de infarto"
+            }
+          ]
+        },
+        {
+          "id": "apresentacao",
+          "title": "Quando a dor não é típica",
+          "body": "Idosos e pessoas com diabetes podem apresentar dispneia, sudorese, desconforto epigástrico ou síncope com pouca dor. Dor torácica continua sendo manifestação importante também em mulheres.\n\nRever início dos sintomas, irradiação, duração, recorrência, antecedentes e sinais vitais. Alívio espontâneo não exclui isquemia.",
+          "sources": [
+            "br2",
+            "sca2"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Outras ameaças à vida"
+            }
+          ]
+        },
+        {
+          "id": "ecg",
+          "title": "ECG de 12 derivações",
+          "body": "Obter e interpretar ECG de 12 derivações em até dez minutos do primeiro contato médico. Supradesnivelamento persistente do segmento ST em derivações contíguas, no contexto adequado, ou padrões equivalentes de oclusão exigem avaliação imediata para reperfusão.\n\nSe o traçado inicial não esclarecer o quadro, repetir durante recorrência ou persistência dos sintomas. Considerar derivações direitas ou posteriores quando indicadas. ECG inicialmente normal não exclui síndrome coronariana aguda (SCA).",
+          "sources": [
+            "sca5",
+            "sp",
+            "sca2"
+          ],
+          "choices": [
+            {
+              "target": "reperfusao",
+              "label": "Com supra persistente"
+            },
+            {
+              "target": "sem-supra",
+              "label": "Sem supra persistente"
+            },
+            {
+              "target": "apresentacao",
+              "label": "Rever apresentação"
+            }
+          ]
+        },
+        {
+          "id": "troponina",
+          "title": "Lesão miocárdica não é sinônimo de infarto",
+          "body": "Troponina acima do percentil 99 do método indica lesão miocárdica. Elevação ou queda em série sugere lesão aguda. Para classificar como infarto agudo é preciso também evidência de isquemia, como clínica compatível, ECG ou imagem.\n\nInsuficiência renal, sepse, miocardite e insuficiência cardíaca também podem elevar a troponina. Usar limites e variações validados para o ensaio local. Uma medida precoce negativa pode ser insuficiente.",
+          "sources": [
+            "ami",
+            "sp"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Comparar tipos de infarto"
+            },
+            {
+              "target": "sem-supra",
+              "label": "Estudar avaliação seriada"
+            }
+          ]
+        },
+        {
+          "id": "sem-supra",
+          "title": "Infarto sem supra e angina instável",
+          "body": "Na suspeita sem supra persistente, combinar ECG, avaliação clínica e troponina de alta sensibilidade em série conforme algoritmo validado do serviço. Infarto sem supra exige lesão miocárdica aguda e isquemia. Angina instável pode produzir isquemia sem evidência de necrose aguda.\n\nInstabilidade hemodinâmica, dor refratária, arritmia grave ou IC por isquemia em curso exigem avaliação invasiva imediata. A fibrinólise não é tratamento da SCA sem supra.",
+          "sources": [
+            "sp",
+            "sca2"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Avaliar outras causas"
+            },
+            {
+              "target": "hospital",
+              "label": "Tratamento hospitalar"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Dissecção, embolia e outras causas",
+          "body": "Dor súbita máxima no início, irradiada ao dorso, assimetria de pulsos ou déficit neurológico sugerem síndrome aórtica aguda. Dispneia abrupta, dor pleurítica e fatores de risco trombótico sugerem embolia pulmonar. Considerar também pneumotórax e pericardite.\n\nDiferenciar dissecção é especialmente importante antes de antitrombóticos ou fibrinólise. O tratamento incorreto pode agravar a hemorragia.",
+          "sources": [
+            "sca2",
+            "sca5"
+          ],
+          "choices": [
+            {
+              "target": "ecg",
+              "label": "Reavaliar o ECG"
+            }
+          ]
+        },
+        {
+          "id": "reperfusao",
+          "title": "Tempo até a reperfusão",
+          "body": "Na SCA com supra persistente compatível, ativar imediatamente a rede de reperfusão sem aguardar troponina. A angioplastia primária é preferida quando o cruzamento da lesão pelo fio-guia é previsto em até 120 minutos do diagnóstico.\n\nSe o prazo não puder ser cumprido e os sintomas tiverem começado há menos de 12 horas, a equipe avalia fibrinólise imediata se não houver contraindicações, com transferência a centro de intervenção. Esse intervalo não é tempo para aguardar em casa.",
+          "sources": [
+            "scaa",
+            "sca2",
+            "sp"
+          ],
+          "choices": [
+            {
+              "target": "hospital",
+              "label": "Após a decisão de reperfusão"
+            }
+          ]
+        },
+        {
+          "id": "hospital",
+          "title": "Estratégias no hospital",
+          "body": "A equipe define antiplaquetários, anticoagulação e estratégia invasiva com base no risco isquêmico, sangramento, função renal e possibilidade de cirurgia. Quando há intervenção percutânea, o acesso radial costuma ser preferido para reduzir complicações hemorrágicas.\n\nEm choque cardiogênico por infarto, priorizar revascularização urgente da artéria culpada e avaliar complicações mecânicas.",
+          "sources": [
+            "sca",
+            "acs",
+            "sca2"
+          ],
+          "choices": [
+            {
+              "target": "complicacoes",
+              "label": "Identificar deterioração"
+            }
+          ]
+        },
+        {
+          "id": "complicacoes",
+          "title": "Piora após o infarto",
+          "body": "Monitorar arritmias ventriculares, bloqueios, recorrência de isquemia e insuficiência cardíaca. Novo sopro associado a hipotensão ou edema pulmonar súbito exige investigação imediata de complicações mecânicas, como ruptura de músculo papilar ou comunicação interventricular.\n\nA ecocardiografia ajuda a definir a causa da instabilidade e a avaliar função ventricular.",
+          "sources": [
+            "sp",
+            "sca2"
+          ],
+          "choices": [
+            {
+              "target": "prevencao",
+              "label": "Transição para a alta"
+            }
+          ]
+        },
+        {
+          "id": "prevencao",
+          "title": "Prevenção secundária",
+          "body": "Após SCA, o padrão na ausência de alto risco hemorrágico ou indicações concorrentes é dupla antiagregação com ácido acetilsalicílico e um inibidor P2Y12 por pelo menos 12 meses. A duração muda com sangramento, anticoagulação concomitante e outros fatores. Não interromper por conta própria.\n\nRevisar estatina de alta intensidade quando tolerada, controle de fatores de risco, cessação do tabagismo e reabilitação cardíaca.",
+          "sources": [
+            "sca",
+            "acs"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Aplicar ao caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Pessoa com pressão retroesternal e sudorese há 30 minutos tem primeiro ECG sem supra e troponina inicial abaixo do limite do ensaio. A dor continua. É suficiente para afastar SCA?",
+          "sources": [
+            "sca5",
+            "sp",
+            "ami"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A avaliação inicial não exclui SCA. O sintoma persiste e a coleta foi precoce. É preciso reavaliar imediatamente, repetir ECG e seguir o fluxo de troponina seriada do serviço, considerando outras emergências. Instabilidade ou isquemia persistente mudam a prioridade sem aguardar a próxima coleta.",
+          "sources": [
+            "sca5",
+            "sp",
+            "ami"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "br2",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/i/infarto/infarto/",
+          "citation": "Ministério da Saúde. Saúde de A a Z. Infarto.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "sca5",
+          "url": "https://linhasdecuidado.saude.gov.br/portal/infarto-agudo-do-miocardio/servico-de-atendimento-movel/manejo-inicial/",
+          "citation": "Ministério da Saúde. Linha de cuidado do infarto agudo do miocárdio. Atendimento móvel e manejo inicial.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "br0",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192",
+          "citation": "Ministério da Saúde. Serviço de Atendimento Móvel de Urgência, SAMU 192.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "sp",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37622654/",
+          "citation": "Byrne et al. ESC Guidelines for the management of acute coronary syndromes. Eur Heart J. 2023. PMID 37622654.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "sca2",
+          "url": "https://academic.oup.com/eurheartj/article/44/38/3720/7243210",
+          "citation": "ESC. Diretriz de síndromes coronarianas agudas. Eur Heart J. 2023. Avaliação inicial e estratégia invasiva.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "ami",
+          "url": "https://www.acc.org/-/media/Non-Clinical/Files-PDFs-Excel-MS-Word-etc/Tools-and-Practice-Support/Quality-Programs/Emergency-Department-2020/Session-1/Recommendations-for-Institutions-Transitioning-to-High-Sensitivity-Troponin-Testing.pdf?hash=605F840C74964B75D06BA16C344B42D0DBF5316A&la=en#page=5",
+          "citation": "ACC. Recomendações sobre troponina de alta sensibilidade. Definições de lesão miocárdica e infarto.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "scaa",
+          "url": "https://dam-assets.escardio.org/download/7d516e1ed04b11f089682a66d932d917#page=4",
+          "citation": "ESC. Síndromes coronarianas agudas. Mensagens-chave sobre reperfusão. 2023.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "sca",
+          "url": "https://professional.heart.org/en/science-news/2025-guideline-for-the-management-of-patients-with-acute-coronary-syndromes/",
+          "citation": "ACC/AHA/ACEP/NAEMSP/SCAI. Guideline for the Management of Patients With Acute Coronary Syndromes. 2025.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "acs",
+          "url": "https://www.acc.org/latest-in-cardiology/articles/2025/04/01/01/new-in-clinical-guidance",
+          "citation": "ACC. New in Clinical Guidance. Síntese das recomendações para síndrome coronariana aguda de 2025.",
+          "accessed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "cardiologia.fibrilacao-atrial",
+      "version": 1,
+      "title": "Fibrilação atrial · ritmo e prevenção de AVC",
+      "category": "Cardiologia",
+      "summary": "Estudo em adultos · revisão clínica pendente. Estrutura AF-CARE e risco tromboembólico. Não substitui avaliação profissional. No Brasil, em emergência, ligue 192.",
+      "status": "pending",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As referências mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Prioridades e roteiro de estudo",
+          "body": "Palpitação associada a síncope, dor torácica, hipotensão ou dispneia intensa exige urgência. Desvio da boca, perda súbita de força ou alteração da fala sugerem AVC. Anote quando a pessoa foi vista bem pela última vez e chame o SAMU 192 imediatamente.",
+          "sources": [
+            "fa2",
+            "fa3",
+            "br0"
+          ],
+          "choices": [
+            {
+              "target": "ecg",
+              "label": "Confirmar no ECG"
+            },
+            {
+              "target": "instabilidade",
+              "label": "Verificar estabilidade"
+            },
+            {
+              "target": "risco",
+              "label": "Estudar risco embólico"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Da atividade atrial ao êmbolo",
+          "body": "Na fibrilação atrial (FA), a atividade elétrica desorganizada impede contração atrial coordenada. A condução variável pelo nó atrioventricular costuma produzir intervalos RR irregulares. A perda de contração atrial pode reduzir o enchimento ventricular e agravar dispneia.\n\nA estase, sobretudo no apêndice atrial esquerdo, favorece trombos que podem embolizar para a circulação cerebral.",
+          "sources": [
+            "fa5",
+            "fp"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Avaliar risco de AVC"
+            }
+          ]
+        },
+        {
+          "id": "ecg",
+          "title": "Pulso irregular exige confirmação",
+          "body": "No ECG típico, os intervalos RR são irregularmente irregulares e faltam ondas P organizadas repetitivas. Extrassístoles frequentes e flutter com condução variável também podem gerar irregularidade. Inspecionar o traçado.\n\nUm alerta baseado apenas no pulso de um relógio não confirma FA. Buscar documentação eletrocardiográfica interpretada por profissional. Episódios intermitentes podem exigir monitorização prolongada.",
+          "sources": [
+            "fa5",
+            "fa2"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Explicar o ritmo"
+            },
+            {
+              "target": "cuidado",
+              "label": "Organizar o cuidado"
+            }
+          ]
+        },
+        {
+          "id": "instabilidade",
+          "title": "Arritmia com repercussão grave",
+          "body": "Se a instabilidade hemodinâmica for atribuída à FA, a equipe de emergência realiza cardioversão elétrica sincronizada sem aguardar semanas de anticoagulação. Avaliar simultaneamente oxigenação, perfusão e causas reversíveis.\n\nNa ausência de instabilidade, definir duração provável, sintomas e risco embólico antes de decidir entre controle de frequência e restauração do ritmo.",
+          "sources": [
+            "fa2",
+            "fa3",
+            "br0"
+          ],
+          "choices": [
+            {
+              "target": "cardioversao",
+              "label": "Cardioversão programada"
+            },
+            {
+              "target": "frequencia",
+              "label": "Controle de frequência"
+            }
+          ]
+        },
+        {
+          "id": "cuidado",
+          "title": "Quatro componentes do AF-CARE",
+          "body": "C reúne o tratamento de comorbidades e fatores de risco. A aborda prevenção de AVC e tromboembolismo. R busca reduzir sintomas pelo controle da frequência ou do ritmo. E exige reavaliação periódica.\n\nRever álcool, peso, hipertensão, insuficiência cardíaca e apneia do sono. Investigar tireoide, função renal, eletrólitos e alterações estruturais no ecocardiograma conforme o contexto.",
+          "sources": [
+            "fp",
+            "fa2"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Prevenir AVC"
+            },
+            {
+              "target": "ritmo",
+              "label": "Controle do ritmo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "CHA₂DS₂-VA em FA clínica",
+          "body": "Somar um ponto para cada condição presente entre insuficiência cardíaca, hipertensão, diabetes, doença vascular e idade de 65 a 74 anos. Idade ≥75 anos vale dois pontos em vez de um. AVC, ataque isquêmico transitório ou embolia arterial prévios valem dois pontos no conjunto.\n\nPela ESC 2024, considerar anticoagulação com um ponto e recomendá-la com dois ou mais, salvo contraindicações. Reavaliar ao longo do tempo. Há condições com indicação independente do escore, como cardiomiopatia hipertrófica.",
+          "sources": [
+            "fa2",
+            "fa3"
+          ],
+          "choices": [
+            {
+              "target": "anticoagulacao",
+              "label": "Escolher estratégia"
+            },
+            {
+              "target": "sangramento",
+              "label": "Rever riscos de sangramento"
+            }
+          ]
+        },
+        {
+          "id": "anticoagulacao",
+          "title": "Prevenção de tromboembolismo",
+          "body": "Em pacientes elegíveis, anticoagulantes orais diretos são geralmente preferidos. Prótese valvar mecânica ou estenose mitral moderada a grave exigem estratégia com antagonista da vitamina K. A escolha e a dose dependem do fármaco, função renal, peso, idade e interações.\n\nÁcido acetilsalicílico isolado não substitui anticoagulação indicada para FA. A decisão de longo prazo depende do risco embólico, mesmo após retorno ao ritmo sinusal.",
+          "sources": [
+            "fa2",
+            "fa3"
+          ],
+          "choices": [
+            {
+              "target": "sangramento",
+              "label": "Diminuir risco modificável"
+            }
+          ]
+        },
+        {
+          "id": "sangramento",
+          "title": "Segurança e seguimento",
+          "body": "Investigar sangramento prévio, anemia, pressão mal controlada, função renal e hepática, álcool e uso concomitante de anti-inflamatórios ou antiplaquetários. Um escore hemorrágico alto orienta correções e vigilância. Isoladamente, não deve negar terapia indicada.\n\nSangramento importante, trauma craniano ou déficit neurológico durante anticoagulação exigem avaliação imediata. Informar o medicamento e o horário da última dose.",
+          "sources": [
+            "fa3",
+            "fa2"
+          ],
+          "choices": [
+            {
+              "target": "revisao",
+              "label": "Planejar seguimento"
+            }
+          ]
+        },
+        {
+          "id": "frequencia",
+          "title": "Controlar a resposta ventricular",
+          "body": "Em FA estável, reduzir frequência excessiva pode melhorar sintomas e limitar disfunção ventricular por taquicardia. Betabloqueadores e digoxina podem ser considerados conforme o quadro. Verapamil e diltiazem exigem função ventricular adequada e devem ser evitados em FEVE reduzida.\n\nTaquicardia irregular de QRS largo pode envolver pré-excitação e exige avaliação urgente. Bloquear o nó atrioventricular nessa situação pode ser perigoso.",
+          "sources": [
+            "fa2",
+            "fa5"
+          ],
+          "choices": [
+            {
+              "target": "ritmo",
+              "label": "Comparar com controle de ritmo"
+            }
+          ]
+        },
+        {
+          "id": "ritmo",
+          "title": "Restaurar e manter ritmo sinusal",
+          "body": "Cardioversão, antiarrítmicos e ablação por cateter têm papéis distintos. Sintomas, duração da FA, doença estrutural, função ventricular e preferências influenciam a estratégia. Em pacientes selecionados, discutir controle precoce do ritmo.\n\nRestaurar o ritmo não elimina automaticamente o risco embólico. Considerar segurança da cardioversão e necessidade de prevenção prolongada.",
+          "sources": [
+            "fp",
+            "fa2"
+          ],
+          "choices": [
+            {
+              "target": "cardioversao",
+              "label": "Revisar a segurança"
+            }
+          ]
+        },
+        {
+          "id": "cardioversao",
+          "title": "Antes da cardioversão eletiva",
+          "body": "Para FA estável com mais de 24 horas ou início incerto, a ESC 2024 orienta evitar cardioversão eletiva sem pelo menos três semanas de anticoagulação terapêutica ou imagem apropriada que exclua trombo intracardíaco. A estratégia guiada por imagem também requer anticoagulação periprocedimento.\n\nEm geral, manter anticoagulação por pelo menos quatro semanas depois. A continuidade depende do risco individual. A instabilidade hemodinâmica segue um fluxo de emergência.",
+          "sources": [
+            "fa2",
+            "fp"
+          ],
+          "choices": [
+            {
+              "target": "instabilidade",
+              "label": "Rever a emergência"
+            }
+          ]
+        },
+        {
+          "id": "revisao",
+          "title": "O risco muda com o tempo",
+          "body": "Reavaliar frequência, sintomas, recorrências e adesão. Idade, diabetes ou um novo evento vascular podem mudar a indicação de anticoagulação. Rever função renal, interações e sangramentos mesmo se a pessoa estiver assintomática.\n\nA classificação em FA paroxística, persistente ou permanente não substitui a avaliação de risco.",
+          "sources": [
+            "fa2",
+            "fa3"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Testar o raciocínio"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Pessoa de 68 anos com hipertensão e FA paroxística confirmada, sem outros fatores do CHA₂DS₂-VA, está em ritmo sinusal hoje. Qual a pontuação e o significado do ECG atual?",
+          "sources": [
+            "fa2",
+            "fa3"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A pontuação é dois. A idade de 65 a 74 anos soma um ponto e a hipertensão soma outro. O traçado sinusal de hoje não elimina o risco associado à FA já documentada. Há indicação geral de anticoagulação após avaliação de contraindicações, valvopatias e risco de sangramento.",
+          "sources": [
+            "fa2",
+            "fa3"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "fa2",
+          "url": "https://academic.oup.com/eurheartj/article/45/36/3314/7738779",
+          "citation": "ESC. Diretriz de fibrilação atrial. Eur Heart J. 2024. Confirmação no ECG, AF-CARE e anticoagulação.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "fa3",
+          "url": "https://abccardiol.org/wp-content/uploads/articles_xml/0066-782X-abc-122-09-e20250618/0066-782X-abc-122-09-e20250618.pdf#page=31",
+          "citation": "Cintra et al. Diretriz Brasileira de Fibrilação Atrial – 2025. Arq Bras Cardiol. 122, e20250618.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "br0",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192",
+          "citation": "Ministério da Saúde. Serviço de Atendimento Móvel de Urgência, SAMU 192.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "fa5",
+          "url": "https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/fibrila%C3%A7%C3%A3o-atrial",
+          "citation": "Manual MSD, edição profissional. Fibrilação atrial.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "fp",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39210723/",
+          "citation": "Van Gelder et al. ESC Guidelines for the management of atrial fibrillation. 2024. PMID 39210723.",
+          "accessed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "cardiologia.parada-cardiorrespiratoria",
+      "version": 1,
+      "title": "Parada cardiorrespiratória · suporte básico no adulto",
+      "category": "Cardiologia",
+      "summary": "Estudo em adultos · revisão clínica pendente. Colapso súbito em adulto. Não abrange crianças, afogamento ou protocolos especiais. Não substitui avaliação profissional. No Brasil, em emergência, ligue 192.",
+      "status": "pending",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As referências mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Prioridades e roteiro de estudo",
+          "body": "Em uma emergência real, garanta a segurança do local. Se o adulto não responde e não respira normalmente, inclusive se apenas arqueja, ligue 192 no viva-voz, peça um desfibrilador externo automático (DEA) e comece compressões no centro do peito imediatamente. Siga as instruções da central. Não espere terminar a leitura.",
+          "sources": [
+            "pca",
+            "pp",
+            "br0"
+          ],
+          "choices": [
+            {
+              "target": "compressao",
+              "label": "Compressões de qualidade"
+            },
+            {
+              "target": "dea",
+              "label": "Usar o DEA"
+            },
+            {
+              "target": "reconhecer",
+              "label": "Reconhecer respiração agônica"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "reconhecer",
+          "title": "Gasping não é respiração normal",
+          "body": "Respirações isoladas, ruidosas, lentas ou em arquejos podem ocorrer no início da parada. Em adulto inconsciente, esse gasping deve ser interpretado como respiração anormal. Leigos não devem perder tempo procurando pulso.\n\nProfissionais treinados avaliam simultaneamente respiração e pulso por no máximo dez segundos. Se não houver pulso claramente identificável, iniciar ressuscitação cardiopulmonar (RCP).",
+          "sources": [
+            "pca",
+            "pp"
+          ],
+          "choices": [
+            {
+              "target": "compressao",
+              "label": "Iniciar compressões"
+            },
+            {
+              "target": "pulso",
+              "label": "Se há pulso definido"
+            }
+          ]
+        },
+        {
+          "id": "compressao",
+          "title": "Compressões de alta qualidade",
+          "body": "Posicionar a base de uma mão no centro do peito, sobre a metade inferior do esterno, e a outra por cima. Com braços estendidos e ombros alinhados sobre as mãos, comprimir de 100 a 120 vezes por minuto. Para um adulto médio, atingir pelo menos 5 cm, evitando ultrapassar 6 cm.\n\nPermitir retorno completo do tórax sem apoiar o peso entre compressões. Minimizar pausas. Usar superfície firme quando possível sem retardar o início.",
+          "sources": [
+            "pca",
+            "pp"
+          ],
+          "choices": [
+            {
+              "target": "ventilacao",
+              "label": "Com ou sem ventilações?"
+            },
+            {
+              "target": "dea",
+              "label": "Quando chegar o DEA"
+            },
+            {
+              "target": "perfusao",
+              "label": "Por que minimizar pausas?"
+            }
+          ]
+        },
+        {
+          "id": "perfusao",
+          "title": "Perfusão durante a RCP",
+          "body": "A parada interrompe o fluxo sanguíneo eficaz. Compressões externas geram fluxo parcial para coração e cérebro. O retorno do tórax favorece o enchimento cardíaco. Interrupções frequentes reduzem a pressão de perfusão coronariana.\n\nSe houver outro socorrista, organizar troca de compressor aproximadamente a cada dois minutos ou antes em caso de fadiga, com pausa mínima.",
+          "sources": [
+            "pca",
+            "pms"
+          ],
+          "choices": [
+            {
+              "target": "equipe",
+              "label": "Distribuir tarefas"
+            }
+          ]
+        },
+        {
+          "id": "ventilacao",
+          "title": "RCP somente com as mãos ou 30 para 2",
+          "body": "No colapso súbito de um adulto, quem não recebeu treinamento ou não consegue ventilar deve realizar compressões contínuas e seguir a central. Quem tem treinamento e condições de ventilar pode alternar 30 compressões com duas ventilações antes de via aérea avançada.\n\nCada ventilação dura cerca de um segundo e deve produzir elevação visível do tórax. Evitar ventilação excessiva e pausas longas.",
+          "sources": [
+            "pca",
+            "pp"
+          ],
+          "choices": [
+            {
+              "target": "dea",
+              "label": "Integrar o DEA"
+            }
+          ]
+        },
+        {
+          "id": "pulso",
+          "title": "Parada respiratória com pulso",
+          "body": "Para profissional treinado, adulto com pulso claramente presente e ventilação ausente ou ineficaz precisa de ventilação de resgate. A referência é uma ventilação a cada seis segundos, observando elevação do tórax. Reavaliar o pulso a cada dois minutos.\n\nSe o pulso desaparecer ou não houver certeza de pulso em até dez segundos, iniciar compressões. Leigos devem seguir a orientação do serviço de emergência.",
+          "sources": [
+            "pca"
+          ],
+          "choices": [
+            {
+              "target": "reconhecer",
+              "label": "Rever reconhecimento"
+            }
+          ]
+        },
+        {
+          "id": "dea",
+          "title": "Desfibrilador externo automático",
+          "body": "Ligar o DEA assim que disponível e seguir as instruções de voz e os desenhos das pás adesivas no tórax exposto. Manter compressões durante o preparo se houver outro socorrista. Afastar todos durante a análise e a aplicação de choque.\n\nSe indicado, aplicar o choque conforme o aparelho. Reiniciar imediatamente as compressões após o choque ou após a mensagem de choque não indicado se a pessoa continuar inconsciente e sem respiração normal. Seguir o próximo comando do DEA.",
+          "sources": [
+            "pca",
+            "pcr3"
+          ],
+          "choices": [
+            {
+              "target": "ritmos",
+              "label": "Entender por que o choque pode não ser indicado"
+            },
+            {
+              "target": "retorno",
+              "label": "Reconhecer retorno"
+            }
+          ]
+        },
+        {
+          "id": "ritmos",
+          "title": "Ritmos chocáveis e não chocáveis",
+          "body": "Fibrilação ventricular e taquicardia ventricular sem pulso são ritmos chocáveis. Assistolia e atividade elétrica sem pulso (AESP) não recebem choque. Na AESP pode existir traçado organizado sem circulação eficaz.\n\nO DEA analisa o ritmo. A mensagem de choque não indicado não significa necessariamente que o pulso voltou. Em parada, continuar RCP e buscar causas reversíveis com a equipe.",
+          "sources": [
+            "pcr3",
+            "pms"
+          ],
+          "choices": [
+            {
+              "target": "causas",
+              "label": "Estudar causas reversíveis"
+            }
+          ]
+        },
+        {
+          "id": "causas",
+          "title": "Causas reversíveis para a equipe treinada",
+          "body": "A equipe de suporte avançado considera hipovolemia, hipóxia, acidose, hipo ou hipercalemia e hipotermia. Também avalia pneumotórax hipertensivo, tamponamento cardíaco, toxinas e trombose pulmonar ou coronariana.\n\nContexto, antecedentes e exame orientam as prioridades. A investigação não deve interromper compressões e desfibrilação indicada.",
+          "sources": [
+            "pcr3"
+          ],
+          "choices": [
+            {
+              "target": "equipe",
+              "label": "Organizar a comunicação"
+            }
+          ]
+        },
+        {
+          "id": "equipe",
+          "title": "Como organizar os primeiros minutos",
+          "body": "Se houver várias pessoas, uma inicia compressões, outra liga 192 e informa endereço e ponto de referência, outra busca o DEA. Confirmar em voz alta a execução de cada tarefa. Se estiver sozinho com telefone, usar o viva-voz e seguir a central.\n\nNa chegada do socorro, informar horário aproximado do colapso, início das compressões, choques e mudanças observadas.",
+          "sources": [
+            "pca",
+            "br0"
+          ],
+          "choices": [
+            {
+              "target": "retorno",
+              "label": "Quando interromper?"
+            }
+          ]
+        },
+        {
+          "id": "retorno",
+          "title": "Continuidade e sinais de vida",
+          "body": "Continuar até a equipe assumir, o adulto demonstrar sinais claros de vida com respiração normal, o local deixar de ser seguro ou o socorrista ficar fisicamente incapaz. Arquejos isolados não representam recuperação.\n\nSe voltar a respirar normalmente, manter vigilância e seguir a central. Se voltar a ficar inconsciente sem respiração normal, retomar RCP. O retorno da circulação exige avaliação hospitalar.",
+          "sources": [
+            "pca",
+            "pms",
+            "br0"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Revisar com um caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Adulto sofre colapso súbito. Não responde e apresenta apenas arquejos. Uma pessoa já ligou 192. Durante a RCP, o DEA informa que o choque não está indicado. A vítima permanece inconsciente, sem respirar normalmente. Qual é a próxima ação?",
+          "sources": [
+            "pca",
+            "pcr3",
+            "br0"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Retomar imediatamente as compressões. O DEA não identificou ritmo chocável. Isso não comprova retorno da circulação. Manter RCP, acompanhar os comandos do aparelho e seguir a central até a equipe assumir ou surgirem sinais claros de recuperação.",
+          "sources": [
+            "pca",
+            "pcr3",
+            "br0"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "pca",
+          "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support",
+          "citation": "American Heart Association. Diretrizes de 2025, parte 7. Suporte básico de vida no adulto.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "pp",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41122888/",
+          "citation": "AHA. Part 7. Adult Basic Life Support. Circulation. 2025. PMID 41122888.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "br0",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192",
+          "citation": "Ministério da Saúde. Serviço de Atendimento Móvel de Urgência, SAMU 192.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "pms",
+          "url": "https://www.msdmanuals.com/pt/profissional/medicina-de-cuidados-cr%C3%ADticos/parada-card%C3%ADaca-e-reanima%C3%A7%C3%A3o-cardiopulmonar-rcp/parada-card%C3%ADaca",
+          "citation": "Manual MSD, edição profissional. Parada cardíaca.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "id": "pcr3",
+          "url": "https://cpr.heart.org/en/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-250527.pdf#page=1",
+          "citation": "American Heart Association. Algoritmo de parada cardíaca em adultos. 2025.",
+          "accessed": "2026-12-15"
+        }
+      ]
+    }
+  ]
+}

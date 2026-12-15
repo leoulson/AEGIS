@@ -26,7 +26,7 @@ class InfectologiaTests(unittest.TestCase):
         library.favorite(self.db, key, True)
         original = library.read(self.db, key)
         for _ in range(2):
-            library.prepare(self.db, bundled=library.BUNDLED)
+            library.prepare(self.db, bundled=(library.DENGUE, library.INFECTOLOGIA))
         self.assertEqual(library.read(self.db, key), original)
         saved = local.catalog(self.db, {"view": "saved"})
         self.assertEqual([row["id"] for row in saved["rows"]], [key])
@@ -40,7 +40,7 @@ class InfectologiaTests(unittest.TestCase):
     def test_manual_import_and_bundled_copy(self):
         library.prepare(self.db)
         self.assertEqual(library.write(self.db, package=self.package), 4)
-        library.prepare(self.db, bundled=library.BUNDLED)
+        library.prepare(self.db, bundled=(library.DENGUE, library.INFECTOLOGIA))
         self.assertEqual(library.inspect_db(self.db), 8)
         self.assertEqual(library.write(self.db, package=self.package), 0)
 
@@ -48,7 +48,7 @@ class InfectologiaTests(unittest.TestCase):
         key = self.package["cards"][-1]["id"]
         library.write(self.db, docs=[dict.fromkeys(library.FIELDS, key)])
         with self.assertWarnsRegex(RuntimeWarning, "ignorado"):
-            library.prepare(self.db, bundled=library.BUNDLED)
+            library.prepare(self.db, bundled=(library.DENGUE, library.INFECTOLOGIA))
         self.assertEqual(library.inspect_db(self.db), 2)
         self.assertEqual(library.read(self.db, key)["body"], key)
         self.assertEqual(library.read(self.db, "infectologia.dengue")["category"], "Infectologia")
