@@ -62,23 +62,29 @@ O histórico de testes da versão inicial está em [VALIDACAO.md](VALIDACAO.md).
 
 ## Biblioteca médica
 
-### Dengue
+### Infectologia
 
-O lançador 0.3.1 inclui `content/infectologia/dengue.json` ao preparar o banco. Para atualizar a instalação do aplicativo, feche o AEGIS e execute `python3 aegis-linux/aegis.py --upgrade` a partir da nova pasta extraída. Abra pelo lançador e procure **dengue** ou filtre por **Infectologia**. Um pacote local de versão igual ou superior é mantido. Um documento antigo com o mesmo ID é preservado e o lançador emite um aviso no terminal.
+Para atualizar uma instalação anterior, feche o AEGIS e execute `python3 aegis-linux/aegis.py --upgrade` na pasta extraída da versão 0.3.2. Abra o aplicativo pelo lançador. As cinco fichas aparecem no filtro **Infectologia**. Versões iguais ou superiores dos pacotes locais são preservadas. Se um documento de outra origem ocupar o mesmo identificador, o pacote em conflito é ignorado por inteiro e o lançador emite um aviso no terminal.
 
-Na versão 0.3.0, copie apenas o JSON para o dispositivo, escolha **Importar fichas**, selecione o arquivo e confirme **Importar pacote**. Também é possível importar pelo terminal a partir de uma cópia do projeto com a ficha presente.
+Para atualizar apenas o acervo, transfira os arquivos JSON por pendrive. Em **Importar fichas**, confira os dados e confirme **Importar pacote** para cada arquivo necessário.
+
+- Na 0.3.1 com dengue, importe somente `content/infectologia/infectologia.json`. O pacote `aegis.infectologia.complementar` v1 inclui quatro fichas.
+- Na 0.3.0 sem dengue, importe também `content/infectologia/dengue.json`. O pacote `aegis.infectologia.dengue` v1 contém uma ficha.
+
+Para usar o terminal na raiz do projeto com o banco padrão, os comandos equivalentes são
 
 ```bash
 python3 -m aegis import-cards content/infectologia/dengue.json
-python3 -m aegis search "dengue hemoconcentracao"
-python3 -m aegis read infectologia.dengue
+python3 -m aegis import-cards content/infectologia/infectologia.json
+python3 -m aegis search "hanseniase neurite"
+python3 -m aegis read infectologia.hanseniase
 ```
 
-No leitor 0.3.1, use Tab para chegar ao índice, selecione um tópico com o teclado e use Enter para ativar os botões de navegação. O caso fictício permite comparar grupos C e D. A tela usa links internos sem registrar dados de pacientes. A ficha não preenche a calculadora.
+A partir da 0.3.1, use Tab para chegar ao índice da ficha e selecione **Caso fictício** na lista de tópicos. Pressione Enter em **Conferir resposta comentada** para comparar seu raciocínio. As referências e datas de consulta aparecem na ficha sem acesso à internet. A abertura dos links externos requer conexão. As fichas não registram dados de pacientes nem preenchem a calculadora.
 
 **Revisão clínica pendente.** Os grupos de manejo e as janelas diagnósticas seguem as referências brasileiras indicadas em cada seção. Os textos resumem o raciocínio para estudo. O atendimento individual requer avaliação profissional e consulta aos protocolos vigentes. As datas de acesso identificam a consulta bibliográfica.
 
-A síntese adapta material dos manuais do Ministério da Saúde, com reorganização, paráfrase e roteiro de estudo original. A ficha é disponibilizada sob [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), separadamente do código MIT. As publicações independentes referenciadas mantêm as próprias licenças.
+A síntese adapta material dos manuais do Ministério da Saúde, com reorganização, paráfrase e roteiro de estudo original. As fichas são disponibilizadas sob [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), separadamente do código MIT. As publicações independentes referenciadas mantêm as próprias licenças.
 
 ### Consulta e importação
 

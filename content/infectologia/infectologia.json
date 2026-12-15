@@ -1,0 +1,1485 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.infectologia.complementar",
+  "version": 1,
+  "cards": [
+    {
+      "id": "infectologia.tuberculose",
+      "version": 1,
+      "title": "Tuberculose · investigação, doença ativa e seguimento",
+      "category": "Infectologia",
+      "summary": "Material educacional com revisão clínica pendente. Foco na forma pulmonar em adultos no Brasil. Não substitui avaliação ou prescrição individual.",
+      "status": "pending",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional baseada em publicações do Ministério da Saúde. As obras citadas mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Roteiro de estudo e urgências",
+          "body": "Tosse persistente associada a febre vespertina, suor noturno ou emagrecimento pede investigação. A ausência de um desses sintomas não exclui tuberculose (TB). Sangue no escarro exige avaliação rápida. Sangramento volumoso, dispneia intensa, confusão ou sinais de meningite exigem emergência.\n\nComece pela diferença entre infecção e doença. Depois compare o que cada exame permite concluir.",
+          "sources": [
+            "tb",
+            "manual",
+            "msd-t"
+          ],
+          "choices": [
+            {
+              "label": "Infecção ou doença ativa?",
+              "target": "infeccao"
+            },
+            {
+              "label": "Quando investigar?",
+              "target": "suspeita"
+            },
+            {
+              "label": "Resolver caso clínico",
+              "target": "caso"
+            }
+          ]
+        },
+        {
+          "id": "infeccao",
+          "title": "Granuloma e resposta celular",
+          "body": "Após a inalação, o Mycobacterium tuberculosis pode persistir em macrófagos. A resposta de linfócitos T ajuda a organizar granulomas que limitam a disseminação. Esse controle pode falhar, sobretudo se a imunidade celular diminuir.\n\nNa infecção latente (ILTB), não há evidência de doença ativa nem transmissão. Na doença ativa, a apresentação depende do órgão acometido. Imunossupressão pode tornar o quadro menos típico.",
+          "sources": [
+            "artigo-t",
+            "msd-t",
+            "tb"
+          ],
+          "choices": [
+            {
+              "label": "Avaliar contatos",
+              "target": "contatos"
+            },
+            {
+              "label": "Reconhecer formas clínicas",
+              "target": "formas"
+            }
+          ]
+        },
+        {
+          "id": "formas",
+          "title": "Formas pulmonares e extrapulmonares",
+          "body": "A transmissão aérea está ligada principalmente à TB pulmonar ou laríngea ativa. O risco cresce com a duração do contato em ambientes fechados e pouco ventilados. Talheres compartilhados não são a via habitual.\n\nDor pleurítica com derrame, linfonodos aumentados persistentes ou dor vertebral podem sugerir acometimento extrapulmonar. Cefaleia progressiva com febre e alteração da consciência levanta suspeita de meningite e requer atendimento imediato.",
+          "sources": [
+            "tb",
+            "manual",
+            "msd-t"
+          ],
+          "choices": [
+            {
+              "label": "Revisar critérios de suspeita",
+              "target": "suspeita"
+            }
+          ]
+        },
+        {
+          "id": "suspeita",
+          "title": "Tempo de tosse e vulnerabilidade",
+          "body": "Na população geral, tosse por três semanas ou mais é um critério para investigação. Esse marco ajuda na busca de casos e não justifica esperar quando há sinais de alerta, exposição relevante ou imunossupressão.\n\nEm pessoas vivendo com HIV, investigar tosse de qualquer duração, febre, emagrecimento ou sudorese noturna. Rever história de tratamento prévio e contato com TB resistente.",
+          "sources": [
+            "tb",
+            "manual",
+            "tarv"
+          ],
+          "choices": [
+            {
+              "label": "Interpretar exames",
+              "target": "exames"
+            },
+            {
+              "label": "Comparar hipóteses",
+              "target": "diferenciais"
+            }
+          ]
+        },
+        {
+          "id": "exames",
+          "title": "O que o exame responde?",
+          "body": "O teste rápido molecular para tuberculose (TRM-TB) pesquisa material genético do complexo M. tuberculosis e pode indicar resistência à rifampicina. A baciloscopia pesquisa bacilos álcool-ácido resistentes e também é útil no acompanhamento. Cultura e teste de sensibilidade ajudam a esclarecer a etiologia e a resistência.\n\nA radiografia localiza alterações e sugere hipóteses. Resultado molecular negativo isolado não encerra a investigação se a suspeita permanece alta, especialmente em doença paucibacilar.",
+          "sources": [
+            "manual",
+            "tb"
+          ],
+          "choices": [
+            {
+              "label": "Suspeita persistente",
+              "target": "diferenciais"
+            },
+            {
+              "label": "Resistência à rifampicina",
+              "target": "resistencia"
+            },
+            {
+              "label": "Testes de infecção",
+              "target": "infeccao-latente"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Quando rever a hipótese",
+          "body": "Pneumonia bacteriana, neoplasia pulmonar e micoses sistêmicas podem produzir tosse e opacidades. Uma cavidade apical aumenta a suspeita de TB, mas também ocorre em outras doenças. Compare velocidade de evolução, exposições, imunidade e exames específicos.\n\nEm pessoas com HIV avançado, apresentação disseminada e radiografia pouco expressiva são possíveis. A equipe deve reavaliar suspeitas persistentes mesmo com teste inicial negativo.",
+          "sources": [
+            "msd-t",
+            "manual"
+          ],
+          "choices": [
+            {
+              "label": "Estudar a coinfecção",
+              "target": "hiv"
+            }
+          ]
+        },
+        {
+          "id": "resistencia",
+          "title": "Resistência e retratamento",
+          "body": "Um resultado sugestivo de resistência à rifampicina muda a prioridade. É necessária avaliação rápida pela referência de TB resistente, com confirmação e avaliação de sensibilidade conforme o protocolo. Verificar também tratamentos prévios e contato com casos resistentes.\n\nApós tratamento, material genético residual pode persistir. O teste molecular isolado não comprova falha nem serve como marcador de cura.",
+          "sources": [
+            "manual",
+            "tdo"
+          ],
+          "choices": [
+            {
+              "label": "Como acompanhar?",
+              "target": "seguimento"
+            }
+          ]
+        },
+        {
+          "id": "tratamento",
+          "title": "Esquema básico na TB sensível",
+          "body": "Na TB pulmonar sensível de um adulto sem condição especial, o esquema básico brasileiro é 2RHZE/4RH. São dois meses de rifampicina, isoniazida, pirazinamida e etambutol, seguidos de quatro meses de rifampicina e isoniazida. A fase de manutenção reduz o risco de recidiva após a melhora inicial.\n\nA equipe ajusta o esquema ao peso, às condições clínicas e à sensibilidade. A melhora da tosse não autoriza interromper o tratamento.",
+          "sources": [
+            "manual",
+            "tdo"
+          ],
+          "choices": [
+            {
+              "label": "Rever exceções",
+              "target": "excecoes"
+            },
+            {
+              "label": "Efeitos e interações",
+              "target": "seguranca"
+            },
+            {
+              "label": "Acompanhar resposta",
+              "target": "seguimento"
+            }
+          ]
+        },
+        {
+          "id": "excecoes",
+          "title": "Quando a duração muda",
+          "body": "As formas meningoencefálica e osteoarticular sensíveis em adultos têm previsão de tratamento prolongado no manual brasileiro. É preciso verificar o protocolo específico.\n\nA Nota Informativa nº 5/2024 prevê quatro meses em crianças e adolescentes elegíveis com TB sensível não grave. Idade, extensão da doença e critérios de exclusão precisam ser conferidos antes de considerar o esquema encurtado.",
+          "sources": [
+            "manual",
+            "infancia"
+          ],
+          "choices": [
+            {
+              "label": "Rever o esquema básico",
+              "target": "tratamento"
+            }
+          ]
+        },
+        {
+          "id": "seguranca",
+          "title": "Toxicidade e interações",
+          "body": "Icterícia, vômitos persistentes ou dor abdominal importante podem indicar hepatotoxicidade. Alteração de acuidade visual ou da percepção de cores exige investigar toxicidade pelo etambutol. Esses sinais requerem avaliação imediata.\n\nA rifampicina pode deixar a urina alaranjada e reduzir a exposição a outros medicamentos, inclusive alguns antirretrovirais e contraceptivos. A equipe deve revisar todas as medicações.",
+          "sources": [
+            "manual",
+            "msd-t"
+          ],
+          "choices": [
+            {
+              "label": "TB e HIV",
+              "target": "hiv"
+            }
+          ]
+        },
+        {
+          "id": "hiv",
+          "title": "Coinfecção TB-HIV",
+          "body": "Oferecer testagem para HIV a quem recebe diagnóstico de TB. A coinfecção aumenta a probabilidade de formas extrapulmonares e disseminadas. O cuidado deve integrar os dois tratamentos e revisar as interações com rifampicina.\n\nA terapia antirretroviral costuma ser iniciada precocemente na TB pulmonar. O comprometimento meníngeo exige definição específica do momento de início pelo risco de inflamação intracraniana.",
+          "sources": [
+            "manual",
+            "tarv",
+            "oportunistas"
+          ],
+          "choices": [
+            {
+              "label": "Retomar seguimento",
+              "target": "seguimento"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Da adesão ao encerramento",
+          "body": "Nas consultas, rever sintomas, peso, efeitos adversos e barreiras à adesão. O tratamento diretamente observado (TDO) permite pactuar apoio com a equipe. Diante de piora ou persistência de positividade, investigar adesão, resistência e diagnósticos alternativos.\n\nNa TB pulmonar inicialmente confirmada por bacteriologia, o registro de cura exige comprovação bacteriológica conforme os controles previstos, incluindo o final. Concluir o esquema sem essa comprovação é um desfecho distinto.",
+          "sources": [
+            "tdo",
+            "registro",
+            "manual"
+          ],
+          "choices": [
+            {
+              "label": "Notificação e contatos",
+              "target": "contatos"
+            }
+          ]
+        },
+        {
+          "id": "contatos",
+          "title": "Notificação e prevenção",
+          "body": "Notificar o caso de TB no Sinan, identificar contatos e priorizar crianças pequenas e pessoas imunossuprimidas. Sintomas nos contatos exigem investigação de doença ativa. Ventilação e etiqueta respiratória ajudam a reduzir a transmissão.\n\nA BCG protege principalmente contra formas graves da infância, como a miliar e a meníngea. A vacinação prévia não exclui doença pulmonar.",
+          "sources": [
+            "tb",
+            "manual"
+          ],
+          "choices": [
+            {
+              "label": "Entender a prevenção da progressão",
+              "target": "infeccao-latente"
+            }
+          ]
+        },
+        {
+          "id": "infeccao-latente",
+          "title": "Prova tuberculínica e IGRA",
+          "body": "A prova tuberculínica e o ensaio de liberação de interferon-gama (IGRA) avaliam resposta imune a antígenos. Um resultado positivo por si só não diferencia infecção latente de doença ativa. A imunossupressão pode reduzir a resposta.\n\nAntes de considerar tratamento preventivo, a equipe deve afastar doença ativa e avaliar risco de progressão, exposições e contraindicações.",
+          "sources": [
+            "manual",
+            "tb"
+          ],
+          "choices": [
+            {
+              "label": "Aplicar ao caso",
+              "target": "caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Adulto vivendo com HIV relata dez dias de tosse, suor noturno e perda de peso após contato domiciliar com TB. A prova tuberculínica foi positiva. Pode aguardar três semanas de tosse ou começar diretamente o tratamento preventivo?",
+          "sources": [
+            "tb",
+            "manual",
+            "tarv"
+          ],
+          "choices": [
+            {
+              "label": "Conferir resposta comentada",
+              "target": "resposta"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A investigação de doença ativa deve começar agora. Na presença de HIV, mesmo tosse de curta duração é relevante. O contato e os sintomas aumentam a suspeita. A prova positiva indica resposta imune e não define a forma clínica.\n\nÉ preciso avaliar gravidade, exames bacteriológicos e imagem. Só se considera prevenção depois de afastar TB ativa.",
+          "sources": [
+            "tb",
+            "manual",
+            "tarv"
+          ],
+          "choices": [
+            {
+              "label": "Rever o caso",
+              "target": "caso"
+            },
+            {
+              "label": "Voltar ao roteiro",
+              "target": "inicio"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "tb",
+          "citation": "Ministério da Saúde (Brasil). Saúde de A a Z. Tuberculose.",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/t/tuberculose",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "manual",
+          "citation": "Ministério da Saúde (Brasil). Manual de Recomendações para o Controle da Tuberculose no Brasil. 2ª ed., 2019. Ver diagnóstico, vigilância e quadro 19.",
+          "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/tuberculose/manual-de-recomendacoes-e-controle-da-tuberculose-no-brasil-2a-ed.pdf/%40%40download/file#page=106",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "msd-t",
+          "citation": "Manual MSD, edição para profissionais. Tuberculose (TB).",
+          "url": "https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-infecciosas/micobact%C3%A9rias/tuberculose-tb",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "artigo-t",
+          "citation": "Furin J, Cox H, Pai M. Tuberculosis. Lancet. 2019. PMID 30904262.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30904262/",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "tarv",
+          "citation": "Ministério da Saúde (Brasil). PCDT para Manejo da Infecção pelo HIV em Adultos. Módulo 1, Tratamento. 2024. Avaliação inicial, início da TARV e seguimento.",
+          "url": "https://www.gov.br/aids/pt-br/central-de-conteudo/pcdts/pcdt_hiv_modulo_1_2024.pdf/%40%40download/file#page=32",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "tdo",
+          "citation": "Ministério da Saúde (Brasil). Tuberculose. Tratamento e apoio à adesão.",
+          "url": "https://www.gov.br/aids/pt-br/assuntos/tuberculose/tratamento",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "infancia",
+          "citation": "Ministério da Saúde (Brasil). Nota Informativa nº 5/2024. Tratamento encurtado da tuberculose sensível não grave em crianças e adolescentes.",
+          "url": "https://www.gov.br/aids/pt-br/central-de-conteudo/notas-informativas/2024/nota-informativa-no-5-2024-cgtm.pdf#page=1",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "oportunistas",
+          "citation": "Ministério da Saúde (Brasil). PCDT para Manejo da Infecção pelo HIV em Adultos. Módulo 2, Coinfecções e Infecções Oportunistas.",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/pcdt/m/manejo-da-infeccao-pelo-hiv-em-adultos-modulo-2/view",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "registro",
+          "citation": "Ministério da Saúde (Brasil). Registro de pessoas com tuberculose e acompanhamento do tratamento. 2025. Desfechos.",
+          "url": "https://www.gov.br/aids/pt-br/central-de-conteudo/publicacoes/2025/registro-de-pessoas-com-tuberculose-e-acompanhamento-do-tratamento.pdf/%40%40download/file#page=6",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "infectologia.hanseniase",
+      "version": 1,
+      "title": "Hanseníase · sensibilidade, nervos e reações",
+      "category": "Infectologia",
+      "summary": "Material educacional com revisão clínica pendente. Estudo da classificação operacional e da prevenção de incapacidades. Não substitui avaliação ou prescrição individual.",
+      "status": "pending",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional baseada em publicações do Ministério da Saúde. As obras citadas mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Roteiro de estudo e perda de função",
+          "body": "Uma mancha com mudança de sensibilidade térmica, dolorosa ou tátil merece investigação. Fraqueza recente, perda de sensibilidade em progressão, dor em trajeto de nervo, olho vermelho doloroso ou dificuldade para fechar as pálpebras exigem avaliação urgente, inclusive após a alta.\n\nO objetivo do seguimento é reconhecer lesão neural enquanto ainda há possibilidade de recuperação.",
+          "sources": [
+            "hans",
+            "pcdt"
+          ],
+          "choices": [
+            {
+              "label": "Reconhecer sinais cardinais",
+              "target": "sinais"
+            },
+            {
+              "label": "Estudar reações",
+              "target": "reacoes"
+            },
+            {
+              "label": "Resolver caso clínico",
+              "target": "caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Por que a apresentação varia?",
+          "body": "O Mycobacterium leprae tem afinidade por células de Schwann nos nervos periféricos. A infecção e a inflamação podem comprometer fibras sensitivas, motoras e autonômicas. Isso ajuda a explicar áreas anestésicas, fraqueza e pele seca.\n\nO espectro clínico reflete a resposta imune do hospedeiro. No polo tuberculoide, a resposta celular tende a conter melhor a carga bacilar. No virchowiano, o acometimento costuma ser mais disseminado.",
+          "sources": [
+            "artigo-h",
+            "msd-h",
+            "pcdt"
+          ],
+          "choices": [
+            {
+              "label": "Comparar com a classificação operacional",
+              "target": "classificacao"
+            }
+          ]
+        },
+        {
+          "id": "transmissao",
+          "title": "Exposição e estigma",
+          "body": "A transmissão está associada principalmente ao convívio próximo e prolongado com pessoa com alta carga bacilar ainda sem tratamento, por via respiratória. A incubação pode durar anos. Um contato nem sempre se recorda de uma exposição específica.\n\nO tratamento adequado reduz rapidamente a transmissão. Contato social habitual e compartilhamento de objetos não justificam isolamento ou afastamento discriminatório.",
+          "sources": [
+            "hans",
+            "pcdt"
+          ],
+          "choices": [
+            {
+              "label": "Vigilância de contatos",
+              "target": "contatos"
+            }
+          ]
+        },
+        {
+          "id": "sinais",
+          "title": "Três sinais cardinais",
+          "body": "O diagnóstico pode ser estabelecido por profissional capacitado diante de ao menos um sinal cardinal.\n\n1. Lesão ou área de pele com alteração térmica, dolorosa ou tátil.\n2. Nervo periférico espessado com alteração sensitiva, motora ou autonômica no território correspondente.\n3. Demonstração de M. leprae em baciloscopia de esfregaço intradérmico ou biópsia de pele.\n\nUma mancha clara isolada, sem alteração de sensibilidade, exige considerar outras causas.",
+          "sources": [
+            "pcdt",
+            "fluxo"
+          ],
+          "choices": [
+            {
+              "label": "Avaliação dermatoneurológica",
+              "target": "exame"
+            },
+            {
+              "label": "Comparar hipóteses",
+              "target": "diferenciais"
+            },
+            {
+              "label": "Classificar PB ou MB",
+              "target": "classificacao"
+            }
+          ]
+        },
+        {
+          "id": "exame",
+          "title": "Avaliação neurológica simplificada",
+          "body": "A avaliação dermatoneurológica relaciona distribuição das lesões, sensibilidade, função motora e alterações dos nervos. A avaliação neurológica simplificada (ANS) registra a condição dos olhos, mãos e pés. Comparar avaliações seriadas permite reconhecer perdas discretas.\n\nDocumentar o grau de incapacidade física no diagnóstico e na alta. Queixas novas pedem reavaliação antes da consulta programada.",
+          "sources": [
+            "pcdt",
+            "hans"
+          ],
+          "choices": [
+            {
+              "label": "Reconhecer neurite silenciosa",
+              "target": "neurite"
+            },
+            {
+              "label": "Rever a fisiopatologia",
+              "target": "mecanismo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Manchas e neuropatias",
+          "body": "Vitiligo costuma produzir despigmentação com sensibilidade preservada. Na pitiríase versicolor pode haver descamação fina. Neuropatias compressivas ou metabólicas podem simular acometimento neural. A distribuição dos déficits e a avaliação da pele orientam a distinção.\n\nNa forma neural pura podem faltar lesões cutâneas. Suspeita persistente ou exame inconclusivo requer referência especializada. Baciloscopia negativa não exclui hanseníase.",
+          "sources": [
+            "msd-h",
+            "pcdt"
+          ],
+          "choices": [
+            {
+              "label": "Rever a classificação",
+              "target": "classificacao"
+            }
+          ]
+        },
+        {
+          "id": "classificacao",
+          "title": "Paucibacilar ou multibacilar?",
+          "body": "Paucibacilar (PB) corresponde em geral a uma a cinco lesões e baciloscopia negativa. Mais de cinco lesões ou baciloscopia positiva definem multibacilar (MB). Mais de um nervo periférico comprometido com perda sensitiva documentada também indica MB.\n\nUm nervo isolado exige avaliação cuidadosa. A exceção PB exige experiência especializada e critérios do PCDT. Se persistir dúvida sobre a classificação de um caso confirmado, adota-se MB.",
+          "sources": [
+            "pcdt",
+            "fluxo"
+          ],
+          "choices": [
+            {
+              "label": "Comparar durações da PQT-U",
+              "target": "tratamento"
+            },
+            {
+              "label": "Treinar classificação",
+              "target": "caso"
+            }
+          ]
+        },
+        {
+          "id": "tratamento",
+          "title": "Poliquimioterapia única",
+          "body": "A PQT-U associa rifampicina, dapsona e clofazimina nos dois grupos, com componentes supervisionados e autoadministrados. Em PB são seis doses mensais supervisionadas em até nove meses. Em MB são doze em até dezoito meses.\n\nEsses limites permitem avaliar regularidade. Idade, peso, contraindicações e eventos adversos precisam ser revistos pela equipe. A alta inclui conferência das doses e avaliação neurológica.",
+          "sources": [
+            "pcdt",
+            "fluxo"
+          ],
+          "choices": [
+            {
+              "label": "Reações adversas",
+              "target": "seguranca"
+            },
+            {
+              "label": "Acompanhar após a alta",
+              "target": "alta"
+            }
+          ]
+        },
+        {
+          "id": "seguranca",
+          "title": "Toxicidade ou reação hansênica?",
+          "body": "A clofazimina pode escurecer a pele. A dapsona pode causar hemólise e metemoglobinemia. Palidez intensa, dispneia, cianose, icterícia ou erupção extensa com febre demandam atendimento imediato.\n\nDistinguir toxicidade medicamentosa de inflamação das lesões e dos nervos muda a conduta. Levar o histórico dos medicamentos e das datas dos sintomas para avaliação.",
+          "sources": [
+            "pcdt",
+            "msd-h"
+          ],
+          "choices": [
+            {
+              "label": "Comparar os estados reacionais",
+              "target": "reacoes"
+            }
+          ]
+        },
+        {
+          "id": "reacoes",
+          "title": "Reações tipo 1 e tipo 2",
+          "body": "Tipo 1, ou reação reversa, costuma causar edema e vermelhidão de lesões preexistentes, por vezes com novas lesões e neurite. Tipo 2, ou eritema nodoso hansênico, pode causar nódulos dolorosos, febre, mal-estar, inflamação ocular e outros sinais sistêmicos.\n\nAmbas podem ocorrer antes, durante ou após a PQT-U. A reação em si não indica resistência nem justifica suspender o esquema específico.",
+          "sources": [
+            "pcdt",
+            "artigo-h"
+          ],
+          "choices": [
+            {
+              "label": "Avaliar dano neural",
+              "target": "neurite"
+            },
+            {
+              "label": "Princípios de tratamento",
+              "target": "manejo"
+            },
+            {
+              "label": "Reação ou recidiva?",
+              "target": "alta"
+            }
+          ]
+        },
+        {
+          "id": "neurite",
+          "title": "Neurite silenciosa",
+          "body": "Dor e sensibilidade no trajeto neural sugerem neurite. Também pode haver perda objetiva de força ou sensibilidade sem dor. A comparação com o registro anterior da ANS é decisiva para reconhecer a forma silenciosa.\n\nUma nova dificuldade para segurar objetos, levantar a ponta do pé ou fechar os olhos requer avaliação urgente. Esperar pela dor pode atrasar a prevenção de sequelas.",
+          "sources": [
+            "pcdt",
+            "fluxo"
+          ],
+          "choices": [
+            {
+              "label": "Princípios de tratamento",
+              "target": "manejo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Proteção da função neural",
+          "body": "Neurite e reação tipo 1 com risco funcional podem exigir corticosteroide sistêmico sob acompanhamento, com avaliação de infecções e riscos metabólicos. Na reação tipo 2, a escolha depende da gravidade e dos órgãos envolvidos.\n\nA talidomida é altamente teratogênica, contraindicada na gestação e sujeita a controle especial. Suspeita de reação na gestação requer avaliação especializada.",
+          "sources": [
+            "pcdt"
+          ],
+          "choices": [
+            {
+              "label": "Prevenir lesões",
+              "target": "autocuidado"
+            }
+          ]
+        },
+        {
+          "id": "autocuidado",
+          "title": "Olhos, mãos e pés",
+          "body": "Com a perda da sensibilidade protetora, pequenas queimaduras e áreas de pressão podem passar despercebidas. A orientação inclui inspeção diária, proteção contra calor, calçado adequado e avaliação precoce de feridas.\n\nDificuldade de oclusão palpebral expõe a córnea. O acompanhamento deve incluir proteção ocular, reabilitação e adaptação às atividades diárias.",
+          "sources": [
+            "hans",
+            "pcdt"
+          ],
+          "choices": [
+            {
+              "label": "Planejar o seguimento",
+              "target": "alta"
+            }
+          ]
+        },
+        {
+          "id": "alta",
+          "title": "Alta por cura e recidiva",
+          "body": "Alteração de cor ou sensibilidade pode permanecer após completar o esquema. A alta por cura da infecção não garante recuperação neurológica completa.\n\nInflamação aguda de lesões conhecidas sugere reação. Lesões progressivas após tratamento completo também exigem investigar recidiva. O tempo isolado não distingue as situações. Conferir registros anteriores, regularidade e função neural na referência.",
+          "sources": [
+            "pcdt",
+            "hans"
+          ],
+          "choices": [
+            {
+              "label": "Revisar as reações",
+              "target": "reacoes"
+            }
+          ]
+        },
+        {
+          "id": "contatos",
+          "title": "Notificação e vigilância",
+          "body": "A hanseníase é de notificação compulsória no Sinan. Examinar contatos domiciliares e sociais relevantes, inclusive os que parecem saudáveis. Orientar reconhecimento de sinais e seguimento conforme o protocolo.\n\nDepois de excluir hanseníase, avaliar indicação de BCG conforme histórico vacinal, cicatrizes e contraindicações. A vacinação não dispensa o exame dos contatos.",
+          "sources": [
+            "hans",
+            "pcdt"
+          ],
+          "choices": [
+            {
+              "label": "Rever transmissão",
+              "target": "transmissao"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Pessoa com três lesões hipoestésicas e baciloscopia positiva inicia PQT-U. Durante o seguimento, a equipe registra perda nova de força na mão, sem dor. O número de manchas basta para definir PB? É seguro aguardar surgir dor?",
+          "sources": [
+            "pcdt",
+            "fluxo"
+          ],
+          "choices": [
+            {
+              "label": "Conferir resposta comentada",
+              "target": "resposta"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A baciloscopia positiva define MB mesmo com três lesões. O déficit motor novo sugere neurite, possivelmente silenciosa. A prioridade é avaliação urgente com comparação da função neural e investigação de reação.\n\nO número pequeno de manchas e a ausência de dor são duas pistas que podem levar a classificações erradas.",
+          "sources": [
+            "pcdt",
+            "fluxo"
+          ],
+          "choices": [
+            {
+              "label": "Rever o caso",
+              "target": "caso"
+            },
+            {
+              "label": "Voltar ao roteiro",
+              "target": "inicio"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "hans",
+          "citation": "Ministério da Saúde (Brasil). Saúde de A a Z. Hanseníase.",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/h/hanseniase",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "pcdt",
+          "citation": "Ministério da Saúde (Brasil). Protocolo Clínico e Diretrizes Terapêuticas da Hanseníase. 2022. Classificação operacional, avaliação neurológica, tratamento e reações.",
+          "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/publicacoes_ms/copy_of_20230131_PCDT_Hanseniase_2022_eletronica_ISBN.pdf#page=29",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "artigo-h",
+          "citation": "Silva MJA et al. An update on leprosy immunopathogenesis. Revisão sistemática. Front Immunol. 2024. PMID 39308868.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39308868/",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "msd-h",
+          "citation": "Manual MSD, edição para profissionais. Hanseníase.",
+          "url": "https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-infecciosas/micobact%C3%A9rias/hansen%C3%ADase",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "fluxo",
+          "citation": "Ministério da Saúde (Brasil). PCDT resumido da hanseníase. Fluxograma de diagnóstico e tratamento na atenção primária.",
+          "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/resumidos/PCDTResumidoHanseniase.pdf#page=4",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "infectologia.sifilis",
+      "version": 1,
+      "title": "Sífilis · estágios, sorologia e gestação",
+      "category": "Infectologia",
+      "summary": "Material educacional com revisão clínica pendente. Foco na sífilis adquirida e na prevenção da transmissão vertical. Não substitui avaliação ou prescrição individual.",
+      "status": "pending",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional baseada em publicações do Ministério da Saúde. As obras citadas mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Roteiro de estudo e prioridades",
+          "body": "Antes de interpretar o título do VDRL, pergunte se há gestação, sintomas neurológicos, perda visual ou auditiva. Alterações neurológicas, oculares ou auditivas novas exigem avaliação urgente em qualquer fase. Na gestação, um teste reagente requer atendimento imediato.\n\nReconstrua a linha do tempo com sintomas, exposições, testes e tratamento prévio documentado.",
+          "sources": [
+            "ist",
+            "guia",
+            "gestacao",
+            "msd-s"
+          ],
+          "choices": [
+            {
+              "label": "Reconhecer estágios",
+              "target": "estagios"
+            },
+            {
+              "label": "Interpretar exames",
+              "target": "testes"
+            },
+            {
+              "label": "Sífilis na gestação",
+              "target": "gestacao"
+            },
+            {
+              "label": "Resolver caso clínico",
+              "target": "caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Disseminação e manifestações",
+          "body": "O Treponema pallidum penetra por mucosas ou pequenas descontinuidades da pele. A inflamação local pode produzir o cancro. A disseminação precoce ajuda a explicar manifestações sistêmicas e o acometimento neurológico em diferentes estágios.\n\nA transmissão pode ocorrer pelo contato sexual com lesões infecciosas e por via transplacentária. O desaparecimento espontâneo das lesões não equivale à eliminação da infecção.",
+          "sources": [
+            "artigo-s",
+            "msd-s",
+            "ist"
+          ],
+          "choices": [
+            {
+              "label": "Rever a história natural",
+              "target": "estagios"
+            }
+          ]
+        },
+        {
+          "id": "estagios",
+          "title": "Primária e secundária",
+          "body": "Na fase primária, o cancro duro típico é uma úlcera de base endurecida, em geral indolor, que pode passar despercebida. Existem apresentações dolorosas ou múltiplas. A sorologia pode ainda estar negativa no início.\n\nNa secundária, observar exantema que pode atingir palmas e plantas, linfonodos generalizados, placas em mucosa, condilomas planos e alopecia em clareiras. Lesões de pele podem regredir antes da consulta.",
+          "sources": [
+            "artigo-s",
+            "guia",
+            "ist"
+          ],
+          "choices": [
+            {
+              "label": "Ausência de sintomas",
+              "target": "latencia"
+            },
+            {
+              "label": "Comparar outras causas",
+              "target": "diferenciais"
+            },
+            {
+              "label": "Por que a pele muda?",
+              "target": "mecanismo"
+            }
+          ]
+        },
+        {
+          "id": "latencia",
+          "title": "Recente, tardia ou duração ignorada",
+          "body": "Latência é a fase sem manifestações clínicas da infecção. Na classificação brasileira, sífilis recente inclui as formas primária, secundária e latente recente, com até um ano de evolução. A tardia inclui latente com mais de um ano e terciária, que pode comprometer a aorta e outros órgãos.\n\nNa latência, buscar soroconversão documentada, sintomas ou exposição que permitam datar a infecção. Sem evidência de aquisição recente, tratar como duração ignorada. Um título alto isolado não informa o estágio.",
+          "sources": [
+            "guia",
+            "portal",
+            "msd-s"
+          ],
+          "choices": [
+            {
+              "label": "Relacionar estágio e esquema",
+              "target": "tratamento"
+            },
+            {
+              "label": "Acometimento neurológico",
+              "target": "neuro"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Úlcera e exantema",
+          "body": "Vesículas agrupadas e úlceras dolorosas sugerem herpes genital. Lesões ulceradas também podem ter origem traumática ou outras causas infecciosas. Exantema disseminado pode ocorrer em farmacodermia ou infecção aguda pelo HIV.\n\nA aparência isolada não fecha o diagnóstico. Infecções podem coexistir. Rever exposição, examinar pele e mucosas e ofertar investigação de outras IST.",
+          "sources": [
+            "artigo-s",
+            "msd-s",
+            "portal"
+          ],
+          "choices": [
+            {
+              "label": "Interpretar a sorologia",
+              "target": "testes"
+            }
+          ]
+        },
+        {
+          "id": "testes",
+          "title": "Testes treponêmicos e não treponêmicos",
+          "body": "O teste rápido treponêmico detecta anticorpos específicos, frequentemente persistentes mesmo após cura. VDRL e RPR são testes não treponêmicos. Seus títulos ajudam a acompanhar a resposta quando comparados ao valor obtido no início do tratamento.\n\nDois testes reagentes exigem rever tratamento anterior e risco de reinfecção. O mesmo padrão pode aparecer em alguém já tratado. Um laudo isolado não comprova falha.",
+          "sources": [
+            "guia",
+            "portal"
+          ],
+          "choices": [
+            {
+              "label": "Resultados discordantes",
+              "target": "discordancia"
+            },
+            {
+              "label": "Quando iniciar imediatamente?",
+              "target": "imediato"
+            },
+            {
+              "label": "Interpretar títulos",
+              "target": "monitoramento"
+            }
+          ]
+        },
+        {
+          "id": "discordancia",
+          "title": "Discordância e efeito prozona",
+          "body": "Teste treponêmico reagente com não treponêmico não reagente pode refletir infecção antiga tratada, fase inicial ou falso reagente. Um segundo treponêmico de metodologia diferente ajuda a resolver a discordância. Verificar tratamento documentado e exposição recente.\n\nCom suspeita clínica forte, considerar janela imunológica e efeito prozona, em que excesso de anticorpos interfere no teste não treponêmico. Solicitar esclarecimento ao laboratório e programar reavaliação conforme o fluxo.",
+          "sources": [
+            "guia",
+            "portal",
+            "msd-s"
+          ],
+          "choices": [
+            {
+              "label": "Avaliar tratamento imediato",
+              "target": "imediato"
+            }
+          ]
+        },
+        {
+          "id": "imediato",
+          "title": "Quando um teste já muda a conduta",
+          "body": "O guia brasileiro prevê tratamento imediato após um único teste reagente em gestantes, vítimas de violência sexual, pessoas com risco de não retornar, sinais de sífilis primária ou secundária ou sem diagnóstico prévio de sífilis.\n\nA equipe ainda precisa completar a investigação, documentar o título não treponêmico inicial e definir o estágio. Sinais neurológicos, oculares ou auditivos exigem avaliação específica urgente.",
+          "sources": [
+            "guia",
+            "gestacao"
+          ],
+          "choices": [
+            {
+              "label": "Prioridades da gestação",
+              "target": "gestacao"
+            },
+            {
+              "label": "Esquemas por estágio",
+              "target": "tratamento"
+            },
+            {
+              "label": "Suspeita de neurossífilis",
+              "target": "neuro"
+            }
+          ]
+        },
+        {
+          "id": "tratamento",
+          "title": "Esquemas de referência em adultos",
+          "body": "Para sífilis recente sem acometimento neurológico, ocular ou auditivo, o esquema de referência é benzilpenicilina benzatina 2,4 milhões de UI por via intramuscular em dose única. Na latente tardia ou de duração ignorada são três doses de 2,4 milhões de UI, uma por semana, total de 7,2 milhões de UI. A forma terciária exige investigação especializada.\n\nO intervalo previsto é de sete dias. Se ultrapassar 14 dias fora da gestação ou nove dias na gestação, o guia orienta reiniciar o esquema. A equipe deve avaliar atrasos e alergias.",
+          "sources": [
+            "guia",
+            "portal"
+          ],
+          "choices": [
+            {
+              "label": "Particularidades da gestação",
+              "target": "gestacao"
+            },
+            {
+              "label": "Quando a benzatina não basta",
+              "target": "neuro"
+            },
+            {
+              "label": "Resposta sorológica",
+              "target": "monitoramento"
+            }
+          ]
+        },
+        {
+          "id": "neuro",
+          "title": "Neurossífilis, sífilis ocular e otossífilis",
+          "body": "Déficit focal, alteração cognitiva, meningismo, visão embaçada, perda auditiva súbita ou vertigem em contexto compatível exigem investigação urgente. O estágio recente não exclui acometimento neurológico.\n\nA avaliação inclui exame dirigido e, quando indicado, estudo do líquido cefalorraquidiano. O esquema para neurossífilis usa benzilpenicilina cristalina intravenosa por 14 dias no protocolo brasileiro. Benzatina isolada é inadequada nessa situação.",
+          "sources": [
+            "guia",
+            "portal",
+            "msd-s"
+          ],
+          "choices": [
+            {
+              "label": "Rever seguimento sorológico",
+              "target": "monitoramento"
+            }
+          ]
+        },
+        {
+          "id": "gestacao",
+          "title": "Tratamento e prevenção vertical",
+          "body": "Na gestação, iniciar o cuidado imediatamente após teste reagente. Na sífilis sem acometimento neurológico, a benzilpenicilina benzatina é a terapia com eficácia comprovada para prevenir transmissão vertical. Alergia confirmada requer avaliação para dessensibilização em serviço preparado.\n\nPara ser considerado adequado, o tratamento precisa ser completo, compatível com o estágio, iniciado pelo menos 30 dias antes do parto e documentado, com intervalos corretos. Se o diagnóstico for tardio, tratar prontamente mesmo assim.",
+          "sources": [
+            "gestacao",
+            "guia"
+          ],
+          "choices": [
+            {
+              "label": "Recém-nascido exposto",
+              "target": "congenita"
+            },
+            {
+              "label": "Seguimento na gestação",
+              "target": "monitoramento"
+            }
+          ]
+        },
+        {
+          "id": "congenita",
+          "title": "Exposição durante a gravidez",
+          "body": "A criança exposta pode parecer saudável ao nascer. A avaliação na maternidade considera o exame neonatal, a documentação do tratamento materno e a comparação dos testes não treponêmicos da mãe e da criança.\n\nAnticorpos maternos atravessam a placenta. Um teste treponêmico reagente no recém-nascido não confirma isoladamente infecção. A equipe pediátrica define exames, tratamento e seguimento em protocolo próprio.",
+          "sources": [
+            "gestacao",
+            "ist",
+            "portal"
+          ],
+          "choices": [
+            {
+              "label": "Vigilância e parcerias",
+              "target": "vigilancia"
+            }
+          ]
+        },
+        {
+          "id": "monitoramento",
+          "title": "Como contar duas diluições",
+          "body": "Repetir teste não treponêmico pelo mesmo método, de preferência no mesmo laboratório. O seguimento geral é trimestral por 12 meses. Na gestação, é mensal. De 1:32 para 1:16 há uma diluição de queda. De 1:32 para 1:8 há duas, uma redução de quatro vezes.\n\nEspera-se teste não reagente ou queda de pelo menos duas diluições em até seis meses na recente e doze meses na tardia. Interpretar junto com o título inicial e a evolução clínica.",
+          "sources": [
+            "guia",
+            "portal"
+          ],
+          "choices": [
+            {
+              "label": "Quando reavaliar?",
+              "target": "reavaliar"
+            },
+            {
+              "label": "Interpretar caso",
+              "target": "caso"
+            }
+          ]
+        },
+        {
+          "id": "reavaliar",
+          "title": "Cicatriz sorológica ou reinfecção?",
+          "body": "Após resposta adequada e sem nova exposição, títulos baixos estáveis podem representar cicatriz sorológica. Uma pequena oscilação isolada não define falha.\n\nAumento de duas diluições, reaparecimento de sintomas ou ausência de resposta esperada exigem rever exposições, estágio, esquema, intervalos e possibilidade de acometimento neurológico. Reinfecção é possível após tratamento adequado.",
+          "sources": [
+            "guia",
+            "portal"
+          ],
+          "choices": [
+            {
+              "label": "Prevenção e parcerias",
+              "target": "vigilancia"
+            }
+          ]
+        },
+        {
+          "id": "vigilancia",
+          "title": "Parcerias e notificação",
+          "body": "Ofertar testagem para HIV e outras IST, discutir preservativos e garantir avaliação e tratamento das parcerias conforme exposição. A assistência à gestante deve prosseguir independentemente do comparecimento da parceria.\n\nSífilis adquirida, em gestante e congênita têm definições próprias de notificação compulsória no Sinan. Registrar tratamento, títulos e datas preservando a confidencialidade.",
+          "sources": [
+            "guia",
+            "ist",
+            "gestacao"
+          ],
+          "choices": [
+            {
+              "label": "Retomar roteiro",
+              "target": "inicio"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Gestante assintomática, sem comprovação de tratamento prévio e sem data conhecida de infecção, tem teste rápido reagente. O VDRL inicial é 1:32. Pode esperar a consulta seguinte? Esse título basta para definir infecção recente?",
+          "sources": [
+            "guia",
+            "gestacao",
+            "portal"
+          ],
+          "choices": [
+            {
+              "label": "Conferir resposta comentada",
+              "target": "resposta"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "É necessário atendimento e tratamento imediato. O título não data a aquisição. Sem evidência de doença recente, após avaliação do estágio e exclusão de complicações, aplica-se o esquema para duração ignorada, com atenção aos intervalos da gestação.\n\nRegistrar o tratamento, avaliar parcerias e acompanhar mensalmente. Se o VDRL passar de 1:32 para 1:8, a queda foi de duas diluições.",
+          "sources": [
+            "guia",
+            "gestacao",
+            "portal"
+          ],
+          "choices": [
+            {
+              "label": "Rever o caso",
+              "target": "caso"
+            },
+            {
+              "label": "Voltar ao roteiro",
+              "target": "inicio"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ist",
+          "citation": "Ministério da Saúde (Brasil). Infecções sexualmente transmissíveis. Sífilis.",
+          "url": "https://www.gov.br/aids/pt-br/assuntos/ist/sifilis",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "guia",
+          "citation": "Ministério da Saúde (Brasil). Guia rápido de sífilis. Diagnóstico, tratamento e monitoramento.",
+          "url": "https://www.gov.br/aids/pt-br/assuntos/ist/materiais-informativos/guia-rapido-sifilis.pdf/%40%40download/file#page=1",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "gestacao",
+          "citation": "Ministério da Saúde (Brasil). Saúde de A a Z. Sífilis em gestantes.",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/sifilis/gestantes/gestantes/",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "msd-s",
+          "citation": "Manual MSD, edição para profissionais. Sífilis.",
+          "url": "https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-infecciosas/infec%C3%A7%C3%B5es-sexualmente-transmiss%C3%ADveis/s%C3%ADfilis",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "artigo-s",
+          "citation": "Navarrete J, Saavedra-Portales S. Syphilis for dermatologists. Current concepts. Clin Dermatol. 2024. PMID 38142790.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38142790/",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "portal",
+          "citation": "Ministério da Saúde (Brasil). Portal de apoio à decisão clínica. Sífilis.",
+          "url": "https://portal.aids.gov.br/sifilis",
+          "accessed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "infectologia.hiv",
+      "version": 1,
+      "title": "HIV/aids · testagem, prevenção e tratamento",
+      "category": "Infectologia",
+      "summary": "Material educacional com revisão clínica pendente. Foco no cuidado de adultos e no reconhecimento de situações urgentes. Não substitui avaliação ou prescrição individual.",
+      "status": "pending",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional baseada em publicações do Ministério da Saúde. As obras citadas mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Roteiro de estudo e exposição recente",
+          "body": "Após possível exposição ao HIV, procurar atendimento imediatamente para avaliar profilaxia pós-exposição (PEP). O limite para início é de 72 horas e o benefício é maior quanto mais cedo começar. Um teste negativo logo após o evento não exclui essa infecção.\n\nConfusão, cefaleia intensa com febre, déficit neurológico ou falta de ar importante exigem emergência, em especial na imunossupressão avançada.",
+          "sources": [
+            "pep",
+            "diagnostico",
+            "tarv",
+            "oportunistas"
+          ],
+          "choices": [
+            {
+              "label": "Exposição recente e PEP",
+              "target": "pep"
+            },
+            {
+              "label": "Entender os testes",
+              "target": "testes"
+            },
+            {
+              "label": "Após confirmação",
+              "target": "avaliacao"
+            },
+            {
+              "label": "Resolver caso clínico",
+              "target": "caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "CD4, replicação e reservatórios",
+          "body": "O HIV infecta células que expressam CD4. A transcrição reversa e a integração do material viral ao DNA da célula ajudam a explicar a persistência da infecção. Reservatórios celulares podem manter o vírus mesmo durante supressão plasmática.\n\nA perda progressiva da função imune aumenta a suscetibilidade a infecções oportunistas. A terapia antirretroviral (TARV) controla a replicação e permite recuperação imunológica. Uma carga viral indetectável não representa cura.",
+          "sources": [
+            "artigo-i",
+            "msd-i"
+          ],
+          "choices": [
+            {
+              "label": "Comparar fases",
+              "target": "fases"
+            },
+            {
+              "label": "Interpretar marcadores",
+              "target": "marcadores"
+            }
+          ]
+        },
+        {
+          "id": "fases",
+          "title": "Infecção aguda, crônica e aids",
+          "body": "Nas semanas após a aquisição, febre, faringite, linfonodos aumentados e exantema podem lembrar mononucleose, sífilis secundária ou outra virose. Algumas pessoas não percebem sintomas. A carga viral pode estar alta antes da detecção de anticorpos.\n\nA fase crônica pode ser assintomática por anos. Aids representa um estágio avançado, definido por critérios clínicos ou imunológicos. Um diagnóstico de HIV, isoladamente, não informa o estágio.",
+          "sources": [
+            "msd-i",
+            "artigo-i",
+            "diagnostico"
+          ],
+          "choices": [
+            {
+              "label": "Considerar a janela",
+              "target": "janela"
+            },
+            {
+              "label": "Suspeitar de infecções oportunistas",
+              "target": "oportunistas"
+            }
+          ]
+        },
+        {
+          "id": "pep",
+          "title": "PEP e atendimento imediato",
+          "body": "A equipe avalia o tempo, o material biológico, a via de exposição e as informações disponíveis sobre a fonte. Violência sexual, exposição ocupacional e relação sexual com risco de transmissão podem indicar PEP. Procurar serviço de urgência sem aguardar sintomas ou o resultado da pessoa-fonte.\n\nQuando indicada, a PEP deve começar o quanto antes, até 72 horas, e durar 28 dias. Mesmo depois desse limite, procurar avaliação para testagem, seguimento, hepatites, outras IST e prevenção de novas exposições.",
+          "sources": [
+            "pep",
+            "prevencao"
+          ],
+          "choices": [
+            {
+              "label": "Entender um teste inicial negativo",
+              "target": "janela"
+            },
+            {
+              "label": "Planejar prevenção contínua",
+              "target": "prevencao"
+            }
+          ]
+        },
+        {
+          "id": "janela",
+          "title": "O que um resultado negativo exclui?",
+          "body": "Janela diagnóstica é o período entre a aquisição e a possibilidade de detecção pelo exame escolhido. Testes moleculares, de antígeno e anticorpo e somente de anticorpos não se tornam positivos ao mesmo tempo.\n\nUm teste negativo logo após exposição ajuda a avaliar a situação prévia. É preciso programar nova avaliação conforme o teste e o uso de profilaxia. Suspeita de infecção aguda com sorologia negativa requer investigação específica.",
+          "sources": [
+            "janela",
+            "testes",
+            "diagnostico"
+          ],
+          "choices": [
+            {
+              "label": "Fluxo diagnóstico",
+              "target": "testes"
+            },
+            {
+              "label": "Voltar à PEP",
+              "target": "pep"
+            }
+          ]
+        },
+        {
+          "id": "testes",
+          "title": "Autoteste e testes rápidos",
+          "body": "Autoteste reagente é um resultado de triagem. Procurar o serviço de saúde para completar o diagnóstico. No fluxograma presencial de dois testes rápidos em sangue para maiores de 18 meses, um primeiro teste reagente é seguido de um segundo, diferente. Dois resultados reagentes válidos completam esse fluxo.\n\nA primeira discordância exige repetição do fluxograma. Se persistir, o serviço encaminha para diagnóstico laboratorial. Crianças com até 18 meses requerem investigação própria devido aos anticorpos maternos.",
+          "sources": [
+            "testes",
+            "diagnostico"
+          ],
+          "choices": [
+            {
+              "label": "Após confirmação",
+              "target": "avaliacao"
+            },
+            {
+              "label": "Exposição recente",
+              "target": "janela"
+            }
+          ]
+        },
+        {
+          "id": "avaliacao",
+          "title": "Primeira avaliação e vínculo",
+          "body": "Acolher com privacidade, esclarecer dúvidas e organizar retorno. Investigar sintomas de TB e de comprometimento neurológico, gestações possíveis, medicamentos em uso e barreiras ao cuidado. Avaliar função renal e hepática, hepatites virais, sífilis, vacinação e outras necessidades.\n\nSolicitar carga viral e contagem de linfócitos T-CD4+. Em pessoa clinicamente estável, a espera por esses resultados em geral não deve atrasar o início da TARV.",
+          "sources": [
+            "tarv",
+            "oportunistas"
+          ],
+          "choices": [
+            {
+              "label": "CD4 ou carga viral?",
+              "target": "marcadores"
+            },
+            {
+              "label": "Investigar doença avançada",
+              "target": "oportunistas"
+            },
+            {
+              "label": "Momento de início",
+              "target": "tarv"
+            }
+          ]
+        },
+        {
+          "id": "marcadores",
+          "title": "Dois marcadores, duas perguntas",
+          "body": "A carga viral mede RNA do HIV no plasma e orienta a avaliação da resposta à TARV. O CD4 expressa a condição imunológica e orienta a prevenção de infecções oportunistas. A recuperação de CD4 pode levar mais tempo que a redução da viremia.\n\nÉ possível ter carga viral indetectável e ainda precisar de profilaxias por CD4 baixo. Interpretar a tendência e o contexto clínico.",
+          "sources": [
+            "tarv",
+            "artigo-i"
+          ],
+          "choices": [
+            {
+              "label": "Estudar reservatórios",
+              "target": "mecanismo"
+            },
+            {
+              "label": "Acompanhar resposta",
+              "target": "seguimento"
+            }
+          ]
+        },
+        {
+          "id": "oportunistas",
+          "title": "Sinais de doença avançada",
+          "body": "Tosse de qualquer duração, febre, perda de peso ou sudorese noturna exigem investigação de TB. Tosse seca com dispneia progressiva sugere, entre outras causas, pneumocistose. Cefaleia persistente pode indicar meningite criptocócica mesmo sem rigidez de nuca.\n\nO PCDT orienta rastreamento de antígeno criptocócico em pessoas assintomáticas com CD4 abaixo de 200 células/mm³ sem meningite criptocócica prévia. Sintomas neurológicos exigem investigação urgente. O rastreamento de rotina não basta.",
+          "sources": [
+            "tarv",
+            "oportunistas"
+          ],
+          "choices": [
+            {
+              "label": "Suspeita de meningite",
+              "target": "excecoes"
+            },
+            {
+              "label": "Rever o início da TARV",
+              "target": "tarv"
+            }
+          ]
+        },
+        {
+          "id": "tarv",
+          "title": "Início rápido da TARV",
+          "body": "Para adultos com diagnóstico confirmado, a recomendação geral brasileira é oferecer TARV no mesmo dia ou em até sete dias, independentemente do CD4. A decisão inclui avaliação clínica, acolhimento e participação da pessoa.\n\nSuspeita de infecção oportunista do sistema nervoso central exige avaliação imediata antes de aplicar a regra geral. A organização do retorno e o apoio à adesão começam na primeira consulta.",
+          "sources": [
+            "tarv"
+          ],
+          "choices": [
+            {
+              "label": "Quando individualizar o início?",
+              "target": "excecoes"
+            },
+            {
+              "label": "Esquema inicial de referência",
+              "target": "esquema"
+            }
+          ]
+        },
+        {
+          "id": "excecoes",
+          "title": "Coinfecções e reconstituição imune",
+          "body": "Com a recuperação imune, pode haver inflamação acentuada contra uma infecção já presente. No sistema nervoso central, essa resposta pode agravar a hipertensão intracraniana.\n\nMeningite criptocócica e meningite tuberculosa exigem tratamento específico e definição especializada do momento de iniciar a TARV. Na TB pulmonar, planejar início precoce e revisar interações. A conduta para quem já usa TARV depende de avaliação individual.",
+          "sources": [
+            "tarv",
+            "oportunistas"
+          ],
+          "choices": [
+            {
+              "label": "Ver interações",
+              "target": "esquema"
+            }
+          ]
+        },
+        {
+          "id": "esquema",
+          "title": "Esquema inicial e interações",
+          "body": "Para grande parte dos adultos em início de tratamento, o esquema preferencial do SUS combina tenofovir desoproxila (TDF), lamivudina (3TC) e dolutegravir (DTG). A combinação atua sobre a transcriptase reversa e a integrase.\n\nFunção renal, hepatite B, gestação, uso anterior de antirretrovirais e outros fármacos influenciam a escolha. A rifampicina reduz a exposição ao dolutegravir e exige ajuste pela equipe. Não interromper ou modificar a terapia por conta própria.",
+          "sources": [
+            "tarv"
+          ],
+          "choices": [
+            {
+              "label": "Resposta à terapia",
+              "target": "seguimento"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Carga viral detectável durante a TARV",
+          "body": "Reavaliar a carga viral após o início ou a troca do esquema e periodicamente durante o seguimento. Um resultado detectável isolado após supressão merece revisão do contexto e nova medida conforme o protocolo.\n\nInvestigar interrupções de acesso, efeitos adversos, dificuldades de adesão e interações antes de atribuir resistência. Viremia persistente exige avaliação especializada da falha e da indicação de genotipagem.",
+          "sources": [
+            "tarv"
+          ],
+          "choices": [
+            {
+              "label": "Indetectável e transmissão",
+              "target": "ii"
+            }
+          ]
+        },
+        {
+          "id": "ii",
+          "title": "Indetectável = Intransmissível",
+          "body": "Uma pessoa em TARV com carga viral indetectável mantida e acompanhada não transmite HIV por via sexual. O estudo PARTNER2 não identificou transmissão vinculada entre os parceiros durante os períodos de supressão viral avaliados.\n\nEsse princípio, conhecido como I=I, refere-se à transmissão sexual do HIV. Não previne outras IST e não deve ser extrapolado para amamentação ou compartilhamento de equipamentos de injeção.",
+          "sources": [
+            "artigo-p",
+            "tarv"
+          ],
+          "choices": [
+            {
+              "label": "Prevenção combinada",
+              "target": "prevencao"
+            }
+          ]
+        },
+        {
+          "id": "prevencao",
+          "title": "PrEP, PEP e prevenção combinada",
+          "body": "A profilaxia pré-exposição (PrEP) pode ser indicada para pessoas sem HIV em contextos de risco contínuo. Exige avaliação, exclusão da infecção e acompanhamento. A PEP atende a uma exposição recente e tem prazo curto para início.\n\nCombinar estratégias conforme as necessidades da pessoa, incluindo preservativos, testagem regular, vacinação indicada e redução de danos. Após PEP, avaliar transição para PrEP quando pertinente.",
+          "sources": [
+            "prevencao",
+            "pep",
+            "diagnostico"
+          ],
+          "choices": [
+            {
+              "label": "Rever a urgência da PEP",
+              "target": "pep"
+            },
+            {
+              "label": "Sigilo e vigilância",
+              "target": "vigilancia"
+            }
+          ]
+        },
+        {
+          "id": "vigilancia",
+          "title": "Vigilância e confidencialidade",
+          "body": "A infecção pelo HIV e a aids são de notificação compulsória segundo as definições nacionais. A equipe precisa verificar o enquadramento do caso, os registros prévios e os fluxos específicos da gestação e da criança exposta.\n\nProteger a confidencialidade no atendimento, no registro e no apoio à testagem das parcerias. O vínculo com a equipe favorece o acompanhamento prolongado.",
+          "sources": [
+            "vigilancia",
+            "tarv"
+          ],
+          "choices": [
+            {
+              "label": "Retomar roteiro",
+              "target": "inicio"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Adulto procura o serviço 18 horas após exposição sexual potencialmente relevante. Um autoteste feito hoje foi negativo. Pode esperar o fim da janela imunológica para decidir sobre a PEP?",
+          "sources": [
+            "pep",
+            "janela",
+            "testes"
+          ],
+          "choices": [
+            {
+              "label": "Conferir resposta comentada",
+              "target": "resposta"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A prioridade é avaliar a PEP imediatamente. O resultado negativo tão cedo não exclui aquisição nessa exposição. Aguardar a janela pode fazer perder a oportunidade de iniciar a profilaxia dentro de 72 horas.\n\nSe indicada, a PEP dura 28 dias. Planejar testagem de seguimento e prevenção futura, considerando outras IST.",
+          "sources": [
+            "pep",
+            "janela",
+            "testes"
+          ],
+          "choices": [
+            {
+              "label": "Rever o caso",
+              "target": "caso"
+            },
+            {
+              "label": "Voltar ao roteiro",
+              "target": "inicio"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "pep",
+          "citation": "Ministério da Saúde (Brasil). Saúde de A a Z. Profilaxia pós-exposição.",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/aids-hiv/pep",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "diagnostico",
+          "citation": "Ministério da Saúde (Brasil). HIV e aids. Diagnóstico.",
+          "url": "https://www.gov.br/aids/pt-br/assuntos/hiv-aids/diagnostico",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "tarv",
+          "citation": "Ministério da Saúde (Brasil). PCDT para Manejo da Infecção pelo HIV em Adultos. Módulo 1, Tratamento. 2024. Avaliação inicial, início da TARV e seguimento.",
+          "url": "https://www.gov.br/aids/pt-br/central-de-conteudo/pcdts/pcdt_hiv_modulo_1_2024.pdf/%40%40download/file#page=32",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "oportunistas",
+          "citation": "Ministério da Saúde (Brasil). PCDT para Manejo da Infecção pelo HIV em Adultos. Módulo 2, Coinfecções e Infecções Oportunistas.",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/pcdt/m/manejo-da-infeccao-pelo-hiv-em-adultos-modulo-2/view",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "artigo-i",
+          "citation": "Deeks SG et al. HIV infection. Nat Rev Dis Primers. 2015. PMID 27188527.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27188527/",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "msd-i",
+          "citation": "Manual MSD, edição para profissionais. Infecção pelo vírus da imunodeficiência humana (HIV).",
+          "url": "https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-infecciosas/v%C3%ADrus-da-imunodefici%C3%AAncia-humana-hiv/infec%C3%A7%C3%A3o-pelo-v%C3%ADrus-da-imunodefici%C3%AAncia-humana-hiv",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "prevencao",
+          "citation": "Ministério da Saúde (Brasil). Saúde de A a Z. Aids/HIV. Prevenção combinada.",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/aids-hiv/prevencao",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "janela",
+          "citation": "Ministério da Saúde (Brasil). Saúde de A a Z. Janela e sistema imunológico.",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/aids-hiv/janela-e-sistema-imunologicos",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "testes",
+          "citation": "Ministério da Saúde (Brasil). Manual técnico para o diagnóstico da infecção pelo HIV em adultos e crianças. 2018. Fluxograma 1.",
+          "url": "https://www.gov.br/aids/pt-br/central-de-conteudo/publicacoes/2018/manual_tecnico_hiv_27_11_2018_web.pdf/%40%40display-file/file#page=68",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "artigo-p",
+          "citation": "Rodger AJ et al. PARTNER2. Seguimento prospectivo de casais sorodiferentes. Lancet. 2019. PMID 31056293.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31056293/",
+          "accessed": "2026-12-14"
+        },
+        {
+          "id": "vigilancia",
+          "citation": "Ministério da Saúde (Brasil). Boletim Epidemiológico HIV e Aids 2026. Dados de notificação.",
+          "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/boletins/epidemiologicos/especiais/2026/boletim-epidemiologico-hiv-aids-2026.pdf/%40%40download/file#page=20",
+          "accessed": "2026-12-14"
+        }
+      ]
+    }
+  ]
+}

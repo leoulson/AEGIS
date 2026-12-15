@@ -20,8 +20,8 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
       return route.abort();
     });
     await page.goto(localURL);
-    await page.locator('.book').nth(3).waitFor();
-    assert.equal(await page.locator('.book').count(),4);
+    await page.locator('.book').nth(7).waitFor();
+    assert.equal(await page.locator('.book').count(),8);
     assert.ok(await page.locator('svg').count()>0);
     await page.getByRole('searchbox').fill('dengue hemoconcentracao');
     await page.waitForFunction(() => document.querySelectorAll('.book').length === 1 &&
@@ -44,6 +44,22 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
         'Ficha de dengue com rolagem horizontal em ' + width);
     }
+    for (const [query, title, explanation] of [
+      ['tuberculose granuloma', 'Tuberculose', 'A investigação de doença ativa deve começar agora'],
+      ['hanseniase neurite', 'Hanseníase', 'A baciloscopia positiva define MB'],
+      ['sifilis prozona', 'Sífilis', 'O título não data a aquisição'],
+      ['hiv reservatorios', 'HIV/aids', 'A prioridade é avaliar a PEP imediatamente'],
+    ]) {
+      await page.getByRole('searchbox').fill(query);
+      await page.waitForFunction(name => document.querySelectorAll('.book').length === 1 &&
+        document.querySelector('.book-name')?.textContent.startsWith(name), title);
+      await page.locator('.book button').click();
+      await reader.getByText('Revisão pendente', {exact:true}).waitFor();
+      await reader.getByRole('combobox').selectOption('caso');
+      await reader.getByRole('button', {name:'Conferir resposta comentada'}).click();
+      await reader.getByText(explanation).waitFor();
+      assert.ok(await reader.locator('a[href^="https://pubmed.ncbi.nlm.nih.gov/"]').count() > 0);
+    }
     await page.getByRole('searchbox').fill('SQLite');
     await page.waitForFunction(() => document.querySelectorAll('.book').length === 1 &&
       document.querySelector('.book').textContent.includes('modo offline'));
@@ -51,7 +67,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await page.getByRole('button',{name:'Salvar referência',exact:true}).click();
     await page.getByText('Referência salva.', {exact:true}).waitFor();
     await page.reload();
-    await page.locator('.book').nth(3).waitFor();
+    await page.locator('.book').nth(7).waitFor();
     await page.getByRole('button',{name:'Salvos',exact:true}).click();
     await page.waitForFunction(() => document.querySelectorAll('.book').length === 1);
     assert.match(await page.locator('.book').innerText(), /modo offline/);
@@ -120,6 +136,6 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     assert.deepEqual(external,[]);
     await page.getByRole('button',{name:'Biblioteca',exact:true}).click();
     assert.equal(await page.locator('#medication').isVisible(),false);
-    console.log(JSON.stringify({browser:browser.version(),cards:true,loopbackOnly:true,dengue:true,search:true,filters:true,saved:true,sources:true,diagnostics:true,icons:true,medication_manual:true,medication_reference:true,medication_blocks:true,external_requests:external,js_errors:errors,responsive_widths:[1440,1024,390]}));
+    console.log(JSON.stringify({browser:browser.version(),cards:true,loopbackOnly:true,dengue:true,infectologia:true,search:true,filters:true,saved:true,sources:true,diagnostics:true,icons:true,medication_manual:true,medication_reference:true,medication_blocks:true,external_requests:external,js_errors:errors,responsive_widths:[1440,1024,390]}));
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

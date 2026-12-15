@@ -80,7 +80,8 @@ def payload():
     for name in ("__init__.py", "__main__.py", "library.py", "local.py", "cards.py", "lookup.py"):
         files["aegis/" + name] = BASE / "aegis" / name
     files["content/demo.json"] = library.DEMO
-    files["content/infectologia/dengue.json"] = library.DENGUE
+    for source in library.BUNDLED:
+        files[source.relative_to(BASE).as_posix()] = source
     return files
 
 
@@ -278,7 +279,7 @@ def launch(kiosk, database):
     report = diagnostics(database)
     if report["erros"]:
         raise RuntimeError(" | ".join(report["erros"]))
-    library.prepare(database, bundled=(library.DENGUE,))
+    library.prepare(database, bundled=library.BUNDLED)
     target, _, _ = locations()
     profile = target.parent / (APP_ID + "-perfil")
     profile.mkdir(parents=True, exist_ok=True)
