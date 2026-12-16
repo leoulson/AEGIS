@@ -18,7 +18,7 @@ from hashlib import sha256
 ROOT = Path(__file__).resolve().parent
 BASE = ROOT if (ROOT / "aegis/__init__.py").exists() else ROOT.parent
 sys.path.insert(0, str(BASE))
-from aegis import __version__, library, local
+from aegis import __version__, cards, library, local, updates
 
 APP_ID = "aegis-prototipo"
 BROWSERS = ("chromium", "chromium-browser", "google-chrome", "google-chrome-stable")
@@ -77,7 +77,7 @@ def payload():
     files = {name: ROOT / name for name in ("aegis.py", "LEIA-ME.md", "origem.json")}
     for name in (*local.ASSETS, "vendor/LICENSE-lucide"):
         files["app/" + name] = ROOT / "app" / name
-    for name in ("__init__.py", "__main__.py", "library.py", "local.py", "cards.py", "lookup.py"):
+    for name in ("__init__.py", "__main__.py", "library.py", "local.py", "cards.py", "lookup.py", "updates.py"):
         files["aegis/" + name] = BASE / "aegis" / name
     files["content/demo.json"] = library.DEMO
     for source in library.BUNDLED:
@@ -85,22 +85,24 @@ def payload():
     return files
 
 
-def stage(folder, target):
+def stage(folder, target, files=None, version=__version__):
     hashes = {}
-    for name, source in payload().items():
+    for name, source in (payload() if files is None else files).items():
         destination = folder / name
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, destination)
         hashes[name] = sha256(destination.read_bytes()).hexdigest()
-    manifest = {"version": __version__, "files": hashes}
+    manifest = {"version": version, "files": hashes}
     (folder / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     command = shlex.join([sys.executable, str(target / "aegis.py"), "--kiosk"])
     (folder / "inicio-labwc.txt").write_text(command + " &\n", encoding="utf-8")
-    subprocess.run([sys.executable, str(folder / "aegis.py"), "--version"],
-                   check=True, timeout=15, capture_output=True)
+    probe = subprocess.run([sys.executable, "-I", "-B", str(folder / "aegis.py"), "--version"],
+                           check=True, timeout=15, capture_output=True, text=True)
+    if probe.stdout.strip() != version:
+        raise RuntimeError("A versão do aplicativo diverge do manifesto.")
 
 
-def install(upgrade=False, database=None):
+def install(upgrade=False, database=None, pending=None):
     require_linux()
     if not browser_path():
         raise RuntimeError("Instale um Chromium/Chrome funcional.")
@@ -108,7 +110,7 @@ def install(upgrade=False, database=None):
     if target.is_symlink() or menu.is_symlink():
         raise RuntimeError("Destino simbólico. Instalação cancelada.")
     if upgrade:
-        if ROOT == target.resolve() or not (target / "aegis.py").is_file():
+        if (pending is None and ROOT == target.resolve()) or not (target / "aegis.py").is_file():
             raise RuntimeError("Execute --upgrade a partir da nova cópia, com o AEGIS já instalado.")
         if ("X-AEGIS-Prototype=true" not in menu.read_text(encoding="utf-8").splitlines()
                 or desktop_arg(target / "aegis.py") not in menu.read_text(encoding="utf-8")):
@@ -119,9 +121,19 @@ def install(upgrade=False, database=None):
     menu.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as scratch:
         staged = Path(scratch) / "release"
-        stage(staged, target)
+        version = __version__
+        database = database or library.DB_DEFAULT
+        if pending is None:
+            stage(staged, target)
+        else:
+            version, data = pending
+            if not upgrade or updates.version(version) <= updates.version(__version__):
+                raise RuntimeError("A atualização exige uma versão superior.")
+            files = updates.unpack(data, Path(scratch) / "incoming")
+            stage(staged, target, files, version)
+            subprocess.run([sys.executable, "-I", "-B", str(staged / "aegis.py"),
+                            "--db", str(database), "--check"], check=True, timeout=45, capture_output=True)
         if upgrade:
-            database = database or library.DB_DEFAULT
             if database.exists():
                 backup = database.with_name("backup-" + uuid4().hex + ".sqlite3")
                 library.snapshot(database, backup)
@@ -143,7 +155,7 @@ def install(upgrade=False, database=None):
                 except OSError:
                     menu.unlink()
                     raise
-    print("AEGIS", __version__, "instalado em", target)
+    print("AEGIS", version, "instalado em", target)
 
 
 def autostart(enable):
@@ -244,6 +256,8 @@ def diagnostics(database):
         hashes = {}
         if ROOT == BASE:
             hashes = json.loads(manifest.read_text(encoding="utf-8"))["files"]
+        for source in library.BUNDLED:
+            cards.load(source)
         for name, path in files.items():
             if not path.is_file() or (ROOT == BASE and sha256(path.read_bytes()).hexdigest() != hashes.get(name)):
                 errors.append("Reinstale o pacote AEGIS — " + name)
@@ -283,17 +297,29 @@ def launch(kiosk, database):
     target, _, _ = locations()
     profile = target.parent / (APP_ID + "-perfil")
     profile.mkdir(parents=True, exist_ok=True)
-    with local.session(ROOT / "app", database, lambda: diagnostics(database)) as url:
+    updater = updates.Updater(target.parent / (APP_ID + "-updates"), ROOT == target.resolve())
+    with local.session(ROOT / "app", database, lambda: diagnostics(database), updater) as url:
         args = command(ROOT, report["navegador"], kiosk, profile, url)
         attempts = 3 if kiosk else 1
         for attempt in range(attempts):
             result = subprocess.call(args)
             if result == 0:
-                return 0
+                break
             print("Chromium encerrou com código", result, file=sys.stderr)
             if attempt + 1 < attempts:
                 time.sleep(2)
-        raise RuntimeError("Falha ao abrir o AEGIS. Execute --check e verifique o registro do Linux.")
+        else:
+            raise RuntimeError("Falha ao abrir o AEGIS. Execute --check e verifique o registro do Linux.")
+    # No live UI or network worker can swap files. Only a completed, verified
+    # download is applied on normal exit, still under the launcher lock.
+    if updater.pending:
+        updater.state.mkdir(parents=True, exist_ok=True)
+        marker = updater.state / "failed"
+        marker.touch()
+        with library.exclusive(database.with_suffix(".lock")):
+            install(True, database, updater.pending)
+        marker.unlink(missing_ok=True)
+    return 0
 
 
 def main():

@@ -20,8 +20,17 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
       return route.abort();
     });
     await page.goto(localURL);
-    await page.locator('.book').nth(7).waitFor();
-    assert.equal(await page.locator('.book').count(),8);
+    await page.locator('.book').nth(12).waitFor();
+    assert.equal(await page.locator('.book').count(),13);
+    const update = page.getByRole('button', {name:'Atualizar AEGIS', exact:true});
+    await update.click();
+    await page.locator('#update-info').getByText(/GitHub indisponível/).waitFor();
+    const automatic = page.locator('#update-auto');
+    assert.equal(await automatic.isChecked(), false);
+    await automatic.check();
+    await page.waitForFunction(() => !document.querySelector('#update-auto').disabled);
+    assert.equal(await automatic.isChecked(), true);
+    await automatic.uncheck();
     assert.ok(await page.locator('svg').count()>0);
     await page.getByRole('searchbox').fill('dengue hemoconcentracao');
     await page.waitForFunction(() => document.querySelectorAll('.book').length === 1 &&
@@ -45,6 +54,11 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
         'Ficha de dengue com rolagem horizontal em ' + width);
     }
     for (const [query, title, explanation] of [
+      ['hipertensao avental', 'Hipertensão', 'O padrão sugere hipertensão do avental branco'],
+      ['ortopneia fracao', 'Insuficiência', 'A fração preservada não exclui insuficiência cardíaca'],
+      ['sindrome troponina', 'Síndrome coronariana', 'A avaliação inicial não exclui SCA'],
+      ['fibrilacao cardioversao', 'Fibrilação atrial', 'A pontuação é dois'],
+      ['gasping compressoes', 'Parada cardiorrespiratória', 'Retomar imediatamente as compressões'],
       ['tuberculose granuloma', 'Tuberculose', 'A investigação de doença ativa deve começar agora'],
       ['hanseniase neurite', 'Hanseníase', 'A baciloscopia positiva define MB'],
       ['sifilis prozona', 'Sífilis', 'O título não data a aquisição'],
@@ -67,7 +81,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await page.getByRole('button',{name:'Salvar referência',exact:true}).click();
     await page.getByText('Referência salva.', {exact:true}).waitFor();
     await page.reload();
-    await page.locator('.book').nth(7).waitFor();
+    await page.locator('.book').nth(12).waitFor();
     await page.getByRole('button',{name:'Salvos',exact:true}).click();
     await page.waitForFunction(() => document.querySelectorAll('.book').length === 1);
     assert.match(await page.locator('.book').innerText(), /modo offline/);
@@ -136,6 +150,6 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     assert.deepEqual(external,[]);
     await page.getByRole('button',{name:'Biblioteca',exact:true}).click();
     assert.equal(await page.locator('#medication').isVisible(),false);
-    console.log(JSON.stringify({browser:browser.version(),cards:true,loopbackOnly:true,dengue:true,infectologia:true,search:true,filters:true,saved:true,sources:true,diagnostics:true,icons:true,medication_manual:true,medication_reference:true,medication_blocks:true,external_requests:external,js_errors:errors,responsive_widths:[1440,1024,390]}));
+    console.log(JSON.stringify({browser:browser.version(),cards:true,loopbackOnly:true,dengue:true,infectologia:true,cardiologia:true,updateOffline:true,search:true,filters:true,saved:true,sources:true,diagnostics:true,icons:true,medication_manual:true,medication_reference:true,medication_blocks:true,external_requests:external,js_errors:errors,responsive_widths:[1440,1024,390]}));
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

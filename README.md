@@ -4,7 +4,7 @@
 
 ![Identidade visual AEGIS — escudo laranja e nome completo](docs/assets/aegis-intro-logo.webp)
 
-Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.3.2 · uso educacional experimental, sem validação clínica.**
+Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.3.3 · uso educacional experimental, sem validação clínica.**
 
 ## Objetivo
 Preservar localmente acesso a materiais educativos e referências em saúde em contextos de conectividade instável. O terminal e a interface Linux compartilham um banco SQLite local. O lançador abre o Chromium com um serviço Python restrito a 127.0.0.1 durante a sessão. A pesquisa, os favoritos e os cálculos funcionam sem internet.
@@ -21,7 +21,7 @@ Site de divulgação (independente do aplicativo): https://aegis-offline.leoulso
 ### Arquitetura técnica
 ![Fluxo de dados local](docs/assets/aegis-architecture.svg)
 
-## AEGIS Linux 0.3.2
+## AEGIS Linux 0.3.3
 
 [Baixar pacote Linux](downloads/AEGIS-Linux-atualizado.zip) · [Instalação, atualização e recuperação](aegis-linux/LEIA-ME.md)
 
@@ -36,7 +36,17 @@ Para instalar pela primeira vez, use `python3 aegis-linux/aegis.py --install`. P
 
 O início após login aceita XDG ou labwc. A tela mostra diagnóstico, busca por conteúdo, filtros de categoria, leitura, fontes e favoritos persistentes. Abrir diretamente o HTML ativa uma prévia com exemplos temporários.
 
+### Atualizar pelo aplicativo
+
+Depois de instalar a versão 0.3.3, abra o AEGIS pelo menu do Linux e use **Atualizar AEGIS** no painel do dispositivo. Para buscar novas versões sem precisar clicar, marque **Atualizar automaticamente quando houver internet**. A consulta é opcional e ocorre em segundo plano. A atualização verificada é aplicada ao fechar normalmente a janela. Veja [conexão, verificação e recuperação](aegis-linux/LEIA-ME.md#atualização).
+
 ## Biblioteca médica
+
+### Cardiologia
+
+As cinco fichas para estudo em adultos incluem hipertensão arterial, insuficiência cardíaca, síndrome coronariana aguda, fibrilação atrial e parada cardiorrespiratória. Cada uma oferece um roteiro, caso fictício, resposta comentada e fontes por seção. Para acrescentar apenas o conteúdo nas versões 0.3.0 a 0.3.2, use **Importar fichas** com [cardiologia.json](content/cardiologia/cardiologia.json). O botão de atualização exige a instalação da versão 0.3.3 ou posterior.
+
+**Revisão clínica pendente.** O acervo não substitui atendimento, prescrição ou treinamento em suporte de vida.
 
 ### Infectologia
 
@@ -50,7 +60,7 @@ No lançador Linux, filtre por **Infectologia**. As cinco fichas têm índice na
 | Sífilis | Como interpretar o VDRL e acompanhar a gestação? |
 | HIV/aids | O que um teste negativo logo após a exposição permite concluir? |
 
-A versão 0.3.2 inclui [dengue](content/infectologia/dengue.json) e o [pacote com as quatro novas fichas](content/infectologia/infectologia.json). Quem já usa a 0.3.1 pode [importar só o segundo arquivo](aegis-linux/LEIA-ME.md#infectologia). **Revisão clínica pendente.** O material é educacional e não preenche a calculadora.
+A versão 0.3.3 inclui [dengue](content/infectologia/dengue.json) e o [pacote com as quatro novas fichas](content/infectologia/infectologia.json). Quem já usa a 0.3.1 pode [importar só o segundo arquivo](aegis-linux/LEIA-ME.md#infectologia). **Revisão clínica pendente.** O material é educacional e não preenche a calculadora.
 
 ### Teste do formato
 
@@ -80,7 +90,7 @@ O banco padrão fica em `~/.local/share/aegis/library.sqlite3`. Use `--db CAMINH
 
 A calculadora aceita dose prescrita e referências experimentais de paracetamol, ibuprofeno e cetirizina. O [cadastro](aegis-linux/app/medication-sources.js) identifica fontes e datas. O [motor aritmético](aegis-linux/app/medication-core.js) bloqueia resultados abaixo da precisão de exibição na apresentação. Referências internacionais exigem revisão profissional antes do uso clínico.
 
-O acervo contém cinco fichas educacionais de Infectologia e exemplos de navegação. Permanecem pendentes a validação física no Raspberry Pi 2 com Raspberry Pi OS 32 bits, a curadoria clínica, a distribuição assinada e a imagem do sistema. O [histórico anterior](aegis-linux/VALIDACAO.md) registra os ensaios do protótipo inicial.
+O acervo contém dez fichas educacionais de Infectologia e Cardiologia, além de três exemplos de navegação. Permanecem pendentes a validação física no Raspberry Pi 2 com Raspberry Pi OS 32 bits, a curadoria clínica, a distribuição assinada e a imagem do sistema. O [histórico anterior](aegis-linux/VALIDACAO.md) registra os ensaios do protótipo inicial.
 
 ## Testes
 

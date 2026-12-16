@@ -141,6 +141,42 @@
     return panel;
   }
 
+  function setupUpdates() {
+    const panel = root.querySelector('#updates');
+    const info = root.querySelector('#update-info');
+    const now = root.querySelector('#update-now');
+    const auto = root.querySelector('#update-auto');
+    let pending = false;
+    let retry = false;
+    const stop = root.querySelector('#update-stop');
+    let timer;
+    async function sync(action) {
+      clearTimeout(timer);
+      now.disabled = auto.disabled = true;
+      try {
+        const state = await request('update', {action});
+        pending = state.pending;
+        retry = state.retry && !state.auto;
+        stop.hidden = !retry || state.busy;
+        auto.checked = state.auto;
+        auto.disabled = !state.enabled || state.busy;
+        now.disabled = auto.disabled;
+        now.textContent = state.busy ? 'Verificando…' : pending ? 'Cancelar instalação' : 'Atualizar AEGIS';
+        const message = 'v' + state.version + ' · ' + state.message;
+        if (info.textContent !== message) info.textContent = message;
+        if (state.enabled) timer = setTimeout(() => sync('tick'), state.busy ? 750 : 30000);
+      } catch {
+        info.textContent = 'Atualização indisponível. Tente novamente.';
+        now.disabled = false;
+      }
+    }
+    stop.onclick = () => sync('cancel');
+    now.onclick = () => sync(pending ? 'cancel' : 'check');
+    auto.onchange = () => sync(auto.checked ? 'enable' : 'disable');
+    panel.hidden = false;
+    sync('tick');
+  }
+
   function setupImport() {
     const input = root.querySelector('#card-file');
     const info = root.querySelector('#card-info');
@@ -315,6 +351,7 @@
     root.querySelector('#refresh').hidden = true;
   } else {
     setupImport();
+    setupUpdates();
     root.querySelector('#refresh').onclick = refresh;
     refresh();
   }

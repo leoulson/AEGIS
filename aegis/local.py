@@ -32,7 +32,7 @@ def catalog(path, args):
 
 
 @contextmanager
-def session(app, database, diagnostics):
+def session(app, database, diagnostics, updater=None):
     prefix = "/" + token_urlsafe(24) + "/"
 
     class Handler(BaseHTTPRequestHandler):
@@ -65,7 +65,7 @@ def session(app, database, diagnostics):
             endpoint = parts.path[len(prefix):]
             args = {k: v[0] for k, v in parse_qs(parts.query).items()}
             if self.command == "POST":
-                if (endpoint not in ("favorite", "import") or self.headers.get("Origin") != origin
+                if (endpoint not in ("favorite", "import", "update") or self.headers.get("Origin") != origin
                         or self.headers.get_content_type() != "application/json"):
                     return self.reply({}, 403)
                 length = int(self.headers.get("Content-Length", 0))
@@ -83,6 +83,10 @@ def session(app, database, diagnostics):
                 body = json.loads(raw)
                 if not isinstance(body, dict):
                     return self.reply({}, 400)
+                if endpoint == "update":
+                    if updater is None or set(body) != {"action"}:
+                        return self.reply({}, 400)
+                    return self.reply(updater.request(body["action"]))
                 library.favorite(database, body.get("id"), body.get("saved"))
                 return self.reply({"ok": True})
             if endpoint in ASSETS:
