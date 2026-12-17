@@ -11,6 +11,10 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     const context = await browser.newContext({colorScheme:'dark', viewport:{width:1440,height:810}});
     const page = await context.newPage();
     const errors=[], external=[];
+    if (process.env.AEGIS_QA) {
+      fs.mkdirSync(process.env.AEGIS_QA, {recursive:true});
+      await page.setViewportSize({width:1024,height:768});
+    }
     page.on('pageerror',error=>errors.push(String(error)));
     await context.route('**/*', route => {
       if (new URL(route.request().url()).origin === new URL(localURL).origin) {
@@ -20,11 +24,35 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
       return route.abort();
     });
     await page.goto(localURL);
-    await page.locator('.book').nth(12).waitFor();
-    assert.equal(await page.locator('.book').count(),13);
+    await page.locator('.book').nth(22).waitFor();
+    assert.equal(await page.locator('.book').count(),23);
+    if (process.env.AEGIS_QA) {
+      await page.screenshot({path:path.join(process.env.AEGIS_QA, 'inicio.png')});
+      await page.setViewportSize({width:1440,height:810});
+    }
+    await page.keyboard.press('Control+k');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await page.locator('#aegis-detail h2').waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('#aegis-detail').waitFor({state:'hidden'});
+    await page.keyboard.press('Alt+m');
+    await page.locator('#medication').waitFor();
+    await page.keyboard.press('Escape');
+    await page.getByRole('button',{name:'Reiniciar',exact:true}).click();
+    await page.locator('#power-confirm').waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'power-cancel');
+    await page.keyboard.press('Escape');
+    await page.locator('#power-dialog').waitFor({state:'hidden'});
+    await page.keyboard.press('Alt+u');
+    await page.getByText('Histórico de atualizações').click();
+    await page.locator('#update-events').getByText(/Versão em uso/).waitFor();
     const update = page.getByRole('button', {name:'Atualizar AEGIS', exact:true});
     await update.click();
     await page.locator('#update-info').getByText(/GitHub indisponível/).waitFor();
+    await page.locator('#network').getByText(/GitHub indisponível/).waitFor();
+    await page.locator('#update-stop').click();
+    await page.locator('#update-stop').waitFor({state:'hidden'});
     const automatic = page.locator('#update-auto');
     assert.equal(await automatic.isChecked(), false);
     await automatic.check();
@@ -54,6 +82,16 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
         'Ficha de dengue com rolagem horizontal em ' + width);
     }
     for (const [query, title, explanation] of [
+      ['asma broncoespasmo', 'Asma', 'Uma espirometria normal entre episódios'],
+      ['dpoc hiperinsuflacao', 'DPOC', 'A relação pós-broncodilatador ficou acima'],
+      ['pneumonia empiema', 'Pneumonia', 'A instabilidade e a confusão exigem'],
+      ['embolia dimero', 'Embolia', 'O dímero D elevado após cirurgia'],
+      ['pneumotorax pleural', 'Pneumotórax', 'A deterioração circulatória com esses achados'],
+      ['diabetes cardiorrenal', 'Diabetes', 'A glicemia de jejum ultrapassou o limite'],
+      ['hipoglicemia neuroglicopenia', 'Hipoglicemia', 'A deglutição insegura cria risco'],
+      ['cetoacidose kussmaul', 'Cetoacidose', 'O diabetes conhecido satisfaz o primeiro'],
+      ['hipotireoidismo hipofise', 'Hipotireoidismo', 'O TSH pode estar inadequadamente normal'],
+      ['hipertireoidismo agranulocitose', 'Hipertireoidismo', 'A dor e a baixa captação favorecem'],
       ['hipertensao avental', 'Hipertensão', 'O padrão sugere hipertensão do avental branco'],
       ['ortopneia fracao', 'Insuficiência', 'A fração preservada não exclui insuficiência cardíaca'],
       ['sindrome troponina', 'Síndrome coronariana', 'A avaliação inicial não exclui SCA'],
@@ -81,7 +119,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await page.getByRole('button',{name:'Salvar referência',exact:true}).click();
     await page.getByText('Referência salva.', {exact:true}).waitFor();
     await page.reload();
-    await page.locator('.book').nth(12).waitFor();
+    await page.locator('.book').nth(22).waitFor();
     await page.getByRole('button',{name:'Salvos',exact:true}).click();
     await page.waitForFunction(() => document.querySelectorAll('.book').length === 1);
     assert.match(await page.locator('.book').innerText(), /modo offline/);
@@ -150,6 +188,6 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     assert.deepEqual(external,[]);
     await page.getByRole('button',{name:'Biblioteca',exact:true}).click();
     assert.equal(await page.locator('#medication').isVisible(),false);
-    console.log(JSON.stringify({browser:browser.version(),cards:true,loopbackOnly:true,dengue:true,infectologia:true,cardiologia:true,updateOffline:true,search:true,filters:true,saved:true,sources:true,diagnostics:true,icons:true,medication_manual:true,medication_reference:true,medication_blocks:true,external_requests:external,js_errors:errors,responsive_widths:[1440,1024,390]}));
+    console.log(JSON.stringify({browser:browser.version(),cards:true,loopbackOnly:true,dengue:true,infectologia:true,cardiologia:true,pneumologia:true,endocrinologia:true,keyboard:true,powerCancel:true,history:true,updateOffline:true,search:true,filters:true,saved:true,sources:true,diagnostics:true,icons:true,medication_manual:true,medication_reference:true,medication_blocks:true,external_requests:external,js_errors:errors,responsive_widths:[1440,1024,390]}));
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

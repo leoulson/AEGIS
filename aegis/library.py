@@ -15,7 +15,9 @@ DEMO = Path(__file__).resolve().parents[1] / "content/demo.json"
 DENGUE = DEMO.parent / "infectologia" / "dengue.json"
 INFECTOLOGIA = DENGUE.with_name("infectologia.json")
 CARDIOLOGIA = DEMO.parent / "cardiologia" / "cardiologia.json"
-BUNDLED = (DENGUE, INFECTOLOGIA, CARDIOLOGIA)
+PNEUMOLOGIA = DEMO.parent / "pneumologia" / "pneumologia.json"
+ENDOCRINOLOGIA = DEMO.parent / "endocrinologia" / "endocrinologia.json"
+BUNDLED = (DENGUE, INFECTOLOGIA, CARDIOLOGIA, PNEUMOLOGIA, ENDOCRINOLOGIA)
 FIELDS = ("id", "title", "category", "source", "reviewed", "body")
 
 
@@ -90,16 +92,17 @@ def inspect_db(path):
         return db.execute("SELECT count(*) FROM documents").fetchone()[0]
 
 
-def prepare(path, *, bundled=()):
+def prepare(path, *, bundled=(), validated=None):
     if not path.exists():
         initialize(path)
-    inspect_db(path)
+    if validated is None:
+        inspect_db(path)
     with closing(connect(path, "rw")) as db, db:
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS favorites (id TEXT PRIMARY KEY)")
         cards.migrate(db)
         for source in bundled:
-            package = cards.load(source)
+            package = validated[source] if validated is not None else cards.load(source)
             # A separate import may already have installed a newer editorial revision.
             current = db.execute("SELECT version FROM packages WHERE id=?",
                                  (package["package"],)).fetchone()
@@ -115,6 +118,7 @@ def prepare(path, *, bundled=()):
             finally:
                 db.execute("RELEASE bundled_content")
         lookup.refresh(db)
+        return db.execute("SELECT count(*) FROM documents").fetchone()[0]
 
 
 def search(database, query):

@@ -72,22 +72,54 @@
 #aegis-library .reader .choices button{background:var(--wash);color:var(--accent)}
 #aegis-library .reader .document-body{max-width:78ch}
 #aegis-library .reader summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#aegis-library :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#aegis-library .offline::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--soft)}
+#aegis-library .offline[data-network="connected"]::before{background:#23946b}
+#aegis-library .offline[data-network="unavailable"]::before{background:#c98223}
+#aegis-library details.tools{margin:12px 0;font-size:13px;color:var(--soft);line-height:1.6}
+#aegis-library details.tools summary{cursor:pointer;color:var(--blue);font-weight:600}
+#aegis-library #update-events{padding-left:20px}
+#aegis-library #update-events li{margin-bottom:8px}
+#aegis-library dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:24px;width:min(410px,90vw)}
+#aegis-library dialog::backdrop{background:rgba(12,18,26,.58)}
+#aegis-library dialog button{background:var(--wash);padding:12px;margin:10px 6px 0 0}
+#aegis-library #power-confirm{color:white;background:#9f382f}
+#aegis-library .book{content-visibility:auto;contain-intrinsic-size:auto 130px}
+#aegis-library .assistant{min-width:0}
+#aegis-library .book>div:last-child{min-width:0}
 </style>
 <div id="aegis-library" lang="pt-BR" aria-label="Proposta de biblioteca médica AEGIS">
- <header><div><div class="brand">AEGIS<span style="color:var(--accent)">.</span></div><div class="subbrand">Biblioteca médica</div></div><span class="offline"><i data-lucide="hard-drive" aria-hidden="true"></i> Acesso offline</span></header>
+ <header><div><div class="brand">AEGIS<span style="color:var(--accent)">.</span></div><div class="subbrand">Biblioteca médica</div></div><span class="offline" id="network" role="status">Acervo local</span></header>
  <div class="shell">
-  <nav aria-label="Navegação principal"><button class="cursor-interaction" data-nav="all" aria-pressed="true"><i data-lucide="library" aria-hidden="true"></i> Biblioteca</button><button class="cursor-interaction" data-nav="saved" aria-pressed="false"><i data-lucide="bookmark" aria-hidden="true"></i> Salvos</button><button class="cursor-interaction" data-nav="sources" aria-pressed="false"><i data-lucide="file-check-2" aria-hidden="true"></i> Fontes</button><div class="nav-label">AEGIS</div></nav>
+  <nav aria-label="Navegação principal"><button class="cursor-interaction" data-nav="all" aria-pressed="true"><i data-lucide="library" aria-hidden="true"></i> Biblioteca</button><button class="cursor-interaction" data-nav="saved" aria-pressed="false"><i data-lucide="bookmark" aria-hidden="true"></i> Salvos</button><button class="cursor-interaction" data-nav="sources" aria-pressed="false"><i data-lucide="file-check-2" aria-hidden="true"></i> Fontes</button><div class="nav-label">Dispositivo</div>
+   <button type="button" id="show-updates" hidden>Atualizações</button>
+   <button type="button" data-power="reboot" hidden>Reiniciar</button>
+   <button type="button" data-power="poweroff" hidden>Desligar</button>
+  </nav>
+  <dialog id="power-dialog" aria-labelledby="power-title">
+   <h2 id="power-title"></h2>
+   <p id="power-description" role="status"></p>
+   <button type="button" id="power-cancel" autofocus>Cancelar</button>
+   <button type="button" id="power-confirm" hidden>Confirmar</button>
+  </dialog>
   <main><div class="eyebrow">SEU ACERVO, SEMPRE POR PERTO</div><h1>Por onde vamos começar?</h1><p class="muted">Pesquise no texto dos documentos ou filtre por categoria.</p>
+   <details class="tools"><summary>Atalhos de teclado</summary>
+    <p>Ctrl+K ou / para buscar · ↓ e ↑ para percorrer resultados · Enter para abrir · Esc para voltar · Alt+M para calcular · Alt+U para atualizações · Tab para os demais controles.</p>
+   </details>
    <label class="search"><i data-lucide="search" aria-hidden="true"></i><input id="aegis-search" type="search" maxlength="512" aria-label="Buscar na biblioteca" placeholder="Busque por tema, título ou fonte"></label>
    <div class="columns"><section aria-label="Acervo"><h2 id="aegis-list-title">Explore o acervo</h2><div class="filters"></div><div id="aegis-books" aria-live="polite"></div></section>
    <aside class="assistant"><h2>Diagnóstico do dispositivo</h2>
     <div id="device-status" role="status"></div><button id="refresh" class="suggestion">Verificar novamente</button>
     <section id="updates" hidden aria-label="Atualizações do AEGIS">
-     <h2>Atualizações</h2>
+     <h2 tabindex="-1">Atualizações</h2>
      <p class="meta" id="update-info" role="status" aria-live="polite"></p>
      <button type="button" id="update-now">Atualizar AEGIS</button>
      <button type="button" class="suggestion" id="update-stop" hidden>Cancelar nova tentativa</button>
      <label><input id="update-auto" type="checkbox">Atualizar automaticamente quando houver internet</label>
+     <details class="tools"><summary>Histórico de atualizações</summary>
+      <p class="meta" id="history-empty">Nenhuma atualização registrada neste dispositivo.</p>
+      <ol id="update-events"></ol>
+     </details>
     </section>
     <section id="card-import" hidden>
      <h2>Importar fichas</h2>

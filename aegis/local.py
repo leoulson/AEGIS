@@ -32,7 +32,7 @@ def catalog(path, args):
 
 
 @contextmanager
-def session(app, database, diagnostics, updater=None):
+def session(app, database, diagnostics, updater=None, power=None):
     prefix = "/" + token_urlsafe(24) + "/"
 
     class Handler(BaseHTTPRequestHandler):
@@ -65,7 +65,7 @@ def session(app, database, diagnostics, updater=None):
             endpoint = parts.path[len(prefix):]
             args = {k: v[0] for k, v in parse_qs(parts.query).items()}
             if self.command == "POST":
-                if (endpoint not in ("favorite", "import", "update") or self.headers.get("Origin") != origin
+                if (endpoint not in ("favorite", "import", "update", "power") or self.headers.get("Origin") != origin
                         or self.headers.get_content_type() != "application/json"):
                     return self.reply({}, 403)
                 length = int(self.headers.get("Content-Length", 0))
@@ -83,6 +83,10 @@ def session(app, database, diagnostics, updater=None):
                 body = json.loads(raw)
                 if not isinstance(body, dict):
                     return self.reply({}, 400)
+                if endpoint == "power":
+                    if power is None:
+                        return self.reply({}, 403)
+                    return self.reply(power.request(body))
                 if endpoint == "update":
                     if updater is None or set(body) != {"action"}:
                         return self.reply({}, 400)
@@ -95,6 +99,9 @@ def session(app, database, diagnostics, updater=None):
                 return self.reply(catalog(database, args))
             if endpoint == "read":
                 document = library.read(database, args.get("id"))
+                if document and "card" in document and args.get("structured") == "1":
+                    # The reader uses sections. Avoid retransmitting flattened search text.
+                    document.pop("body", None)
                 return self.reply(document, 200 if document else 404)
             if endpoint == "status":
                 return self.reply(diagnostics())

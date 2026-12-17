@@ -1,4 +1,6 @@
 """Updates from the project's main branch. HTTPS is the trust boundary."""
+from datetime import datetime, timezone
+from tempfile import TemporaryDirectory
 from hashlib import sha256
 from http.client import HTTPException
 from io import BytesIO
@@ -100,6 +102,32 @@ def unpack(data, folder):
     return files
 
 
+def history(state):
+    try:
+        rows = json.loads((state / "history.json").read_text(encoding="utf-8"))
+        if isinstance(rows, list):
+            return [r for r in rows[:20] if isinstance(r, dict) and set(r) == {"date", "version", "event"}
+                    and all(isinstance(v, str) and len(v) < 100 for v in r.values())]
+    except (OSError, ValueError, RecursionError):
+        pass
+    return []
+
+
+def record(state, event, release):
+    """Best effort, bounded and independent of application replacements."""
+    try:
+        state.mkdir(parents=True, exist_ok=True)
+        item = dict(date=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    event=event, version=release)
+        rows = [item, *history(state)[:19]]
+        with TemporaryDirectory(dir=state) as folder:
+            path = Path(folder) / "history.json"
+            path.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+            path.replace(state / path.name)
+    except OSError:
+        pass  # A failed log write must not undo or prevent a successful update.
+
+
 class Updater:
     """One worker per launcher. No network access until the user opts in."""
     def __init__(self, state, installed, download=fetch):
@@ -109,10 +137,14 @@ class Updater:
         self.download = download
         self.lock = Lock()
         self.busy = False
+        self.stopping = False
+        self.github = "unknown"
         self.pending = None
         self.retry = False
         self.next_check = 0
         self.message = "A consulta usa a internet. A instalação ocorre ao fechar o aplicativo."
+        if installed and not history(self.state):
+            record(self.state, "Versão em uso", __version__)
         if not installed:
             self.message = "Abra o AEGIS instalado pelo menu do Linux para atualizar. Na primeira instalação, use --install."
         elif (self.state / "failed").exists():
@@ -121,9 +153,11 @@ class Updater:
 
     def request(self, action):
         with self.lock:
-            if action not in ("status", "enable", "disable", "check", "cancel", "tick"):
+            if action not in ("status", "enable", "disable", "check", "cancel", "tick", "online"):
                 raise ValueError("Ação inválida.")
-            if self.enabled:
+            if self.enabled and not self.stopping:
+                if action == "online" and self.retry:
+                    self.next_check = 0
                 if action in ("enable", "disable"):
                     self.state.mkdir(parents=True, exist_ok=True)
                     flag = self.state / "auto"
@@ -137,25 +171,31 @@ class Updater:
                         self.retry = False
                     self.auto = flag.exists()
                 if action == "cancel" and (self.pending or self.retry):
+                    if self.pending:
+                        record(self.state, "Instalação cancelada", self.pending[0])
                     self.retry = False
                     self.pending = None
                     self.message = "Instalação cancelada."
                     self.next_check = monotonic() + INTERVAL
                 due = (self.auto or self.retry) and monotonic() >= self.next_check
                 if not self.busy and not self.pending and (action == "check" or
-                        (action in ("tick", "enable") and due)):
+                        (action in ("tick", "enable", "online") and due)):
                     self.busy = True
                     self.message = "Consultando o GitHub…"
                     Thread(target=self._check, daemon=True).start()
-            return dict(enabled=self.enabled, auto=self.auto, busy=self.busy,
+            return dict(enabled=self.enabled and not self.stopping, auto=self.auto, busy=self.busy,
+                        history=history(self.state) if self.enabled else [], github=self.github,
                         pending=bool(self.pending), retry=self.retry, message=self.message, version=__version__)
 
     def _check(self):
         pending = None
+        github = "unavailable"
+        info = None
         message = "Falha na verificação. A versão atual foi mantida."
         retry = False
         try:
             info = available(self.download("update.json", 4096))
+            github = "connected"
             if info is None:
                 message = "Nenhuma versão mais recente na main."
             else:
@@ -167,12 +207,17 @@ class Updater:
                 message = ("Versão " + info["version"] + " verificada. Feche normalmente (Alt+F4) "
                            "para instalar. Depois, abra o AEGIS novamente.")
         except (OSError, HTTPException):
+            github = "unavailable"
             retry = True
             message = "GitHub indisponível. Nova tentativa em 5 minutos com o aplicativo aberto."
         except (ValueError, RecursionError, BadZipFile, RuntimeError, CompressionError, EOFError):
+            record(self.state, "Pacote rejeitado", info["version"] if info else __version__)
             message = "Pacote inválido ou incompleto. A versão atual foi mantida."
         finally:
             with self.lock:
+                if pending:
+                    record(self.state, "Pacote verificado", pending[0])
+                self.github = github
                 self.busy = False
                 self.message = message
                 self.pending = pending

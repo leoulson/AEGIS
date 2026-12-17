@@ -1,0 +1,981 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.pneumologia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "pneumologia.asma",
+      "title": "Asma · sintomas variáveis e controle",
+      "version": 1,
+      "category": "Pneumologia",
+      "status": "pending",
+      "summary": "Estudo em adultos, fora da gestação. Revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e sinais de urgência",
+          "body": "Episódios de chiado, falta de ar, aperto torácico ou tosse que variam ao longo do dia sugerem asma. Dificuldade para falar, exaustão, sonolência, cianose ou pouco ar entrando apesar do esforço exigem socorro imediato. Ligue 192. A ausência de chiado em uma crise grave pode indicar fluxo de ar mínimo.",
+          "sources": [
+            "asthma",
+            "ch",
+            "t7"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Por que os sintomas oscilam?",
+          "body": "Inflamação brônquica, contração da musculatura lisa, edema e muco reduzem a luz das vias aéreas. A resistência ao fluxo aumenta sobretudo na expiração. Ao mudar a exposição ou diminuir o broncoespasmo, o exame pode normalizar entre as crises.",
+          "sources": [
+            "ap",
+            "asthma"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Demonstrar variabilidade"
+            }
+          ]
+        },
+        {
+          "id": "historia",
+          "title": "Padrão dos episódios",
+          "body": "Perguntar sobre sintomas ao amanhecer, ao exercício, com infecções virais ou em contato com poeira. Relacionar sintomas a exposições no trabalho e melhora nas férias. Investigar rinite, tabagismo, despertares e crises anteriores com internação.",
+          "sources": [
+            "t17",
+            "asthma"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Espirometria e variabilidade",
+          "body": "Combinar história característica com evidência objetiva de limitação expiratória variável. A espirometria antes e após broncodilatador ajuda a demonstrar mudança do fluxo. Uma medida normal sem sintomas não exclui asma.",
+          "sources": [
+            "asthma",
+            "t17"
+          ],
+          "choices": [
+            {
+              "target": "incerteza",
+              "label": "Se o primeiro exame for normal"
+            },
+            {
+              "target": "diferenciais",
+              "label": "Comparar diagnósticos"
+            }
+          ]
+        },
+        {
+          "id": "incerteza",
+          "title": "Como investigar entre crises",
+          "body": "A equipe pode repetir espirometria durante sintomas ou estudar a variação do pico de fluxo expiratório em um diário com técnica padronizada. Quando necessário, encaminhar para testes especializados. Registrar evidências antes de iniciar controle prolongado quando for possível e seguro.",
+          "sources": [
+            "asthma",
+            "ap"
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outras causas de chiado e tosse",
+          "body": "Obstrução persistente com exposição a fumaça sugere DPOC. Ruído inspiratório e sensação de fechamento na garganta podem apontar para obstrução laríngea induzível. Ortopneia e edema sugerem insuficiência cardíaca. Mais de uma doença pode coexistir.",
+          "sources": [
+            "t17",
+            "asthma"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Controle da inflamação",
+          "body": "A estratégia para adultos inclui corticoide inalatório. A GINA prioriza, quando indicado e disponível, a combinação de corticoide inalatório e formoterol para alívio. Usar apenas broncodilatador de curta ação deixa a inflamação sem tratamento.\n\nNem toda associação inalatória serve como resgate. Conferir o dispositivo, a prescrição e o plano escrito.",
+          "sources": [
+            "ap",
+            "asthma",
+            "t17"
+          ],
+          "choices": [
+            {
+              "target": "controle",
+              "label": "Antes de intensificar"
+            },
+            {
+              "target": "crise",
+              "label": "Reconhecer uma crise"
+            }
+          ]
+        },
+        {
+          "id": "controle",
+          "title": "Controle atual e risco futuro",
+          "body": "Rever sintomas diurnos, despertares, necessidade de alívio e limitação física nas últimas semanas. Perguntar também sobre crises graves anteriores. Antes de aumentar tratamento, verificar técnica inalatória, adesão, acesso, exposição a irritantes e diagnóstico.",
+          "sources": [
+            "asthma"
+          ]
+        },
+        {
+          "id": "crise",
+          "title": "Exacerbação e retorno",
+          "body": "Na piora, seguir o plano individual de ação e buscar atendimento se a resposta for insuficiente. A avaliação de urgência considera fala, consciência, esforço respiratório e oxigenação. Na alta, rever técnica, tratamento anti-inflamatório e retorno precoce.",
+          "sources": [
+            "asthma",
+            "ch"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever com um caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Adulto com tosse noturna e chiado ao correr tem espirometria normal em um dia assintomático. Isso encerra a investigação?",
+          "sources": [
+            "ap",
+            "asthma"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Uma espirometria normal entre episódios não exclui asma. É útil documentar a variabilidade, por exemplo repetindo o exame durante sintomas. Rever diagnósticos alternativos se a investigação continuar inconclusiva.",
+          "sources": [
+            "ap",
+            "asthma"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "asthma",
+          "citation": "GINA. Global Strategy for Asthma Management and Prevention, 2026.",
+          "url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "ch",
+          "citation": "CDC. Asthma Action Plan. Sinais de emergência.",
+          "url": "https://www.cdc.gov/asthma/action-plan/documents/asthma-action-plan-508.pdf#page=2",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t7",
+          "citation": "Ministério da Saúde. Quando chamar o SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/campanhas-da-saude/2025/samu-192",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "ap",
+          "citation": "GINA. Síntese da estratégia global para asma de 2026. PMID 42988388.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42988388/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t17",
+          "citation": "Ministério da Saúde. PCDT da Asma.",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/pcdt/a/asma/view",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "pneumologia.dpoc",
+      "title": "DPOC · obstrução persistente e exacerbações",
+      "version": 1,
+      "category": "Pneumologia",
+      "status": "pending",
+      "summary": "Estudo em adultos, fora da gestação. Revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e sinais de urgência",
+          "body": "Doença pulmonar obstrutiva crônica pode causar dispneia progressiva, tosse e expectoração. Piora intensa em repouso, cianose, rebaixamento da consciência ou dor torácica súbita exigem emergência. Ligue 192.",
+          "sources": [
+            "t16",
+            "t5",
+            "t7"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Aprisionamento de ar",
+          "body": "O estreitamento de pequenas vias aéreas e a perda de retração elástica dificultam o esvaziamento pulmonar. Durante esforço, o tempo expiratório encurta e o próximo ciclo pode começar antes do esvaziamento adequado. Essa hiperinsuflação dinâmica contribui para a dispneia.",
+          "sources": [
+            "t5",
+            "t16"
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Exposições além do cigarro",
+          "body": "Quantificar tabagismo e investigar fumaça de biomassa, poeiras ocupacionais e desenvolvimento pulmonar. Doença precoce ou história familiar pode indicar deficiência de alfa-1 antitripsina. Uma pessoa que nunca fumou também pode desenvolver DPOC.",
+          "sources": [
+            "t5",
+            "t16"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Relação VEF1/CVF pós-broncodilatador",
+          "body": "Em contexto clínico compatível, o GOLD usa relação entre volume expiratório forçado no primeiro segundo e capacidade vital forçada abaixo de 0,70 após broncodilatador para confirmar obstrução persistente. Conferir a qualidade do exame e repetir em outra ocasião quando o valor for limítrofe.",
+          "sources": [
+            "t5",
+            "t6"
+          ],
+          "choices": [
+            {
+              "target": "avaliacao",
+              "label": "Estimar impacto"
+            },
+            {
+              "target": "diferenciais",
+              "label": "Comparar com asma"
+            }
+          ]
+        },
+        {
+          "id": "avaliacao",
+          "title": "Limitação funcional e eventos",
+          "body": "O VEF1 percentual do previsto quantifica a obstrução. Perguntar quanto a falta de ar limita caminhadas e atividades, usar instrumentos como mMRC e registrar exacerbações e internações no último ano. A mesma espirometria pode acompanhar cargas de sintomas muito diferentes.",
+          "sources": [
+            "t5",
+            "t16"
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Obstrução não define a causa",
+          "body": "Asma pode evoluir com obstrução persistente. A resposta ao broncodilatador isolada não distingue com segurança as duas doenças. Considerar também bronquiectasias, sequelas de tuberculose e insuficiência cardíaca conforme sintomas e imagem.",
+          "sources": [
+            "t6",
+            "t16"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Medidas de maior impacto",
+          "body": "Apoiar cessação do tabagismo, vacinação indicada, atividade física, técnica inalatória e reabilitação pulmonar. Broncodilatadores de longa ação formam a base farmacológica de manutenção em muitos pacientes sintomáticos.",
+          "sources": [
+            "t16",
+            "t5"
+          ],
+          "choices": [
+            {
+              "target": "inalatorio",
+              "label": "Papel do corticoide"
+            },
+            {
+              "target": "piora",
+              "label": "Piora recente"
+            }
+          ]
+        },
+        {
+          "id": "inalatorio",
+          "title": "Corticoide inalatório na DPOC",
+          "body": "Histórico de exacerbações e eosinófilos sanguíneos ajudam a estimar o benefício de adicionar corticoide inalatório à broncodilatação. Considerar risco de pneumonia. A presença de asma concomitante muda a estratégia e exige tratamento adequado da asma.",
+          "sources": [
+            "t5",
+            "t16"
+          ]
+        },
+        {
+          "id": "piora",
+          "title": "Exacerbação ou outro evento?",
+          "body": "Piora de dispneia, tosse ou expectoração em poucos dias sugere exacerbação. Pneumonia, embolia pulmonar, pneumotórax e congestão cardíaca podem imitá-la. Avaliar oxigenação e gravidade. A indicação de antibiótico depende do quadro clínico.",
+          "sources": [
+            "t5",
+            "t16"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Aplicar ao caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Pessoa exposta a fumaça de lenha, com dispneia progressiva, tem VEF1/CVF de 0,65 antes do broncodilatador e 0,76 após. O exame confirma DPOC?",
+          "sources": [
+            "t5",
+            "t6"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A relação pós-broncodilatador ficou acima do limiar de obstrução persistente. O exame atual não confirma DPOC pelo critério do GOLD. Rever técnica, evolução, possibilidade de asma e necessidade de repetir a avaliação.",
+          "sources": [
+            "t5",
+            "t6"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "t16",
+          "citation": "Ministério da Saúde. PCDT da doença pulmonar obstrutiva crônica.",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/pcdt/d/doenca-pulmonar-obstrutiva-cronica/view",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t5",
+          "citation": "GOLD. Relatório 2027, capítulo 2. Diagnóstico e avaliação da DPOC.",
+          "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=34",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t7",
+          "citation": "Ministério da Saúde. Quando chamar o SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/campanhas-da-saude/2025/samu-192",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t6",
+          "citation": "GOLD Science Committee. Espirometria pré e pós-broncodilatador na DPOC. PMID 39638416.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39638416/",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "pneumologia.pneumonia",
+      "title": "Pneumonia adquirida na comunidade · gravidade e reavaliação",
+      "version": 1,
+      "category": "Pneumologia",
+      "status": "pending",
+      "summary": "Estudo em adultos, fora da gestação. Revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e sinais de urgência",
+          "body": "Tosse, febre, dor ventilatório-dependente e falta de ar podem indicar pneumonia adquirida na comunidade (PAC). Idosos podem apresentar confusão e pouca febre. Confusão nova, hipóxia, esforço respiratório intenso ou sinais de choque exigem urgência. Acione 192.",
+          "sources": [
+            "pn",
+            "pn1",
+            "t7"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Preenchimento alveolar",
+          "body": "A inflamação preenche alvéolos com exsudato. O sangue pode continuar passando por áreas mal ventiladas, reduzindo a oxigenação. Consolidação pode produzir estertores ou sopro tubário. Ausculta isolada não define a etiologia.",
+          "sources": [
+            "pn",
+            "pn2"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Quadro clínico e imagem",
+          "body": "Integrar sintomas de infecção respiratória baixa, sinais vitais, oximetria e nova opacidade em imagem compatível. A radiografia costuma ser a primeira imagem. A ATS admite ultrassom pulmonar como alternativa em centros com experiência adequada.",
+          "sources": [
+            "pn",
+            "pn2"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Escolher local de cuidado"
+            },
+            {
+              "target": "diferenciais",
+              "label": "Rever hipóteses"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Quem precisa de hospital?",
+          "body": "A avaliação pode usar o Pneumonia Severity Index (PSI) como apoio. Verificar necessidade de oxigênio, tolerância oral, suporte em casa e comorbidades. Ventilação mecânica invasiva ou choque com necessidade de vasopressor indicam cuidado intensivo, independentemente da pontuação.",
+          "sources": [
+            "pn",
+            "pn1"
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Consolidação e seus imitadores",
+          "body": "Insuficiência cardíaca, atelectasia e infarto pulmonar podem simular uma opacidade infecciosa. Sintomas prolongados com perda de peso exigem considerar tuberculose. Pneumonias recorrentes no mesmo local pedem investigação de obstrução.",
+          "sources": [
+            "pn",
+            "pn1"
+          ]
+        },
+        {
+          "id": "etiologia",
+          "title": "O que os testes mudam?",
+          "body": "A investigação microbiológica depende de gravidade e risco de patógenos resistentes. Um teste viral positivo não exclui coinfecção bacteriana. A interpretação difere entre adultos ambulatoriais de baixo risco e pessoas hospitalizadas ou com comorbidades.",
+          "sources": [
+            "pn",
+            "pn2"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Tratamento e uso responsável de antibióticos",
+          "body": "A equipe considera gravidade, comorbidades, alergias, exposição recente a antimicrobianos e resistência local para selecionar o tratamento empírico. Ajustar com base nos resultados disponíveis, etiologia provável e resposta. Não aplicar a mesma duração a todos os quadros.",
+          "sources": [
+            "pn",
+            "pn2",
+            "pn1"
+          ],
+          "choices": [
+            {
+              "target": "estabilidade",
+              "label": "Rever estabilidade clínica"
+            }
+          ]
+        },
+        {
+          "id": "estabilidade",
+          "title": "Resposta e complicações",
+          "body": "Reavaliar temperatura, frequência cardíaca e respiratória, pressão, oxigenação, alimentação e estado mental. Piora ou ausência de resposta pede revisão do diagnóstico e busca de derrame complicado, empiema ou abscesso. Instabilidade exige avaliação imediata.",
+          "sources": [
+            "pn1",
+            "pn2"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Aplicar ao caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Paciente idoso com tosse, nova opacidade pulmonar e confusão tem pouca febre. Está com pressão baixa e respiração acelerada. A temperatura permite manter apenas observação domiciliar?",
+          "sources": [
+            "pn",
+            "pn1"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A instabilidade e a confusão exigem atendimento de emergência. Pouca febre não exclui infecção grave. Priorizar oxigenação, perfusão, avaliação de sepse e definição do suporte necessário.",
+          "sources": [
+            "pn",
+            "pn1"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "pn",
+          "citation": "ATS/IDSA. Diagnóstico e tratamento da pneumonia adquirida na comunidade no adulto. 2019.",
+          "url": "https://www.idsociety.org/globalassets/idsa/practice-guidelines/community-acquired-pneumonia-in-adults/executive_summary.pdf#page=10",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "pn1",
+          "citation": "IDSA. Community-Acquired Pneumonia Clinical Pathway. Reavaliação e uso de antibióticos.",
+          "url": "https://integ.idsociety.org/globalassets/idsa/practice-guidelines/community-acquired-pneumonia-in-adults/cap-clinical-pathway-overview.pdf#page=10",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t7",
+          "citation": "Ministério da Saúde. Quando chamar o SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/campanhas-da-saude/2025/samu-192",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "pn2",
+          "citation": "American Thoracic Society. Diagnosis and Management of Community-acquired Pneumonia. Atualização de 2025. PMID 40679934.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40679934/",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "pneumologia.embolia-pulmonar",
+      "title": "Embolia pulmonar · probabilidade e imagem",
+      "version": 1,
+      "category": "Pneumologia",
+      "status": "pending",
+      "summary": "Estudo em adultos, fora da gestação. Revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e sinais de urgência",
+          "body": "Dispneia súbita sem explicação, dor pleurítica, síncope ou sangue no escarro podem indicar embolia pulmonar (TEP). Suspeita aguda exige avaliação urgente. Em desmaio, falta de ar importante ou sinais de choque, acione 192.",
+          "sources": [
+            "te",
+            "md",
+            "t7"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Sobrecarga ventricular direita",
+          "body": "Um trombo, frequentemente originado em veias profundas das pernas ou pelve, obstrui parte da circulação pulmonar. A resistência aumenta e o ventrículo direito pode dilatar. A redução do enchimento esquerdo ajuda a explicar hipotensão e síncope.",
+          "sources": [
+            "md",
+            "te2"
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Pistas antes dos exames",
+          "body": "Rever cirurgia ou imobilização recente, câncer, trombose prévia, uso de estrogênio e edema unilateral de perna. A ausência de fator provocador reconhecível não exclui TEP. Estimar probabilidade clínica com estratégia validada, como Wells, conforme o protocolo.",
+          "sources": [
+            "te2",
+            "md"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Começar pela estabilidade",
+          "body": "Instabilidade circulatória exige avaliação e suporte imediatos. Em pacientes estáveis, a probabilidade pré-teste orienta a escolha entre dímero D e imagem. Alta probabilidade clínica geralmente leva diretamente à investigação por imagem.",
+          "sources": [
+            "te",
+            "t13",
+            "md"
+          ],
+          "choices": [
+            {
+              "target": "dimero",
+              "label": "Probabilidade baixa ou intermediária"
+            },
+            {
+              "target": "imagem",
+              "label": "Investigar por imagem"
+            }
+          ]
+        },
+        {
+          "id": "dimero",
+          "title": "Dímero D e valor preditivo",
+          "body": "Em probabilidade baixa ou intermediária, resultado negativo com método sensível e limiar validado pode excluir TEP. Alguns algoritmos ajustam o limite pela idade. Conferir unidade e ensaio. Cirurgia, inflamação e idade avançada também podem elevar o marcador. Resultado elevado isolado não confirma TEP.",
+          "sources": [
+            "t13",
+            "te2"
+          ]
+        },
+        {
+          "id": "imagem",
+          "title": "Angiotomografia e alternativas",
+          "body": "A angiotomografia das artérias pulmonares é exame central para confirmação. Cintilografia de ventilação e perfusão pode ser usada quando a angiotomografia é inadequada. O ecocardiograma avalia sobrecarga direita, mas um resultado normal não exclui TEP em pessoa estável.",
+          "sources": [
+            "md",
+            "te"
+          ]
+        },
+        {
+          "id": "gravidade",
+          "title": "Risco após o diagnóstico",
+          "body": "Avaliar pressão arterial, perfusão, necessidade de oxigênio, função do ventrículo direito, biomarcadores e risco clínico. Pressão inicialmente normal não garante baixo risco. Acompanhamento ambulatorial exige seleção cuidadosa e suporte adequado.",
+          "sources": [
+            "te2",
+            "te"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Anticoagulação e reperfusão",
+          "body": "A anticoagulação é o eixo do tratamento quando não há contraindicação. Em adultos elegíveis, anticoagulantes orais diretos costumam ser preferidos. Avaliar função renal, interações e risco de sangramento. Falência circulatória pode exigir reperfusão urgente por equipe especializada.",
+          "sources": [
+            "te",
+            "te2"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Acompanhar após a alta"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Dispneia persistente",
+          "body": "Na revisão, verificar sangramento, adesão, fatores provocadores e risco de recorrência para definir duração da anticoagulação. Limitação persistente ao esforço após tratamento pode indicar doença tromboembólica pulmonar crônica e merece investigação.",
+          "sources": [
+            "te2",
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Revisar caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Após cirurgia, adulto estável apresenta dispneia súbita e dímero D aumentado. O exame confirma TEP?",
+          "sources": [
+            "md",
+            "t13"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O dímero D elevado após cirurgia é inespecífico. A cirurgia aumenta também o risco real de trombose. A investigação deve ser urgente, combinando probabilidade clínica e imagem apropriada sem concluir o diagnóstico pelo marcador isolado.",
+          "sources": [
+            "md",
+            "t13"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "te",
+          "citation": "American Heart Association. Avaliação e tratamento da embolia pulmonar aguda, 2026.",
+          "url": "https://professional.heart.org/en/science-news/2026-guideline-for-the-evaluation-and-management-of-acute-pulmonary-embolism-in-adults",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "md",
+          "citation": "Manual MSD profissional. Embolia pulmonar.",
+          "url": "https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-pulmonares/embolia-pulmonar/embolia-pulmonar-ep",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t7",
+          "citation": "Ministério da Saúde. Quando chamar o SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/campanhas-da-saude/2025/samu-192",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "te2",
+          "citation": "AHA/ACC e colaboradores. Diretriz de embolia pulmonar aguda no adulto, 2026. PMID 41712677.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41712677/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t13",
+          "citation": "AHA. Mensagens para emergência sobre probabilidade clínica e dímero D. 2026.",
+          "url": "https://professional.heart.org/en/science-news/2026-guideline-for-the-evaluation-and-management-of-acute-pulmonary-embolism-in-adults/-/media/4D8C4841372445D18D8B2CB31CF4A94E.ashx#page=1",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "pneumologia.pneumotorax",
+      "title": "Pneumotórax · dor súbita e instabilidade",
+      "version": 1,
+      "category": "Pneumologia",
+      "status": "pending",
+      "summary": "Estudo em adultos, fora da gestação. Revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e sinais de urgência",
+          "body": "Dor torácica unilateral súbita e dispneia exigem avaliação urgente. Hipotensão, cianose ou rápida deterioração respiratória podem indicar pneumotórax hipertensivo. Ligue 192 imediatamente. Esta ficha não ensina procedimentos invasivos.",
+          "sources": [
+            "pc",
+            "pt",
+            "t7"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Ar no espaço pleural",
+          "body": "Ao entrar no espaço pleural, o ar reduz a pressão que mantém o pulmão expandido e favorece colapso parcial ou total. Se a pressão intratorácica aumenta progressivamente, o retorno venoso pode cair e causar choque obstrutivo.",
+          "sources": [
+            "pc",
+            "pt"
+          ]
+        },
+        {
+          "id": "formas",
+          "title": "Espontâneo primário e secundário",
+          "body": "O primário ocorre sem doença pulmonar clinicamente conhecida. No secundário há doença subjacente, como DPOC, e menor reserva respiratória. Trauma, ventilação mecânica ou procedimentos recentes mudam o raciocínio e a abordagem.",
+          "sources": [
+            "pt2",
+            "pt"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Exame físico e imagem",
+          "body": "A redução unilateral de murmúrio vesicular e o hipertimpanismo apoiam a suspeita, mas podem faltar. Em estabilidade, radiografia e, conforme o contexto, ultrassonografia ajudam na avaliação. Casos duvidosos podem exigir tomografia.",
+          "sources": [
+            "pc",
+            "pt"
+          ],
+          "choices": [
+            {
+              "target": "tensao",
+              "label": "Se houver instabilidade"
+            },
+            {
+              "target": "diferenciais",
+              "label": "Comparar outras causas"
+            }
+          ]
+        },
+        {
+          "id": "tensao",
+          "title": "Pneumotórax hipertensivo",
+          "body": "Na suspeita clínica com deterioração hemodinâmica, o reconhecimento é clínico e a equipe habilitada não deve atrasar o tratamento de emergência para aguardar radiografia. Desvio da traqueia pode ser tardio ou ausente. O tamanho na imagem isoladamente não define tensão.",
+          "sources": [
+            "pc"
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outras causas de dor pleurítica",
+          "body": "Considerar embolia pulmonar, pneumonia, pericardite e causas musculoesqueléticas. Uma bolha enfisematosa grande pode simular ar pleural na imagem. Correlacionar com sinais vitais e avaliação especializada.",
+          "sources": [
+            "pc",
+            "pt"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Quando cabe tratamento conservador?",
+          "body": "Em pneumotórax espontâneo primário com sintomas mínimos e estabilidade clínica e radiológica, a equipe pode considerar cuidado conservador com acompanhamento garantido. Esse princípio não se aplica automaticamente à doença secundária, ao trauma ou à instabilidade.",
+          "sources": [
+            "pt2",
+            "pt"
+          ],
+          "choices": [
+            {
+              "target": "retorno",
+              "label": "Seguimento e prevenção"
+            }
+          ]
+        },
+        {
+          "id": "retorno",
+          "title": "Recorrência e atividades",
+          "body": "Programar seguimento até resolução. Orientar cessação do tabagismo e retorno imediato se a dispneia ou dor recidivar. Viagem aérea requer resolução radiológica e respeito ao intervalo recomendado pela equipe. Mergulho com cilindro exige avaliação especializada.",
+          "sources": [
+            "pt",
+            "pc"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Adulto com dor torácica súbita evolui com dispneia intensa, hipotensão e redução unilateral do murmúrio vesicular. É obrigatório esperar o desvio traqueal ou a radiografia?",
+          "sources": [
+            "pc",
+            "pt"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A deterioração circulatória com esses achados levanta suspeita de pneumotórax hipertensivo. É uma emergência. A equipe deve agir sem aguardar sinais tardios ou confirmação radiológica quando o quadro clínico é compatível.",
+          "sources": [
+            "pc",
+            "pt"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "pc",
+          "citation": "Manual MSD profissional. Pneumotórax.",
+          "url": "https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-pulmonares/doen%C3%A7as-mediastinais-e-pleurais/pneumot%C3%B3rax",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "pt",
+          "citation": "British Thoracic Society. Guideline for pleural disease. 2023.",
+          "url": "https://www.brit-thoracic.org.uk/document-library/guidelines/pleural-disease/pleural-disease-full-supplement/#page=9",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t7",
+          "citation": "Ministério da Saúde. Quando chamar o SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/campanhas-da-saude/2025/samu-192",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "pt2",
+          "citation": "ERS/EACTS/ESTS. Diretriz conjunta de pneumotórax espontâneo em adultos, 2024. PMID 38806203.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38806203/",
+          "accessed": "2026-12-16"
+        }
+      ]
+    }
+  ]
+}
