@@ -29,6 +29,19 @@ O diretório padrão é `~/.local/share/aegis-prototipo`. O perfil do Chromium f
 
 O modo labwc gerencia uma linha marcada em `~/.config/labwc/autostart`. Remova qualquer entrada manual antiga antes de optar pelo gerenciamento automático. O login automático no desktop depende da configuração do Raspberry Pi OS. Em modo `--kiosk`, o lançador tenta abrir o navegador até três vezes se ele encerrar com erro. Uma saída normal encerra a sessão.
 
+## Teclado e energia
+
+| Tecla | Ação |
+| --- | --- |
+| Ctrl+K ou / fora de campos | Ir à busca |
+| ↓ e ↑ | Percorrer os resultados a partir da busca |
+| Enter | Abrir o resultado ou ativar o controle em foco |
+| Esc | Fechar o leitor, voltar da calculadora ou cancelar o diálogo |
+| Alt+M e Alt+U | Abrir calculadora e atualizações, respectivamente |
+| Tab e Shift+Tab | Percorrer filtros, controles e índice da ficha |
+
+No menu do AEGIS, **Reiniciar** e **Desligar** afetam o computador inteiro. Salve o trabalho de todos os programas. A confirmação expira em 30 segundos e o foco inicial fica em **Cancelar**. O aplicativo recusa o pedido durante a verificação ou com pacote aguardando instalação. Nesse caso, termine ou cancele a atualização antes. O pedido usa systemctl com os privilégios da sessão, sem sudo. A política do Linux pode recusar a operação.
+
 ## Atualização
 
 ### Pelo aplicativo instalado
@@ -42,6 +55,12 @@ O modo labwc gerencia uma linha marcada em `~/.config/labwc/autostart`. Remova q
 Somente o processo Python acessa pela rede os caminhos fixos `downloads/update.json` e `downloads/AEGIS-Linux-atualizado.zip`. Não são enviados termos de busca, dados da calculadora ou informações do acervo. A versão instalada permanece ativa durante a leitura. O instalador testa o pacote em diretório temporário antes de trocar a pasta e conserva a instalação anterior e um backup do banco. Não desligue o aparelho durante a instalação.
 
 **Limite de confiança.** O manifesto e o ZIP vêm do mesmo repositório via HTTPS. O hash verifica a integridade da transferência. Não há assinatura independente contra alteração da origem. Quem precisa operar sem essa confiança deve manter a automação desativada e conferir a procedência da cópia usada manualmente.
+
+### Conectividade e histórico
+
+O indicador no cabeçalho mostra a disponibilidade de rede percebida pelo navegador e o resultado da última verificação do GitHub. Uma rede local pode estar ativa sem acesso à internet. O indicador não envia sondagens extras. Se uma consulta falhar e a rede voltar, o aplicativo antecipa a tentativa pendente. Sem automação ou solicitação prévia, reconectar não inicia download.
+
+**Histórico de atualizações** exibe até 20 eventos em ordem decrescente, com data do relógio do sistema, versão e resultado. O arquivo local fica em `aegis-prototipo-updates/history.json`, ao lado da instalação. Na migração da 0.3.3, o primeiro registro pode ser apenas a versão em uso. O histórico não recupera eventos anteriores nem inclui buscas ou dados de pacientes.
 
 ### Atualização manual por arquivo ou Git
 
@@ -70,6 +89,9 @@ A restauração verifica o esquema e a integridade do backup e preserva o banco 
 
 ## Verificação no Raspberry Pi 2
 
+O lançador reaproveita a verificação de pacotes, banco e navegador durante a abertura. **Verificar novamente** executa um novo diagnóstico. O leitor pede apenas a representação estruturada das fichas, e o catálogo permite ao Chromium adiar a renderização de itens fora da tela. Meça o tempo até a primeira busca, RAM disponível e temperatura no aparelho para comparar versões.
+
+
 1. Confira o diagnóstico com a sessão gráfica aberta e a rede desligada.
 2. Abra um documento, salve-o e reinicie o dispositivo. Confirme o início em tela cheia e o favorito.
 3. Confira o uso de memória, o espaço livre, a temperatura quando disponível e o tempo até a primeira busca.
@@ -80,15 +102,28 @@ O histórico de testes da versão inicial está em [VALIDACAO.md](VALIDACAO.md).
 
 ## Biblioteca médica
 
+### Pneumologia e Endocrinologia
+
+Na versão 0.3.4, uma instalação nova pelo lançador contém 23 documentos, sendo cinco fichas em cada uma das quatro especialidades e três exemplos. Catálogos personalizados podem ter outros totais. Para importar apenas os novos conteúdos, selecione cada JSON em **Importar fichas** ou execute na raiz do pacote
+
+```bash
+python3 -m aegis import-cards content/pneumologia/pneumologia.json
+python3 -m aegis import-cards content/endocrinologia/endocrinologia.json
+python3 -m aegis search "asma broncoespasmo"
+python3 -m aegis search "cetoacidose kussmaul"
+```
+
+Abra **Caso fictício** e confira a resposta comentada com a rede desligada. O material é educacional, com revisão clínica pendente. Os controles de energia e o histórico requerem a atualização do aplicativo completo.
+
 ### Cardiologia
 
-O lançador 0.3.3 inclui cinco fichas de Cardiologia e as cinco de Infectologia. Para transferir apenas Cardiologia, copie `content/cardiologia/cardiologia.json` e importe `aegis.cardiologia` v1 pela interface ou com `python3 -m aegis import-cards content/cardiologia/cardiologia.json`. Para conferir a busca offline, experimente `hipertensao avental` ou `gasping compressoes`.
+O lançador 0.3.4 inclui cinco fichas de Cardiologia e as cinco de Infectologia. Para transferir apenas Cardiologia, copie `content/cardiologia/cardiologia.json` e importe `aegis.cardiologia` v1 pela interface ou com `python3 -m aegis import-cards content/cardiologia/cardiologia.json`. Para conferir a busca offline, experimente `hipertensao avental` ou `gasping compressoes`.
 
 As fichas de adultos abrangem hipertensão arterial, insuficiência cardíaca, síndrome coronariana aguda, fibrilação atrial e parada cardiorrespiratória. O conteúdo é educacional, aguarda revisão clínica independente e não preenche a calculadora. Em emergência no Brasil, ligue 192.
 
 ### Infectologia
 
-Para atualizar uma instalação anterior, feche o AEGIS e execute `python3 aegis-linux/aegis.py --upgrade` na pasta extraída da versão 0.3.3. Abra o aplicativo pelo lançador. As cinco fichas de Infectologia aparecem no filtro **Infectologia**. Versões iguais ou superiores dos pacotes locais são preservadas. Se um documento de outra origem ocupar o mesmo identificador, o pacote em conflito é ignorado por inteiro e o lançador emite um aviso no terminal.
+Para atualizar uma instalação anterior, feche o AEGIS e execute `python3 aegis-linux/aegis.py --upgrade` na pasta extraída da versão 0.3.4. Abra o aplicativo pelo lançador. As cinco fichas de Infectologia aparecem no filtro **Infectologia**. Versões iguais ou superiores dos pacotes locais são preservadas. Se um documento de outra origem ocupar o mesmo identificador, o pacote em conflito é ignorado por inteiro e o lançador emite um aviso no terminal.
 
 Para atualizar apenas o acervo, transfira os arquivos JSON por pendrive. Em **Importar fichas**, confira os dados e confirme **Importar pacote** para cada arquivo necessário.
 

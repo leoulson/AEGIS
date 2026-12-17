@@ -18,7 +18,7 @@ from hashlib import sha256
 ROOT = Path(__file__).resolve().parent
 BASE = ROOT if (ROOT / "aegis/__init__.py").exists() else ROOT.parent
 sys.path.insert(0, str(BASE))
-from aegis import __version__, cards, library, local, updates
+from aegis import __version__, cards, device, library, local, updates
 
 APP_ID = "aegis-prototipo"
 BROWSERS = ("chromium", "chromium-browser", "google-chrome", "google-chrome-stable")
@@ -77,7 +77,7 @@ def payload():
     files = {name: ROOT / name for name in ("aegis.py", "LEIA-ME.md", "origem.json")}
     for name in (*local.ASSETS, "vendor/LICENSE-lucide"):
         files["app/" + name] = ROOT / "app" / name
-    for name in ("__init__.py", "__main__.py", "library.py", "local.py", "cards.py", "lookup.py", "updates.py"):
+    for name in ("__init__.py", "__main__.py", "library.py", "local.py", "cards.py", "lookup.py", "updates.py", "device.py"):
         files["aegis/" + name] = BASE / "aegis" / name
     files["content/demo.json"] = library.DEMO
     for source in library.BUNDLED:
@@ -155,6 +155,8 @@ def install(upgrade=False, database=None, pending=None):
                 except OSError:
                     menu.unlink()
                     raise
+    updates.record(target.parent / (APP_ID + "-updates"),
+                   "Atualização instalada" if upgrade else "Instalação inicial", version)
     print("AEGIS", version, "instalado em", target)
 
 
@@ -240,7 +242,7 @@ def temperature():
         return None
 
 
-def diagnostics(database):
+def diagnostics(database, validated=None):
     errors = []
     browser = browser_path()
     graphical = bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
@@ -257,7 +259,9 @@ def diagnostics(database):
         if ROOT == BASE:
             hashes = json.loads(manifest.read_text(encoding="utf-8"))["files"]
         for source in library.BUNDLED:
-            cards.load(source)
+            package = cards.load(source)
+            if validated is not None:
+                validated[source] = package
         for name, path in files.items():
             if not path.is_file() or (ROOT == BASE and sha256(path.read_bytes()).hexdigest() != hashes.get(name)):
                 errors.append("Reinstale o pacote AEGIS — " + name)
@@ -290,15 +294,24 @@ def diagnostics(database):
 
 def launch(kiosk, database):
     require_linux()
-    report = diagnostics(database)
+    validated = {}
+    report = diagnostics(database, validated)
     if report["erros"]:
         raise RuntimeError(" | ".join(report["erros"]))
-    library.prepare(database, bundled=library.BUNDLED)
+    # Use the packages and integrity check from this same launch, then release them.
+    count = library.prepare(database, bundled=library.BUNDLED, validated=validated or None)
+    validated.clear()
+    report.update(documentos=count, acervo="Íntegro")
+    initial = [report]
+
+    def status():
+        return initial.pop() if initial else diagnostics(database)
+
     target, _, _ = locations()
     profile = target.parent / (APP_ID + "-perfil")
     profile.mkdir(parents=True, exist_ok=True)
     updater = updates.Updater(target.parent / (APP_ID + "-updates"), ROOT == target.resolve())
-    with local.session(ROOT / "app", database, lambda: diagnostics(database), updater) as url:
+    with local.session(ROOT / "app", database, status, updater, device.Power(updater)) as url:
         args = command(ROOT, report["navegador"], kiosk, profile, url)
         attempts = 3 if kiosk else 1
         for attempt in range(attempts):
@@ -316,8 +329,12 @@ def launch(kiosk, database):
         updater.state.mkdir(parents=True, exist_ok=True)
         marker = updater.state / "failed"
         marker.touch()
-        with library.exclusive(database.with_suffix(".lock")):
-            install(True, database, updater.pending)
+        try:
+            with library.exclusive(database.with_suffix(".lock")):
+                install(True, database, updater.pending)
+        except Exception:
+            updates.record(updater.state, "Falha na instalação", updater.pending[0])
+            raise
         marker.unlink(missing_ok=True)
     return 0
 

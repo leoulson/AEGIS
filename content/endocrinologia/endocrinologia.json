@@ -1,0 +1,1013 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.endocrinologia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "endocrinologia.diabetes-tipo-2",
+      "title": "Diabetes tipo 2 · diagnóstico e risco cardiorrenal",
+      "version": 1,
+      "category": "Endocrinologia",
+      "status": "pending",
+      "summary": "Estudo em adultos, fora da gestação. Revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e sinais de urgência",
+          "body": "Poliúria, sede excessiva, perda de peso involuntária e visão turva podem acompanhar hiperglicemia. Muitas pessoas permanecem assintomáticas. Vômitos com desidratação, respiração profunda ou alteração de consciência sugerem crise metabólica e exigem atendimento de emergência.",
+          "sources": [
+            "dm2",
+            "dm",
+            "hs2",
+            "t7"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Resistência à insulina e falência beta",
+          "body": "A menor resposta à insulina reduz a captação de glicose em tecidos periféricos e prejudica a supressão da produção hepática de glicose. Inicialmente, as células beta podem compensar aumentando a secreção. Com a perda progressiva dessa reserva, a glicose sobe.",
+          "sources": [
+            "dm2",
+            "t4"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Critérios laboratoriais usuais",
+          "body": "Entre os critérios em adultos estão glicemia plasmática de jejum ≥126 mg/dL, hemoglobina glicada (HbA1c) ≥6,5% em método padronizado ou glicemia de duas horas ≥200 mg/dL no teste oral com 75 g de glicose. Glicemia plasmática casual ≥200 mg/dL com sintomas clássicos ou crise hiperglicêmica também é diagnóstica.\n\nOs critérios identificam diabetes. Definir o tipo requer outra avaliação.",
+          "sources": [
+            "dm",
+            "dm2"
+          ],
+          "choices": [
+            {
+              "target": "confirmacao",
+              "label": "Quando repetir?"
+            },
+            {
+              "target": "tipo",
+              "label": "Rever a classificação"
+            }
+          ]
+        },
+        {
+          "id": "confirmacao",
+          "title": "Resultados discordantes",
+          "body": "Sem hiperglicemia inequívoca, são necessários dois resultados alterados, em testes diferentes ou repetindo o teste alterado. Se os exames discordam, repetir o que ultrapassou o limite e pesquisar interferências. Uma medida capilar doméstica isolada não substitui confirmação laboratorial.",
+          "sources": [
+            "dm2",
+            "dm"
+          ]
+        },
+        {
+          "id": "glicada",
+          "title": "Quando a HbA1c pode enganar",
+          "body": "A HbA1c reflete a exposição à glicose nas últimas semanas a meses. Hemólise, transfusão recente, algumas anemias e variantes da hemoglobina podem distorcer o resultado. Se a relação com a glicose estiver alterada, dar preferência aos critérios plasmáticos.",
+          "sources": [
+            "dm2",
+            "dm"
+          ]
+        },
+        {
+          "id": "tipo",
+          "title": "A idade não define o tipo",
+          "body": "Emagrecimento rápido, cetose ou necessidade precoce de insulina levantam suspeita de deficiência insulínica importante, inclusive diabetes autoimune do adulto. Rever também doença pancreática e uso de glicocorticoides. Características de resistência à insulina não excluem autoimunidade.",
+          "sources": [
+            "dm2"
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Rins, coração, retina e pés",
+          "body": "Verificar pressão, perfil lipídico, doença cardiovascular, insuficiência cardíaca, filtração glomerular e relação albumina/creatinina urinária. Planejar avaliação oftalmológica e exame dos pés. A albuminúria pode ocorrer quando a filtração ainda está preservada.",
+          "sources": [
+            "t4",
+            "dm2"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Escolha centrada no risco",
+          "body": "Educação, alimentação adequada, atividade física e suporte ao manejo do peso acompanham o tratamento farmacológico. A escolha considera função renal, doença cardiovascular, insuficiência cardíaca, risco de hipoglicemia, peso e acesso. Em pacientes elegíveis, benefícios de inibidores de SGLT2 ou agonistas de GLP-1 podem influenciar a decisão além da HbA1c.",
+          "sources": [
+            "t4",
+            "hs2"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Definir seguimento"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Metas e segurança",
+          "body": "Individualizar a meta glicêmica conforme fragilidade, comorbidades e risco de hipoglicemia. Investigar episódios de glicose baixa mesmo com HbA1c elevada. Rever adesão e barreiras antes de intensificar terapia.",
+          "sources": [
+            "hs2",
+            "t4"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Estudar discordância"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Pessoa assintomática tem glicemia de jejum de 131 mg/dL e HbA1c de 6,2%. É suficiente para afirmar diabetes tipo 2?",
+          "sources": [
+            "dm",
+            "dm2"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A glicemia de jejum ultrapassou o limite, mas a HbA1c ficou abaixo do critério diagnóstico. Na ausência de hiperglicemia inequívoca, repetir prontamente a glicemia de jejum em laboratório. Se houver confirmação de diabetes, avaliar separadamente a etiologia.",
+          "sources": [
+            "dm",
+            "dm2"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "dm2",
+          "citation": "American Diabetes Association. Standards of Care in Diabetes, 2026. Seção 2, diagnóstico e classificação. PMID 41358893.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41358893/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "dm",
+          "citation": "Sociedade Brasileira de Diabetes. Diagnóstico de diabetes mellitus.",
+          "url": "https://diretriz.diabetes.org.br/diagnostico-de-diabetes-mellitus/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "hs2",
+          "citation": "American Diabetes Association. Standards of Care in Diabetes, 2026. Seção 6, hipoglicemia e crises hiperglicêmicas. PMID 41358894.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41358894/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t7",
+          "citation": "Ministério da Saúde. Quando chamar o SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/campanhas-da-saude/2025/samu-192",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t4",
+          "citation": "Sociedade Brasileira de Diabetes. Manejo do diabetes mellitus tipo 2.",
+          "url": "https://diretriz.diabetes.org.br/manejo-do-diabetes-mellitus-tipo-2/",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "endocrinologia.hipoglicemia",
+      "title": "Hipoglicemia · reconhecimento e resposta segura",
+      "version": 1,
+      "category": "Endocrinologia",
+      "status": "pending",
+      "summary": "Estudo em adultos, fora da gestação. Revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e sinais de urgência",
+          "body": "Sudorese, tremor, palpitação e fome podem preceder confusão, comportamento incomum, convulsão ou perda da consciência. Se a pessoa não consegue engolir com segurança, não ofereça alimentos nem líquidos pela boca. Acione o SAMU 192 imediatamente.",
+          "sources": [
+            "hs2",
+            "t11",
+            "t12",
+            "t7"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Sinais autonômicos e neuroglicopenia",
+          "body": "A queda da glicose ativa respostas contrarregulatórias que produzem tremor e sudorese. A falta de glicose no cérebro causa neuroglicopenia, com alteração de visão, fala, atenção e consciência. Episódios repetidos podem diminuir os sintomas de alerta.",
+          "sources": [
+            "hs2"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Três níveis no diabetes",
+          "body": "Nível 1 corresponde a glicose abaixo de 70 e pelo menos 54 mg/dL. Nível 2 corresponde a valores abaixo de 54 mg/dL. Nível 3 é o evento com comprometimento físico ou mental que exige ajuda de outra pessoa para recuperação, independentemente do valor registrado.",
+          "sources": [
+            "hs2",
+            "t12"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Se consegue engolir"
+            },
+            {
+              "target": "grave",
+              "label": "Se precisa de ajuda"
+            }
+          ]
+        },
+        {
+          "id": "causas",
+          "title": "Relacionar medicamento, refeição e atividade",
+          "body": "Rever insulina e sulfonilureias, atraso de refeições, exercício incomum, álcool e redução da função renal. Perguntar sobre erros na administração ou troca de apresentações. Identificar fatores que podem manter o risco após a correção inicial.",
+          "sources": [
+            "hs2",
+            "t11"
+          ]
+        },
+        {
+          "id": "medida",
+          "title": "Sintomas e leitura do sensor",
+          "body": "O sensor mede glicose intersticial e pode acompanhar com atraso alterações rápidas. Quando possível, confirmar com glicemia capilar se houver discordância com os sintomas. Em situação grave, não atrasar o atendimento tentando obter uma medida perfeita.",
+          "sources": [
+            "hs2"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Pessoa alerta com deglutição segura",
+          "body": "Para a maioria dos adultos com diabetes e hipoglicemia, usar cerca de 15 g de carboidrato de ação rápida, preferencialmente glicose. Reavaliar em 15 minutos. Se a glicose continuar abaixo de 70 mg/dL, repetir a correção. Procurar ajuda urgente se houver piora ou persistência.\n\nSistemas automatizados de insulina podem exigir orientação individual diferente. Alimentos ricos em gordura retardam a absorção.",
+          "sources": [
+            "t12",
+            "hs2"
+          ],
+          "choices": [
+            {
+              "target": "grave",
+              "label": "Alteração de consciência"
+            },
+            {
+              "target": "retorno",
+              "label": "Após a correção"
+            }
+          ]
+        },
+        {
+          "id": "grave",
+          "title": "Rebaixamento ou convulsão",
+          "body": "Chamar 192. Se houver glucagon disponível, uma pessoa orientada pode administrá-lo conforme as instruções da apresentação. Não administrar insulina para corrigir a hipoglicemia. Não oferecer nada pela boca enquanto a deglutição não for segura. Se a respiração não for normal, seguir imediatamente a central de emergência.",
+          "sources": [
+            "t11",
+            "hs2",
+            "t12"
+          ]
+        },
+        {
+          "id": "retorno",
+          "title": "Risco de recorrência",
+          "body": "Após recuperação e deglutição segura, planejar uma refeição ou lanche conforme o intervalo para a próxima refeição. Hipoglicemia grave, recorrente ou relacionada a fármacos de ação prolongada exige avaliação médica. Uma glicemia normal após correção não elimina o risco de nova queda.",
+          "sources": [
+            "t12",
+            "hs2"
+          ]
+        },
+        {
+          "id": "prevencao",
+          "title": "Preparar a rede de apoio",
+          "body": "Rever o esquema com a equipe após episódios graves ou recorrentes. Manter fonte de glicose acessível e ensinar familiares a reconhecer sinais e usar glucagon quando prescrito. Avaliar a percepção reduzida de hipoglicemia.",
+          "sources": [
+            "hs2",
+            "t11"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever a prioridade"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Após usar insulina, uma pessoa está confusa, não segue comandos e não consegue engolir. O glicosímetro mostra 48 mg/dL. Deve receber suco?",
+          "sources": [
+            "hs2",
+            "t11"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A deglutição insegura cria risco de aspiração. É um episódio grave que requer ajuda imediata. Acionar 192, evitar a via oral e usar glucagon se disponível e se houver alguém orientado. A gravidade decorre da necessidade de assistência.",
+          "sources": [
+            "hs2",
+            "t11"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "hs2",
+          "citation": "American Diabetes Association. Standards of Care in Diabetes, 2026. Seção 6, hipoglicemia e crises hiperglicêmicas. PMID 41358894.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41358894/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t11",
+          "citation": "American Diabetes Association. Severe Hypoglycemia.",
+          "url": "https://diabetes.org/living-with-diabetes/hypoglycemia-low-blood-glucose/severe",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t12",
+          "citation": "CDC. Treatment of Low Blood Sugar (Hypoglycemia).",
+          "url": "https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t7",
+          "citation": "Ministério da Saúde. Quando chamar o SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/campanhas-da-saude/2025/samu-192",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "endocrinologia.cetoacidose",
+      "title": "Cetoacidose diabética · cetose e acidose",
+      "version": 1,
+      "category": "Endocrinologia",
+      "status": "pending",
+      "summary": "Estudo em adultos, fora da gestação. Revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e sinais de urgência",
+          "body": "Vômitos, dor abdominal, desidratação, respiração profunda e rápida ou alteração do sensório em pessoa com diabetes exigem avaliação hospitalar imediata. A glicose pode estar pouco elevada. Em deterioração, acione o SAMU 192.",
+          "sources": [
+            "ca2",
+            "ca",
+            "t7"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Cetogênese e diurese osmótica",
+          "body": "Insulina insuficiente e predomínio de hormônios contrarreguladores estimulam lipólise e produção hepática de corpos cetônicos. A acidose aumenta a ventilação, produzindo respiração de Kussmaul. A perda urinária de água e eletrólitos agrava a desidratação.",
+          "sources": [
+            "ca2",
+            "t10"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Três componentes no consenso de 2024",
+          "body": "Em adultos, reunir os três componentes.\n\n1. Diabetes conhecido ou glicose ≥200 mg/dL.\n2. Beta-hidroxibutirato sanguíneo ≥3,0 mmol/L ou cetonas urinárias ≥2+ quando a dosagem sanguínea não estiver disponível.\n3. pH abaixo de 7,3 ou bicarbonato abaixo de 18 mmol/L.\n\nA glicemia isolada não define nem afasta a cetoacidose diabética (CAD).",
+          "sources": [
+            "ca2",
+            "t10"
+          ],
+          "choices": [
+            {
+              "target": "euglicemica",
+              "label": "Glicose abaixo de 200"
+            },
+            {
+              "target": "potassio",
+              "label": "Interpretar potássio"
+            }
+          ]
+        },
+        {
+          "id": "euglicemica",
+          "title": "CAD euglicêmica",
+          "body": "Inibidores de SGLT2 aumentam a excreção urinária de glicose. Em jejum, doença aguda ou redução de insulina, pode haver cetose e acidose com glicemia abaixo de 200 mg/dL. A equipe precisa conhecer a lista de medicamentos e avaliar cetonas e equilíbrio ácido-base.",
+          "sources": [
+            "ca",
+            "ca2"
+          ]
+        },
+        {
+          "id": "precipitantes",
+          "title": "Buscar o evento precipitante",
+          "body": "Infecção e interrupção de insulina são causas frequentes. Investigar também eventos cardiovasculares, doença aguda, dificuldade de acesso e falha de dispositivos. A CAD pode ser a apresentação inicial de diabetes e também ocorrer no tipo 2.",
+          "sources": [
+            "ca2"
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Estado hiperosmolar e outras acidoses",
+          "body": "No estado hiperglicêmico hiperosmolar predominam hiperglicemia acentuada, hiperosmolalidade e desidratação, sem cetose ou acidose expressivas. Há apresentações mistas. Jejum prolongado, uso de álcool e acidose láctica também entram no diferencial.",
+          "sources": [
+            "ca2",
+            "t10"
+          ]
+        },
+        {
+          "id": "potassio",
+          "title": "Por que o potássio sérico pode enganar?",
+          "body": "O estoque corporal de potássio costuma estar reduzido mesmo com valor sérico normal ou elevado no início. A insulina desloca potássio para o interior das células. Se o potássio inicial for inferior a 3,5 mmol/L, o consenso orienta iniciar reposição e adiar insulina até ultrapassar esse valor, sob monitorização hospitalar.",
+          "sources": [
+            "ca2",
+            "t10"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Objetivos do tratamento hospitalar",
+          "body": "O tratamento combina reposição de líquidos ajustada à perfusão e à função cardíaca e renal, correção de eletrólitos, insulina e tratamento do precipitante. A equipe pode precisar adicionar glicose durante a insulinoterapia para corrigir cetose sem causar hipoglicemia. Esta síntese não é protocolo de infusão.",
+          "sources": [
+            "ca2",
+            "t10"
+          ],
+          "choices": [
+            {
+              "target": "resolucao",
+              "label": "Quando a glicose cai"
+            }
+          ]
+        },
+        {
+          "id": "resolucao",
+          "title": "Acompanhar a acidose",
+          "body": "A glicose pode normalizar antes da resolução da cetose. Acompanhar beta-hidroxibutirato, pH ou bicarbonato e o quadro clínico. Cetonas urinárias podem permanecer positivas na recuperação. Planejar a transição de insulina e assegurar acesso ao tratamento após a alta.",
+          "sources": [
+            "ca2",
+            "t10"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Pessoa com diabetes usando inibidor de SGLT2 apresenta vômitos após jejum prolongado. Glicose de 178 mg/dL, beta-hidroxibutirato de 4,1 mmol/L e pH de 7,25. A glicose afasta CAD?",
+          "sources": [
+            "ca",
+            "ca2",
+            "t10"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O diabetes conhecido satisfaz o primeiro componente mesmo com glicose de 178 mg/dL. Há cetonemia significativa e acidose. O quadro é compatível com CAD euglicêmica e requer tratamento hospitalar imediato.",
+          "sources": [
+            "ca",
+            "ca2",
+            "t10"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ca2",
+          "citation": "Umpierrez et al. Hyperglycemic Crises in Adults With Diabetes. Consenso internacional, 2024. PMID 39052901.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39052901/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "ca",
+          "citation": "Sociedade Brasileira de Diabetes. Cetoacidose diabética euglicêmica.",
+          "url": "https://diretriz.diabetes.org.br/diagnostico-e-tratamento-da-cetoacidose-diabetica-euglicemica-cad-e/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t7",
+          "citation": "Ministério da Saúde. Quando chamar o SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/campanhas-da-saude/2025/samu-192",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t10",
+          "citation": "Cleveland Clinic Journal of Medicine. Revisão do consenso de crises hiperglicêmicas de 2024. 2025.",
+          "url": "https://www.ccjm.org/content/ccjom/92/3/152.full-text.pdf#page=2",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "endocrinologia.hipotireoidismo",
+      "title": "Hipotireoidismo · TSH e T4 livre",
+      "version": 1,
+      "category": "Endocrinologia",
+      "status": "pending",
+      "summary": "Estudo em adultos, fora da gestação. Revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e sinais de urgência",
+          "body": "Cansaço, pele seca, constipação, intolerância ao frio e lentificação são inespecíficos. Hipotermia, respiração lenta, bradicardia e alteração de consciência podem indicar descompensação grave, chamada coma mixedematoso, mesmo sem coma profundo. Acionar 192.",
+          "sources": [
+            "ho2",
+            "t9",
+            "t7"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Retroalimentação do eixo tireoidiano",
+          "body": "A hipófise secreta TSH, que estimula a tireoide. Na falência primária, a redução da produção hormonal diminui a retroalimentação negativa e eleva o TSH. Se a alteração estiver na hipófise ou no hipotálamo, essa resposta pode faltar.",
+          "sources": [
+            "ho2",
+            "t9"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Ler TSH e T4 livre em conjunto",
+          "body": "No hipotireoidismo primário manifesto, espera-se TSH alto e T4 livre baixo. TSH alto com T4 livre normal sugere forma subclínica se persistente. T4 livre baixo com TSH normal ou baixo exige avaliar a possibilidade de doença central, interferências e doença sistêmica.",
+          "sources": [
+            "ti",
+            "ho2"
+          ],
+          "choices": [
+            {
+              "target": "central",
+              "label": "TSH inadequadamente normal"
+            },
+            {
+              "target": "subclinico",
+              "label": "Elevação discreta do TSH"
+            }
+          ]
+        },
+        {
+          "id": "origem",
+          "title": "Autoimunidade e outras causas",
+          "body": "Tireoidite de Hashimoto é uma causa frequente. Anticorpos antiperoxidase podem apoiar a etiologia autoimune. Revisar cirurgia da tireoide, radioiodo, uso de lítio e amiodarona. Anticorpos isolados não definem a necessidade de reposição.",
+          "sources": [
+            "ti",
+            "ho2"
+          ]
+        },
+        {
+          "id": "central",
+          "title": "Quando investigar a hipófise",
+          "body": "História de cirurgia hipofisária, alterações visuais ou outras deficiências hormonais reforçam suspeita central. Avaliar o eixo adrenal antes de iniciar reposição quando houver suspeita de insuficiência hipofisária. O TSH isolado é inadequado para guiar seguimento central.",
+          "sources": [
+            "ho2",
+            "t9"
+          ]
+        },
+        {
+          "id": "subclinico",
+          "title": "Confirmar persistência",
+          "body": "Uma elevação discreta pode ser transitória. Rever doença recente, medicamentos e interferências, incluindo biotina. A decisão sobre reposição considera persistência, grau de elevação, sintomas, idade e evidências de doença tireoidiana.",
+          "sources": [
+            "ti"
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Quando o cansaço persiste",
+          "body": "Anemia, transtornos do sono, depressão e outras doenças podem produzir sintomas semelhantes. Se os exames se normalizam mas a fadiga continua, investigar causas alternativas e evitar aumento automático de hormônio.",
+          "sources": [
+            "ho2",
+            "ti"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Levotiroxina e absorção",
+          "body": "Levotiroxina é a reposição de primeira linha no hipotireoidismo primário. A dose é individualizada, com atenção especial a idosos e pessoas com cardiopatia. Alimentos, ferro e cálcio podem reduzir absorção. Revisar regularidade, horário e separação das tomadas conforme orientação profissional.",
+          "sources": [
+            "ti",
+            "th",
+            "ho2"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Reavaliar os exames"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Revisão longitudinal",
+          "body": "O TSH leva semanas para se estabilizar após mudança de dose. No hipotireoidismo primário, programar controle laboratorial e evitar supressão do TSH por excesso de reposição. Rever interações e uso irregular antes de concluir que a dose é insuficiente.",
+          "sources": [
+            "ti",
+            "th"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Testar interpretação"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Adulto após cirurgia de hipófise apresenta fadiga, T4 livre baixo e TSH dentro do intervalo do laboratório. O TSH exclui hipotireoidismo?",
+          "sources": [
+            "ho2",
+            "ti",
+            "t9"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O TSH pode estar inadequadamente normal diante de T4 livre baixo. O antecedente aumenta a suspeita de hipotireoidismo central. A investigação deve incluir outros eixos hipofisários, especialmente o adrenal, antes de definir reposição.",
+          "sources": [
+            "ho2",
+            "ti",
+            "t9"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ho2",
+          "citation": "Chaker et al. Hypothyroidism. Lancet, 2017. PMID 28336049.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28336049/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t9",
+          "citation": "Manual MSD profissional. Hipotireoidismo.",
+          "url": "https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-end%C3%B3crinos-e-metab%C3%B3licos/dist%C3%BArbios-da-tireoide/hipotireoidismo",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t7",
+          "citation": "Ministério da Saúde. Quando chamar o SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/campanhas-da-saude/2025/samu-192",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "ti",
+          "citation": "NICE NG145. Thyroid disease. Avaliação e tratamento.",
+          "url": "https://www.nice.org.uk/guidance/ng145/chapter/Recommendations",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "th",
+          "citation": "American Thyroid Association. Levotiroxina, alimentação e absorção. 2026.",
+          "url": "https://www.thyroid.org/patient-thyroid-information/ct-for-patients/march-2026/vol-19-issue-2-p-3-4/",
+          "accessed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "endocrinologia.hipertireoidismo",
+      "title": "Hipertireoidismo · causas de tireotoxicose",
+      "version": 1,
+      "category": "Endocrinologia",
+      "status": "pending",
+      "summary": "Estudo em adultos, fora da gestação. Revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e sinais de urgência",
+          "body": "Palpitações, tremor, sudorese, intolerância ao calor e perda de peso sugerem excesso de hormônio tireoidiano. Febre alta, taquicardia intensa, confusão ou insuficiência cardíaca podem sinalizar tempestade tireotóxica. Acione 192 imediatamente.",
+          "sources": [
+            "hi2",
+            "t8",
+            "t7"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Produção excessiva ou liberação de estoque?",
+          "body": "Tireotoxicose descreve excesso de ação hormonal nos tecidos. Hipertireoidismo implica aumento da síntese pela tireoide. Uma tireoidite destrutiva pode liberar hormônio armazenado sem acelerar a síntese. Essa diferença modifica a escolha do tratamento.",
+          "sources": [
+            "hi2",
+            "t8"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Quando o TSH está suprimido",
+          "body": "Na suspeita de tireotoxicose primária, avaliar TSH, T4 livre e T3 conforme o resultado inicial. TSH baixo com T4 livre ou T3 aumentado sugere forma manifesta. T3 pode ser o único hormônio aumentado. Se ambos estiverem normais, investigar persistência da alteração e outras causas.",
+          "sources": [
+            "ti",
+            "hi2"
+          ],
+          "choices": [
+            {
+              "target": "graves",
+              "label": "Investigar Graves"
+            },
+            {
+              "target": "outras",
+              "label": "Comparar etiologias"
+            }
+          ]
+        },
+        {
+          "id": "graves",
+          "title": "Anticorpos contra o receptor de TSH",
+          "body": "Na doença de Graves, anticorpos estimulam o receptor de TSH. Bócio difuso, retração palpebral e orbitopatia podem orientar a investigação. Anticorpos contra o receptor de TSH (TRAb) apoiam o diagnóstico. Alteração visual nova ou dificuldade para fechar os olhos exige avaliação rápida.",
+          "sources": [
+            "hi",
+            "hi2"
+          ]
+        },
+        {
+          "id": "outras",
+          "title": "Nódulos e tireoidites",
+          "body": "Nódulo autônomo ou bócio multinodular tóxico pode produzir hormônio independentemente do TSH. Quando indicada, a cintilografia ajuda a distinguir captação focal, difusa ou reduzida. Dor cervical após doença viral favorece tireoidite subaguda. Rever também uso exógeno de hormônio.",
+          "sources": [
+            "hi2",
+            "ti"
+          ]
+        },
+        {
+          "id": "interferencia",
+          "title": "Laboratório e contexto",
+          "body": "Perguntar sobre biotina, amiodarona, contraste iodado e suplementos. A biotina pode interferir em alguns ensaios e simular hipertireoidismo. Quando a clínica e os exames discordam, discutir o método e a repetição com o laboratório.",
+          "sources": [
+            "ti",
+            "t8"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "O mecanismo orienta a terapia",
+          "body": "Betabloqueadores podem aliviar sintomas adrenérgicos em pacientes selecionados. Na produção excessiva podem ser considerados antitireoidianos, radioiodo ou cirurgia, conforme etiologia, risco e preferências. Antitireoidianos que bloqueiam síntese não corrigem a liberação de estoques na tireoidite destrutiva.",
+          "sources": [
+            "hi2",
+            "ti"
+          ],
+          "choices": [
+            {
+              "target": "seguranca",
+              "label": "Eventos adversos"
+            },
+            {
+              "target": "crise",
+              "label": "Descompensação grave"
+            }
+          ]
+        },
+        {
+          "id": "seguranca",
+          "title": "Febre durante o uso de antitireoidiano",
+          "body": "Febre ou dor de garganta durante uso de antitireoidiano pode indicar agranulocitose. Suspender a tomada e buscar avaliação médica imediata com hemograma antes de reiniciar. Icterícia ou urina escura exige investigação urgente de toxicidade hepática.",
+          "sources": [
+            "hi2",
+            "hi",
+            "t8"
+          ]
+        },
+        {
+          "id": "crise",
+          "title": "Tempestade tireotóxica",
+          "body": "A gravidade é clínica. Febre, alteração neurológica, arritmia, sintomas gastrointestinais ou descompensação cardíaca em contexto compatível exigem emergência hospitalar. A equipe deve investigar precipitantes como infecção ou interrupção de tratamento sem aguardar confirmação de todos os exames.",
+          "sources": [
+            "t8",
+            "hi2"
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Controle inicial",
+          "body": "O TSH pode permanecer suprimido após melhora de T4 livre e T3. Nas primeiras avaliações, interpretar também os hormônios periféricos e os sintomas. Reavaliar frequência cardíaca, complicações oculares e risco de recorrência.",
+          "sources": [
+            "ti",
+            "hi2"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Revisar um caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Após quadro viral, adulto apresenta dor cervical anterior, palpitação, TSH suprimido, T4 livre elevado e baixa captação na cintilografia. O padrão sugere síntese aumentada?",
+          "sources": [
+            "hi2",
+            "t8",
+            "ti"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A dor e a baixa captação favorecem tireoidite destrutiva com liberação de hormônio armazenado. O tratamento deve considerar esse mecanismo. É preciso acompanhar a função tireoidiana porque pode ocorrer uma fase posterior de hipotireoidismo.",
+          "sources": [
+            "hi2",
+            "t8",
+            "ti"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "hi2",
+          "citation": "Lee e Pearce. Hyperthyroidism. JAMA, 2023. PMID 37847271.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37847271/",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t8",
+          "citation": "Manual MSD profissional. Hipertireoidismo.",
+          "url": "https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-end%C3%B3crinos-e-metab%C3%B3licos/dist%C3%BArbios-da-tireoide/hipertireoidismo",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "t7",
+          "citation": "Ministério da Saúde. Quando chamar o SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/campanhas-da-saude/2025/samu-192",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "ti",
+          "citation": "NICE NG145. Thyroid disease. Avaliação e tratamento.",
+          "url": "https://www.nice.org.uk/guidance/ng145/chapter/Recommendations",
+          "accessed": "2026-12-16"
+        },
+        {
+          "id": "hi",
+          "citation": "American Thyroid Association. Graves’ Disease.",
+          "url": "https://www.thyroid.org/graves-disease/",
+          "accessed": "2026-12-16"
+        }
+      ]
+    }
+  ]
+}

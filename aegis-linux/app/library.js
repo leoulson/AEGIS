@@ -141,20 +141,108 @@
     return panel;
   }
 
+  function setupPower() {
+    const dialog = root.querySelector('#power-dialog');
+    const confirm = root.querySelector('#power-confirm');
+    const cancel = root.querySelector('#power-cancel');
+    const text = root.querySelector('#power-description');
+    let attempt = 0;
+    cancel.onclick = () => dialog.close();
+    dialog.onclose = () => { attempt++; confirm.onclick = null; };
+    root.querySelectorAll('[data-power]').forEach(control => {
+      control.hidden = false;
+      control.onclick = async () => {
+        const current = ++attempt;
+        const action = control.dataset.power;
+        const label = control.textContent;
+        root.querySelector('#power-title').textContent = label + ' o dispositivo?';
+        text.textContent = 'Verificando a sessão…';
+        confirm.hidden = true;
+        cancel.textContent = 'Cancelar';
+        dialog.showModal();
+        cancel.focus();
+        try {
+          const state = await request('power', {action});
+          if (!dialog.open || current !== attempt) return;
+          if (state.error) {
+            text.textContent = state.error;
+            return;
+          }
+          text.textContent = 'Isso encerrará os programas abertos no Linux. Salve seu trabalho antes de confirmar.';
+          confirm.textContent = 'Confirmar e ' + label.toLowerCase();
+          confirm.hidden = false;
+          confirm.onclick = async () => {
+            confirm.hidden = true;
+            cancel.textContent = 'Fechar';
+            text.textContent = 'Enviando solicitação…';
+            try {
+              const answer = await request('power', {action, token: state.token});
+              if (current === attempt) text.textContent = answer.error || 'Solicitação enviada ao Linux.';
+            } catch {
+              if (current === attempt) text.textContent = 'Não foi possível confirmar a operação.';
+            }
+          };
+        } catch {
+          if (current === attempt) text.textContent = 'Controles de energia indisponíveis.';
+        }
+      };
+    });
+  }
+
   function setupUpdates() {
     const panel = root.querySelector('#updates');
     const info = root.querySelector('#update-info');
     const now = root.querySelector('#update-now');
     const auto = root.querySelector('#update-auto');
+    const network = root.querySelector('#network');
+    const events = root.querySelector('#update-events');
+    const shortcut = root.querySelector('#show-updates');
+    shortcut.hidden = false;
+    shortcut.onclick = () => {
+      if (root.querySelector('#medication')?.hidden === false) nav.querySelector('[data-nav="all"]').click();
+      panel.querySelector('h2').focus();
+      panel.scrollIntoView({block:'center'});
+      if (!now.disabled) now.focus();
+    };
+    let github = 'unknown';
+    let syncing = false;
+    let lastHistory;
+    function showConnection() {
+      const captions = {unknown:'Rede detectada · GitHub não verificado',
+        connected:'Última consulta ao GitHub concluída', unavailable:'GitHub indisponível na última consulta',
+        offline:'Sem rede · acervo local'};
+      const key = navigator.onLine ? github : 'offline';
+      network.dataset.network = key;
+      network.textContent = captions[key];
+    }
+    window.addEventListener('offline', () => { github = 'unknown'; showConnection(); });
+    window.addEventListener('online', () => {
+      showConnection();
+      if (!syncing && (auto.checked || retry)) sync('online');
+    });
+    showConnection();
     let pending = false;
     let retry = false;
     const stop = root.querySelector('#update-stop');
     let timer;
     async function sync(action) {
+      if (syncing) return;
+      syncing = true;
       clearTimeout(timer);
       now.disabled = auto.disabled = true;
       try {
         const state = await request('update', {action});
+        github = state.github;
+        showConnection();
+        const key = JSON.stringify(state.history);
+        if (key !== lastHistory) {
+          lastHistory = key;
+          root.querySelector('#history-empty').hidden = state.history.length > 0;
+          events.replaceChildren(...state.history.map(row => {
+            const date = new Date(row.date).toLocaleString('pt-BR');
+            return element('li', date + ' · v' + row.version + ' · ' + row.event);
+          }));
+        }
         pending = state.pending;
         retry = state.retry && !state.auto;
         stop.hidden = !retry || state.busy;
@@ -164,10 +252,14 @@
         now.textContent = state.busy ? 'Verificando…' : pending ? 'Cancelar instalação' : 'Atualizar AEGIS';
         const message = 'v' + state.version + ' · ' + state.message;
         if (info.textContent !== message) info.textContent = message;
-        if (state.enabled) timer = setTimeout(() => sync('tick'), state.busy ? 750 : 30000);
+        if (state.enabled && !pending && (state.busy || state.auto || state.retry)) {
+          timer = setTimeout(() => sync('tick'), state.busy ? 750 : 30000);
+        }
       } catch {
         info.textContent = 'Atualização indisponível. Tente novamente.';
         now.disabled = false;
+      } finally {
+        syncing = false;
       }
     }
     stop.onclick = () => sync('cancel');
@@ -231,12 +323,21 @@
     };
   }
 
+  let previousBook;
+  function closeBook() {
+    revision++;
+    detail.hidden = true;
+    detail.replaceChildren();
+    (previousBook?.isConnected ? previousBook : search).focus();
+  }
+
   async function openBook(book) {
+    previousBook = document.activeElement;
     const current = ++revision;
     detail.hidden = false;
     detail.textContent = 'Abrindo…';
     try {
-      const doc = await request('read?' + new URLSearchParams({id: book.id}));
+      const doc = await request('read?' + new URLSearchParams({id: book.id, structured: '1'}));
       if (current !== revision) return;
       const label = () => book.saved ? 'Remover dos salvos' : 'Salvar referência';
       const message = element('p', '', 'meta');
@@ -259,7 +360,7 @@
       const contents = doc.card ? [reader(doc)] : [element('p', doc.body, 'document-body'),
         element('p', doc.source + ' · Revisão em ' + doc.reviewed, 'meta')];
       detail.replaceChildren(heading, ...contents, save, message,
-        button('Fechar referência', () => { detail.hidden = true; search.focus(); }));
+        button('Fechar referência', closeBook));
       heading.focus();
     } catch {
       if (current === revision) detail.textContent = 'Falha ao abrir a referência. Atualize a busca.';
@@ -283,6 +384,7 @@
     clearTimeout(timer);
     const current = ++revision;
     detail.hidden = true;
+    detail.replaceChildren();
     nav.querySelectorAll('[data-nav]').forEach(node =>
       node.setAttribute('aria-pressed', String(node.dataset.nav === view)));
     title.textContent = {all: 'Explore o acervo', saved: 'Suas referências salvas', sources: 'Fontes e revisões'}[view];
@@ -341,6 +443,35 @@
       render();
     };
   });
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.isComposing || root.querySelector('dialog[open]')) return;
+    const key = event.key;
+    const medication = root.querySelector('#medication');
+    const libraryButton = nav.querySelector('[data-nav="all"]');
+    const field = event.target.closest('input, textarea, select, [contenteditable]');
+    if ((event.ctrlKey && key.toLowerCase() === 'k') ||
+        (!field && !event.ctrlKey && !event.altKey && key === '/')) {
+      event.preventDefault();
+      if (medication && !medication.hidden) libraryButton.click();
+      search.focus();
+      search.select();
+    } else if (event.altKey && !event.ctrlKey && ['m', 'u'].includes(key.toLowerCase())) {
+      event.preventDefault();
+      root.querySelector(key.toLowerCase() === 'm' ? '#open-medication' : '#show-updates')?.click();
+    } else if (key === 'Escape' && !event.target.matches('select')) {
+      if (medication && !medication.hidden) {
+        libraryButton.click();
+        search.focus();
+      } else if (!detail.hidden) closeBook();
+    } else if (!event.altKey && !event.ctrlKey && ['ArrowDown', 'ArrowUp'].includes(key)
+               && (event.target === search || event.target.matches('.book button'))) {
+      event.preventDefault();
+      const buttons = Array.from(list.querySelectorAll('.book button'));
+      const index = buttons.indexOf(event.target) + (key === 'ArrowDown' ? 1 : -1);
+      if (index < 0) search.focus();
+      else buttons[Math.min(index, buttons.length - 1)]?.focus();
+    }
+  });
   search.oninput = () => {
     revision++;
     clearTimeout(timer);
@@ -352,6 +483,7 @@
   } else {
     setupImport();
     setupUpdates();
+    setupPower();
     root.querySelector('#refresh').onclick = refresh;
     refresh();
   }
