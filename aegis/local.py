@@ -7,11 +7,13 @@ import sqlite3
 from threading import Thread
 from urllib.parse import parse_qs, urlsplit
 
-from . import library, cards, lookup
+from . import library, cards, lookup, study
 
 ASSETS = {
     "index.html": "text/html",
     "library.js": "text/javascript",
+    "study.js": "text/javascript",
+    "study.css": "text/css",
     "medication-ui.js": "text/javascript",
     "medication-sources.js": "text/javascript",
     "medication-core.js": "text/javascript",
@@ -65,7 +67,7 @@ def session(app, database, diagnostics, updater=None, power=None):
             endpoint = parts.path[len(prefix):]
             args = {k: v[0] for k, v in parse_qs(parts.query).items()}
             if self.command == "POST":
-                if (endpoint not in ("favorite", "import", "update", "power") or self.headers.get("Origin") != origin
+                if (endpoint not in ("favorite", "import", "update", "power", "study") or self.headers.get("Origin") != origin
                         or self.headers.get_content_type() != "application/json"):
                     return self.reply({}, 403)
                 length = int(self.headers.get("Content-Length", 0))
@@ -83,6 +85,8 @@ def session(app, database, diagnostics, updater=None, power=None):
                 body = json.loads(raw)
                 if not isinstance(body, dict):
                     return self.reply({}, 400)
+                if endpoint == "study":
+                    return self.reply(study.change(database, body))
                 if endpoint == "power":
                     if power is None:
                         return self.reply({}, 403)
@@ -95,6 +99,8 @@ def session(app, database, diagnostics, updater=None, power=None):
                 return self.reply({"ok": True})
             if endpoint in ASSETS:
                 return self.reply((app / endpoint).read_bytes(), mime=ASSETS[endpoint])
+            if endpoint == "study":
+                return self.reply(study.read(database, args.get("page")))
             if endpoint == "books":
                 return self.reply(catalog(database, args))
             if endpoint == "read":

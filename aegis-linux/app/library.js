@@ -323,6 +323,7 @@
     };
   }
 
+  let recordRead;
   let previousBook;
   function closeBook() {
     revision++;
@@ -362,6 +363,7 @@
       detail.replaceChildren(heading, ...contents, save, message,
         button('Fechar referência', closeBook));
       heading.focus();
+      if (recordRead) recordRead(doc.id);
     } catch {
       if (current === revision) detail.textContent = 'Falha ao abrir a referência. Atualize a busca.';
     }
@@ -481,6 +483,7 @@
     status.textContent = 'Prévia HTML · exemplos e favoritos temporários. Abra pelo lançador para consultar o SQLite.';
     root.querySelector('#refresh').hidden = true;
   } else {
+    recordRead = window.setupStudy({root, request, element, button, openBook});
     setupImport();
     setupUpdates();
     setupPower();

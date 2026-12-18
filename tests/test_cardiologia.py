@@ -12,7 +12,7 @@ class CardiologiaTests(unittest.TestCase):
             library.prepare(db, bundled=(library.DENGUE, library.INFECTOLOGIA))
             library.favorite(db, "infectologia.hiv", True)
             library.prepare(db, bundled=library.BUNDLED)
-            self.assertEqual(library.inspect_db(db), 23)
+            self.assertEqual(library.inspect_db(db), 33)
             self.assertEqual(library.write(db, package=cards.load(library.CARDIOLOGIA)), 0)
             self.assertEqual(local.catalog(db, {"view": "saved"})["rows"][0]["id"], "infectologia.hiv")
             items = local.catalog(db, {"category": "Cardiologia"})["rows"]

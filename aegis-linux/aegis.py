@@ -18,7 +18,7 @@ from hashlib import sha256
 ROOT = Path(__file__).resolve().parent
 BASE = ROOT if (ROOT / "aegis/__init__.py").exists() else ROOT.parent
 sys.path.insert(0, str(BASE))
-from aegis import __version__, cards, device, library, local, updates
+from aegis import __version__, cards, device, library, local, updates, recovery
 
 APP_ID = "aegis-prototipo"
 BROWSERS = ("chromium", "chromium-browser", "google-chrome", "google-chrome-stable")
@@ -77,7 +77,8 @@ def payload():
     files = {name: ROOT / name for name in ("aegis.py", "LEIA-ME.md", "origem.json")}
     for name in (*local.ASSETS, "vendor/LICENSE-lucide"):
         files["app/" + name] = ROOT / "app" / name
-    for name in ("__init__.py", "__main__.py", "library.py", "local.py", "cards.py", "lookup.py", "updates.py", "device.py"):
+    for name in ("__init__.py", "__main__.py", "library.py", "local.py", "cards.py", "lookup.py", "updates.py", "device.py",
+                 "study.py", "recovery.py"):
         files["aegis/" + name] = BASE / "aegis" / name
     files["content/demo.json"] = library.DEMO
     for source in library.BUNDLED:
@@ -354,6 +355,7 @@ def main():
     group.add_argument("--upgrade", action="store_true", help="Atualiza a instalação por usuário")
     group.add_argument("--backup", type=Path, help="Exporta o banco para um arquivo novo")
     group.add_argument("--restore", type=Path, help="Recupera o banco e preserva o anterior")
+    group.add_argument("--recovery", action="store_true", help="Menu de recuperação offline no terminal")
     args = parser.parse_args()
     database = args.db.resolve()
     if args.check:
@@ -363,7 +365,9 @@ def main():
     require_linux()
     target, _, _ = locations()
     with library.exclusive(target.parent / (APP_ID + ".lock")):
-        if args.install or args.upgrade:
+        if args.recovery:
+            recovery.menu(target, database)
+        elif args.install or args.upgrade:
             install(args.upgrade, database)
         elif args.enable_autostart or args.disable_autostart:
             autostart(args.enable_autostart)
@@ -381,13 +385,21 @@ def main():
             if previous:
                 print("Cópia anterior em", previous)
         else:
-            return launch(args.kiosk, database)
+            try:
+                return launch(args.kiosk, database)
+            except (RuntimeError, OSError, ValueError, sqlite3.Error, subprocess.SubprocessError) as error:
+                print("Falha na sessão.", error, file=sys.stderr)
+                print("Recuperação offline:", shlex.join([sys.executable, str(ROOT / "aegis.py"),
+                                                         "--db", str(database), "--recovery"]), file=sys.stderr)
+                if sys.stdin and sys.stdin.isatty() and input("Abrir recuperação? [s/N] ").strip().lower() == "s":
+                    recovery.menu(target, database)
+                return 1
     return 0
 
 
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (RuntimeError, OSError, ValueError, sqlite3.Error, subprocess.SubprocessError) as error:
+    except (RuntimeError, OSError, ValueError, sqlite3.Error, subprocess.SubprocessError, EOFError) as error:
         print("AEGIS:", error, file=sys.stderr)
         sys.exit(1)

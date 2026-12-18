@@ -4,7 +4,7 @@
 
 ![Identidade visual AEGIS — escudo laranja e nome completo](docs/assets/aegis-intro-logo.webp)
 
-Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.3.4 · uso educacional experimental, sem validação clínica.**
+Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.3.5 · uso educacional experimental, sem validação clínica.**
 
 ## Objetivo
 Preservar localmente acesso a materiais educativos e referências em saúde em contextos de conectividade instável. O terminal e a interface Linux compartilham um banco SQLite local. O lançador abre o Chromium com um serviço Python restrito a 127.0.0.1 durante a sessão. A pesquisa, os favoritos e os cálculos funcionam sem internet.
@@ -21,7 +21,7 @@ Site de divulgação (independente do aplicativo): https://aegis-offline.leoulso
 ### Arquitetura técnica
 ![Fluxo de dados local](docs/assets/aegis-architecture.svg)
 
-## AEGIS Linux 0.3.4
+## AEGIS Linux 0.3.5
 
 [Baixar pacote Linux](downloads/AEGIS-Linux-atualizado.zip) · [Instalação, atualização e recuperação](aegis-linux/LEIA-ME.md)
 
@@ -44,7 +44,23 @@ A partir da instalação da versão 0.3.3, abra o AEGIS pelo menu do Linux e use
 
 Pressione **Ctrl+K** para buscar, use as setas para percorrer os resultados e Enter para abrir. **Esc** volta à lista. **Alt+M** abre a calculadora e **Alt+U** leva às atualizações. O indicador de rede distingue a conexão local do resultado da última consulta ao GitHub. O painel mostra os 20 eventos mais recentes de instalação e atualização. O AEGIS solicita confirmação antes de reiniciar ou desligar o dispositivo.
 
+### Estudos e recuperação na 0.3.5
+
+Abra **Flashcards** para estudar os 30 casos por especialidade. Use **Mostrar resposta**, leia a explicação e marque **Rever** ou **Já sei**. A opção **Abrir ficha e fontes** leva ao texto completo. **Leituras** guarda até 20 referências recentes no dispositivo. Em **Preferências**, ajuste o texto, desative o histórico ou escolha o que abrir com **Alt+1**, **Alt+2** e **Alt+3**.
+
+Em **Recuperação**, crie um backup verificado. Se o aplicativo falhar, feche-o e execute `python3 aegis-linux/aegis.py --recovery` na raiz de uma cópia íntegra do pacote. Consulte o [guia de recuperação](aegis-linux/LEIA-ME.md#backup-e-recuperação-do-sqlite) antes de confirmar a restauração.
+
 ## Biblioteca médica
+
+### Neurologia e Gastroenterologia
+
+A v0.3.5 acrescenta dez fichas com 100 seções e casos fictícios para estudo de adultos. O acervo completo contém 368 seções. As fichas indicam fontes por tópico e data de consulta. A revisão clínica independente está pendente. As fichas não alimentam a calculadora.
+
+| Pacote para importar | Fichas |
+| --- | --- |
+| [Neurologia](content/neurologia/neurologia.json) | AVC isquêmico, epilepsia, enxaqueca, doença de Parkinson e doença de Alzheimer |
+| [Gastroenterologia](content/gastroenterologia/gastroenterologia.json) | Refluxo gastroesofágico, úlcera péptica, doença celíaca, pancreatite aguda e cirrose hepática |
+
 
 ### Pneumologia e Endocrinologia
 
@@ -105,7 +121,7 @@ O banco padrão fica em `~/.local/share/aegis/library.sqlite3`. Use `--db CAMINH
 
 A calculadora aceita dose prescrita e referências experimentais de paracetamol, ibuprofeno e cetirizina. O [cadastro](aegis-linux/app/medication-sources.js) identifica fontes e datas. O [motor aritmético](aegis-linux/app/medication-core.js) bloqueia resultados abaixo da precisão de exibição na apresentação. Referências internacionais exigem revisão profissional antes do uso clínico.
 
-O acervo contém 20 fichas educacionais em quatro especialidades e três exemplos de navegação. Permanecem pendentes a validação física no Raspberry Pi 2 com Raspberry Pi OS 32 bits, a curadoria clínica, a distribuição assinada e a imagem do sistema. O [histórico anterior](aegis-linux/VALIDACAO.md) registra os ensaios do protótipo inicial.
+O acervo contém 30 fichas educacionais em seis especialidades e três exemplos de navegação. Permanecem pendentes a validação física no Raspberry Pi 2 com Raspberry Pi OS 32 bits, a curadoria clínica, a distribuição assinada e a imagem do sistema. O [histórico anterior](aegis-linux/VALIDACAO.md) registra os ensaios do protótipo inicial.
 
 ## Testes
 

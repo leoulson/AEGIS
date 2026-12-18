@@ -1,0 +1,45 @@
+/* Font steps keep narrow layouts usable with large text. */
+#aegis-library{--read-size:16px;--ui-size:14px}
+#aegis-library[data-font="115"]{--read-size:18.4px;--ui-size:16px}
+#aegis-library[data-font="130"]{--read-size:20.8px;--ui-size:18px}
+#aegis-library[data-font="150"]{--read-size:24px;--ui-size:21px}
+#aegis-library .reader .document-body,#aegis-library .detail .document-body,
+#aegis-library .reader summary,#aegis-library #study-dialog .study-text{
+  font-size:var(--read-size);line-height:1.65;white-space:pre-line}
+#aegis-library .book .book-name,#aegis-library .book button,#aegis-library .reader .meta,
+#aegis-library .reader .choices button,#aegis-library .section-picker select,
+#aegis-library #study-dialog,#aegis-library #aegis-search{font-size:var(--ui-size)}
+#aegis-library #home-tools,#aegis-library .study-actions,#aegis-library .study-grid{
+  display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}
+#aegis-library #home-tools button,#aegis-library #study-dialog button{
+  background:var(--wash);color:var(--accent);padding:10px 14px;border:1px solid var(--line);
+  margin:0;min-height:42px;border-radius:12px;cursor:pointer;overflow-wrap:anywhere}
+#aegis-library #home-tools button{background:var(--panel);color:var(--ink);font-size:14px}
+#aegis-library #home-tools kbd{font:600 12px monospace;color:var(--blue);background:var(--blue-wash);
+  padding:3px 6px;border-radius:5px;margin-right:9px}
+#aegis-library #study-dialog{width:min(690px,94vw);max-height:88vh;overflow:auto;
+  overflow-wrap:anywhere;line-height:1.5;text-align:left;padding:0}
+#aegis-library #study-dialog .study-top{position:sticky;top:0;background:var(--panel);padding:12px 20px;
+  border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+#aegis-library .study-top h2{margin:0;color:var(--blue)}
+#aegis-library #study-content{padding:12px 22px}
+#aegis-library #study-dialog p{margin:12px 0}
+#aegis-library #study-dialog h3{margin:16px 0 8px}
+#aegis-library #study-dialog select{min-width:0;max-width:100%;font:inherit;padding:10px;
+  border-radius:10px;background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+#aegis-library #study-dialog .study-grid label{display:grid;gap:4px;flex:1 1 155px;min-width:0}
+#aegis-library #study-dialog .remember-reading{display:flex;gap:8px;align-items:center;margin:20px 0}
+#aegis-library #study-dialog .remember-reading input{width:18px;height:18px;flex:none}
+#aegis-library #study-dialog .study-case{border-top:1px solid var(--line);padding:10px 0}
+#aegis-library #study-dialog .study-kicker{font-weight:600;color:var(--blue)}
+#aegis-library .study-answer{border-left:4px solid var(--blue);padding:4px 16px;
+  background:var(--blue-wash);border-radius:12px;scroll-margin-top:92px}
+#aegis-library #study-dialog .recent-read{display:block;text-align:left;width:100%;margin-bottom:8px;color:var(--ink);background:var(--paper)}
+#aegis-library #study-dialog small{display:block;color:var(--soft);margin-top:5px}
+#aegis-library #study-dialog #study-note{margin:0 22px 18px;color:var(--blue)}
+#aegis-library #study-dialog button:disabled{opacity:.55}
+#aegis-library #study-dialog button,#aegis-library #study-dialog select{scroll-margin-top:90px}
+#aegis-library #study-error:empty{display:none}
+@media(max-width:540px){#aegis-library #study-content{padding:8px 14px}
+  #aegis-library #home-tools button{padding:8px 10px}
+  #aegis-library #study-dialog .study-top{padding:12px}}

@@ -24,18 +24,56 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
       return route.abort();
     });
     await page.goto(localURL);
-    await page.locator('.book').nth(22).waitFor();
-    assert.equal(await page.locator('.book').count(),23);
+    await page.locator('.book').nth(29).waitFor();
+    assert.equal(await page.locator('.book').count(),30);
     if (process.env.AEGIS_QA) {
       await page.screenshot({path:path.join(process.env.AEGIS_QA, 'inicio.png')});
       await page.setViewportSize({width:1440,height:810});
     }
+    await page.getByRole('button',{name:'Próximas →'}).click();
+    await page.waitForFunction(() => document.querySelectorAll('.book').length === 3);
+    await page.getByRole('button',{name:'← Anteriores'}).click();
+    await page.locator('.book').nth(29).waitFor();
+    const study = page.locator('#study-dialog');
+    const tools = action => page.locator('nav [data-study="' + action + '"]').click();
+    const closeStudy = async () => {
+      await page.locator('#study-close').click();
+      await study.waitFor({state:'hidden'});
+    };
+    await tools('cards');
+    await study.getByText(/1 de 30$/).waitFor();
+    await study.getByLabel('Especialidade dos flashcards').selectOption('Neurologia');
+    await study.getByRole('button',{name:'Mostrar resposta'}).click();
+    await study.locator('.study-answer').waitFor();
+    await study.getByRole('button',{name:'Rever',exact:true}).click();
+    await study.getByText(/2 de 5$/).waitFor();
+    await closeStudy();
+    await tools('cards');
+    await study.getByLabel('Fila de estudo').selectOption('again');
+    await study.getByText(/Neurologia · 1 de 1$/).waitFor();
+    await closeStudy();
+    await tools('settings');
+    await study.getByLabel('Tamanho do texto').selectOption('130');
+    await study.getByLabel('Atalho 1').selectOption('search');
+    await study.getByRole('button',{name:'Salvar preferências'}).click();
+    await study.getByText('Preferências salvas neste dispositivo.').waitFor();
+    await closeStudy();
+    await page.keyboard.press('Alt+1');
+    await page.waitForFunction(() => document.activeElement.id === 'aegis-search');
+    await page.locator('.book').nth(29).waitFor();
     await page.keyboard.press('Control+k');
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await page.locator('#aegis-detail h2').waitFor();
     await page.keyboard.press('Escape');
     await page.locator('#aegis-detail').waitFor({state:'hidden'});
+    await tools('history');
+    await study.locator('.recent-read').first().waitFor();
+    await closeStudy();
+    await tools('backup');
+    await study.getByRole('button',{name:'Criar backup verificado'}).click();
+    await page.locator('#study-note').getByText(/Backup verificado em/).waitFor();
+    await closeStudy();
     await page.keyboard.press('Alt+m');
     await page.locator('#medication').waitFor();
     await page.keyboard.press('Escape');
@@ -82,6 +120,16 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
         'Ficha de dengue com rolagem horizontal em ' + width);
     }
     for (const [query, title, explanation] of [
+      ["avc penumbra", "AVC isquêmico", "A tomografia inicial pode ser normal no A"],
+      ["epilepsia crise", "Epilepsia", "O EEG normal entre crises não exclui epil"],
+      ["enxaqueca cgrp", "Enxaqueca", "O início explosivo muda a prioridade. A h"],
+      ["parkinson bradicinesia", "Doença de Parkinson", "A ausência de tremor não afasta parkinson"],
+      ["alzheimer autonomia", "Doença de Alzheimer", "A mudança aguda e flutuante sugere deliri"],
+      ["refluxo pirose", "Refluxo gastroesofágico", "A disfagia progressiva, agravada pela per"],
+      ["ulcera peptica", "Úlcera péptica", "Anticorpos podem permanecer detectáveis a"],
+      ["celiaca gluten", "Doença celíaca", "A deficiência de IgA reduz a sensibilidad"],
+      ["pancreatite lipase", "Pancreatite aguda", "A dor característica e a elevação enzimát"],
+      ["cirrose portal", "Cirrose hepática", "Febre e alteração mental exigem avaliação"],
       ['asma broncoespasmo', 'Asma', 'Uma espirometria normal entre episódios'],
       ['dpoc hiperinsuflacao', 'DPOC', 'A relação pós-broncodilatador ficou acima'],
       ['pneumonia empiema', 'Pneumonia', 'A instabilidade e a confusão exigem'],
@@ -119,7 +167,8 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await page.getByRole('button',{name:'Salvar referência',exact:true}).click();
     await page.getByText('Referência salva.', {exact:true}).waitFor();
     await page.reload();
-    await page.locator('.book').nth(22).waitFor();
+    await page.waitForFunction(() => document.querySelector('#aegis-library').dataset.font === '130');
+    await page.locator('.book').nth(29).waitFor();
     await page.getByRole('button',{name:'Salvos',exact:true}).click();
     await page.waitForFunction(() => document.querySelectorAll('.book').length === 1);
     assert.match(await page.locator('.book').innerText(), /modo offline/);
