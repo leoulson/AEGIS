@@ -76,7 +76,29 @@ O instalador prepara os arquivos, testa a importação do lançador, cria uma c�
 
 Na cópia limpa do repositório, incremente a versão em `aegis/__init__.py` e as versões editoriais dos pacotes e fichas alterados. Execute os testes e `python3 aegis-linux/package.py`. Envie o ZIP e `downloads/update.json` no mesmo commit. O aplicativo instalado só encontra versões disponíveis na `main` pública. Um PR aberto não habilita a distribuição.
 
+## Estudo offline e preferências
+
+- Em **Flashcards**, filtre por especialidade e fila de estudo. Os cartões vêm das seções `caso` e `resposta` de cada ficha. A classificação **Rever** ou **Já sei** fica no SQLite e deixa de valer quando a ficha muda. A fila **Ainda não avaliados** inclui as novas revisões.
+- **Leituras** mostra os últimos 20 documentos distintos abertos, com horário do sistema. **Limpar histórico** pede confirmação e mantém os favoritos e as avaliações. Desmarcar o registro em **Preferências** interrompe novas gravações e mantém as anteriores. Os backups antigos ainda contêm o histórico salvo na ocasião.
+- Em **Preferências**, selecione 100%, 115%, 130% ou 150% para o texto de leitura e os flashcards. Escolha três atalhos diferentes para a tela inicial e salve. O padrão de **Alt+1**, **Alt+2** e **Alt+3** é abrir flashcards, leituras e calculadora, respectivamente. Também é possível escolher busca, salvos ou atualizações. Os botões continuam disponíveis se o desktop interceptar as teclas.
+
 ## Backup e recuperação do SQLite
+
+Use **Recuperação → Criar backup verificado**. O arquivo `backup-*.sqlite3` fica ao lado do banco e inclui acervo, favoritos, leituras, preferências e avaliações. Guarde uma cópia em outro dispositivo para se proteger de falha no cartão SD. Os arquivos contêm dados locais de estudo e devem ser protegidos.
+
+Se a interface não abrir, feche as instâncias do AEGIS. Em um terminal, como o mesmo usuário Linux, abra a raiz de um pacote 0.3.5 íntegro e execute
+
+```bash
+python3 aegis-linux/aegis.py --recovery
+```
+
+Para um banco personalizado, acrescente `--db /caminho/do/banco`. Selecione a ação, confira a data, a origem e o destino e digite `RESTAURAR` para confirmar. Enter sem confirmação cancela.
+
+1. **Restaurar o banco** lista backups locais e preserva uma cópia do banco substituído. Alterações posteriores ao backup não são mescladas. Para cópia externa, use `--restore`.
+2. **Voltar à instalação anterior** verifica os arquivos da pasta `aegis-prototipo-anterior-…` contra o manifesto SHA-256 local. Preserva a instalação substituída em `aegis-prototipo-preservado-…`, mantém o banco atual e pausa a atualização automática. Use apenas cópias confiáveis. O manifesto não tem assinatura digital.
+
+Após restaurar, abra pelo menu do Linux. Confira a versão, uma ficha e os favoritos. Se necessário, recupere separadamente o backup do banco compatível. Só reative a atualização automática após resolver a causa da falha.
+
 
 Feche o aplicativo e os demais clientes do banco. Use um nome de arquivo novo para cada exportação.
 
@@ -101,6 +123,21 @@ O lançador reaproveita a verificação de pacotes, banco e navegador durante a 
 O histórico de testes da versão inicial está em [VALIDACAO.md](VALIDACAO.md). A execução física da versão atual ainda requer validação.
 
 ## Biblioteca médica
+
+### Neurologia e Gastroenterologia
+
+O lançador 0.3.5 inclui 33 documentos em uma instalação limpa. São cinco fichas por especialidade e três exemplos de navegação. A primeira página mostra até 30 resultados. Use **Próximas** para avançar. A busca percorre o acervo inteiro.
+
+Para acrescentar apenas estas dez fichas à 0.3.4, selecione um JSON por vez em **Importar fichas** ou execute na raiz do pacote com o mesmo banco do lançador
+
+```bash
+python3 -m aegis import-cards content/neurologia/neurologia.json
+python3 -m aegis import-cards content/gastroenterologia/gastroenterologia.json
+python3 -m aegis search "avc penumbra"
+python3 -m aegis search "pancreatite lipase"
+```
+
+A importação isolada adiciona conteúdo. As ferramentas de estudo e recuperação exigem a atualização do aplicativo. As sínteses estão pendentes de revisão clínica e destinam-se ao estudo de adultos. Leitura, casos e referências bibliográficas funcionam offline. Abrir sites externos exige conexão.
 
 ### Pneumologia e Endocrinologia
 

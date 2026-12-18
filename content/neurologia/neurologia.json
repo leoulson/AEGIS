@@ -1,0 +1,971 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.neurologia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "neurologia.avc",
+      "title": "AVC isquêmico · reconhecimento e reperfusão",
+      "version": 1,
+      "category": "Neurologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Fraqueza ou dormência súbita de um lado, assimetria facial, dificuldade para falar, perda visual ou desequilíbrio súbito sugerem acidente vascular cerebral. Ligue 192 imediatamente, mesmo se os sintomas regredirem. Registre a última vez em que a pessoa foi vista sem o déficit. Não ofereça alimentos, líquidos ou medicamentos por conta própria.",
+          "sources": [
+            "av",
+            "ar",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Núcleo isquêmico e penumbra",
+          "body": "A oclusão arterial reduz o fluxo e compromete a produção de energia nos neurônios. No núcleo, o dano já pode ser irreversível. Na penumbra, a circulação colateral mantém tecido disfuncional potencialmente recuperável. O tempo e a qualidade dessas colaterais influenciam a progressão.",
+          "sources": [
+            "p0",
+            "m0"
+          ],
+          "choices": [
+            {
+              "target": "imagem",
+              "label": "O que a imagem mostra?"
+            }
+          ]
+        },
+        {
+          "id": "territorio",
+          "title": "Do sintoma ao território",
+          "body": "Afasia associada a fraqueza direita sugere lesão hemisférica dominante. Negligência espacial pode predominar em lesões do hemisfério não dominante. Diplopia, disartria, ataxia e alteração da consciência podem indicar circulação posterior. Um teste facial normal não exclui AVC.",
+          "sources": [
+            "m0",
+            "av"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Primeira avaliação",
+          "body": "Na emergência, avaliar via aérea, respiração, circulação, glicemia, hora de início, déficits e medicamentos, especialmente anticoagulantes. A escala NIHSS ajuda a documentar a gravidade. Mesmo uma pontuação baixa pode acompanhar déficit incapacitante, como afasia.",
+          "sources": [
+            "av",
+            "p0",
+            "ar"
+          ],
+          "choices": [
+            {
+              "target": "imagem",
+              "label": "Excluir hemorragia"
+            },
+            {
+              "target": "diferenciais",
+              "label": "Comparar imitadores"
+            }
+          ]
+        },
+        {
+          "id": "imagem",
+          "title": "Tomografia e avaliação vascular",
+          "body": "A tomografia de crânio sem contraste ajuda a excluir hemorragia e avaliar sinais de isquemia extensa. Pode estar aparentemente normal no início. Angiotomografia identifica oclusões de grandes vasos. Imagens avançadas ajudam a selecionar alguns pacientes com início desconhecido ou apresentação tardia.",
+          "sources": [
+            "m0",
+            "p0"
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Déficit neurológico transitório",
+          "body": "Hipoglicemia, crise epiléptica com paresia pós-ictal e aura de enxaqueca podem simular AVC. O padrão temporal orienta a hipótese. Déficit focal que já desapareceu pode representar ataque isquêmico transitório ou infarto com recuperação clínica e requer avaliação urgente.",
+          "sources": [
+            "m0",
+            "av"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Reperfusão em centro habilitado",
+          "body": "Em pacientes elegíveis com déficit incapacitante, avaliar trombólise intravenosa o mais cedo possível, usualmente até 4,5 horas. Existem situações selecionadas por imagem fora dessa janela. Na oclusão de grande vaso, avaliar trombectomia conforme anatomia, tempo e imagem. As janelas servem à equipe e não autorizam atrasar o socorro.",
+          "sources": [
+            "p0",
+            "ar"
+          ],
+          "choices": [
+            {
+              "target": "depois",
+              "label": "Cuidados após a fase inicial"
+            }
+          ]
+        },
+        {
+          "id": "depois",
+          "title": "Disfagia e prevenção secundária",
+          "body": "Avaliar deglutição antes da via oral e iniciar reabilitação individualizada. Investigar fibrilação atrial, doença carotídea e fatores vasculares. O mecanismo do evento influencia a escolha da prevenção antitrombótica. Rever pressão, glicemia, tabagismo e lipídios.",
+          "sources": [
+            "av",
+            "m0"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Aplicar ao caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa acorda com afasia e fraqueza no braço direito. Foi vista bem antes de dormir. A tomografia inicial não mostra hemorragia nem isquemia evidente. É possível descartar AVC ou encerrar a avaliação para reperfusão?",
+          "sources": [
+            "av",
+            "p0",
+            "m0"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A tomografia inicial pode ser normal no AVC isquêmico. Registrar o último momento sem sintomas e o horário em que o déficit foi percebido. A equipe de AVC deve avaliar vasos e critérios de seleção por imagem sem demora. A ausência de hora exata de início não encerra a investigação.",
+          "sources": [
+            "av",
+            "p0",
+            "m0"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "av",
+          "citation": "Ministério da Saúde. Acidente vascular cerebral.",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/avc/avc/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "ar",
+          "citation": "AHA/ASA. AVC isquêmico agudo, pontos essenciais para a emergência, 2026.",
+          "url": "https://professional.heart.org/-/media/PHD-Files-2/Science-News/t/Top-Take-Home-Messages-for-the-Emergency-Physician.pdf#page=1",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. Serviço de Atendimento Móvel de Urgência, SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "p0",
+          "citation": "2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: A Guideline From the American Heart Association/American Stroke Association. PMID 41582814.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41582814/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "m0",
+          "citation": "Manual MSD profissional. Acidente vascular cerebral isquêmico.",
+          "url": "https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-neurol%C3%B3gicos/acidente-vascular-cerebral/acidente-vascular-cerebral-isqu%C3%AAmico",
+          "accessed": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "neurologia.epilepsia",
+      "title": "Epilepsia · primeira crise e recorrência",
+      "version": 1,
+      "category": "Neurologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Na convulsão, afaste objetos perigosos, proteja a cabeça, marque o tempo e vire a pessoa de lado quando possível. Não a contenha nem coloque objetos na boca. Ligue 192 em primeira crise, duração de cinco minutos ou mais, crises repetidas sem recuperação, trauma, dificuldade para respirar ou ausência de despertar adequado.",
+          "sources": [
+            "ee",
+            "ep",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Início focal ou generalizado",
+          "body": "Uma crise decorre de atividade neuronal excessiva e sincronizada. No início focal, a manifestação depende da rede envolvida e pode incluir fenômenos sensitivos, automatismos ou desconexão. Uma crise focal pode evoluir para atividade tônico-clônica bilateral. Se ninguém viu o início, a classificação pode permanecer incerta.",
+          "sources": [
+            "p1",
+            "m1"
+          ]
+        },
+        {
+          "id": "historia",
+          "title": "Reconstruir o episódio",
+          "body": "Obter relato da pessoa e das testemunhas. Perguntar sobre pródromos, posição, movimento inicial, desvio dos olhos, duração e recuperação. Um vídeo já disponível pode ajudar. Registrar febre, trauma, álcool, privação de sono e medicamentos sem colocar o socorro em segundo plano.",
+          "sources": [
+            "ep",
+            "m1"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Uma crise basta?",
+          "body": "A definição operacional inclui duas crises não provocadas ou reflexas separadas por mais de 24 horas. Também pode haver diagnóstico após uma crise não provocada se o risco de recorrência em dez anos for pelo menos 60%, ou se uma síndrome epiléptica for reconhecida. A estimativa exige avaliação especializada.",
+          "sources": [
+            "e2",
+            "p1"
+          ],
+          "choices": [
+            {
+              "target": "provocada",
+              "label": "Crise aguda sintomática"
+            },
+            {
+              "target": "exames",
+              "label": "EEG e imagem"
+            }
+          ]
+        },
+        {
+          "id": "provocada",
+          "title": "Crise aguda sintomática",
+          "body": "Alteração metabólica grave, como hipoglicemia, ou lesão cerebral aguda pode provocar crise em relação temporal direta com a agressão. Corrigir a causa e avaliar o risco posterior. A crise nessa situação não estabelece automaticamente epilepsia.",
+          "sources": [
+            "p1",
+            "ep"
+          ]
+        },
+        {
+          "id": "exames",
+          "title": "O que cada exame acrescenta",
+          "body": "ECG de 12 derivações ajuda a procurar condições cardíacas que simulam crise. Exames metabólicos e imagem dependem do contexto. O eletroencefalograma pode apoiar diagnóstico e classificação. Um EEG interictal normal não exclui epilepsia. Ressonância pode detectar causas estruturais.",
+          "sources": [
+            "ep",
+            "m1"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Segurança imediata e tratamento",
+          "body": "Na crise prolongada, solicitar emergência e seguir o plano de resgate individual se houver orientação prévia. Não oferecer líquidos até recuperação da consciência. Após estabilização, definir com especialista a necessidade de tratamento contínuo conforme causa, tipo de crise, recorrência e riscos pessoais.",
+          "sources": [
+            "ee",
+            "ep",
+            "p1"
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Diagnóstico diferencial e prevenção de acidentes",
+          "body": "Síncope pode causar movimentos breves, especialmente após queda da perfusão cerebral. Palpitações ou episódios durante esforço reforçam a necessidade de avaliação cardíaca. Até esclarecimento, evitar dirigir, nadar sem supervisão e trabalhar em altura. Rever adesão, sono e segurança.",
+          "sources": [
+            "ep",
+            "m1"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma primeira crise convulsiva já cessou e a pessoa foi avaliada na emergência. O EEG de rotina é normal. É suficiente para excluir epilepsia ou indicar tratamento permanente?",
+          "sources": [
+            "ep",
+            "e2"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O EEG normal entre crises não exclui epilepsia. Também não define sozinho a indicação de tratamento. É preciso distinguir crise provocada, evento não epiléptico e crise não provocada, rever imagem e história e estimar recorrência com especialista.",
+          "sources": [
+            "ep",
+            "e2"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ee",
+          "citation": "CDC. Primeiros socorros nas crises epilépticas.",
+          "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "ep",
+          "citation": "NICE NG217. Avaliação da primeira crise e diagnóstico de epilepsia.",
+          "url": "https://www.nice.org.uk/guidance/ng217/chapter/diagnosis-and-assessment-of-epilepsy",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. Serviço de Atendimento Móvel de Urgência, SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "p1",
+          "citation": "Epilepsy: A Clinical Overview. PMID 33775643.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33775643/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "m1",
+          "citation": "Manual MSD profissional. Transtornos convulsivos.",
+          "url": "https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-neurol%C3%B3gicos/transtornos-convulsivos/transtornos-convulsivos",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "e2",
+          "citation": "ILAE. Definição clínica operacional de epilepsia, 2014.",
+          "url": "https://www.ilae.org/files/ilaeGuideline/Definition-2014-Brazil.pdf#page=4",
+          "accessed": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "neurologia.enxaqueca",
+      "title": "Enxaqueca · aura e sinais de alerta",
+      "version": 1,
+      "category": "Neurologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Cefaleia súbita de intensidade máxima em minutos, déficit neurológico novo, confusão, febre com rigidez de nuca ou dor após trauma importante exigem avaliação de emergência. Na suspeita de AVC, ligue 192. Uma mudança importante do padrão habitual exige investigação.",
+          "sources": [
+            "mm",
+            "m2",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Sistema trigeminovascular",
+          "body": "A ativação de vias trigeminovasculares e mediadores como CGRP participa da dor. A depressão cortical alastrante está associada à aura. São processos distintos e muitas crises ocorrem sem aura.",
+          "sources": [
+            "m2",
+            "p2"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Critérios de enxaqueca sem aura",
+          "body": "Na classificação ICHD-3, são pelo menos cinco crises com duração de 4 a 72 horas sem tratamento eficaz em adultos. A dor tem pelo menos duas características entre unilateralidade, pulsação, intensidade moderada a forte e piora ou evitação de atividade física habitual.\n\nDurante a dor, ocorre náusea ou vômito, ou a combinação de fotofobia e fonofobia. É necessário excluir explicação melhor.",
+          "sources": [
+            "mg",
+            "mm"
+          ],
+          "choices": [
+            {
+              "target": "aura",
+              "label": "Estudar a aura"
+            },
+            {
+              "target": "diferenciais",
+              "label": "Comparar padrões"
+            }
+          ]
+        },
+        {
+          "id": "aura",
+          "title": "Sintomas reversíveis",
+          "body": "A aura típica pode incluir fenômenos visuais, sensitivos ou de linguagem que se desenvolvem gradualmente. Cada sintoma costuma durar de 5 a 60 minutos. Pode ocorrer sem dor. Fraqueza, perda visual em um olho e sintomas de primeira apresentação justificam cautela e avaliação específica.",
+          "sources": [
+            "mm",
+            "m2"
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Tensional, salvas ou causa secundária",
+          "body": "A cefaleia tensional costuma ser em pressão, bilateral e menos agravada pelo movimento. Dor orbital intensa, unilateral, com lacrimejamento e inquietação em ataques breves sugere cefaleia em salvas. O exame neurológico e a pesquisa de sinais de alerta orientam a necessidade de imagem.",
+          "sources": [
+            "mm",
+            "p2"
+          ]
+        },
+        {
+          "id": "diario",
+          "title": "Diário de cefaleia",
+          "body": "Registrar dias com dor, duração, sintomas associados, limitação de atividades, medicamentos usados e dias de uso. Incluir sono e relação menstrual quando pertinente. Separar frequência da dor e frequência de uso de analgésicos ajuda a reconhecer agravantes.",
+          "sources": [
+            "mm"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Crise e prevenção",
+          "body": "Na crise, a equipe pode considerar analgésicos, anti-inflamatórios, triptanos e antieméticos conforme comorbidades e contraindicações. Para crises frequentes ou incapacitantes, discutir prevenção individualizada. Rever risco cardiovascular, possibilidade de gestação, sono e impacto funcional.",
+          "sources": [
+            "mm",
+            "p2"
+          ],
+          "choices": [
+            {
+              "target": "excesso",
+              "label": "Rever uso frequente"
+            }
+          ]
+        },
+        {
+          "id": "excesso",
+          "title": "Cefaleia por uso excessivo de medicação",
+          "body": "Suspeitar quando a dor se torna frequente ou piora com uso repetido de sintomáticos por mais de três meses. O limiar depende da classe e conta dias de uso, não o total de comprimidos. Planejar revisão dos medicamentos com a equipe e acompanhar a frequência das crises.",
+          "sources": [
+            "mm",
+            "m2"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Aplicar ao caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Pessoa com crises recorrentes de dor pulsátil, náusea e fotofobia relata hoje a pior dor da vida, máxima em segundos. É seguro assumir que se trata de outra enxaqueca?",
+          "sources": [
+            "mm",
+            "mg",
+            "m2"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O início explosivo muda a prioridade. A história de enxaqueca não exclui uma causa secundária, como hemorragia subaracnóidea. A avaliação de emergência deve ser imediata.",
+          "sources": [
+            "mm",
+            "mg",
+            "m2"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "mm",
+          "citation": "NICE CG150. Cefaleias, avaliação e manejo.",
+          "url": "https://www.nice.org.uk/guidance/cg150/chapter/Recommendations",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "m2",
+          "citation": "Manual MSD profissional. Enxaqueca.",
+          "url": "https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-neurol%C3%B3gicos/cefaleia/enxaqueca",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. Serviço de Atendimento Móvel de Urgência, SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "p2",
+          "citation": "Headaches in Adults in Primary Care: Evaluation, Diagnosis, and Treatment. PMID 33246522.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33246522/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "mg",
+          "citation": "International Headache Society. ICHD-3, 1.1. Enxaqueca sem aura.",
+          "url": "https://ichd-3.org/1-migraine/1-1-migraine-without-aura/",
+          "accessed": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "neurologia.parkinson",
+      "title": "Doença de Parkinson · bradicinesia e marcha",
+      "version": 1,
+      "category": "Neurologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Lentidão progressiva, rigidez, menor balanço de um braço e tremor de repouso sugerem parkinsonismo. Uma alteração motora súbita, principalmente unilateral, deve ser avaliada como possível AVC. Febre, rigidez intensa e confusão após interrupção de medicação também exigem emergência.",
+          "sources": [
+            "pk",
+            "pp",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Via nigroestriatal",
+          "body": "A perda de neurônios dopaminérgicos na substância negra modifica a atividade dos circuitos dos núcleos da base. Isso dificulta iniciar e dimensionar movimentos automáticos. O envolvimento de outras redes ajuda a entender alterações autonômicas, cognitivas e do sono.",
+          "sources": [
+            "m3",
+            "p3"
+          ]
+        },
+        {
+          "id": "exame",
+          "title": "Lentidão com decremento",
+          "body": "Na bradicinesia, movimentos repetidos podem perder amplitude ou velocidade ao longo da tarefa. Observar abertura e fechamento de mãos, batidas dos dedos, levantar da cadeira e marcha. Diferenciar redução progressiva de amplitude de limitação por dor ou fraqueza.",
+          "sources": [
+            "p3",
+            "m3"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Síndrome e causa",
+          "body": "A combinação de bradicinesia com rigidez ou tremor de repouso caracteriza parkinsonismo. Nem toda pessoa com Parkinson apresenta tremor. O diagnóstico da doença é predominantemente clínico e precisa ser revisto ao longo do acompanhamento.",
+          "sources": [
+            "pk",
+            "pp",
+            "p3"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Sinais de outra causa"
+            },
+            {
+              "target": "naomotor",
+              "label": "Além do movimento"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Rever exposições e apresentação",
+          "body": "Alguns antipsicóticos e antieméticos podem causar parkinsonismo. Tremor predominantemente de ação sem bradicinesia sugere outras hipóteses. Quedas precoces, disautonomia grave inicial ou limitação do olhar vertical pedem investigação de síndromes atípicas.",
+          "sources": [
+            "m3",
+            "pk"
+          ]
+        },
+        {
+          "id": "naomotor",
+          "title": "Sintomas não motores",
+          "body": "Constipação, perda do olfato, depressão, distúrbios do sono, hipotensão ortostática e disfagia podem alterar segurança e autonomia. Perguntar sobre quedas, engasgos e dificuldades nas atividades diárias. Integrar informações da família com consentimento.",
+          "sources": [
+            "p3",
+            "pk"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Função e qualidade de vida",
+          "body": "Quando sintomas motores comprometem a qualidade de vida, a levodopa é opção central. A escolha terapêutica depende de idade, cognição, efeitos adversos e objetivos. Fisioterapia, terapia ocupacional e fonoaudiologia ajudam na marcha, comunicação e deglutição.",
+          "sources": [
+            "pk",
+            "pp"
+          ],
+          "choices": [
+            {
+              "target": "seguranca",
+              "label": "Rever horários e flutuações"
+            }
+          ]
+        },
+        {
+          "id": "seguranca",
+          "title": "Fim de dose e efeitos adversos",
+          "body": "Relacionar piora da mobilidade aos horários da medicação e pesquisar discinesias, alucinações, sonolência e alterações do controle de impulsos. Evitar suspensão abrupta dos antiparkinsonianos. Em internação ou dificuldade de deglutição, avisar a equipe imediatamente para manter um plano seguro.",
+          "sources": [
+            "pk",
+            "m3"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Revisar caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Há meses, uma pessoa apresenta passos curtos, rigidez e perda progressiva de amplitude ao tocar repetidamente polegar e indicador. Não há tremor. Isso afasta parkinsonismo?",
+          "sources": [
+            "pk",
+            "p3",
+            "m3"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A ausência de tremor não afasta parkinsonismo. O decremento durante movimentos repetidos sugere bradicinesia e a rigidez reforça a síndrome. Rever medicamentos, simetria, evolução e sinais atípicos antes de atribuir a causa à doença de Parkinson.",
+          "sources": [
+            "pk",
+            "p3",
+            "m3"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "pk",
+          "citation": "NICE NG71. Doença de Parkinson em adultos.",
+          "url": "https://www.nice.org.uk/guidance/ng71/chapter/recommendations",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "pp",
+          "citation": "Ministério da Saúde. PCDT da doença de Parkinson.",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/pcdt/d/doenca-de-parkinson/view",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. Serviço de Atendimento Móvel de Urgência, SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "m3",
+          "citation": "Manual MSD profissional. Doença de Parkinson.",
+          "url": "https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-neurol%C3%B3gicos/transtornos-de-movimento-e-cerebelares/doen%C3%A7a-de-parkinson",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "p3",
+          "citation": "Diagnosis and Treatment of Parkinson Disease: A Review. PMID 32044947.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32044947/",
+          "accessed": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "neurologia.alzheimer",
+      "title": "Doença de Alzheimer · cognição e autonomia",
+      "version": 1,
+      "category": "Neurologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Esquecimento progressivo de acontecimentos recentes e dificuldade para executar atividades habituais merecem avaliação. Confusão que surge em horas ou dias, flutuação de atenção ou redução da consciência exigem investigação urgente. Déficit focal súbito requer atendimento de emergência.",
+          "sources": [
+            "al",
+            "aa",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Memória episódica e redes neurais",
+          "body": "Na apresentação amnéstica típica, o comprometimento de redes do lobo temporal medial dificulta consolidar novos episódios. Alterações envolvendo beta-amiloide e tau integram a biologia da doença. A gravidade clínica depende do desempenho cognitivo e da função na vida diária.",
+          "sources": [
+            "m4",
+            "p4"
+          ]
+        },
+        {
+          "id": "historia",
+          "title": "O que mudou na rotina?",
+          "body": "Investigar a cronologia com a pessoa e, com sua autorização, alguém que conheça a rotina. Comparar manejo de finanças e medicamentos, deslocamentos e preparo de refeições ao funcionamento anterior. Avaliar audição, visão, humor e escolaridade.",
+          "sources": [
+            "al",
+            "m4"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Comprometimento cognitivo e funcional",
+          "body": "Testes cognitivos validados ajudam a caracterizar domínios afetados. Um escore isolado não identifica a causa. A perda de independência por comprometimento cognitivo é central para distinguir síndrome demencial de comprometimento leve com autonomia global preservada.",
+          "sources": [
+            "aa",
+            "al"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Procurar agravantes"
+            },
+            {
+              "target": "exames",
+              "label": "Indicação dos exames"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Delirium, depressão e medicamentos",
+          "body": "Delirium costuma ter início agudo e atenção flutuante, podendo coexistir com demência. Procurar infecção, dor, desidratação, alterações metabólicas e fármacos sedativos ou anticolinérgicos. Depressão e distúrbios de sono também podem afetar memória e iniciativa.",
+          "sources": [
+            "al",
+            "m4"
+          ]
+        },
+        {
+          "id": "exames",
+          "title": "Limites dos testes",
+          "body": "Exame neurológico, avaliação laboratorial dirigida e imagem estrutural ajudam a identificar outras causas e padrões de comprometimento. Biomarcadores podem ajudar em contextos especializados. Um resultado biológico isolado não descreve autonomia, necessidades de apoio ou segurança.",
+          "sources": [
+            "al",
+            "aa",
+            "p4"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Cuidado longitudinal",
+          "body": "Estabelecer rotinas, apoiar a autonomia e tratar comorbidades. A equipe pode considerar inibidores da acetilcolinesterase ou memantina conforme estágio, indicação e tolerância. Rever benefícios funcionais e efeitos adversos em seguimento regular.",
+          "sources": [
+            "al",
+            "aa"
+          ],
+          "choices": [
+            {
+              "target": "seguranca",
+              "label": "Planejar apoio"
+            }
+          ]
+        },
+        {
+          "id": "seguranca",
+          "title": "Segurança e apoio ao cuidador",
+          "body": "Revisar risco de quedas, preparo de refeições, uso de medicamentos e direção. Antecipar preferências e decisões enquanto a pessoa pode participar. Perguntar sobre exaustão do cuidador e rede de apoio. Mudança de comportamento pede busca de dor e desconforto.",
+          "sources": [
+            "al"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Aplicar ao caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Pessoa com declínio de memória há três anos apresenta em dois dias sonolência e períodos de agitação, com atenção muito variável. É apenas progressão esperada?",
+          "sources": [
+            "al",
+            "m4"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A mudança aguda e flutuante sugere delirium sobreposto ao comprometimento crônico. É necessária avaliação urgente de causas potencialmente tratáveis. Atribuir a piora diretamente à demência pode atrasar o cuidado.",
+          "sources": [
+            "al",
+            "m4"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "al",
+          "citation": "NICE NG97. Demência, investigação e apoio à pessoa e aos cuidadores.",
+          "url": "https://www.nice.org.uk/guidance/ng97/chapter/Recommendations",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "aa",
+          "citation": "Ministério da Saúde. PCDT da doença de Alzheimer, 2025.",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/pcdt/d/doenca-de-alzheimer/view",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. Serviço de Atendimento Móvel de Urgência, SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "m4",
+          "citation": "Manual MSD profissional. Doença de Alzheimer.",
+          "url": "https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-neurol%C3%B3gicos/delirium-e-dem%C3%AAncia/doen%C3%A7a-de-alzheimer",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "p4",
+          "citation": "Revised criteria for diagnosis and staging of Alzheimer's disease: Alzheimer's Association Workgroup. PMID 38934362.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38934362/",
+          "accessed": "2026-12-17"
+        }
+      ]
+    }
+  ]
+}

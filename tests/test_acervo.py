@@ -29,7 +29,7 @@ class AcervoTests(unittest.TestCase):
             self.assertEqual(library.inspect_db(db), 13)
             library.favorite(db, "cardiologia.hipertensao", True)
             library.prepare(db, bundled=library.BUNDLED)
-            self.assertEqual(library.inspect_db(db), 23)
+            self.assertEqual(library.inspect_db(db), 33)
             for name in ("Pneumologia", "Endocrinologia", "Cardiologia", "Infectologia"):
                 self.assertEqual(len(local.catalog(db, {"category": name})["rows"]), 5)
             self.assertEqual(local.catalog(db, {"view": "saved"})["rows"][0]["id"], "cardiologia.hipertensao")

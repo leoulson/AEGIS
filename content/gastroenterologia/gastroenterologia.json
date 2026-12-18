@@ -1,0 +1,939 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.gastroenterologia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "gastroenterologia.drge",
+      "title": "Refluxo gastroesofágico · pirose e regurgitação",
+      "version": 1,
+      "category": "Gastroenterologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "A doença do refluxo gastroesofágico (DRGE) ocorre quando o refluxo causa sintomas incômodos ou complicações. Pirose é a queimação retroesternal que pode subir em direção à garganta. Regurgitação é a volta do conteúdo gástrico à boca sem esforço de vômito. Dor torácica aguda exige excluir causas graves, inclusive cardíacas.",
+          "sources": [
+            "p5",
+            "m5",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "A barreira antirrefluxo",
+          "body": "O esfíncter esofágico inferior atua junto com o diafragma. Relaxamentos transitórios, hérnia de hiato e aumento da pressão abdominal facilitam o retorno do conteúdo gástrico. A depuração esofágica e a sensibilidade da mucosa modulam a intensidade dos sintomas.",
+          "sources": [
+            "m5",
+            "p5"
+          ],
+          "choices": [
+            {
+              "target": "ritmo",
+              "label": "Por que piora ao deitar?"
+            }
+          ]
+        },
+        {
+          "id": "ritmo",
+          "title": "Refeições e posição",
+          "body": "Ao deitar logo após comer, perde-se a ajuda da gravidade para a depuração do refluxo. Para sintomas noturnos, pode ajudar terminar a refeição pelo menos três horas antes de se deitar e elevar a cabeceira da cama. Investigue desencadeantes individuais antes de propor restrições.",
+          "sources": [
+            "dd",
+            "p5"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Quando investigar",
+          "body": "Em adultos com sintomas típicos e sem sinais de alarme, a equipe pode iniciar uma prova terapêutica com inibidor da bomba de prótons. A resposta isolada tem especificidade limitada. Disfagia, perda de peso involuntária ou sangramento indicam investigação endoscópica prioritária.",
+          "sources": [
+            "p5",
+            "m5"
+          ],
+          "choices": [
+            {
+              "target": "exames",
+              "label": "Endoscopia normal exclui DRGE?"
+            }
+          ]
+        },
+        {
+          "id": "exames",
+          "title": "Endoscopia e monitorização",
+          "body": "Uma endoscopia normal pode ocorrer na doença não erosiva. Quando a hipótese continua incerta e a endoscopia não mostra evidência objetiva da doença, a monitorização do refluxo sem supressão ácida, sob orientação, pode esclarecer o diagnóstico.",
+          "sources": [
+            "p5"
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Evitar atribuição automática",
+          "body": "Tosse crônica e rouquidão têm muitas causas. Na ausência de sintomas típicos, investigar outras hipóteses e considerar testes objetivos antes de atribuí-las ao refluxo. Disfagia também pode acompanhar estenose, acalásia ou esofagite eosinofílica.",
+          "sources": [
+            "p5",
+            "m5"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Tratamento individualizado",
+          "body": "Revisar postura, refeições e, quando pertinente, redução de peso em pessoas com sobrepeso ou obesidade. Para esofagite erosiva, inibidores da bomba de prótons favorecem cicatrização. Reavaliar indicação, adesão e horário de uso antes de intensificar o tratamento.",
+          "sources": [
+            "p5",
+            "dd"
+          ],
+          "choices": [
+            {
+              "target": "complicacoes",
+              "label": "Quem precisa de seguimento?"
+            }
+          ]
+        },
+        {
+          "id": "complicacoes",
+          "title": "Evolução e sinais de alerta",
+          "body": "Estenose péptica e esôfago de Barrett são possíveis complicações. Dificuldade progressiva para engolir requer avaliação rápida. Vômito com sangue, fezes negras com mal-estar ou dor torácica súbita justificam atendimento de emergência.",
+          "sources": [
+            "m5",
+            "p5"
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um adulto relata pirose de longa data. Agora tem dificuldade progressiva para engolir sólidos e perdeu peso sem tentar. Qual achado muda a investigação?",
+          "sources": [
+            "p5",
+            "m5"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A disfagia progressiva, agravada pela perda de peso, é sinal de alarme. É preciso priorizar a endoscopia para investigar obstrução, inclusive estenose ou neoplasia. Aumentar apenas a supressão ácida pode atrasar o diagnóstico.",
+          "sources": [
+            "p5",
+            "m5"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p5",
+          "citation": "ACG Clinical Guideline for the Diagnosis and Management of Gastroesophageal Reflux Disease. PMID 34807007.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34807007/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "m5",
+          "citation": "Manual MSD profissional. Doença do refluxo gastroesofágico (DRGE).",
+          "url": "https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-gastrointestinais/doen%C3%A7as-do-es%C3%B4fago-e-da-degluti%C3%A7%C3%A3o/doen%C3%A7a-do-refluxo-gastroesof%C3%A1gico-drge",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. Serviço de Atendimento Móvel de Urgência, SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "dd",
+          "citation": "NIDDK. Alimentação e refluxo gastroesofágico em adultos.",
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/eating-diet-nutrition",
+          "accessed": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "gastroenterologia.ulcera",
+      "title": "Úlcera péptica · causas e complicações",
+      "version": 1,
+      "category": "Gastroenterologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Úlceras gástricas ou duodenais podem causar dor epigástrica, empachamento e náuseas. Algumas se manifestam inicialmente por complicações. Hematêmese, melena, síncope ou dor abdominal súbita e intensa exigem atendimento de emergência.",
+          "sources": [
+            "p6",
+            "uu",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Agressão e defesa da mucosa",
+          "body": "Muco, bicarbonato, fluxo sanguíneo e reparação epitelial protegem a mucosa. Anti-inflamatórios não esteroides (AINEs) reduzem prostaglandinas protetoras. Helicobacter pylori mantém inflamação e pode alterar a secreção ácida, conforme a distribuição da gastrite.",
+          "sources": [
+            "m6",
+            "p6"
+          ],
+          "choices": [
+            {
+              "target": "causas",
+              "label": "Pesquisar fatores associados"
+            }
+          ]
+        },
+        {
+          "id": "causas",
+          "title": "Duas causas frequentes",
+          "body": "Investigar H. pylori e exposição a AINEs, inclusive automedicação e ácido acetilsalicílico. Os fatores podem coexistir. Perguntar sobre antecedente de úlcera e uso concomitante de anticoagulantes ajuda a reconhecer maior risco de sangramento.",
+          "sources": [
+            "uu",
+            "p6"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Localização e etiologia",
+          "body": "A relação entre dor e refeições é insuficiente para localizar uma úlcera. A endoscopia identifica lesões e permite biópsia, importante para afastar malignidade em úlcera gástrica. Testes respiratório da ureia e de antígeno fecal identificam infecção ativa por H. pylori.",
+          "sources": [
+            "p6",
+            "m6",
+            "ul"
+          ],
+          "choices": [
+            {
+              "target": "cura",
+              "label": "Como confirmar erradicação?"
+            }
+          ]
+        },
+        {
+          "id": "sangramento",
+          "title": "Hemorragia digestiva alta",
+          "body": "O sangramento pode surgir como vômito vermelho ou semelhante a borra de café, fezes negras e pegajosas, tontura ou desmaio. A avaliação hospitalar prioriza estabilidade circulatória e investigação endoscópica após estabilização.",
+          "sources": [
+            "uu",
+            "m6"
+          ]
+        },
+        {
+          "id": "perfuracao",
+          "title": "Dor que muda de padrão",
+          "body": "Dor intensa de início súbito, que se difunde pelo abdome e pode vir com rigidez, sugere perfuração e irritação peritoneal. É uma emergência que requer avaliação hospitalar imediata, inclusive cirúrgica.",
+          "sources": [
+            "m6",
+            "uu"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Cicatrização e prevenção",
+          "body": "O manejo combina supressão ácida, erradicação de H. pylori quando presente e revisão da necessidade de AINEs. A escolha de antibióticos considera resistência, tratamentos prévios e alergias. A suspensão de antiagregantes prescritos deve ser discutida com a equipe.",
+          "sources": [
+            "p6",
+            "ul"
+          ],
+          "choices": [
+            {
+              "target": "cura",
+              "label": "Planejar controle da infecção"
+            }
+          ]
+        },
+        {
+          "id": "cura",
+          "title": "Teste de cura",
+          "body": "Confirmar erradicação com teste respiratório, antígeno fecal ou teste por biópsia quando indicado. Aguardar pelo menos quatro semanas após antibióticos e bismuto. Sob orientação, interromper inibidores da bomba de prótons por duas semanas antes do teste para reduzir falsos negativos. Sorologia pode persistir positiva após a cura.",
+          "sources": [
+            "ul"
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Após tratar H. pylori, o paciente está sem dor e traz sorologia positiva. A infecção persiste?",
+          "sources": [
+            "ul",
+            "p6"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Anticorpos podem permanecer detectáveis após erradicação. A melhora da dor também não comprova cura. É preciso testar infecção ativa no intervalo adequado, considerando medicamentos que possam causar falso negativo.",
+          "sources": [
+            "ul",
+            "p6"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p6",
+          "citation": "Peptic Ulcer Disease: A Review. PMID 39466269.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39466269/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "uu",
+          "citation": "NIDDK. Sintomas e causas de úlceras pépticas.",
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/symptoms-causes",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. Serviço de Atendimento Móvel de Urgência, SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "m6",
+          "citation": "Manual MSD profissional. Doença ulcerosa péptica.",
+          "url": "https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-gastrointestinais/gastrite-e-doen%C3%A7a-ulcerosa-p%C3%A9ptica/doen%C3%A7a-ulcerosa-p%C3%A9ptica",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "ul",
+          "citation": "American College of Gastroenterology. H. pylori, destaques da diretriz de 2024.",
+          "url": "https://mediacdn.gi.org/giorgcdn/wp-content/uploads/2025/01/ACG-Hpylori-Guidelines-Highlights-2024-FINAL.pdf.pdf#page=1",
+          "accessed": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "gastroenterologia.celiaca",
+      "title": "Doença celíaca · sorologia e biópsia",
+      "version": 1,
+      "category": "Gastroenterologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Diarreia crônica, distensão, perda de peso e anemia ferropriva sem explicação podem indicar doença celíaca. Há formas com poucos sintomas digestivos. Retirar glúten antes da investigação pode dificultar a confirmação diagnóstica.",
+          "sources": [
+            "p7",
+            "cc",
+            "ce",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Do glúten à má absorção",
+          "body": "Em pessoas predispostas, a resposta imune a peptídeos do glúten envolve transglutaminase tecidual e linfócitos. A inflamação do intestino delgado pode levar à atrofia das vilosidades. A redução da superfície absortiva contribui para deficiências nutricionais.",
+          "sources": [
+            "m7",
+            "p7"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Reconhecer apresentações"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Além da diarreia",
+          "body": "Anemia por deficiência de ferro, perda de massa óssea, fadiga e aftas recorrentes podem orientar a investigação. Diabetes tipo 1, doença tireoidiana autoimune e parentesco de primeiro grau com pessoa afetada elevam a suspeita clínica.",
+          "sources": [
+            "ce",
+            "m7"
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Sorologia inicial",
+          "body": "Em dieta contendo glúten, solicitar anticorpo antitransglutaminase tecidual IgA e dosagem de IgA total. Na deficiência de IgA, considerar testes da classe IgG, como antitransglutaminase ou antipeptídeo de gliadina deamidada. Suspeita forte com sorologia negativa merece avaliação especializada.",
+          "sources": [
+            "ce",
+            "cc",
+            "p7"
+          ],
+          "choices": [
+            {
+              "target": "biopsia",
+              "label": "Confirmar o diagnóstico"
+            },
+            {
+              "target": "dieta",
+              "label": "E se a dieta já mudou?"
+            }
+          ]
+        },
+        {
+          "id": "biopsia",
+          "title": "Confirmação em adultos",
+          "body": "Em adultos, a confirmação geralmente inclui endoscopia com múltiplas biópsias do bulbo e duodeno distal. Integrar sorologia, exposição ao glúten e histologia. Atrofia vilositária isolada também pode ter outras causas.",
+          "sources": [
+            "p7",
+            "ce",
+            "m7"
+          ]
+        },
+        {
+          "id": "dieta",
+          "title": "Dieta iniciada antes dos exames",
+          "body": "Se o glúten já foi excluído, registrar há quanto tempo e encaminhar para avaliação. Em casos selecionados, a pesquisa de HLA-DQ2 e DQ8 ajuda a excluir a doença quando ausentes. A presença desses alelos é insuficiente para confirmar o diagnóstico. A reintrodução deve ser orientada.",
+          "sources": [
+            "ce"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Depois da confirmação",
+          "body": "A dieta sem glúten é permanente. O acompanhamento nutricional ensina a reconhecer trigo, centeio e cevada, ler rótulos e prevenir contaminação cruzada. Avaliar deficiências nutricionais, crescimento ponderal ou perda de peso e saúde óssea conforme o risco.",
+          "sources": [
+            "p7",
+            "cc",
+            "ce"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Acompanhar a resposta"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Sintomas persistentes",
+          "body": "Revisar diagnóstico inicial e exposição inadvertida ao glúten com profissional de nutrição. A sorologia isolada não garante recuperação da mucosa. Sintomas persistentes podem exigir investigação de outras doenças ou nova biópsia.",
+          "sources": [
+            "ce",
+            "p7"
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa com anemia ferropriva recorrente tem antitransglutaminase IgA negativa e IgA total muito baixa. O resultado exclui doença celíaca?",
+          "sources": [
+            "ce",
+            "cc"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A deficiência de IgA reduz a sensibilidade do ensaio baseado nessa imunoglobulina. Considerar testes IgG apropriados e avaliação especializada. Conferir também se a pessoa consumia glúten durante a investigação.",
+          "sources": [
+            "ce",
+            "cc"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p7",
+          "citation": "American College of Gastroenterology Guidelines Update: Diagnosis and Management of Celiac Disease. PMID 36602836.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36602836/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "cc",
+          "citation": "Ministério da Saúde. PCDT resumido de doença celíaca.",
+          "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/resumidos/pcdt-resumido-doenca-celiaca#page=1",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "ce",
+          "citation": "NICE NG20. Reconhecimento e tratamento da doença celíaca.",
+          "url": "https://www.nice.org.uk/guidance/ng20/chapter/Recommendations",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. Serviço de Atendimento Móvel de Urgência, SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "m7",
+          "citation": "Manual MSD profissional. Doença celíaca.",
+          "url": "https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-gastrointestinais/s%C3%ADndromes-de-m%C3%A1-absor%C3%A7%C3%A3o/doen%C3%A7a-cel%C3%ADaca",
+          "accessed": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "gastroenterologia.pancreatite",
+      "title": "Pancreatite aguda · diagnóstico e gravidade",
+      "version": 1,
+      "category": "Gastroenterologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Dor epigástrica intensa e persistente, por vezes irradiada para o dorso, com náuseas e vômitos, sugere pancreatite aguda e requer avaliação hospitalar urgente. Alterações circulatórias, respiratórias ou da consciência são sinais de gravidade.",
+          "sources": [
+            "p8",
+            "pan",
+            "m8",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Da lesão acinar à inflamação sistêmica",
+          "body": "A lesão de células acinares e a ativação inadequada de enzimas desencadeiam inflamação pancreática. O aumento da permeabilidade vascular favorece perda de líquido para o interstício. A resposta sistêmica pode comprometer pulmões, rins e circulação.",
+          "sources": [
+            "m8",
+            "pan"
+          ],
+          "choices": [
+            {
+              "target": "gravidade",
+              "label": "Avaliar disfunção orgânica"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Regra de dois entre três",
+          "body": "O diagnóstico costuma exigir dois de três critérios. Primeiro, dor abdominal compatível. Segundo, lipase ou amilase sérica pelo menos três vezes o limite superior da normalidade. Terceiro, imagem característica. O valor da lipase, isoladamente, não classifica a gravidade.",
+          "sources": [
+            "pan",
+            "m8"
+          ],
+          "choices": [
+            {
+              "target": "imagem",
+              "label": "Quando pedir tomografia?"
+            }
+          ]
+        },
+        {
+          "id": "causas",
+          "title": "Investigar a origem",
+          "body": "Litíase biliar e consumo de álcool são causas frequentes. Ultrassonografia abdominal pesquisa cálculos. Na ausência de causa evidente, investigar triglicerídeos e revisar medicamentos, entre outras hipóteses. Icterícia com febre exige avaliar colangite.",
+          "sources": [
+            "p8",
+            "pa",
+            "pan"
+          ]
+        },
+        {
+          "id": "imagem",
+          "title": "Tomografia seletiva",
+          "body": "Evitar tomografia de rotina na admissão apenas para graduar a doença. Considerá-la quando o diagnóstico é incerto ou quando não há melhora após 48 a 72 horas de tratamento hospitalar. Deterioração clínica exige reavaliação imediata.",
+          "sources": [
+            "pa",
+            "pan"
+          ]
+        },
+        {
+          "id": "gravidade",
+          "title": "Risco nas primeiras horas",
+          "body": "Reavaliar sinais vitais, perfusão, diurese, oxigenação, ureia e hematócrito. Inflamação sistêmica persistente ou falência orgânica exige vigilância intensiva. Falência orgânica que persiste por mais de 48 horas caracteriza doença grave.",
+          "sources": [
+            "pa",
+            "pan",
+            "m8"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Suporte inicial",
+          "body": "A equipe hospitalar trata a dor e individualiza reposição com cristaloides, reavaliando perfusão e sobrecarga, sobretudo na doença cardíaca ou renal. Em quadros leves, favorecer alimentação oral conforme tolerância nas primeiras 24 a 48 horas. Necrose estéril não justifica antibiótico profilático.",
+          "sources": [
+            "pa",
+            "pan"
+          ],
+          "choices": [
+            {
+              "target": "biliar",
+              "label": "Abordar causa biliar"
+            }
+          ]
+        },
+        {
+          "id": "biliar",
+          "title": "Pancreatite biliar",
+          "body": "Colangite associada exige avaliação para intervenção endoscópica precoce na via biliar. Na ausência de colangite ou obstrução persistente, evitar intervenção endoscópica precoce de rotina. Na forma biliar leve, considerar colecistectomia ainda durante a internação.",
+          "sources": [
+            "pa",
+            "pan"
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Paciente estável com dor epigástrica típica irradiada para o dorso e lipase cinco vezes o limite superior. A tomografia é obrigatória para confirmar o diagnóstico?",
+          "sources": [
+            "pa",
+            "pan"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A dor característica e a elevação enzimática já fornecem dois critérios. A prioridade inclui avaliar gravidade e pesquisar causa biliar com ultrassom. Reservar tomografia para dúvida diagnóstica, evolução desfavorável ou suspeita de complicação.",
+          "sources": [
+            "pa",
+            "pan"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p8",
+          "citation": "American College of Gastroenterology Guidelines: Management of Acute Pancreatitis. PMID 38857482.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38857482/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "pan",
+          "citation": "American College of Gastroenterology. Diretriz de pancreatite aguda. Texto integral no PubMed Central.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13221274/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "m8",
+          "citation": "Manual MSD profissional. Pancreatite aguda.",
+          "url": "https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-gastrointestinais/pancreatite/pancreatite-aguda",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. Serviço de Atendimento Móvel de Urgência, SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "pa",
+          "citation": "American College of Gastroenterology. Pancreatite aguda, destaques da diretriz de 2024.",
+          "url": "https://webfiles.gi.org/links/journals/AJG-Clinical-Guidelines-Highlights-Acute-Pancreatitis-2024-FINAL.pdf#page=1",
+          "accessed": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "gastroenterologia.cirrose",
+      "title": "Cirrose hepática · hipertensão portal e descompensação",
+      "version": 1,
+      "category": "Gastroenterologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "A cirrose compensada pode permanecer silenciosa. Ascite, hemorragia por varizes ou encefalopatia hepática manifesta indicam descompensação. Vômitos com sangue, melena, confusão recente ou febre com ascite exigem atendimento de emergência.",
+          "sources": [
+            "p9",
+            "ci",
+            "m9",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Resistência ao fluxo portal",
+          "body": "Fibrose e nódulos de regeneração alteram a arquitetura do fígado e aumentam a resistência ao fluxo portal. Colaterais portossistêmicas favorecem varizes. A vasodilatação esplâncnica reduz o volume arterial efetivo e ativa mecanismos de retenção renal de sódio e água.",
+          "sources": [
+            "p9",
+            "m9"
+          ],
+          "choices": [
+            {
+              "target": "ascite",
+              "label": "Investigar ascite"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Suspeita e causa",
+          "body": "Investigar doença hepática metabólica, álcool, hepatites virais e outras causas conforme a história. Plaquetopenia, esplenomegalia e contorno hepático nodular são pistas. Integrar exames, imagem e elastografia. Transaminases pouco alteradas não excluem doença avançada.",
+          "sources": [
+            "p9",
+            "m9"
+          ]
+        },
+        {
+          "id": "ascite",
+          "title": "Ascite de início recente",
+          "body": "O aparecimento de ascite requer esclarecer a causa e avaliar infecção. A paracentese diagnóstica permite analisar contagem celular com diferencial, albumina, proteínas e, quando indicada, cultura. Infecção pode se apresentar com piora renal ou confusão, mesmo sem dor abdominal.",
+          "sources": [
+            "ba",
+            "p9",
+            "m9"
+          ]
+        },
+        {
+          "id": "encefalopatia",
+          "title": "Alterações de consciência",
+          "body": "Alteração do sono, desorientação e asterixis podem acompanhar encefalopatia hepática. Procurar precipitantes como infecção, sangramento, constipação, desidratação e sedativos. Considerar causas neurológicas e metabólicas alternativas. Amônia isolada não confirma o diagnóstico.",
+          "sources": [
+            "ci",
+            "p9"
+          ]
+        },
+        {
+          "id": "varizes",
+          "title": "Risco de sangramento",
+          "body": "A hipertensão portal pode formar varizes esofagogástricas. A equipe avalia indicação de betabloqueador não seletivo ou endoscopia conforme estágio e contraindicações. Sangramento digestivo é emergência mesmo sem diagnóstico prévio de varizes.",
+          "sources": [
+            "ci",
+            "m9"
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Seguimento longitudinal",
+          "body": "Tratar a causa, revisar medicamentos, orientar abstinência de álcool e prevenir desnutrição. Avaliar vacinação, hipertensão portal e risco de câncer hepático. Descompensação é motivo para encaminhamento especializado e avaliação de elegibilidade para transplante.",
+          "sources": [
+            "ci",
+            "ba",
+            "p9"
+          ],
+          "choices": [
+            {
+              "target": "vigilancia",
+              "label": "Revisar vigilância"
+            }
+          ]
+        },
+        {
+          "id": "vigilancia",
+          "title": "Carcinoma hepatocelular",
+          "body": "Em pessoas com cirrose elegíveis para vigilância, a AASLD recomenda ultrassonografia hepática com alfafetoproteína a cada seis meses. A equipe deve considerar qualidade da imagem, estágio da doença e possibilidade de tratamento ao planejar o acompanhamento.",
+          "sources": [
+            "ci",
+            "p9"
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um adulto com cirrose e ascite chega sonolento e febril, sem dor abdominal. É suficiente atribuir a sonolência à encefalopatia habitual?",
+          "sources": [
+            "ci",
+            "ba",
+            "p9"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Febre e alteração mental exigem avaliação de emergência. Peritonite bacteriana espontânea pode ocorrer sem dor e precipitar encefalopatia. Investigar infecção, incluindo avaliação do líquido ascítico, e outras causas de alteração da consciência.",
+          "sources": [
+            "ci",
+            "ba",
+            "p9"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p9",
+          "citation": "Diagnosis and Management of Cirrhosis and Its Complications: A Review. PMID 37159031.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37159031/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "ci",
+          "citation": "AASLD. Manejo ambulatorial da cirrose.",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/back-basics/back-basics-outpatient-management-cirrhosis",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "m9",
+          "citation": "Manual MSD profissional. Cirrose.",
+          "url": "https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-hep%C3%A1ticos-e-biliares/fibrose-e-cirrose/cirrose",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. Serviço de Atendimento Móvel de Urgência, SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-17"
+        },
+        {
+          "id": "ba",
+          "citation": "AASLD. Ascite e peritonite bacteriana espontânea na cirrose.",
+          "url": "https://www.aasld.org/practice-guidelines/diagnosis-evaluation-and-management-ascites-spontaneous-bacterial-peritonitis",
+          "accessed": "2026-12-17"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+"""Offline Linux recovery menu. Run it from a healthy package if the installed code is broken."""
+from datetime import datetime
+from hashlib import sha256
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from uuid import uuid4
+
+from . import library, updates
+
+
+def candidates(parent, pattern, directories):
+    items = [p for p in parent.glob(pattern) if not p.is_symlink()
+             and (p.is_dir() if directories else p.is_file())]
+    return sorted(items, key=lambda p: p.stat().st_mtime, reverse=True)
+
+
+def verified_copy(source, destination):
+    manifest = source / "manifest.json"
+    if manifest.is_symlink():
+        raise ValueError("Manifesto inválido.")
+    raw = manifest.read_bytes()
+    data = json.loads(raw)
+    if not isinstance(data, dict) or not isinstance(data.get("files"), dict):
+        raise ValueError("Manifesto incompleto.")
+    updates.version(data.get("version"))
+    files = data["files"]
+    if not {"aegis.py", "aegis/__init__.py", "aegis/library.py", "app/index.html"} <= files.keys():
+        raise ValueError("Aplicativo incompleto.")
+    for name, expected in files.items():
+        rel = Path(name)
+        if (rel.is_absolute() or ".." in rel.parts or not rel.parts
+                or (source / rel).resolve() != source.resolve() / rel):
+            raise ValueError("Caminho inválido no manifesto.")
+        contents = (source / rel).read_bytes()
+        if sha256(contents).hexdigest() != expected:
+            raise ValueError("Arquivo danificado. Confira " + name)
+        path = destination / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("xb") as stream:
+            stream.write(contents)
+    (destination / "manifest.json").write_bytes(raw)
+    return data["version"]
+
+
+def rollback(target, source):
+    prefix = target.name + "-anterior-"
+    if (source.parent != target.parent or not source.name.startswith(prefix)
+            or source.is_symlink() or target.is_symlink() or not source.is_dir()):
+        raise ValueError("Origem ou destino inválido.")
+    if target.exists() and (not target.is_dir() or not (target / "manifest.json").is_file()
+                            and not (target / "aegis.py").is_file()):
+        raise ValueError("Destino de instalação desconhecido.")
+    old = target.with_name(target.name + "-preservado-" + uuid4().hex)
+    state = target.with_name(target.name + "-updates")
+    with TemporaryDirectory(dir=target.parent) as scratch:
+        staged = Path(scratch) / "app"
+        staged.mkdir()
+        release = verified_copy(source, staged)
+        # Prevent the restored version from immediately installing the failed release.
+        flag = state / "auto"
+        if flag.is_file():
+            flag.replace(state / ("auto-pausado-" + uuid4().hex))
+        if target.exists():
+            target.rename(old)
+        try:
+            staged.rename(target)
+        except OSError:
+            if old.exists():
+                old.rename(target)
+            raise
+    updates.record(state, "Versão recuperada", release)
+    return release, old if old.exists() else None
+
+
+def menu(target, database):
+    print("Recuperação offline do AEGIS")
+    print("1  Restaurar o banco de um backup local")
+    print("2  Voltar a uma instalação anterior e pausar atualizações automáticas")
+    print("0  Sair")
+    action = input("Escolha uma opção > ").strip()
+    if action not in ("1", "2"):
+        return
+    db = action == "1"
+    options = (candidates(database.parent, "backup-*.sqlite3", False) if db
+               else candidates(target.parent, target.name + "-anterior-*", True))
+    if not options:
+        print("Nenhuma cópia encontrada. Para um backup externo, use --restore CAMINHO.")
+        return
+    for index, path in enumerate(options, 1):
+        date = datetime.fromtimestamp(path.stat().st_mtime).strftime("%d/%m/%Y %H:%M")
+        print(index, date, path.name)
+    choice = input("Número da cópia ou Enter para sair > ").strip()
+    if choice not in {str(i) for i in range(1, len(options) + 1)}:
+        return
+    source = options[int(choice) - 1]
+    print("Origem", source)
+    print("Destino", database if db else target)
+    if input("Digite RESTAURAR para confirmar > ").strip() != "RESTAURAR":
+        print("Operação cancelada.")
+        return
+    if db:
+        with library.exclusive(database.with_suffix(".lock")):
+            old = library.restore(database, source)
+        print("Banco recuperado.")
+    else:
+        release, old = rollback(target, source)
+        print("Versão recuperada", release)
+    if old:
+        print("Cópia preservada em", old)

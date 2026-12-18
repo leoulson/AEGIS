@@ -17,7 +17,9 @@ INFECTOLOGIA = DENGUE.with_name("infectologia.json")
 CARDIOLOGIA = DEMO.parent / "cardiologia" / "cardiologia.json"
 PNEUMOLOGIA = DEMO.parent / "pneumologia" / "pneumologia.json"
 ENDOCRINOLOGIA = DEMO.parent / "endocrinologia" / "endocrinologia.json"
-BUNDLED = (DENGUE, INFECTOLOGIA, CARDIOLOGIA, PNEUMOLOGIA, ENDOCRINOLOGIA)
+NEUROLOGIA = DEMO.parent / "neurologia" / "neurologia.json"
+GASTRO = DEMO.parent / "gastroenterologia" / "gastroenterologia.json"
+BUNDLED = (DENGUE, INFECTOLOGIA, CARDIOLOGIA, PNEUMOLOGIA, ENDOCRINOLOGIA, NEUROLOGIA, GASTRO)
 FIELDS = ("id", "title", "category", "source", "reviewed", "body")
 
 
@@ -101,6 +103,8 @@ def prepare(path, *, bundled=(), validated=None):
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS favorites (id TEXT PRIMARY KEY)")
         cards.migrate(db)
+        from . import study
+        study.migrate(db)
         for source in bundled:
             package = validated[source] if validated is not None else cards.load(source)
             # A separate import may already have installed a newer editorial revision.
