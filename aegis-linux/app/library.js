@@ -258,6 +258,9 @@
       } catch {
         info.textContent = 'Atualização indisponível. Tente novamente.';
         now.disabled = false;
+        auto.disabled = false;
+        if (action === 'enable' || action === 'disable') auto.checked = action === 'disable';
+        if (auto.checked || retry || pending || action === 'check' || action === 'tick') timer = setTimeout(() => sync('tick'), 30000);
       } finally {
         syncing = false;
       }
@@ -340,6 +343,7 @@
     try {
       const doc = await request('read?' + new URLSearchParams({id: book.id, structured: '1'}));
       if (current !== revision) return;
+      if (typeof doc.saved === 'boolean') book.saved = doc.saved;
       const label = () => book.saved ? 'Remover dos salvos' : 'Salvar referência';
       const message = element('p', '', 'meta');
       const save = button(label(), async () => {
@@ -430,6 +434,17 @@
         const line = element('div', '', 'metric');
         line.append(element('span', key), element('strong', value));
         status.append(line);
+      }
+      if (info.pacotes?.verified) {
+        const packs = info.pacotes;
+        const details = element('details', '', 'tools pack-report');
+        details.append(element('summary', 'Pacotes verificados · ' + packs.verified.length));
+        for (const [key, label] of [['verified','Verificado'], ['pending','Pendente'],
+                                   ['external','Edição local mais recente'], ['conflicts','Conflito'],
+                                   ['damaged','Ficha com falha']]) {
+          for (const name of packs[key]) details.append(element('p', label + ' · ' + name));
+        }
+        status.append(details);
       }
       for (const error of info.erros) status.append(element('p', error));
     } catch {

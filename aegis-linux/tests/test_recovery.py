@@ -66,3 +66,26 @@ class RecoveryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             recovery.rollback(self.app, self.previous)
         self.assertFalse(self.app.exists())
+
+    def test_manifest_missing_required_file_cannot_replace_app(self):
+        import json
+        aegis.stage(self.previous, self.app)
+        manifest = self.previous / "manifest.json"
+        data = json.loads(manifest.read_text())
+        del data["files"]["app/study.js"]
+        manifest.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "incompleto"):
+            recovery.rollback(self.app, self.previous)
+        self.assertFalse(self.app.exists())
+
+    def test_repair_menu_requires_confirmation(self):
+        from contextlib import closing
+        library.prepare(self.db, bundled=library.BUNDLED)
+        with closing(library.connect(self.db, "rw")) as db, db:
+            db.execute("UPDATE sections SET body='x' WHERE card='neurologia.avc'")
+        self.menu("3", "")
+        with self.assertRaisesRegex(ValueError, "neurologia.avc"):
+            library.inspect_db(self.db)
+        self.menu("3", "REPARAR")
+        self.assertEqual(library.inspect_db(self.db), 33)
+        self.assertEqual(len(list(self.root.glob("*.antes-do-reparo-*"))), 1)

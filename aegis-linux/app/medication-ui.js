@@ -25,7 +25,7 @@
  <div id="med-manual-fields"><div class="med-grid"><label>Dose prescrita<input id="med-dose" inputmode="decimal" autocomplete="off" placeholder="Ex.: 15"></label><label>Unidade<select id="med-unit"><option value="mg-kg-dose">mg/kg/dose</option><option value="mg-kg-day">mg/kg/dia — total em 24 h</option><option value="mg-dose">mg/dose</option></select></label></div>
  <p class="meta">O modo prescrito verifica a aritmética; não verifica indicação, contraindicações ou limites clínicos do medicamento.</p></div>
  <label id="med-frequency-label">Tomadas em 24 horas<select id="med-frequency"><option value="">Selecione</option><option value="1">1 — a cada 24 h</option><option value="2">2 — a cada 12 h</option><option value="3">3 — a cada 8 h</option><option value="4">4 — a cada 6 h</option><option value="6">6 — a cada 4 h</option></select></label>
- <fieldset><legend>Concentração do rótulo — opcional para obter mL</legend><p class="meta">Preencha os dois campos conforme a apresentação em uso. Não presumimos concentração nem fator de gotas.</p><div class="med-grid"><label>Quantidade (mg)<input id="med-strength" inputmode="decimal" autocomplete="off" placeholder="Ex.: 120"></label><label>Em qual volume (mL)?<input id="med-volume" inputmode="decimal" autocomplete="off" placeholder="Ex.: 5"></label></div></fieldset>
+ <fieldset><legend>Concentração do rótulo — opcional para obter mL</legend><p class="meta">Preencha os dois campos conforme a apresentação em uso. A troca de modo ou medicamento limpa dose, frequência e concentração. Alterações exigem nova conferência.</p><div class="med-grid"><label>Quantidade (mg)<input id="med-strength" inputmode="decimal" autocomplete="off" placeholder="Ex.: 120"></label><label>Em qual volume (mL)?<input id="med-volume" inputmode="decimal" autocomplete="off" placeholder="Ex.: 5"></label></div></fieldset>
  <div class="med-actions"><button type="submit">Calcular e conferir →</button><button type="reset">Limpar</button></div>
  </form><aside class="med-result" aria-live="polite" aria-atomic="true"><h2>Conferência do cálculo</h2><div id="med-result">Preencha os dados e selecione Calcular. Nenhum dado de paciente é gravado.</div></aside></div>
  <details class="med-sources"><summary>Fontes, datas e escopo do cadastro</summary><div id="med-all-sources"></div><p class="meta">Regras de implementação: menores de 1 mês ficam fora das referências; paracetamol em adultos abaixo de 50 kg requer prescrição individualizada. Em pediatria, o teto adulto funciona como limite adicional conservador. Se excedido, o cálculo é bloqueado, sem ajuste automático. Cetirizina segue o esquema NHS, que pode diferir de outras diretrizes. Não há atualização automática: o cadastro é uma fotografia da consulta indicada. Fontes internacionais não substituem a bula aprovada pela Anvisa.</p></details>`;
@@ -33,7 +33,15 @@
  const $=id=>panel.querySelector('#med-'+id), fmt=core.format;
  function sourceHtml(s){return `<h2>${s.indication}</h2><p>${s.summary}</p><p class="med-caution">${s.cautions}</p><p><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name} ↗</a></p><p class="meta">${s.dateKind}: ${s.updated||'não informada na página consultada'}. Consulta: ${s.consulted.split('-').reverse().join('/')}.</p>`;}
  $('all-sources').innerHTML=Object.values(core.sources).map(s=>'<article>'+sourceHtml(s)+'</article>').join('');
- function update(){
+ function update(event){
+  const changed=event && event.target;
+  if(changed && changed!==$('reviewed')) $('reviewed').checked=false;
+  if(changed===$('mode') || changed===$('drug')){
+   for(const id of ['strength','volume','frequency','choice','dose']) $(id).value='';
+  }
+  if(changed===$('unit')) $('dose').value='';
+  if(changed===$('age-unit')) $('age').value='';
+
   $('result').textContent='Dados alterados. Calcule novamente para conferir.';
   const ref=$('mode').value==='reference',id=$('drug').value;
   $('reference-fields').hidden=!ref;$('manual-fields').hidden=ref;
@@ -58,7 +66,7 @@
    if(($('pop').value==='adult')!==(age>=216)) throw Error('A idade não corresponde à população selecionada.');
    let p={dose:$('dose').value,unit:$('unit').value,weight,frequency:$('frequency').value,strength:$('strength').value,volume:$('volume').value},r=null;
    if($('mode').value==='reference'){
-    if(!$('reviewed').checked) throw Error('Confira o escopo e as precauções da referência antes de calcular.');
+    if(!$('special').checked && !$('reviewed').checked) throw Error('Confira o escopo e as precauções da referência antes de calcular.');
     r=core.reference($('drug').value,age,weight,$('choice').value,$('frequency').value,$('special').checked);
     p={...p,dose:r.dose,unit:r.unit,frequency:r.frequency};
    }

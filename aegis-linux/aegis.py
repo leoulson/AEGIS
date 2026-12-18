@@ -18,7 +18,7 @@ from hashlib import sha256
 ROOT = Path(__file__).resolve().parent
 BASE = ROOT if (ROOT / "aegis/__init__.py").exists() else ROOT.parent
 sys.path.insert(0, str(BASE))
-from aegis import __version__, cards, device, library, local, updates, recovery
+from aegis import __version__, device, library, local, updates, recovery, integrity
 
 APP_ID = "aegis-prototipo"
 BROWSERS = ("chromium", "chromium-browser", "google-chrome", "google-chrome-stable")
@@ -78,7 +78,7 @@ def payload():
     for name in (*local.ASSETS, "vendor/LICENSE-lucide"):
         files["app/" + name] = ROOT / "app" / name
     for name in ("__init__.py", "__main__.py", "library.py", "local.py", "cards.py", "lookup.py", "updates.py", "device.py",
-                 "study.py", "recovery.py"):
+                 "study.py", "recovery.py", "integrity.py"):
         files["aegis/" + name] = BASE / "aegis" / name
     files["content/demo.json"] = library.DEMO
     for source in library.BUNDLED:
@@ -254,15 +254,19 @@ def diagnostics(database, validated=None):
     if platform.system() != "Linux" or sys.version_info < (3, 9) or getattr(os, "geteuid", lambda: 0)() == 0:
         errors.append("Use Linux, Python 3.9+ e usuário comum")
     files = payload()
+    packages = {}
+    audit = {}
+    try:
+        packages = integrity.load_all(library.BUNDLED)
+        if validated is not None:
+            validated.update(packages)
+    except ValueError as error:
+        errors.append(str(error))
     try:
         manifest = ROOT / "manifest.json"
         hashes = {}
         if ROOT == BASE:
             hashes = json.loads(manifest.read_text(encoding="utf-8"))["files"]
-        for source in library.BUNDLED:
-            package = cards.load(source)
-            if validated is not None:
-                validated[source] = package
         for name, path in files.items():
             if not path.is_file() or (ROOT == BASE and sha256(path.read_bytes()).hexdigest() != hashes.get(name)):
                 errors.append("Reinstale o pacote AEGIS — " + name)
@@ -272,11 +276,15 @@ def diagnostics(database, validated=None):
     state = "Inicialização pendente"
     if database.exists():
         try:
-            count = library.inspect_db(database)
-            state = "Íntegro"
-        except (sqlite3.Error, ValueError, OSError):
+            count = library.inspect_db(database, packages=packages, report=audit)
+            state = "Verificado" if packages else "Verificação incompleta"
+            if audit["pending"]:
+                state = "Pacotes pendentes"
+            elif audit["external"]:
+                state = "Com edições externas"
+        except (sqlite3.Error, ValueError, OSError) as error:
             state = "Falha de leitura ou integridade"
-            errors.append("Verifique o acervo ou use --restore")
+            errors.append(f"Verifique o acervo ou use --restore ({error})")
     base = next(p for p in database.parents if p.exists())
     if not os.access(base, os.W_OK) or (database.exists() and not os.access(database, os.W_OK)):
         errors.append("Sem permissão de escrita no acervo")
@@ -288,7 +296,7 @@ def diagnostics(database, validated=None):
     return {"versao": __version__, "sistema": platform.system(), "arquitetura": platform.machine(),
             "python": platform.python_version(), "navegador": browser,
             "sessao_grafica_linux": graphical, "interface_encontrada": (ROOT / "app/index.html").is_file(),
-            "acervo": state, "documentos": count, "temperatura_c": temperature(),
+            "acervo": state, "pacotes": audit, "documentos": count, "temperatura_c": temperature(),
             "memoria_livre_mib": memory, "disco_livre_mib": shutil.disk_usage(base).free // 1048576,
             "erros": errors}
 
@@ -301,8 +309,13 @@ def launch(kiosk, database):
         raise RuntimeError(" | ".join(report["erros"]))
     # Use the packages and integrity check from this same launch, then release them.
     count = library.prepare(database, bundled=library.BUNDLED, validated=validated or None)
+    if not report.setdefault("pacotes", {}) or report["pacotes"]["pending"]:
+        library.inspect_db(database, packages=validated or None, report=report["pacotes"])
     validated.clear()
-    report.update(documentos=count, acervo="Íntegro")
+    audit = report["pacotes"]
+    state = "Pacotes pendentes" if audit["pending"] else (
+        "Com edições externas" if audit["external"] else "Verificado")
+    report.update(documentos=count, acervo=state)
     initial = [report]
 
     def status():
@@ -346,6 +359,8 @@ def main():
     parser.add_argument("--db", type=Path, default=library.DB_DEFAULT)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--check", action="store_true", help="Diagnóstico sem alterar arquivos")
+    group.add_argument("--verify-library", action="store_true",
+                       help="Confere fichas e fontes offline, sem precisar de sessão gráfica")
     group.add_argument("--install", action="store_true", help="Instala o protótipo para o usuário atual")
     group.add_argument("--enable-autostart", action="store_true", help="Ativa início após login via XDG")
     group.add_argument("--disable-autostart", action="store_true", help="Desativa início via XDG")
@@ -358,6 +373,15 @@ def main():
     group.add_argument("--recovery", action="store_true", help="Menu de recuperação offline no terminal")
     args = parser.parse_args()
     database = args.db.resolve()
+    if args.verify_library:
+        report = {}
+        try:
+            count = library.inspect_db(database, report=report)
+        except (ValueError, sqlite3.Error, OSError) as error:
+            print(json.dumps(dict(report, erro=str(error)), ensure_ascii=False, indent=2))
+            return 1
+        print(json.dumps(dict(report, documentos=count), ensure_ascii=False, indent=2))
+        return int(bool(report["pending"] or report["external"]))
     if args.check:
         report = diagnostics(database)
         print(json.dumps(report, ensure_ascii=False, indent=2))

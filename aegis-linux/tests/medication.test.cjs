@@ -50,3 +50,12 @@ test('valores positivos abaixo da precisão nunca aparecem como zero', () => {
   a.equal(c.format(1e-6), '0,000001');
   a.equal(c.format(12.5), '12,5');
 });
+
+test('recusa nomes ausentes do cadastro e frequências em notação não aceita',()=>{
+ for(const id of ['constructor','__proto__','toString','unknown',['cetirizine']]){
+  a.throws(()=>c.reference(id,60,20,null,4,false), /cadastrado/);
+ }
+ for(const f of ['4e0','0x4',true,[]]){
+  a.throws(()=>c.reference('paracetamol',60,20,null,f,false));
+ }
+});

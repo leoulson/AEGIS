@@ -76,17 +76,40 @@ O instalador prepara os arquivos, testa a importação do lançador, cria uma c�
 
 Na cópia limpa do repositório, incremente a versão em `aegis/__init__.py` e as versões editoriais dos pacotes e fichas alterados. Execute os testes e `python3 aegis-linux/package.py`. Envie o ZIP e `downloads/update.json` no mesmo commit. O aplicativo instalado só encontra versões disponíveis na `main` pública. Um PR aberto não habilita a distribuição.
 
+## Calculadora na 0.3.6
+
+Ao trocar o medicamento ou o modo de cálculo, informe novamente a dose quando aplicável, a frequência e a concentração. A mudança de unidade de idade ou de dose apaga o respectivo valor. Ao alterar dados no modo de referência, confira o escopo novamente. Não houve mudança das referências de dose nesta versão.
+
 ## Estudo offline e preferências
+
+O painel de progresso contabiliza todos os cartões da especialidade selecionada, inclusive os que estão fora da fila exibida. A barra mostra a fração já avaliada. As marcações são autoavaliações.
 
 - Em **Flashcards**, filtre por especialidade e fila de estudo. Os cartões vêm das seções `caso` e `resposta` de cada ficha. A classificação **Rever** ou **Já sei** fica no SQLite e deixa de valer quando a ficha muda. A fila **Ainda não avaliados** inclui as novas revisões.
 - **Leituras** mostra os últimos 20 documentos distintos abertos, com horário do sistema. **Limpar histórico** pede confirmação e mantém os favoritos e as avaliações. Desmarcar o registro em **Preferências** interrompe novas gravações e mantém as anteriores. Os backups antigos ainda contêm o histórico salvo na ocasião.
 - Em **Preferências**, selecione 100%, 115%, 130% ou 150% para o texto de leitura e os flashcards. Escolha três atalhos diferentes para a tela inicial e salve. O padrão de **Alt+1**, **Alt+2** e **Alt+3** é abrir flashcards, leituras e calculadora, respectivamente. Também é possível escolher busca, salvos ou atualizações. Os botões continuam disponíveis se o desktop interceptar as teclas.
 
+## Verificação do acervo na 0.3.6
+
+O painel **Diagnóstico do dispositivo → Pacotes verificados** detalha as edições incluídas. Use **Verificar novamente** para repetir a conferência. Para testar o banco pelo terminal, sem Chromium ou sessão gráfica, use
+
+```bash
+python3 aegis-linux/aegis.py --verify-library
+```
+
+Em instalação nova, abra o aplicativo uma vez para criar o banco. Para um acervo personalizado, acrescente `--db CAMINHO`. O comando retorna 0 quando todos os sete pacotes incluídos puderam ser confrontados com a mesma edição. O código 1 indica falha ou verificação parcial. Confira os campos do relatório.
+
+- `verified` lista os pacotes conferidos, incluindo textos, seções, referências, vínculos e ações. A comparação usa a cópia local do pacote. O manifesto da instalação verifica hashes e não tem assinatura digital.
+- `pending` indica pacote ausente ou antigo. O lançador tenta importá-lo na próxima abertura. Um identificador já ocupado por outra origem pode impedir a importação.
+- `external` identifica edição mais recente do mesmo pacote, preservada sem substituição. A verificação por comparação não cobre essas edições nem pacotes extras de terceiros.
+- `damaged` identifica fichas divergentes da mesma edição. Use a opção 3 abaixo. Em caso de `conflicts`, confira a origem e preserve as alterações locais antes de restaurar uma cópia confiável.
+
+A verificação de conteúdo ocorre na inicialização, nos diagnósticos e na validação dos backups. A integridade dos arquivos não comprova a validade clínica do conteúdo.
+
 ## Backup e recuperação do SQLite
 
 Use **Recuperação → Criar backup verificado**. O arquivo `backup-*.sqlite3` fica ao lado do banco e inclui acervo, favoritos, leituras, preferências e avaliações. Guarde uma cópia em outro dispositivo para se proteger de falha no cartão SD. Os arquivos contêm dados locais de estudo e devem ser protegidos.
 
-Se a interface não abrir, feche as instâncias do AEGIS. Em um terminal, como o mesmo usuário Linux, abra a raiz de um pacote 0.3.5 íntegro e execute
+Se a interface não abrir, feche as instâncias do AEGIS. Em um terminal, como o mesmo usuário Linux, abra a raiz de um pacote 0.3.6 íntegro e execute
 
 ```bash
 python3 aegis-linux/aegis.py --recovery
@@ -96,6 +119,8 @@ Para um banco personalizado, acrescente `--db /caminho/do/banco`. Selecione a a�
 
 1. **Restaurar o banco** lista backups locais e preserva uma cópia do banco substituído. Alterações posteriores ao backup não são mescladas. Para cópia externa, use `--restore`.
 2. **Voltar à instalação anterior** verifica os arquivos da pasta `aegis-prototipo-anterior-…` contra o manifesto SHA-256 local. Preserva a instalação substituída em `aegis-prototipo-preservado-…`, mantém o banco atual e pausa a atualização automática. Use apenas cópias confiáveis. O manifesto não tem assinatura digital.
+
+3. **Verificar e reparar fichas** lista os identificadores divergentes. Confira a lista e digite `REPARAR`. A operação preserva primeiro o banco em `.antes-do-reparo-…`. Essa cópia pode conter o defeito original. O AEGIS regrava apenas as fichas afetadas dos pacotes compatíveis, atualiza o índice de busca e verifica o resultado antes de confirmar a transação. Em caso de falha, as alterações são revertidas. Para arquivos de referência ausentes ou alterados, use um pacote íntegro do AEGIS. Para danos estruturais do SQLite, restaure um backup.
 
 Após restaurar, abra pelo menu do Linux. Confira a versão, uma ficha e os favoritos. Se necessário, recupere separadamente o backup do banco compatível. Só reative a atualização automática após resolver a causa da falha.
 

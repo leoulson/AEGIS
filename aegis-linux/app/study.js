@@ -130,7 +130,22 @@
       controls.append(area, filter);
       const card = element('article', '', 'study-case');
       card.setAttribute('aria-live', 'polite');
-      body.replaceChildren(controls, card);
+      const progress = element('div', '', 'study-progress');
+      progress.setAttribute('aria-live','polite');
+      function summarize() {
+        const selected = rows.filter(r => !area.value || area.value === r.category);
+        const known = selected.filter(r => r.grade === 'known').length;
+        const again = selected.filter(r => r.grade === 'again').length;
+        const meter = element('progress', '');
+        meter.max = selected.length || 1;
+        meter.value = known + again;
+        meter.setAttribute('aria-label','Cartões avaliados na especialidade');
+        progress.replaceChildren(
+          element('strong', (known + again) + ' / ' + selected.length + ' avaliados'), meter,
+          element('span', known + ' já sei · ' + again + ' para rever · ' +
+            (selected.length - known - again) + ' sem avaliação'));
+      }
+      body.replaceChildren(controls, progress, card);
       let queue, index, round = 0;
       function start() {
         round++;
@@ -141,6 +156,7 @@
       }
       function draw() {
         const row = queue[index];
+        summarize();
         card.replaceChildren();
         if (!row) {
           card.append(element('h3', queue.length ? 'Rodada concluída' : 'Nenhum cartão nesta seleção'));
@@ -164,11 +180,13 @@
             try {
               await change('grade', {id:row.id, digest:row.digest, grade:value});
               row.grade = value;
+              if (card.isConnected) summarize();
               if (round === current && card.isConnected) {
                 index++;
                 draw();
               }
             } catch {
+              if (!card.isConnected || round !== current) return;
               note.textContent = 'Não foi possível registrar a resposta. Reabra os flashcards.';
               for (const button of actions.children) button.disabled = false;
             }
@@ -202,7 +220,7 @@
         save, element('h3','Restaurar sem internet'),
         element('p', 'Feche o AEGIS. Na pasta extraída do pacote, execute no terminal como usuário comum.'),
         element('code','python3 aegis-linux/aegis.py --recovery'),
-        element('p','Escolha o backup ou a versão anterior e confira os caminhos antes de confirmar. Se utiliza um banco personalizado, passe também --db com o caminho dele.'));
+        element('p','Escolha um backup, uma versão anterior ou a opção 3 para reparar fichas da mesma edição. Confira os caminhos antes de confirmar. Se utiliza um banco personalizado, passe também --db com o caminho dele.'));
     }
 
     async function show(action) {
@@ -224,6 +242,7 @@
     }
 
     dialog.onclose = () => {
+      if (dialog.open) return;
       revision++;
       body.replaceChildren();
       root.dataset.font = String(prefs.font);
