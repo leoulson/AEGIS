@@ -469,15 +469,27 @@
     list.append(article);
   }
 
+  // On a slow device a shortcut may run before the new SQLite results arrive.
+  // Never move focus to (or open) a stale row that render is about to remove.
+  let queuedArrow = false;
+  let queuedOpen = false;
+  function loadingResults() {
+    queuedArrow = queuedOpen = false;
+    list.setAttribute('aria-busy', 'true');
+    list.replaceChildren();
+  }
+
   async function render(offset = 0) {
     clearTimeout(timer);
     const current = ++revision;
+    if (!list.hasAttribute('aria-busy')) loadingResults();
     detail.hidden = true;
     detail.replaceChildren();
     nav.querySelectorAll('[data-nav]').forEach(node =>
       node.setAttribute('aria-pressed', String(node.dataset.nav === view)));
     title.textContent = {all: 'Explore o acervo', saved: 'Suas referências salvas', sources: 'Fontes e revisões'}[view];
     if (search.value.trim().split(/\s+/).length > 32) {
+      list.removeAttribute('aria-busy');
       list.textContent = 'Use no máximo 32 termos na busca.';
       return;
     }
@@ -498,6 +510,16 @@
       if (data.more) list.append(button('Próximas →', () => render(offset + 30)));
     } catch {
       if (current === revision) list.textContent = 'Acervo indisponível. Execute o diagnóstico com --check.';
+    } finally {
+      if (current === revision) {
+        list.removeAttribute('aria-busy');
+        const first = list.querySelector('.book button');
+        if (first && queuedArrow && document.activeElement === search) {
+          first.focus();
+          if (queuedOpen) first.click();
+        }
+        queuedArrow = queuedOpen = false;
+      }
     }
   }
 
@@ -562,6 +584,14 @@
       if (medication && !medication.hidden) libraryButton.click();
       search.focus();
       search.select();
+    } else if (event.target === search && !event.altKey && !event.ctrlKey &&
+               list.hasAttribute('aria-busy') && ['ArrowDown','ArrowUp','Enter','Escape'].includes(key)) {
+      event.preventDefault();
+      if (key === 'Enter') queuedOpen = queuedArrow;
+      else {
+        queuedArrow = key === 'ArrowDown';
+        queuedOpen = false;
+      }
     } else if (event.altKey && !event.ctrlKey && key.toLowerCase() === 'r') {
       event.preventDefault();
       if (medication && !medication.hidden) libraryButton.click();
@@ -587,6 +617,7 @@
     }
   });
   search.oninput = () => {
+    loadingResults();
     revision++;
     clearTimeout(timer);
     timer = setTimeout(render, 180);
