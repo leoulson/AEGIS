@@ -1,6 +1,8 @@
 """Build the Linux archive and its update metadata together, from a clean checkout."""
 from hashlib import sha256
 import json
+import argparse
+import subprocess
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -26,7 +28,7 @@ def sources():
     return sorted(paths)
 
 
-def build():
+def build(sign_key=None):
     output = ROOT / "downloads"
     output.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=output) as temp:
@@ -44,10 +46,20 @@ def build():
         updates.available(json.dumps(info))
         updates.verify(data, info)
         meta.write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
+        signature = Path(temp) / "update.sig"
+        if sign_key:
+            subprocess.run(["/usr/bin/openssl", "pkeyutl", "-sign", "-rawin", "-inkey", str(sign_key),
+                            "-in", str(meta), "-out", str(signature)], check=True)
+        if not sign_key and (output / "update.sig").exists():
+            raise ValueError("Já há uma assinatura. Assine novamente ou retire a assinatura anterior.")
         bundle.replace(output / bundle.name)
         meta.replace(output / meta.name)
+        if sign_key:
+            signature.replace(output / signature.name)
         print(meta.name, info)
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--sign-key", type=Path, help="Chave privada externa Ed25519 para assinar update.json")
+    build(parser.parse_args().sign_key)

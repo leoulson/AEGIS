@@ -1,0 +1,20 @@
+#aegis-library #wifi-dialog{padding:0;width:min(650px,94vw);max-height:90vh;overflow:auto;overflow-wrap:anywhere;font-size:var(--ui-size);line-height:1.5}
+#aegis-library #wifi-dialog .wifi-header{position:sticky;top:0;background:var(--panel);display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);z-index:1}
+#aegis-library #wifi-dialog h2,#aegis-library #wifi-dialog h3{margin:10px 0;color:var(--ink)}
+#aegis-library #wifi-status:not(:empty){margin:14px 18px 0;padding:10px 14px;border-left:4px solid var(--accent);background:var(--wash)}
+#aegis-library #wifi-body{padding:12px 18px 22px}
+#aegis-library #wifi-dialog .wifi-summary{padding:16px;background:var(--wash);border-radius:14px;margin-bottom:12px}
+#aegis-library #wifi-dialog .wifi-row,#aegis-library #wifi-dialog .wifi-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+#aegis-library #wifi-dialog .wifi-item{justify-content:space-between;border-top:1px solid var(--line);padding:9px 0}
+#aegis-library #wifi-dialog .wifi-item>div:first-child{flex:1 1 180px;min-width:0}
+#aegis-library #wifi-dialog .wifi-item strong{white-space:pre-wrap;unicode-bidi:isolate}
+#aegis-library #wifi-dialog .wifi-item span{color:var(--soft)}
+#aegis-library #wifi-dialog meter{width:70px;accent-color:var(--accent)}
+#aegis-library #wifi-dialog button,#aegis-library #wifi-dialog input:not([type=checkbox]),#aegis-library #wifi-dialog select{
+  font:inherit;color:var(--ink);background:var(--paper);min-width:0;max-width:100%;min-height:42px;border-radius:11px;
+  border:1px solid var(--line);padding:9px 12px;margin:0;scroll-margin-top:88px}
+#aegis-library #wifi-dialog button{background:var(--wash);color:var(--accent);cursor:pointer;font-weight:600}
+#aegis-library #wifi-dialog .wifi-check{display:flex;align-items:center;gap:9px;margin:13px 0}
+#aegis-library #wifi-dialog input[type=checkbox]{width:18px;height:18px;flex:none}
+#aegis-library #wifi-dialog #wifi-password{width:100%}
+#aegis-library #wifi-dialog :focus-visible{outline:3px solid var(--blue);outline-offset:2px}

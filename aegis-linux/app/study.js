@@ -10,7 +10,7 @@
     const note = byId('study-note');
     const names = {
       cards:'Flashcards', history:'Leituras', saved:'Salvos', search:'Busca',
-      calculator:'Calculadora', updates:'Atualizações', settings:'Preferências', backup:'Recuperação'
+      calculator:'Calculadora', updates:'Atualizações', wifi:'Wi-Fi', settings:'Preferências', backup:'Recuperação'
     };
     const read = page => request('study?page=' + page);
     const change = (action, fields = {}) => request('study', {action, ...fields});
@@ -26,6 +26,7 @@
     let revision = 0;
 
     function launch(action) {
+      if (action === 'wifi') return byId('show-wifi').click();
       if (action === 'calculator') return byId('open-medication').click();
       if (action === 'updates') return byId('show-updates').click();
       if (action === 'saved') return root.querySelector('[data-nav="saved"]').click();
@@ -38,6 +39,7 @@
 
     function apply(settings) {
       prefs = settings;
+      root.dataset.contrast = String(Boolean(prefs.contrast));
       root.dataset.font = String(prefs.font);
       quick.replaceChildren(...prefs.shortcuts.map((action, i) => {
         const shortcut = button(names[action], () => launch(action));
@@ -61,13 +63,19 @@
       const remember = element('input', '');
       remember.type = 'checkbox';
       remember.checked = prefs.remember;
+      const contrast = element('input','');
+      contrast.type = 'checkbox';
+      contrast.checked = Boolean(prefs.contrast);
+      contrast.onchange = () => { root.dataset.contrast = String(contrast.checked); };
+      const high = element('label','','remember-reading');
+      high.append(contrast, document.createTextNode('Alto contraste'));
       const history = element('label', '', 'remember-reading');
       history.append(remember, document.createTextNode('Guardar as últimas 20 leituras'));
       const examples = element('p', 'Prévia do tamanho de leitura', 'study-text');
       font.onchange = () => { root.dataset.font = font.value; };
       const picks = prefs.shortcuts.map((key, i) => {
         const label = element('label', 'Alt+' + (i + 1));
-        label.append(select('Atalho ' + (i + 1), Object.entries(names).slice(0,6), key));
+        label.append(select('Atalho ' + (i + 1), Object.entries(names).slice(0,7), key));
         return label;
       });
       const grid = element('div', '', 'study-grid');
@@ -79,6 +87,7 @@
           return;
         }
         const value = {font:Number(font.value), shortcuts, remember:remember.checked};
+        if (contrast.checked) value.contrast = true;
         save.disabled = true;
         try {
           await change('settings', {value});
@@ -88,7 +97,7 @@
           note.textContent = 'Não foi possível salvar as preferências.';
         } finally { save.disabled = false; }
       });
-      body.append(element('h3', 'Tamanho do texto'), font, examples,
+      body.append(element('h3', 'Tamanho do texto'), font, examples, high,
         element('h3','Atalhos da tela inicial'), grid, history, save);
     }
 
@@ -245,6 +254,7 @@
       if (dialog.open) return;
       revision++;
       body.replaceChildren();
+      root.dataset.contrast = String(Boolean(prefs.contrast));
       root.dataset.font = String(prefs.font);
     };
     byId('study-close').onclick = () => dialog.close();

@@ -1,0 +1,71 @@
+import csv
+from hashlib import sha256
+import io
+import json
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from test_launcher import aegis
+from test_updates import archive
+from aegis import readiness, updates, wifi
+
+
+class ReadinessTests(unittest.TestCase):
+    def test_report_without_networkmanager(self):
+        with patch.object(wifi, "Bus", side_effect=wifi.Problem("Indisponível")):
+            info = readiness.survey()
+            self.assertEqual(info["networkmanager"],"Indisponível")
+            self.assertIn("leds", info)
+            self.assertNotIn("ssid",str(info).lower())
+
+    def test_review_has_every_section_and_no_signoff(self):
+        rows = list(csv.reader(io.StringIO(readiness.review_csv()),delimiter=";"))[1:]
+        self.assertEqual(len(rows),468)
+        self.assertEqual(len({(r[4],r[6]) for r in rows}),468)
+        self.assertEqual(len({r[4] for r in rows}),40)
+        for r in rows:
+            self.assertIn("https://",r[9])
+            self.assertEqual(r[10: ],["pending","","","",""])
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)/"review.csv"
+            readiness.export_review(out)
+            with self.assertRaises(FileExistsError):
+                readiness.export_review(out)
+
+    def test_optional_signature_rejects_missing_changed_and_wrong_key(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            key = root / "key.pem"
+            public = root / "trusted.pem"
+            data = archive()
+            (root/updates.PACKAGE).write_bytes(data)
+            manifest = root / "update.json"
+            raw = json.dumps(dict(version="9.0.0",size=len(data),sha256=sha256(data).hexdigest())).encode()
+            manifest.write_bytes(raw)
+            def run(*args):
+                subprocess.run(["/usr/bin/openssl",*args],check=True,capture_output=True)
+            def generate():
+                run("genpkey","-algorithm","ED25519","-out",key)
+                run("pkey","-in",key,"-pubout","-out",public)
+            with patch.object(updates,"PUBLIC_KEY",public):
+                with self.assertRaises(ValueError):
+                    updates.offline_update(root)
+                generate()
+                with self.assertRaises(updates.SignatureError):
+                    updates.offline_update(root)
+                run("pkeyutl","-sign","-rawin","-inkey",key,"-in",manifest,"-out",root/"update.sig")
+                self.assertEqual(updates.offline_update(root),("9.0.0",data))
+                up = updates.Updater(root/"state",True,lambda name,limit:(root/name).read_bytes())
+                up._check()
+                self.assertTrue(up.pending)
+                manifest.write_bytes(raw + b" ")
+                up._check()
+                self.assertFalse(up.pending)
+                self.assertIn("Assinatura",up.message)
+                manifest.write_bytes(raw)
+                generate()
+                with self.assertRaises(updates.SignatureError):
+                    updates.offline_update(root)

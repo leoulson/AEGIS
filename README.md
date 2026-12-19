@@ -4,7 +4,7 @@
 
 ![Identidade visual AEGIS — escudo laranja e nome completo](docs/assets/aegis-intro-logo.webp)
 
-Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.3.6 · uso educacional experimental, sem validação clínica.**
+Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.3.7 · uso educacional experimental, sem validação clínica.**
 
 ## Objetivo
 Preservar localmente acesso a materiais educativos e referências em saúde em contextos de conectividade instável. O terminal e a interface Linux compartilham um banco SQLite local. O lançador abre o Chromium com um serviço Python restrito a 127.0.0.1 durante a sessão. A pesquisa, os favoritos e os cálculos funcionam sem internet.
@@ -21,7 +21,7 @@ Site de divulgação (independente do aplicativo): https://aegis-offline.leoulso
 ### Arquitetura técnica
 ![Fluxo de dados local](docs/assets/aegis-architecture.svg)
 
-## AEGIS Linux 0.3.6
+## AEGIS Linux 0.3.7
 
 [Baixar pacote Linux](downloads/AEGIS-Linux-atualizado.zip) · [Instalação, atualização e recuperação](aegis-linux/LEIA-ME.md)
 
@@ -44,6 +44,13 @@ A partir da instalação da versão 0.3.3, abra o AEGIS pelo menu do Linux e use
 
 Pressione **Ctrl+K** para buscar, use as setas para percorrer os resultados e Enter para abrir. **Esc** volta à lista. **Alt+M** abre a calculadora e **Alt+U** leva às atualizações. O indicador de rede distingue a conexão local do resultado da última consulta ao GitHub. O painel mostra os 20 eventos mais recentes de instalação e atualização. O AEGIS solicita confirmação antes de reiniciar ou desligar o dispositivo.
 
+### Novidades da 0.3.7
+
+- **Wi-Fi no aplicativo**. Abra **Dispositivo → Wi-Fi** ou pressione **Alt+W**. Busque redes, consulte o sinal e a segurança, conecte, desconecte e gerencie os perfis salvos pelo Linux. O Raspberry Pi 2 Model B requer um adaptador Wi-Fi USB compatível. A configuração é opcional e depende do NetworkManager e de `python3-gi`.
+- **Acessibilidade**. Ative o alto contraste em **Preferências** e, se desejar, atribua um dos três atalhos ao Wi-Fi.
+- **Preparação do dispositivo**. O [guia do Raspberry Pi](aegis-linux/LEIA-ME.md#wi-fi-e-diagnóstico-do-raspberry-pi) inclui diagnóstico de hardware, ensaio de implantação, verificação opcional de assinaturas e instalação de atualizações assinadas por mídia local.
+- **Biblioteca**. As dez novas fichas de Nefrologia e Hematologia trazem cem seções e dez casos comentados. O comando `--export-review` cria uma planilha CSV de revisão por seção.
+
 ### Novidades da 0.3.6
 
 - **Integridade do acervo**. O diagnóstico compara as fichas instaladas com os sete pacotes de referência. Em um terminal, `python3 aegis-linux/aegis.py --verify-library` também funciona sem sessão gráfica. A opção 3 de `--recovery` repara fichas danificadas da mesma edição, após confirmação e cópia do banco.
@@ -53,15 +60,24 @@ Pressione **Ctrl+K** para buscar, use as setas para percorrer os resultados e En
 
 ### Estudos e recuperação
 
-Abra **Flashcards** para estudar os 30 casos por especialidade. Use **Mostrar resposta**, leia a explicação e marque **Rever** ou **Já sei**. A opção **Abrir ficha e fontes** leva ao texto completo. **Leituras** guarda até 20 referências recentes no dispositivo. Em **Preferências**, ajuste o texto, desative o histórico ou escolha o que abrir com **Alt+1**, **Alt+2** e **Alt+3**.
+Abra **Flashcards** para estudar os 40 casos por especialidade. Use **Mostrar resposta**, leia a explicação e marque **Rever** ou **Já sei**. A opção **Abrir ficha e fontes** leva ao texto completo. **Leituras** guarda até 20 referências recentes no dispositivo. Em **Preferências**, ajuste o texto, desative o histórico ou escolha o que abrir com **Alt+1**, **Alt+2** e **Alt+3**.
 
 Em **Recuperação**, crie um backup verificado. Se o aplicativo falhar, feche-o e execute `python3 aegis-linux/aegis.py --recovery` na raiz de uma cópia íntegra do pacote. Consulte o [guia de recuperação](aegis-linux/LEIA-ME.md#backup-e-recuperação-do-sqlite) antes de confirmar a restauração.
 
 ## Biblioteca médica
 
+### Nefrologia e Hematologia
+
+| Pacote para importar | Fichas |
+| --- | --- |
+| [Nefrologia](content/nefrologia/nefrologia.json) | Lesão renal aguda, doença renal crônica, hipercalemia, litíase urinária e síndrome nefrótica |
+| [Hematologia](content/hematologia/hematologia.json) | Anemia ferropriva, deficiência de vitamina B12, trombocitopenia imune, síndrome torácica aguda na doença falciforme e anemia hemolítica |
+
+O acervo da 0.3.7 tem 468 seções e 40 casos. As sínteses para estudo de adultos têm fontes por seção e aguardam revisão clínica. Nenhuma delas preenche doses na calculadora.
+
 ### Neurologia e Gastroenterologia
 
-A v0.3.5 acrescenta dez fichas com 100 seções e casos fictícios para estudo de adultos. O acervo completo contém 368 seções. As fichas indicam fontes por tópico e data de consulta. A revisão clínica independente está pendente. As fichas não alimentam a calculadora.
+A v0.3.5 acrescenta dez fichas com 100 seções e casos fictícios para estudo de adultos. Nessa edição o acervo continha 368 seções. As fichas indicam fontes por tópico e data de consulta. A revisão clínica independente está pendente. As fichas não alimentam a calculadora.
 
 | Pacote para importar | Fichas |
 | --- | --- |
@@ -128,7 +144,7 @@ O banco padrão fica em `~/.local/share/aegis/library.sqlite3`. Use `--db CAMINH
 
 A calculadora aceita dose prescrita e referências experimentais de paracetamol, ibuprofeno e cetirizina. O [cadastro](aegis-linux/app/medication-sources.js) identifica fontes e datas. O [motor aritmético](aegis-linux/app/medication-core.js) bloqueia resultados abaixo da precisão de exibição na apresentação. Referências internacionais exigem revisão profissional antes do uso clínico.
 
-O acervo contém 30 fichas educacionais em seis especialidades e três exemplos de navegação. Permanecem pendentes a validação física no Raspberry Pi 2 com Raspberry Pi OS 32 bits, a curadoria clínica, a distribuição assinada e a imagem do sistema. O [histórico anterior](aegis-linux/VALIDACAO.md) registra os ensaios do protótipo inicial.
+O acervo contém 40 fichas educacionais em oito especialidades e três exemplos de navegação. Permanecem pendentes a validação física no Raspberry Pi 2 com Raspberry Pi OS 32 bits, a curadoria clínica, a configuração de uma chave oficial de distribuição e a imagem do sistema. O [histórico anterior](aegis-linux/VALIDACAO.md) registra os ensaios do protótipo inicial.
 
 ## Testes
 

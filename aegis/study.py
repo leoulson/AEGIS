@@ -5,7 +5,7 @@ from uuid import uuid4
 
 from . import library
 
-ACTIONS = ("cards", "history", "calculator", "saved", "search", "updates")
+ACTIONS = ("cards", "history", "calculator", "saved", "search", "updates", "wifi")
 DEFAULTS = dict(font=100, shortcuts=["cards", "history", "calculator"], remember=True)
 
 
@@ -18,7 +18,8 @@ def migrate(db):
 
 
 def valid(p):
-    return (isinstance(p, dict) and p.keys() == DEFAULTS.keys()
+    return (isinstance(p, dict) and p.keys() in (DEFAULTS.keys(), set(DEFAULTS) | {"contrast"})
+            and type(p.get("contrast", False)) is bool
             and type(p["font"]) is int and p["font"] in (100, 115, 130, 150)
             and type(p["remember"]) is bool and isinstance(p["shortcuts"], list)
             and len(p["shortcuts"]) == 3 and all(x in ACTIONS for x in p["shortcuts"])

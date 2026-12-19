@@ -49,3 +49,6 @@
 #aegis-library .study-progress span{font-size:.94em}
 #aegis-library .pack-report{overflow-wrap:anywhere}
 #aegis-library #home-tools[hidden]{display:none}
+#aegis-library[data-contrast="true"]{color-scheme:dark;--ink:#fff;--soft:#f3f6ff;--paper:#000;
+  --panel:#101010;--wash:#152934;--accent:#95ffdd;--blue:#aaddff;--blue-wash:#102239;--line:#eaf3ff}
+#aegis-library[data-contrast="true"] :focus-visible{outline:3px solid #ffdb61;outline-offset:3px}

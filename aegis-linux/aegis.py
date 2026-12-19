@@ -18,7 +18,7 @@ from hashlib import sha256
 ROOT = Path(__file__).resolve().parent
 BASE = ROOT if (ROOT / "aegis/__init__.py").exists() else ROOT.parent
 sys.path.insert(0, str(BASE))
-from aegis import __version__, device, library, local, updates, recovery, integrity
+from aegis import __version__, device, library, local, updates, recovery, integrity, wifi, readiness
 
 APP_ID = "aegis-prototipo"
 BROWSERS = ("chromium", "chromium-browser", "google-chrome", "google-chrome-stable")
@@ -78,7 +78,7 @@ def payload():
     for name in (*local.ASSETS, "vendor/LICENSE-lucide"):
         files["app/" + name] = ROOT / "app" / name
     for name in ("__init__.py", "__main__.py", "library.py", "local.py", "cards.py", "lookup.py", "updates.py", "device.py",
-                 "study.py", "recovery.py", "integrity.py"):
+                 "study.py", "recovery.py", "integrity.py", "wifi.py", "readiness.py"):
         files["aegis/" + name] = BASE / "aegis" / name
     files["content/demo.json"] = library.DEMO
     for source in library.BUNDLED:
@@ -293,7 +293,7 @@ def diagnostics(database, validated=None):
                       if line.startswith("MemAvailable:"))
     except (OSError, ValueError, StopIteration, IndexError):
         memory = None
-    return {"versao": __version__, "sistema": platform.system(), "arquitetura": platform.machine(),
+    return {"dispositivo": readiness.hardware(), "versao": __version__, "sistema": platform.system(), "arquitetura": platform.machine(),
             "python": platform.python_version(), "navegador": browser,
             "sessao_grafica_linux": graphical, "interface_encontrada": (ROOT / "app/index.html").is_file(),
             "acervo": state, "pacotes": audit, "documentos": count, "temperatura_c": temperature(),
@@ -325,7 +325,7 @@ def launch(kiosk, database):
     profile = target.parent / (APP_ID + "-perfil")
     profile.mkdir(parents=True, exist_ok=True)
     updater = updates.Updater(target.parent / (APP_ID + "-updates"), ROOT == target.resolve())
-    with local.session(ROOT / "app", database, status, updater, device.Power(updater)) as url:
+    with local.session(ROOT / "app", database, status, updater, device.Power(updater), wifi.Wifi()) as url:
         args = command(ROOT, report["navegador"], kiosk, profile, url)
         attempts = 3 if kiosk else 1
         for attempt in range(attempts):
@@ -361,6 +361,9 @@ def main():
     group.add_argument("--check", action="store_true", help="Diagnóstico sem alterar arquivos")
     group.add_argument("--verify-library", action="store_true",
                        help="Confere fichas e fontes offline, sem precisar de sessão gráfica")
+    group.add_argument("--device-report", action="store_true", help="Diagnóstico Linux sem interface gráfica")
+    group.add_argument("--export-review", type=Path, help="Cria CSV para revisão clínica dos pacotes incluídos")
+    group.add_argument("--update-from", type=Path, help="Diretório com ZIP, manifesto e assinatura")
     group.add_argument("--install", action="store_true", help="Instala o protótipo para o usuário atual")
     group.add_argument("--enable-autostart", action="store_true", help="Ativa início após login via XDG")
     group.add_argument("--disable-autostart", action="store_true", help="Desativa início via XDG")
@@ -373,6 +376,15 @@ def main():
     group.add_argument("--recovery", action="store_true", help="Menu de recuperação offline no terminal")
     args = parser.parse_args()
     database = args.db.resolve()
+    if args.device_report:
+        report = diagnostics(database)
+        report["dispositivo"] = readiness.survey()
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0
+    if args.export_review:
+        readiness.export_review(args.export_review)
+        print("Planilha para revisão criada em", args.export_review)
+        return 0
     if args.verify_library:
         report = {}
         try:
@@ -391,7 +403,14 @@ def main():
     with library.exclusive(target.parent / (APP_ID + ".lock")):
         if args.recovery:
             recovery.menu(target, database)
+        elif args.update_from:
+            if ROOT != target.resolve():
+                raise RuntimeError("Execute --update-from pelo lançador já instalado.")
+            with library.exclusive(database.with_suffix(".lock")):
+                install(True, database, updates.offline_update(args.update_from))
         elif args.install or args.upgrade:
+            if args.upgrade and updates.requires_signature():
+                raise RuntimeError("Use o lançador instalado com --update-from e o pacote assinado.")
             install(args.upgrade, database)
         elif args.enable_autostart or args.disable_autostart:
             autostart(args.enable_autostart)
@@ -424,6 +443,6 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (RuntimeError, OSError, ValueError, sqlite3.Error, subprocess.SubprocessError, EOFError) as error:
+    except (RuntimeError, OSError, ValueError, sqlite3.Error, subprocess.SubprocessError, EOFError, updates.BadZipFile, updates.CompressionError, RecursionError) as error:
         print("AEGIS:", error, file=sys.stderr)
         sys.exit(1)
