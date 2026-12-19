@@ -10,7 +10,7 @@ permissions:
   contents: read
 concurrency:
   group: image-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   image:
     runs-on: ubuntu-24.04
@@ -21,9 +21,19 @@ jobs:
           persist-credentials: false
       - name: Preparar o ambiente de construção
         run: bash os/dependencies.sh
+      - uses: actions/cache@v4
+        id: base
+        with:
+          path: .base/pi2.img
+          key: pi2-${{ hashFiles('os/base.sh','os/packages','os/dependencies.sh') }}-040
+      - name: Gerar a base Lite com pi-gen
+        if: steps.base.outputs.cache-hit != 'true'
+        run: bash os/base.sh
       - name: Gerar e conferir a imagem armhf
+        if: hashFiles('os/build.sh') != ''
         run: bash os/build.sh
       - uses: actions/upload-artifact@v4
+        if: hashFiles('os/build.sh') != ''
         with:
           name: AEGIS-OS-0.4.0-RPi2-armhf
           path: dist/

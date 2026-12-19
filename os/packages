@@ -1,0 +1,4 @@
+xserver-xorg-core xserver-xorg-input-libinput xserver-xorg-video-fbdev xinit xauth x11-xserver-utils
+openbox dbus-x11 dbus-user-session python3 python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1
+fonts-dejavu-core libgl1-mesa-dri network-manager wpasupplicant wireless-regdb rfkill
+bluez alsa-utils brightnessctl polkitd ca-certificates openssl
