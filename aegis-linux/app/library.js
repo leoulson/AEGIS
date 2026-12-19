@@ -126,7 +126,11 @@
           link.href = ref.url;
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
-          source.append(link);
+          if (root.dataset.embedded === 'true') {
+            const address = element('span','');
+            address.textContent = ref.url;
+            source.append(address);
+          } else source.append(link);
         }
         block.append(source);
       }

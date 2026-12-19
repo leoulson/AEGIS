@@ -68,7 +68,7 @@ class Controls:
 
     def settings(self):
         return dict(**preferences(self.folder), image=readiness.read(self.image)[:32],
-                    version=__version__, zones=ZONES)
+                    version=__version__, zones=ZONES, embedded=os.getenv("AEGIS_VIEW")=="webkit")
 
     def audio(self):
         available = self.run("amixer", "scontrols") or ""

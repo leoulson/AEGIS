@@ -19,7 +19,7 @@ test -f "$root/boot/firmware/kernel7.img"
 test -f "$root/boot/firmware/bcm2709-rpi-2-b.dtb"
 grep -q '^aegis:' "$root/etc/passwd"
 grep -q '^aegis:[!*]' "$root/etc/shadow"
-! grep -E '^sudo:' "$root/etc/group" | grep -qw aegis || exit 1
+if grep -E '^sudo:' "$root/etc/group" | grep -qw aegis; then exit 1; fi
 # Device nodes and apt bookkeeping exist only during assembly.
 mount --bind /dev "$root/dev"
 mount -t proc proc "$root/proc"

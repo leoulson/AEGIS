@@ -37,6 +37,7 @@
     setInterval(tick,15000);
     function apply(state) {
       root.dataset.theme=state.theme;
+      root.dataset.embedded=String(Boolean(state.embedded));
       if (state.zone) {
         zone = state.zone;
         try { tick(); } catch { zone=undefined; tick(); }
