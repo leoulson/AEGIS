@@ -64,7 +64,7 @@ class UpdateTests(unittest.TestCase):
 
     def test_no_network_until_opt_in_and_no_downgrade(self):
         self.settle("tick")
-        updates.Updater(self.state, False, self.download).request("check")
+        updates.Updater(self.state, False, self.download).request("tick")
         self.assertEqual(self.calls, [])
         for v in ("0.0.1", aegis.__version__):
             self.assertIsNone(updates.available(json.dumps(manifest(self.data, v))))

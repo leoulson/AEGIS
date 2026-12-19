@@ -6,6 +6,8 @@ from http.client import HTTPException
 from io import BytesIO
 import json
 import subprocess
+import ssl
+from urllib.error import HTTPError
 from pathlib import Path, PurePosixPath
 import re
 from stat import S_IFMT, S_IFREG
@@ -190,36 +192,51 @@ def record(state, event, release):
 
 
 class Updater:
-    """One worker per launcher. No network access until the user opts in."""
+    """Manual checks are allowed from the extracted package. Automation belongs to the installation."""
     def __init__(self, state, installed, download=fetch):
         self.state = Path(state)
-        self.enabled = installed
+        self.installed = installed
+        self.target_version = __version__ if installed else None
+        self.blocked = ""
         self.auto = installed and (self.state / "auto").is_file()
         self.download = download
         self.lock = Lock()
         self.busy = False
+        self.deadline = 0
+        self.generation = 0
         self.stopping = False
         self.github = "unknown"
         self.pending = None
+        self.reopen = False
         self.retry = False
         self.next_check = 0
-        self.message = "A consulta usa a internet. A instalação ocorre ao fechar o aplicativo."
+        self.message = "Selecione Atualizar AEGIS para consultar o GitHub."
         if installed and not history(self.state):
             record(self.state, "Versão em uso", __version__)
-        if not installed:
-            self.message = "Abra o AEGIS instalado pelo menu do Linux para atualizar. Na primeira instalação, use --install."
-        elif (self.state / "failed").exists():
-            self.message = "Falha na última instalação. Verifique o espaço livre e tente novamente."
+        if (self.state / "failed").exists():
+            self.message = "Falha na última instalação. Confira o histórico, o espaço livre e as permissões."
             self.next_check = monotonic() + INTERVAL
+
+    def can_install_local(self):
+        return (not self.installed and not self.blocked and not requires_signature()
+                and (not self.target_version or version(self.target_version) < version(__version__)))
 
     def request(self, action):
         with self.lock:
-            if action not in ("status", "enable", "disable", "check", "cancel", "tick", "online"):
+            if action not in ("status", "enable", "disable", "check", "cancel", "tick", "online",
+                              "apply", "install-local"):
                 raise ValueError("Ação inválida.")
-            if self.enabled and not self.stopping:
+            if self.busy and self.deadline and monotonic() >= self.deadline:
+                self.generation += 1
+                self.busy = False
+                self.next_check = monotonic() + RETRY
+                self.message = "Tempo de consulta esgotado. Verifique a rede e tente novamente."
+            if not self.stopping:
                 if action == "online" and self.retry:
                     self.next_check = 0
                 if action in ("enable", "disable"):
+                    if not self.installed:
+                        raise ValueError("Abra a versão instalada para alterar a automação.")
                     self.state.mkdir(parents=True, exist_ok=True)
                     flag = self.state / "auto"
                     if action == "enable":
@@ -231,24 +248,48 @@ class Updater:
                             self.message = "Nova tentativa automática desativada."
                         self.retry = False
                     self.auto = flag.exists()
-                if action == "cancel" and (self.pending or self.retry):
+                if action == "cancel" and not self.busy and (self.pending or self.retry):
                     if self.pending:
                         record(self.state, "Instalação cancelada", self.pending[0])
+                    self.message = "Instalação cancelada." if self.pending else "Nova tentativa cancelada."
                     self.retry = False
                     self.pending = None
-                    self.message = "Instalação cancelada."
                     self.next_check = monotonic() + INTERVAL
+                if action in ("apply", "install-local"):
+                    if (self.busy or self.blocked or (action == "apply" and not self.pending)
+                            or (action == "install-local" and (self.pending or not self.can_install_local()))):
+                        raise ValueError("Não há instalação disponível.")
+                    self.reopen = True
+                    self.stopping = True
+                    self.message = "Instalação confirmada. Se a janela permanecer aberta, feche com Alt+F4. O AEGIS será reaberto."
                 due = (self.auto or self.retry) and monotonic() >= self.next_check
-                if not self.busy and not self.pending and (action == "check" or
+                if not self.stopping and not self.busy and not self.pending and (action == "check" or
                         (action in ("tick", "enable", "online") and due)):
                     self.busy = True
+                    self.deadline = monotonic() + 75
+                    self.generation += 1
                     self.message = "Consultando o GitHub…"
-                    Thread(target=self._check, daemon=True).start()
-            return dict(enabled=self.enabled and not self.stopping, auto=self.auto, busy=self.busy,
-                        history=history(self.state) if self.enabled else [], github=self.github,
-                        pending=bool(self.pending), retry=self.retry, message=self.message, version=__version__)
+                    try:
+                        Thread(target=self._check, args=(self.generation,), daemon=True).start()
+                    except RuntimeError:
+                        self.busy = False
+                        self.message = "Não foi possível iniciar a consulta. Tente novamente."
+            return dict(enabled=not self.stopping, installed=self.installed, target=self.target_version,
+                        local=self.can_install_local(), blocked=self.blocked, reopen=self.reopen,
+                        auto=self.auto, busy=self.busy, history=history(self.state), github=self.github,
+                        pending=bool(self.pending), release=self.pending[0] if self.pending else None,
+                        retry=self.retry, message=self.message, version=__version__)
 
-    def _check(self):
+    def finish(self):
+        # Freeze the decision before leaving the loopback session. Late downloads cannot install.
+        with self.lock:
+            self.generation += 1
+            self.stopping = True
+            if self.reopen or (self.installed and self.pending):
+                return self.pending, self.reopen
+            return None, False
+
+    def _check(self, generation=None):
         pending = None
         github = "unavailable"
         info = None
@@ -258,32 +299,47 @@ class Updater:
             info = checked_manifest(self.download)
             github = "connected"
             if info is None:
-                message = "Nenhuma versão mais recente na main."
+                message = f"Nenhuma versão mais recente no GitHub para a v{__version__}."
+            elif not self.installed and self.target_version and version(info["version"]) <= version(self.target_version):
+                message = f"A versão instalada já é a v{self.target_version}. Abra o AEGIS pelo menu do Linux."
+            elif self.blocked:
+                message = f"Versão {info['version']} disponível. Confira a instalação local."
             else:
                 with self.lock:
+                    if generation is not None and generation != self.generation:
+                        return
                     self.message = "Baixando e verificando a versão " + info["version"] + "…"
                 data = self.download(PACKAGE, info["size"])
                 verify(data, info)
                 pending = (info["version"], data)
-                message = ("Versão " + info["version"] + " verificada. Feche normalmente (Alt+F4) "
-                           "para instalar. Depois, abra o AEGIS novamente.")
+                message = "Versão " + info["version"] + " verificada. " + (
+                    "Será instalada ao fechar normalmente. Você também pode instalar e reabrir agora."
+                    if self.installed else "Confirme a instalação no Linux. A pasta extraída será preservada.")
         except SignatureError as error:
             record(self.state, "Assinatura rejeitada", __version__)
             message = str(error)
-        except (OSError, HTTPException):
+        except (OSError, HTTPException) as error:
             github = "unavailable"
             retry = True
-            message = "GitHub indisponível. Nova tentativa em 5 minutos com o aplicativo aberto."
+            reason = getattr(error, "reason", error)
+            if isinstance(reason, ssl.SSLCertVerificationError):
+                message = "Certificado HTTPS não validado. Confira data, hora e certificados do Linux."
+            elif isinstance(error, HTTPError):
+                message = f"Falha HTTP {error.code} ao consultar o GitHub."
+            else:
+                message = "GitHub indisponível. Confira a conexão com a internet."
+            message += " Nova tentativa em 5 minutos com o aplicativo aberto."
         except (ValueError, RecursionError, BadZipFile, RuntimeError, CompressionError, EOFError):
             record(self.state, "Pacote rejeitado", info["version"] if info else __version__)
             message = "Pacote inválido ou incompleto. A versão atual foi mantida."
         finally:
             with self.lock:
-                if pending:
-                    record(self.state, "Pacote verificado", pending[0])
-                self.github = github
-                self.busy = False
-                self.message = message
-                self.pending = pending
-                self.retry = retry
-                self.next_check = monotonic() + (RETRY if retry else INTERVAL)
+                if generation is None or generation == self.generation:
+                    if pending:
+                        record(self.state, "Pacote verificado", pending[0])
+                    self.github = github
+                    self.busy = False
+                    self.message = message
+                    self.pending = pending
+                    self.retry = retry
+                    self.next_check = monotonic() + (RETRY if retry else INTERVAL)

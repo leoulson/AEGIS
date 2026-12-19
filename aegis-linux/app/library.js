@@ -52,13 +52,14 @@
     return {categories: examples.map(book => book.category), rows: rows.map(book => ({...book}))};
   }
 
-  async function request(url, changes) {
+  async function request(url, changes, signal) {
     if (preview) return previewRequest(url, changes);
     const options = changes ? {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify(changes)
     } : {};
+    if (signal) options.signal = signal;
     const response = await fetch(url, options);
     if (!response.ok) throw Error('Falha na consulta local.');
     return response.json();
@@ -192,21 +193,30 @@
   function setupUpdates() {
     const panel = root.querySelector('#updates');
     const info = root.querySelector('#update-info');
+    const mode = root.querySelector('#update-mode');
     const now = root.querySelector('#update-now');
     const auto = root.querySelector('#update-auto');
     const network = root.querySelector('#network');
     const events = root.querySelector('#update-events');
     const shortcut = root.querySelector('#show-updates');
+    const stop = root.querySelector('#update-stop');
+    const install = root.querySelector('#update-install');
+    const dialog = root.querySelector('#update-dialog');
+    const confirm = root.querySelector('#update-confirm');
+    const back = root.querySelector('#update-back');
     shortcut.hidden = false;
     shortcut.onclick = () => {
       if (root.querySelector('#medication')?.hidden === false) nav.querySelector('[data-nav="all"]').click();
-      panel.querySelector('h2').focus();
       panel.scrollIntoView({block:'center'});
-      if (!now.disabled) now.focus();
+      (now.disabled ? panel.querySelector('h2') : now).focus();
     };
     let github = 'unknown';
-    let syncing = false;
     let lastHistory;
+    let timer;
+    let current;
+    let disconnected = false;
+    let syncing = false;
+    let queued;
     function showConnection() {
       const captions = {unknown:'Rede detectada · GitHub não verificado',
         connected:'Última consulta ao GitHub concluída', unavailable:'GitHub indisponível na última consulta',
@@ -215,63 +225,116 @@
       network.dataset.network = key;
       network.textContent = captions[key];
     }
-    window.addEventListener('offline', () => { github = 'unknown'; showConnection(); });
-    window.addEventListener('aegis-connected', () => {
+    function connected() {
       github = 'unknown';
       showConnection();
-      if (!syncing && (auto.checked || retry)) sync('online');
-    });
-    window.addEventListener('online', () => {
-      showConnection();
-      if (!syncing && (auto.checked || retry)) sync('online');
-    });
+      if (current?.auto || current?.retry) sync('online');
+    }
+    window.addEventListener('offline', () => { github = 'unknown'; showConnection(); });
+    window.addEventListener('aegis-connected', connected);
+    window.addEventListener('online', connected);
     showConnection();
-    let pending = false;
-    let retry = false;
-    const stop = root.querySelector('#update-stop');
-    let timer;
-    async function sync(action) {
-      if (syncing) return;
-      syncing = true;
-      clearTimeout(timer);
-      now.disabled = auto.disabled = true;
-      try {
-        const state = await request('update', {action});
-        github = state.github;
-        showConnection();
-        const key = JSON.stringify(state.history);
-        if (key !== lastHistory) {
-          lastHistory = key;
-          root.querySelector('#history-empty').hidden = state.history.length > 0;
-          events.replaceChildren(...state.history.map(row => {
-            const date = new Date(row.date).toLocaleString('pt-BR');
-            return element('li', date + ' · v' + row.version + ' · ' + row.event);
-          }));
-        }
-        pending = state.pending;
-        retry = state.retry && !state.auto;
-        stop.hidden = !retry || state.busy;
-        auto.checked = state.auto;
-        auto.disabled = !state.enabled || state.busy;
-        now.disabled = auto.disabled;
-        now.textContent = state.busy ? 'Verificando…' : pending ? 'Cancelar instalação' : 'Atualizar AEGIS';
-        const message = 'v' + state.version + ' · ' + state.message;
-        if (info.textContent !== message) info.textContent = message;
-        if (state.enabled && !pending && (state.busy || state.auto || state.retry)) {
-          timer = setTimeout(() => sync('tick'), state.busy ? 750 : 30000);
-        }
-      } catch {
-        info.textContent = 'Atualização indisponível. Tente novamente.';
-        now.disabled = false;
-        auto.disabled = false;
-        if (action === 'enable' || action === 'disable') auto.checked = action === 'disable';
-        if (auto.checked || retry || pending || action === 'check' || action === 'tick') timer = setTimeout(() => sync('tick'), 30000);
-      } finally {
-        syncing = false;
+
+    function render(state) {
+      current = state;
+      disconnected = false;
+      github = state.github;
+      showConnection();
+      const key = JSON.stringify(state.history);
+      if (key !== lastHistory) {
+        lastHistory = key;
+        root.querySelector('#history-empty').hidden = state.history.length > 0;
+        events.replaceChildren(...state.history.map(row => {
+          const date = new Date(row.date).toLocaleString('pt-BR');
+          return element('li', date + ' · v' + row.version + ' · ' + row.event);
+        }));
+      }
+      const target = state.target ? ' · Instalada v' + state.target : '';
+      let context = state.installed ? 'Instalada v' + state.version : 'Pasta extraída v' + state.version + target;
+      if (state.blocked) context += ' · ' + state.blocked;
+      else if (!state.installed && !state.local && !state.pending) {
+        context += state.target ? ' · Abra pelo menu do Linux para ativar a atualização automática.'
+          : ' · Esta instalação exige um pacote assinado.';
+      }
+      mode.textContent = context;
+      auto.closest('label').hidden = !state.installed || Boolean(state.blocked);
+      auto.checked = state.auto;
+      auto.disabled = !state.enabled || state.busy;
+      now.disabled = !state.enabled || state.busy;
+      now.setAttribute('aria-busy', String(state.busy));
+      now.textContent = state.reopen ? 'Feche a janela para concluir' : state.busy ? 'Verificando…'
+        : state.pending ? 'Instalar e reabrir' : 'Atualizar AEGIS';
+      install.hidden = !state.local || state.pending || state.busy || !state.enabled;
+      install.textContent = 'Instalar v' + state.version + ' no Linux';
+      stop.hidden = !state.enabled || state.busy || !(state.pending || (state.retry && !state.auto));
+      stop.textContent = state.pending ? (state.installed ? 'Cancelar instalação' : 'Descartar pacote') : 'Cancelar nova tentativa';
+      if (info.textContent !== state.message) info.textContent = state.message;
+      if (state.enabled && !state.pending && (state.busy || state.auto || state.retry)) {
+        timer = setTimeout(() => sync('tick'), state.busy ? 750 : 30000);
       }
     }
+
+    async function sync(action) {
+      // A background poll must not swallow a click or clear the user's choice.
+      if (syncing) {
+        if (action === 'check') info.textContent = 'Consulta solicitada…';
+        if (action !== 'tick' && (action !== 'online' || !queued)) queued = action;
+        return;
+      }
+      syncing = true;
+      clearTimeout(timer);
+      const manual = !['tick','status','online'].includes(action);
+      if (manual) {
+        now.disabled = auto.disabled = install.disabled = stop.disabled = true;
+        if (action === 'check') {
+          info.textContent = 'Consultando o GitHub…';
+          now.textContent = 'Verificando…';
+        }
+      }
+      const controller = new AbortController();
+      const deadline = setTimeout(() => controller.abort(), 8000);
+      try {
+        const state = await request('update', {action}, controller.signal);
+        render(state);
+        if (state.reopen && ['apply','install-local'].includes(action)) window.close();
+      } catch {
+        info.textContent = 'O serviço local não respondeu. Tente novamente ou reabra o AEGIS pelo lançador do Linux.';
+        now.disabled = auto.disabled = false;
+        now.textContent = 'Consultar estado';
+        auto.checked = Boolean(current?.auto);
+        current = null;
+        disconnected = true;
+        install.hidden = stop.hidden = true;
+        timer = setTimeout(() => sync('status'), 5000);
+      } finally {
+        clearTimeout(deadline);
+        syncing = false;
+        install.disabled = stop.disabled = false;
+        if (queued) {
+          const next = queued;
+          queued = null;
+          if (!current?.reopen) sync(next);
+        }
+      }
+    }
+    function ask(local) {
+      if (!current || current.busy || !current.enabled) return;
+      const release = local ? current.version : current.release;
+      const location = current.installed ? 'A versão anterior será preservada.' :
+        'O AEGIS será instalado no seu usuário Linux. A pasta extraída será preservada.';
+      dialog.querySelector('p').textContent = 'Instalar a v' + release + ' e reabrir o AEGIS? ' +
+        location + ' O banco será copiado antes da troca. Dados não salvos da calculadora serão perdidos.';
+      confirm.onclick = () => {
+        dialog.close();
+        sync(local ? 'install-local' : 'apply');
+      };
+      dialog.showModal();
+      back.focus();
+    }
+    back.onclick = () => dialog.close();
     stop.onclick = () => sync('cancel');
-    now.onclick = () => sync(pending ? 'cancel' : 'check');
+    install.onclick = () => ask(true);
+    now.onclick = () => current?.pending ? ask(false) : sync(disconnected ? 'status' : 'check');
     auto.onchange = () => sync(auto.checked ? 'enable' : 'disable');
     panel.hidden = false;
     sync('tick');
@@ -508,6 +571,17 @@
   if (preview) {
     status.textContent = 'Prévia HTML · exemplos e favoritos temporários. Abra pelo lançador para consultar o SQLite.';
     root.querySelector('#refresh').hidden = true;
+    const panel = root.querySelector('#updates');
+    panel.hidden = false;
+    const shortcut = root.querySelector('#show-updates');
+    shortcut.hidden = false;
+    shortcut.onclick = () => {
+      if (root.querySelector('#medication')?.hidden === false) nav.querySelector('[data-nav="all"]').click();
+      panel.scrollIntoView({block:'center'});
+    };
+    panel.replaceChildren(element('h2','Atualizações do AEGIS'),
+      element('p','A prévia HTML não instala atualizações. Abra o terminal na pasta extraída e execute o lançador.'),
+      element('code','python3 aegis-linux/aegis.py'));
   } else {
     window.setupWifi({root, request, element, button});
     recordRead = window.setupStudy({root, request, element, button, openBook});
