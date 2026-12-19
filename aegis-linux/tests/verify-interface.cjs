@@ -17,7 +17,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     }
     page.on('pageerror',error=>errors.push(String(error)));
     await context.route('**/*', route => {
-      if (new URL(route.request().url()).origin === new URL(localURL).origin) {
+      if ([localURL,process.env.AEGIS_DIRECT_URL].some(url => new URL(route.request().url()).origin === new URL(url).origin)) {
         return route.continue();
       }
       external.push(route.request().url());
@@ -295,10 +295,35 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`Horizontal overflow at ${width}`);
     }
     if(shots) await page.screenshot({path:path.join(shots,'mobile.png'),fullPage:true});
+    const direct = await context.newPage();
+    direct.on('pageerror',e=>errors.push(String(e)));
+    await direct.setViewportSize({width:800,height:600});
+    await direct.goto(process.env.AEGIS_DIRECT_URL);
+    await direct.getByText(/Pasta extraída v/).waitFor();
+    await direct.keyboard.press('Alt+u');
+    const check = direct.locator('#update-now');
+    assert.equal(await check.isEnabled(), true);
+    assert.equal(await direct.locator('#update-auto').isVisible(), false);
+    await direct.keyboard.press('Enter');
+    await direct.getByText(/Nenhuma versão mais recente/).waitFor();
+    assert.equal(await check.isEnabled(), true);
+    await direct.locator('#update-install').click();
+    await direct.locator('#update-back').click();
+    await check.click();
+    await direct.getByText(/Versão 9.0.0 verificada/).waitFor();
+    assert.equal(await check.innerText(),'Instalar e reabrir');
+    await direct.locator('#update-stop').click();
+    await direct.getByText('Instalação cancelada.',{exact:true}).waitFor();
+    await check.click();
+    await direct.getByText(/Versão 9.0.0 verificada/).waitFor();
+    await check.click();
+    await direct.locator('#update-confirm').click();
+    await direct.waitForFunction(() => document.querySelector('#update-info').textContent.includes('Alt+F4'))
+      .catch(error => { if (!direct.isClosed()) throw error; });
     assert.deepEqual(errors,[]);
     assert.deepEqual(external,[]);
     await page.getByRole('button',{name:'Biblioteca',exact:true}).click();
     assert.equal(await page.locator('#medication').isVisible(),false);
-    console.log(JSON.stringify({browser:browser.version(),cards:true,wifiSimulated:true,nefrologia:true,hematologia:true,packAudit:true,progress:true,referenceReset:true,neurologia:true,gastroenterologia:true,loopbackOnly:true,dengue:true,infectologia:true,cardiologia:true,pneumologia:true,endocrinologia:true,keyboard:true,powerCancel:true,history:true,updateOffline:true,search:true,filters:true,saved:true,sources:true,diagnostics:true,icons:true,medication_manual:true,medication_reference:true,medication_blocks:true,external_requests:external,js_errors:errors,responsive_widths:[1440,1024,390]}));
+    console.log(JSON.stringify({browser:browser.version(),cards:true,wifiSimulated:true,nefrologia:true,hematologia:true,packAudit:true,progress:true,referenceReset:true,neurologia:true,gastroenterologia:true,loopbackOnly:true,dengue:true,infectologia:true,cardiologia:true,pneumologia:true,endocrinologia:true,keyboard:true,powerCancel:true,history:true,updateOffline:true,directCheck:true,verifiedUpdate:true,search:true,filters:true,saved:true,sources:true,diagnostics:true,icons:true,medication_manual:true,medication_reference:true,medication_blocks:true,external_requests:external,js_errors:errors,responsive_widths:[1440,1024,390]}));
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

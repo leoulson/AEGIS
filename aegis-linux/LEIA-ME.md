@@ -44,7 +44,7 @@ No menu do AEGIS, **Reiniciar** e **Desligar** afetam o computador inteiro. Salv
 
 ## Wi-Fi e diagnóstico do Raspberry Pi
 
-A v0.3.7 continua sendo um aplicativo Linux. O [Raspberry Pi 2 Model B](https://www.raspberrypi.com/documentation/computers/getting-started.html) precisa de adaptador Wi-Fi USB com driver e firmware compatíveis. Verifique se o país da WLAN está correto nas configurações do Raspberry Pi OS. Uma ligação Ethernet também pode ser usada para atualizar o aplicativo.
+O AEGIS continua sendo um aplicativo Linux. O [Raspberry Pi 2 Model B](https://www.raspberrypi.com/documentation/computers/getting-started.html) precisa de adaptador Wi-Fi USB com driver e firmware compatíveis. Verifique se o país da WLAN está correto nas configurações do Raspberry Pi OS. Uma ligação Ethernet também pode ser usada para atualizar o aplicativo.
 
 ### Requisitos opcionais para Wi-Fi
 
@@ -81,11 +81,23 @@ Se faltar apenas o vínculo Python, instale `python3-gi` pelo gerenciador do Lin
 
 ### Pelo aplicativo instalado
 
-1. Quem usa a versão 0.3.2 ou anterior deve fazer a atualização manual abaixo uma vez. Depois, abra o AEGIS pelo menu do Linux ou pelo início automático. A execução direta na pasta extraída exibe o botão desativado para preservar o código-fonte.
-2. Em **Atualizações**, selecione **Atualizar AEGIS**. O aplicativo procura uma versão superior na branch pública `main` de `leoulson/AEGIS`, baixa o ZIP e confere tamanho, SHA-256 e estrutura. A tela continua disponível durante a consulta.
-3. Para automatizar, marque **Atualizar automaticamente quando houver internet**. A preferência fica no diretório `aegis-prototipo-updates` ao lado da instalação. O aplicativo consulta ao ativar, em cada abertura e a cada seis horas de uso. Se o GitHub estiver indisponível, tenta novamente a cada cinco minutos enquanto estiver aberto. Uma busca manual também permite repetir até reconectar ou cancelar a nova tentativa. A preferência vem desativada.
-4. Aguarde a confirmação da versão verificada. Feche a janela normalmente com Alt+F4 e aguarde a instalação antes de reabrir. Se desistir, selecione **Cancelar instalação** antes de fechar. Desmarcar a automação interrompe buscas futuras. Para cancelar também um pacote pronto, use o botão de cancelamento. Fechar durante o download descarta a transferência incompleta.
-5. Na próxima abertura, verifique a versão no diagnóstico. Se a instalação falhar, confira o espaço livre, a data e a hora do dispositivo e as permissões de escrita. Para falhas de conexão, verifique também os certificados do sistema e o acesso a `raw.githubusercontent.com`.
+### Corrigir o botão desativado em versões anteriores
+
+Até a 0.3.7, iniciar pela pasta extraída desativava a atualização. Para instalar a correção pela primeira vez, feche o AEGIS, extraia o ZIP completo da 0.3.8 e execute na nova pasta, como usuário comum
+
+```bash
+python3 aegis-linux/aegis.py
+```
+
+Pressione **Alt+U** e confirme que o painel mostra **Pasta extraída v0.3.8**. Use **Instalar v0.3.8 no Linux → Confirmar e reabrir**. A instalação da cópia local funciona sem internet e preserva a pasta de origem. Caso a janela não feche sozinha, use **Alt+F4**. Na reabertura, confira **Instalada v0.3.8**. Se o painel já identificar uma instalação igual ou mais recente, abra-a pelo menu do Linux. Em sistemas com chave pública provisionada, use uma atualização assinada.
+
+### Uso do atualizador
+
+1. Pressione **Alt+U** ou escolha **Atualizações**. O botão **Atualizar AEGIS** consulta a branch pública `main` de `leoulson/AEGIS`. Se houver versão mais recente, o AEGIS baixa o ZIP e confere tamanho, SHA-256, estrutura e, quando configurada, assinatura do manifesto.
+2. **Na instalação Linux**, uma atualização verificada é aplicada ao fechar normalmente. Para reabrir a nova versão em seguida, use **Instalar e reabrir → Confirmar e reabrir**. **Voltar** fecha a confirmação sem descartar o pacote. Para impedir a instalação ao sair, selecione **Cancelar instalação**. Salve o que precisar da calculadora antes de fechar.
+3. **Na pasta extraída**, a verificação é manual. Se o pacote for mais recente que a cópia em execução e a instalada, use **Instalar e reabrir** para aplicá-lo. Sair sem confirmar descarta o download. O AEGIS não substitui um destino não reconhecido nem uma versão igual ou superior. A prévia HTML aberta sem Python apenas orienta como iniciar o lançador.
+4. **Atualização automática** fica disponível na cópia instalada. Ao habilitar, o AEGIS verifica a cada abertura e a cada seis horas de uso. Se uma tentativa falhar por falta de rede, o aplicativo tenta de novo após cinco minutos ou ao reconectar. **Cancelar nova tentativa** interrompe a repetição manual. Desativar a automação interrompe futuras consultas automáticas.
+5. **Se houver falha**, confira internet, relógio, certificados do Linux e acesso a `raw.githubusercontent.com`. Uma consulta remota sem resposta é encerrada logicamente após 75 segundos. Se o serviço local não responder em oito segundos, use **Consultar estado** ou reabra pelo lançador. Verifique espaço livre, permissões, histórico e versão instalada antes de repetir uma instalação. Fechar durante um download incompleto não aplica o pacote.
 
 O processo Python consulta `downloads/update.json` e `downloads/AEGIS-Linux-atualizado.zip` em `raw.githubusercontent.com/leoulson/AEGIS/main`. Quando existe chave pública configurada, consulta também `downloads/update.sig`. Termos de busca, credenciais e dados clínicos não fazem parte dessas requisições. A troca de versão preserva o banco e mantém uma cópia da instalação anterior. Não desligue o dispositivo durante a instalação.
 
@@ -156,7 +168,7 @@ A verificação de conteúdo ocorre na inicialização, nos diagnósticos e na v
 
 Use **Recuperação → Criar backup verificado**. O arquivo `backup-*.sqlite3` fica ao lado do banco e inclui acervo, favoritos, leituras, preferências e avaliações. Guarde uma cópia em outro dispositivo para se proteger de falha no cartão SD. Os arquivos contêm dados locais de estudo e devem ser protegidos.
 
-Se a interface não abrir, feche as instâncias do AEGIS. Em um terminal, como o mesmo usuário Linux, abra a raiz de um pacote 0.3.7 íntegro e execute
+Se a interface não abrir, feche as instâncias do AEGIS. Em um terminal, como o mesmo usuário Linux, abra a raiz de um pacote 0.3.8 íntegro e execute
 
 ```bash
 python3 aegis-linux/aegis.py --recovery

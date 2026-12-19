@@ -4,7 +4,7 @@
 
 ![Identidade visual AEGIS — escudo laranja e nome completo](docs/assets/aegis-intro-logo.webp)
 
-Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.3.7 · uso educacional experimental, sem validação clínica.**
+Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.3.8 · uso educacional experimental, sem validação clínica.**
 
 ## Objetivo
 Preservar localmente acesso a materiais educativos e referências em saúde em contextos de conectividade instável. O terminal e a interface Linux compartilham um banco SQLite local. O lançador abre o Chromium com um serviço Python restrito a 127.0.0.1 durante a sessão. A pesquisa, os favoritos e os cálculos funcionam sem internet.
@@ -21,7 +21,7 @@ Site de divulgação (independente do aplicativo): https://aegis-offline.leoulso
 ### Arquitetura técnica
 ![Fluxo de dados local](docs/assets/aegis-architecture.svg)
 
-## AEGIS Linux 0.3.7
+## AEGIS Linux 0.3.8
 
 [Baixar pacote Linux](downloads/AEGIS-Linux-atualizado.zip) · [Instalação, atualização e recuperação](aegis-linux/LEIA-ME.md)
 
@@ -38,7 +38,11 @@ O início após login aceita XDG ou labwc. A tela mostra diagnóstico, busca por
 
 ### Atualizar pelo aplicativo
 
-A partir da instalação da versão 0.3.3, abra o AEGIS pelo menu do Linux e use **Atualizar AEGIS** no painel do dispositivo. Para buscar novas versões sem precisar clicar, marque **Atualizar automaticamente quando houver internet**. A consulta é opcional e ocorre em segundo plano. A atualização verificada é aplicada ao fechar normalmente a janela. Veja [conexão, verificação e recuperação](aegis-linux/LEIA-ME.md#atualização).
+Na v0.3.8, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
+
+**Se o botão antigo estiver desativado**, feche o AEGIS, extraia o ZIP completo da v0.3.8 e execute `python3 aegis-linux/aegis.py` na raiz extraída. Pressione **Alt+U**, escolha **Instalar v0.3.8 no Linux** e confirme. Se a janela continuar aberta, feche com **Alt+F4**. A cópia instalada reabre com o mesmo banco. Depois, use o menu do Linux para abrir o aplicativo e, se desejar, habilitar as atualizações automáticas.
+
+Veja [instalação e atualização](aegis-linux/LEIA-ME.md#atualização) para os detalhes de verificação, assinatura e recuperação.
 
 ### Uso sem mouse
 

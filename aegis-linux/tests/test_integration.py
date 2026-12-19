@@ -125,7 +125,7 @@ class IntegrationTests(unittest.TestCase):
 
     def test_kiosk_limits_restarts_and_respects_normal_exit(self):
         with patch.object(launcher, "require_linux"), \
-                patch.object(launcher, "locations", return_value=(self.root / "app", None, None)), \
+                patch.object(launcher, "locations", return_value=(self.root / "app", self.root / "menu.desktop", None)), \
                 patch.object(launcher, "diagnostics", return_value={"erros": [], "navegador": "browser"}), \
                 patch.object(launcher.time, "sleep"), \
                 patch.object(launcher.subprocess, "call", side_effect=[1, 1, 1, 0]) as call:

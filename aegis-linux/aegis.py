@@ -103,6 +103,25 @@ def stage(folder, target, files=None, version=__version__):
         raise RuntimeError("A versão do aplicativo diverge do manifesto.")
 
 
+def managed_version(target, menu):
+    if target.is_symlink() or menu.is_symlink():
+        raise RuntimeError("Destino simbólico. Instalação cancelada.")
+    if not target.exists() and not menu.exists():
+        return None
+    if not (target / "aegis.py").is_file() or not menu.is_file():
+        raise RuntimeError("Instalação ou atalho incompleto. Confira o diretório e o menu do Linux.")
+    entry = menu.read_text(encoding="utf-8")
+    if "X-AEGIS-Prototype=true" not in entry.splitlines() or desktop_arg(target / "aegis.py") not in entry:
+        raise RuntimeError("Atalho de instalação desconhecido.")
+    try:
+        manifest = json.loads((target / "manifest.json").read_text(encoding="utf-8"))
+        release = manifest["version"]
+        updates.version(release)
+        return release
+    except (KeyError, OSError, ValueError, TypeError, RecursionError):
+        raise RuntimeError("Manifesto local inválido. Confira a instalação em Recuperação.") from None
+
+
 def install(upgrade=False, database=None, pending=None):
     require_linux()
     if not browser_path():
@@ -128,17 +147,17 @@ def install(upgrade=False, database=None, pending=None):
             stage(staged, target)
         else:
             version, data = pending
-            if not upgrade or updates.version(version) <= updates.version(__version__):
+            if updates.version(version) <= updates.version(__version__):
                 raise RuntimeError("A atualização exige uma versão superior.")
             files = updates.unpack(data, Path(scratch) / "incoming")
             stage(staged, target, files, version)
             subprocess.run([sys.executable, "-I", "-B", str(staged / "aegis.py"),
                             "--db", str(database), "--check"], check=True, timeout=45, capture_output=True)
+        if database.exists():
+            backup = database.with_name("backup-" + uuid4().hex + ".sqlite3")
+            library.snapshot(database, backup)
+            print("Backup do acervo em", backup)
         if upgrade:
-            if database.exists():
-                backup = database.with_name("backup-" + uuid4().hex + ".sqlite3")
-                library.snapshot(database, backup)
-                print("Backup do acervo em", backup)
             previous = target.with_name(target.name + "-anterior-" + uuid4().hex)
             target.rename(previous)
             try:
@@ -301,6 +320,44 @@ def diagnostics(database, validated=None):
             "erros": errors}
 
 
+def prepare_updater(target, menu):
+    installed = ROOT == target.resolve()
+    updater = updates.Updater(target.parent / (APP_ID + "-updates"), installed)
+    try:
+        updater.target_version = managed_version(target, menu)
+        if installed and updater.target_version != __version__:
+            raise RuntimeError("A versão em execução diverge da instalação. Reinicie o AEGIS.")
+    except (OSError, ValueError, RuntimeError) as error:
+        updater.blocked = str(error)
+    return updater
+
+
+def finish_update(updater, database):
+    pending, reopen = updater.finish()
+    if not pending and not reopen:
+        return False
+    target, menu, _ = locations()
+    updater.state.mkdir(parents=True, exist_ok=True)
+    marker = updater.state / "failed"
+    marker.touch()
+    release = pending[0] if pending else __version__
+    try:
+        with library.exclusive(database.with_suffix(".lock")):
+            existing = managed_version(target, menu)
+            if existing != updater.target_version:
+                raise RuntimeError("A instalação mudou. Reabra o AEGIS e tente novamente.")
+            if existing and updates.version(existing) >= updates.version(release):
+                raise RuntimeError("A versão instalada já é igual ou mais recente.")
+            if pending is None and updates.requires_signature():
+                raise RuntimeError("Esta instalação exige um pacote assinado.")
+            install(existing is not None, database, pending)
+    except Exception:
+        updates.record(updater.state, "Falha na instalação", release)
+        raise
+    marker.unlink(missing_ok=True)
+    return reopen
+
+
 def launch(kiosk, database):
     require_linux()
     validated = {}
@@ -321,10 +378,10 @@ def launch(kiosk, database):
     def status():
         return initial.pop() if initial else diagnostics(database)
 
-    target, _, _ = locations()
+    target, menu, _ = locations()
     profile = target.parent / (APP_ID + "-perfil")
     profile.mkdir(parents=True, exist_ok=True)
-    updater = updates.Updater(target.parent / (APP_ID + "-updates"), ROOT == target.resolve())
+    updater = prepare_updater(target, menu)
     with local.session(ROOT / "app", database, status, updater, device.Power(updater), wifi.Wifi()) as url:
         args = command(ROOT, report["navegador"], kiosk, profile, url)
         attempts = 3 if kiosk else 1
@@ -337,19 +394,12 @@ def launch(kiosk, database):
                 time.sleep(2)
         else:
             raise RuntimeError("Falha ao abrir o AEGIS. Execute --check e verifique o registro do Linux.")
-    # No live UI or network worker can swap files. Only a completed, verified
-    # download is applied on normal exit, still under the launcher lock.
-    if updater.pending:
-        updater.state.mkdir(parents=True, exist_ok=True)
-        marker = updater.state / "failed"
-        marker.touch()
-        try:
-            with library.exclusive(database.with_suffix(".lock")):
-                install(True, database, updater.pending)
-        except Exception:
-            updates.record(updater.state, "Falha na instalação", updater.pending[0])
-            raise
-        marker.unlink(missing_ok=True)
+    if finish_update(updater, database):
+        # exec closes the non-inheritable session lock. The new launcher acquires it afresh.
+        args = [sys.executable, str(target / "aegis.py"), "--db", str(database)]
+        if kiosk:
+            args.append("--kiosk")
+        os.execv(sys.executable, args)
     return 0
 
 
