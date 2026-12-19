@@ -59,3 +59,8 @@ test('recusa nomes ausentes do cadastro e frequências em notação não aceita'
   a.throws(()=>c.reference('paracetamol',60,20,null,f,false));
  }
 });
+test('mg/dia usa o total prescrito e independe do peso',()=>{
+ const out=c.calculate({dose:'90',unit:'mg-day',weight:'20',frequency:3,strength:20,volume:5});
+ a.equal(out.daily,90);a.equal(out.mg,30);a.equal(out.ml,7.5);a.equal(out.weight,null);
+ a.throws(()=>c.calculate({dose:'90',unit:'mg-day',frequency:0}));
+});

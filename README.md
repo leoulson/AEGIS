@@ -4,7 +4,7 @@
 
 ![Identidade visual AEGIS — escudo laranja e nome completo](docs/assets/aegis-intro-logo.webp)
 
-Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.3.8 · uso educacional experimental, sem validação clínica.**
+Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.3.9 · uso educacional experimental, sem validação clínica.**
 
 ## Objetivo
 Preservar localmente acesso a materiais educativos e referências em saúde em contextos de conectividade instável. O terminal e a interface Linux compartilham um banco SQLite local. O lançador abre o Chromium com um serviço Python restrito a 127.0.0.1 durante a sessão. A pesquisa, os favoritos e os cálculos funcionam sem internet.
@@ -21,7 +21,7 @@ Site de divulgação (independente do aplicativo): https://aegis-offline.leoulso
 ### Arquitetura técnica
 ![Fluxo de dados local](docs/assets/aegis-architecture.svg)
 
-## AEGIS Linux 0.3.8
+## AEGIS Linux 0.3.9
 
 [Baixar pacote Linux](downloads/AEGIS-Linux-atualizado.zip) · [Instalação, atualização e recuperação](aegis-linux/LEIA-ME.md)
 
@@ -38,15 +38,34 @@ O início após login aceita XDG ou labwc. A tela mostra diagnóstico, busca por
 
 ### Atualizar pelo aplicativo
 
-Na v0.3.8, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
+Na v0.3.9, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
 
-**Se o botão antigo estiver desativado**, feche o AEGIS, extraia o ZIP completo da v0.3.8 e execute `python3 aegis-linux/aegis.py` na raiz extraída. Pressione **Alt+U**, escolha **Instalar v0.3.8 no Linux** e confirme. Se a janela continuar aberta, feche com **Alt+F4**. A cópia instalada reabre com o mesmo banco. Depois, use o menu do Linux para abrir o aplicativo e, se desejar, habilitar as atualizações automáticas.
+**Se o botão antigo estiver desativado**, feche o AEGIS, extraia o ZIP completo da v0.3.9 e execute `python3 aegis-linux/aegis.py` na raiz extraída. Pressione **Alt+U**, escolha **Instalar v0.3.9 no Linux** e confirme. Se a janela continuar aberta, feche com **Alt+F4**. A cópia instalada reabre com o mesmo banco. Depois, use o menu do Linux para abrir o aplicativo e, se desejar, habilitar as atualizações automáticas.
 
 Veja [instalação e atualização](aegis-linux/LEIA-ME.md#atualização) para os detalhes de verificação, assinatura e recuperação.
 
 ### Uso sem mouse
 
 Pressione **Ctrl+K** para buscar, use as setas para percorrer os resultados e Enter para abrir. **Esc** volta à lista. **Alt+M** abre a calculadora e **Alt+U** leva às atualizações. O indicador de rede distingue a conexão local do resultado da última consulta ao GitHub. O painel mostra os 20 eventos mais recentes de instalação e atualização. O AEGIS solicita confirmação antes de reiniciar ou desligar o dispositivo.
+
+### Novidades da 0.3.9
+
+Quem usa a 0.3.8 instalada poderá obter a nova versão em **Alt+U → Atualizar AEGIS → Instalar e reabrir** depois da publicação em `main`. O novo indicador de progresso aparece nos downloads iniciados pela 0.3.9.
+
+- Acompanhe tamanho, percentual e velocidade média. Cancele durante a consulta ou descarte o pacote antes de confirmar a instalação.
+- **Alt+R** abre falhas e recuperações recentes. O diagnóstico mostra o tempo de preparo antes de iniciar a interface. A conferência em SQLite reutiliza espaço entre os pacotes e a inicialização evita reler fichas já verificadas.
+- O painel Wi-Fi indica a política de reconexão dos perfis salvos no NetworkManager. A conexão efetiva depende do Linux, do adaptador e da rede disponível.
+- O lançador tenta recuperar uma cópia anterior verificada em caso de falha detectada no primeiro início após atualização. O banco pessoal permanece no lugar. Veja [limites e ensaio no Pi 2](aegis-linux/LEIA-ME.md#ensaio-da-039-no-raspberry-pi-2).
+- A calculadora aceita **mg/dia** para dividir um total diário já prescrito em tomadas iguais. As três referências de medicamentos foram mantidas.
+
+| Especialidade | Novas fichas com casos fictícios |
+| --- | --- |
+| [Reumatologia](content/reumatologia/reumatologia.json) | Artrite reumatoide, lúpus, gota, osteoartrite e fibromialgia |
+| [Dermatologia](content/dermatologia/dermatologia.json) | Dermatite atópica, psoríase, acne, escabiose e urticária |
+| [Pediatria](content/pediatria/pediatria.json) | Febre, bronquiolite, gastroenterite, infecção urinária e icterícia neonatal |
+| [Psiquiatria](content/psiquiatria/psiquiatria.json) | Depressão, ansiedade generalizada, transtorno bipolar, esquizofrenia e transtorno obsessivo-compulsivo |
+
+São 60 fichas, 60 flashcards e 648 seções. As novas fichas incluem referências do PubMed e fontes institucionais. Todo o material segue em revisão clínica pendente, para estudo. As fichas não transferem doses para a calculadora.
 
 ### Novidades da 0.3.7
 
@@ -64,7 +83,7 @@ Pressione **Ctrl+K** para buscar, use as setas para percorrer os resultados e En
 
 ### Estudos e recuperação
 
-Abra **Flashcards** para estudar os 40 casos por especialidade. Use **Mostrar resposta**, leia a explicação e marque **Rever** ou **Já sei**. A opção **Abrir ficha e fontes** leva ao texto completo. **Leituras** guarda até 20 referências recentes no dispositivo. Em **Preferências**, ajuste o texto, desative o histórico ou escolha o que abrir com **Alt+1**, **Alt+2** e **Alt+3**.
+Abra **Flashcards** para estudar os 60 casos por especialidade. Use **Mostrar resposta**, leia a explicação e marque **Rever** ou **Já sei**. A opção **Abrir ficha e fontes** leva ao texto completo. **Leituras** guarda até 20 referências recentes no dispositivo. Em **Preferências**, ajuste o texto, desative o histórico ou escolha o que abrir com **Alt+1**, **Alt+2** e **Alt+3**.
 
 Em **Recuperação**, crie um backup verificado. Se o aplicativo falhar, feche-o e execute `python3 aegis-linux/aegis.py --recovery` na raiz de uma cópia íntegra do pacote. Consulte o [guia de recuperação](aegis-linux/LEIA-ME.md#backup-e-recuperação-do-sqlite) antes de confirmar a restauração.
 
@@ -148,7 +167,7 @@ O banco padrão fica em `~/.local/share/aegis/library.sqlite3`. Use `--db CAMINH
 
 A calculadora aceita dose prescrita e referências experimentais de paracetamol, ibuprofeno e cetirizina. O [cadastro](aegis-linux/app/medication-sources.js) identifica fontes e datas. O [motor aritmético](aegis-linux/app/medication-core.js) bloqueia resultados abaixo da precisão de exibição na apresentação. Referências internacionais exigem revisão profissional antes do uso clínico.
 
-O acervo contém 40 fichas educacionais em oito especialidades e três exemplos de navegação. Permanecem pendentes a validação física no Raspberry Pi 2 com Raspberry Pi OS 32 bits, a curadoria clínica, a configuração de uma chave oficial de distribuição e a imagem do sistema. O [histórico anterior](aegis-linux/VALIDACAO.md) registra os ensaios do protótipo inicial.
+O acervo contém 60 fichas educacionais em 12 especialidades e três exemplos de navegação. Permanecem pendentes a validação física no Raspberry Pi 2 com Raspberry Pi OS 32 bits, a curadoria clínica, a configuração de uma chave oficial de distribuição e a imagem do sistema. O [histórico anterior](aegis-linux/VALIDACAO.md) registra os ensaios do protótipo inicial.
 
 ## Testes
 

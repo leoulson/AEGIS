@@ -92,14 +92,21 @@ class NoRedirect(HTTPRedirectHandler):
         raise ValueError("Redirecionamento inesperado.")
 
 
-def fetch(name, limit):
+def fetch(name, limit, progress=None):
     with build_opener(NoRedirect()).open(ROOT + name, timeout=12) as response:
         if response.status != 200 or response.geturl() != ROOT + name:
             raise ValueError("Origem inesperada.")
-        data = response.read(limit + 1)
+        data = bytearray()
+        while len(data) <= limit:
+            chunk = response.read(min(16384, limit + 1 - len(data)))
+            if not chunk:
+                break
+            data.extend(chunk)
+            if progress:
+                progress(len(data))
         if not data or len(data) > limit:
             raise ValueError("Tamanho inválido.")
-        return data
+        return bytes(data)
 
 
 def version(value):
@@ -200,6 +207,7 @@ class Updater:
         self.blocked = ""
         self.auto = installed and (self.state / "auto").is_file()
         self.download = download
+        self.transfer = None
         self.lock = Lock()
         self.busy = False
         self.deadline = 0
@@ -230,6 +238,8 @@ class Updater:
                 self.generation += 1
                 self.busy = False
                 self.next_check = monotonic() + RETRY
+                self.transfer = None
+                record(self.state, "Tempo de consulta esgotado", __version__)
                 self.message = "Tempo de consulta esgotado. Verifique a rede e tente novamente."
             if not self.stopping:
                 if action == "online" and self.retry:
@@ -248,12 +258,20 @@ class Updater:
                             self.message = "Nova tentativa automática desativada."
                         self.retry = False
                     self.auto = flag.exists()
-                if action == "cancel" and not self.busy and (self.pending or self.retry):
+                if action == "cancel" and self.busy:
+                    self.generation += 1
+                    self.busy = self.retry = False
+                    self.transfer = None
+                    self.next_check = monotonic() + INTERVAL
+                    self.message = "Consulta cancelada. A versão atual foi mantida."
+                    record(self.state, "Consulta cancelada", __version__)
+                elif action == "cancel" and not self.busy and (self.pending or self.retry):
                     if self.pending:
                         record(self.state, "Instalação cancelada", self.pending[0])
                     self.message = "Instalação cancelada." if self.pending else "Nova tentativa cancelada."
                     self.retry = False
                     self.pending = None
+                    self.transfer = None
                     self.next_check = monotonic() + INTERVAL
                 if action in ("apply", "install-local"):
                     if (self.busy or self.blocked or (action == "apply" and not self.pending)
@@ -266,6 +284,7 @@ class Updater:
                 if not self.stopping and not self.busy and not self.pending and (action == "check" or
                         (action in ("tick", "enable", "online") and due)):
                     self.busy = True
+                    self.transfer = None
                     self.deadline = monotonic() + 75
                     self.generation += 1
                     self.message = "Consultando o GitHub…"
@@ -276,7 +295,7 @@ class Updater:
                         self.message = "Não foi possível iniciar a consulta. Tente novamente."
             return dict(enabled=not self.stopping, installed=self.installed, target=self.target_version,
                         local=self.can_install_local(), blocked=self.blocked, reopen=self.reopen,
-                        auto=self.auto, busy=self.busy, history=history(self.state), github=self.github,
+                        transfer=self.transfer, auto=self.auto, busy=self.busy, history=history(self.state), github=self.github,
                         pending=bool(self.pending), release=self.pending[0] if self.pending else None,
                         retry=self.retry, message=self.message, version=__version__)
 
@@ -309,14 +328,27 @@ class Updater:
                     if generation is not None and generation != self.generation:
                         return
                     self.message = "Baixando e verificando a versão " + info["version"] + "…"
-                data = self.download(PACKAGE, info["size"])
+                start = monotonic()
+                def progress(received):
+                    with self.lock:
+                        if generation is not None and generation != self.generation:
+                            raise InterruptedError("Consulta encerrada.")
+                        self.transfer = dict(received=received, total=info["size"],
+                                             rate=int(received / max(.001, monotonic() - start)))
+
+                progress(0)
+                if self.download is fetch:
+                    data = fetch(PACKAGE, info["size"], progress)
+                else:
+                    data = self.download(PACKAGE, info["size"])
+                progress(len(data))
                 verify(data, info)
                 pending = (info["version"], data)
                 message = "Versão " + info["version"] + " verificada. " + (
                     "Será instalada ao fechar normalmente. Você também pode instalar e reabrir agora."
                     if self.installed else "Confirme a instalação no Linux. A pasta extraída será preservada.")
         except SignatureError as error:
-            record(self.state, "Assinatura rejeitada", __version__)
+            github = "rejected"
             message = str(error)
         except (OSError, HTTPException) as error:
             github = "unavailable"
@@ -330,14 +362,20 @@ class Updater:
                 message = "GitHub indisponível. Confira a conexão com a internet."
             message += " Nova tentativa em 5 minutos com o aplicativo aberto."
         except (ValueError, RecursionError, BadZipFile, RuntimeError, CompressionError, EOFError):
-            record(self.state, "Pacote rejeitado", info["version"] if info else __version__)
+            github = "invalid"
             message = "Pacote inválido ou incompleto. A versão atual foi mantida."
         finally:
             with self.lock:
                 if generation is None or generation == self.generation:
                     if pending:
                         record(self.state, "Pacote verificado", pending[0])
-                    self.github = github
+                    else:
+                        self.transfer = None
+                        events = {"invalid": "Pacote rejeitado", "rejected": "Assinatura rejeitada",
+                                  "unavailable": message.split(".")[0]}
+                        if github in events:
+                            record(self.state, events[github], info["version"] if info else __version__)
+                    self.github = github if github in ("connected", "unavailable") else "unknown"
                     self.busy = False
                     self.message = message
                     self.pending = pending

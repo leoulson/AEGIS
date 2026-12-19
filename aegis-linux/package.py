@@ -28,7 +28,9 @@ def sources():
     return sorted(paths)
 
 
-def build(sign_key=None):
+def build(sign_key=None, public_key=None):
+    if public_key and not sign_key:
+        raise ValueError("Informe também --sign-key.")
     output = ROOT / "downloads"
     output.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=output) as temp:
@@ -50,6 +52,10 @@ def build(sign_key=None):
         if sign_key:
             subprocess.run(["/usr/bin/openssl", "pkeyutl", "-sign", "-rawin", "-inkey", str(sign_key),
                             "-in", str(meta), "-out", str(signature)], check=True)
+            if public_key:
+                subprocess.run(["/usr/bin/openssl", "pkeyutl", "-verify", "-pubin", "-rawin",
+                                "-inkey", str(public_key), "-in", str(meta), "-sigfile", str(signature)],
+                               check=True, timeout=10)
         if not sign_key and (output / "update.sig").exists():
             raise ValueError("Já há uma assinatura. Assine novamente ou retire a assinatura anterior.")
         bundle.replace(output / bundle.name)
@@ -62,4 +68,6 @@ def build(sign_key=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--sign-key", type=Path, help="Chave privada externa Ed25519 para assinar update.json")
-    build(parser.parse_args().sign_key)
+    parser.add_argument("--public-key", type=Path, help="Verifica a assinatura antes de publicar os arquivos")
+    args = parser.parse_args()
+    build(args.sign_key, args.public_key)

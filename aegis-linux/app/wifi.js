@@ -158,7 +158,8 @@
           actions.append(button('Esquecer',()=>confirm('Esquecer ' + saved.label + '?',
             'Isso exclui o perfil do Linux e pode interromper a conexão. Outros usuários de um perfil compartilhado também serão afetados.',
             'forget',{uuid:saved.uuid})));
-          item.append(element('strong',saved.label + (saved.active?' · em uso':'')),actions);
+          item.append(element('strong',saved.label + (saved.active?' · em uso':'')),
+            element('small',saved.automatic ? 'Reconexão automática' : 'Conexão manual'),actions);
           content.append(item);
         }
       }

@@ -121,7 +121,7 @@ def profiles(bus):
                 continue
             if bus.get(path, STORED, "Unsaved"):
                 continue
-            result[con["uuid"]] = (path, con["id"], ssid(data[WIFI]["ssid"]))
+            result[con["uuid"]] = (path, con["id"], ssid(data[WIFI]["ssid"]), con.get("autoconnect", True))
         except (KeyError, Problem):
             continue  # Removed or inaccessible between listing and lookup.
     return result
@@ -266,5 +266,5 @@ class Wifi:
                     networks=sorted((entry for _, entry in networks.values()),
                                     key=lambda row: (not row["active"], -row["signal"], row["name"])),
                     saved=[dict(uuid=key, label=label, name=name, active=path == current,
-                                available=path in info["AvailableConnections"])
-                           for key, (path, label, name) in saved.items()])
+                                automatic=automatic, available=path in info["AvailableConnections"])
+                           for key, (path, label, name, automatic) in saved.items()])

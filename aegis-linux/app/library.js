@@ -244,10 +244,25 @@
       if (key !== lastHistory) {
         lastHistory = key;
         root.querySelector('#history-empty').hidden = state.history.length > 0;
+        const failures = state.history.filter(r=>/falha|rejeitad|indisponível|esgotado|recuperada|certificado|restaurada/i.test(r.event));
+        const log = root.querySelector('#error-log');
+        log.replaceChildren(...failures.map(r=>element('p',new Date(r.date).toLocaleString('pt-BR') +
+          ' · v' + r.version + ' · ' + r.event)));
+        if (!failures.length) log.textContent = 'Nenhuma falha nos últimos eventos.';
         events.replaceChildren(...state.history.map(row => {
           const date = new Date(row.date).toLocaleString('pt-BR');
           return element('li', date + ' · v' + row.version + ' · ' + row.event);
         }));
+      }
+      const transfer = state.transfer;
+      root.querySelector('#transfer').hidden = !transfer;
+      if (transfer) {
+        const meter = root.querySelector('#download-progress');
+        meter.max = transfer.total;
+        meter.value = transfer.received;
+        const kib = n => (n / 1024).toLocaleString('pt-BR',{maximumFractionDigits:1});
+        root.querySelector('#download-size').textContent = Math.floor(100 * meter.position) + '% · ' +
+          kib(transfer.received) + ' de ' + kib(transfer.total) + ' KiB · ' + kib(transfer.rate) + ' KiB/s em média';
       }
       const target = state.target ? ' · Instalada v' + state.target : '';
       let context = state.installed ? 'Instalada v' + state.version : 'Pasta extraída v' + state.version + target;
@@ -266,8 +281,8 @@
         : state.pending ? 'Instalar e reabrir' : 'Atualizar AEGIS';
       install.hidden = !state.local || state.pending || state.busy || !state.enabled;
       install.textContent = 'Instalar v' + state.version + ' no Linux';
-      stop.hidden = !state.enabled || state.busy || !(state.pending || (state.retry && !state.auto));
-      stop.textContent = state.pending ? (state.installed ? 'Cancelar instalação' : 'Descartar pacote') : 'Cancelar nova tentativa';
+      stop.hidden = !state.enabled || !(state.busy || state.pending || (state.retry && !state.auto));
+      stop.textContent = state.busy ? 'Cancelar consulta' : state.pending ? (state.installed ? 'Cancelar instalação' : 'Descartar pacote') : 'Cancelar nova tentativa';
       if (info.textContent !== state.message) info.textContent = state.message;
       if (state.enabled && !state.pending && (state.busy || state.auto || state.retry)) {
         timer = setTimeout(() => sync('tick'), state.busy ? 750 : 30000);
@@ -497,6 +512,7 @@
         ['RAM disponível', metric(info.memoria_livre_mib, 'MiB')],
         ['Temperatura', metric(info.temperatura_c, '°C')]
       ];
+      if (info.preparo_ms != null) values.push(['Preparo do acervo e diagnóstico', metric(info.preparo_ms,'ms')]);
       if (info.dispositivo) {
         const device = info.dispositivo;
         values.push(['Modelo',device.modelo], ['Python',device.bits_python + ' bits'],
@@ -546,6 +562,13 @@
       if (medication && !medication.hidden) libraryButton.click();
       search.focus();
       search.select();
+    } else if (event.altKey && !event.ctrlKey && key.toLowerCase() === 'r') {
+      event.preventDefault();
+      if (medication && !medication.hidden) libraryButton.click();
+      const log = root.querySelector('#recent-errors');
+      log.open = true;
+      log.querySelector('summary').focus();
+      log.scrollIntoView({block:'center'});
     } else if (event.altKey && !event.ctrlKey && ['m', 'u'].includes(key.toLowerCase())) {
       event.preventDefault();
       root.querySelector(key.toLowerCase() === 'm' ? '#open-medication' : '#show-updates')?.click();

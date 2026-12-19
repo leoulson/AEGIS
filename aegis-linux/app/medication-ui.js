@@ -22,7 +22,7 @@
  <label class="med-check"><input type="checkbox" id="med-special"> Há gestação, lactação, doença renal/hepática, desnutrição, desidratação, alergia, sangramento, dengue, fragilidade ou interação/condição que exija ajuste.</label>
  <label class="med-check"><input type="checkbox" id="med-reviewed"> Conferi a indicação, a via oral, as precauções e os demais medicamentos em uso. O caso está no escopo desta referência.</label>
  </div>
- <div id="med-manual-fields"><div class="med-grid"><label>Dose prescrita<input id="med-dose" inputmode="decimal" autocomplete="off" placeholder="Ex.: 15"></label><label>Unidade<select id="med-unit"><option value="mg-kg-dose">mg/kg/dose</option><option value="mg-kg-day">mg/kg/dia — total em 24 h</option><option value="mg-dose">mg/dose</option></select></label></div>
+ <div id="med-manual-fields"><div class="med-grid"><label>Dose prescrita<input id="med-dose" inputmode="decimal" autocomplete="off" placeholder="Ex.: 15"></label><label>Unidade<select id="med-unit"><option value="mg-kg-dose">mg/kg/dose</option><option value="mg-kg-day">mg/kg/dia — total em 24 h</option><option value="mg-dose">mg/dose</option><option value="mg-day">mg/dia — total em 24 h</option></select></label></div>
  <p class="meta">O modo prescrito verifica a aritmética; não verifica indicação, contraindicações ou limites clínicos do medicamento.</p></div>
  <label id="med-frequency-label">Tomadas em 24 horas<select id="med-frequency"><option value="">Selecione</option><option value="1">1 — a cada 24 h</option><option value="2">2 — a cada 12 h</option><option value="3">3 — a cada 8 h</option><option value="4">4 — a cada 6 h</option><option value="6">6 — a cada 4 h</option></select></label>
  <fieldset><legend>Concentração do rótulo — opcional para obter mL</legend><p class="meta">Preencha os dois campos conforme a apresentação em uso. A troca de modo ou medicamento limpa dose, frequência e concentração. Alterações exigem nova conferência.</p><div class="med-grid"><label>Quantidade (mg)<input id="med-strength" inputmode="decimal" autocomplete="off" placeholder="Ex.: 120"></label><label>Em qual volume (mL)?<input id="med-volume" inputmode="decimal" autocomplete="off" placeholder="Ex.: 5"></label></div></fieldset>
@@ -49,7 +49,7 @@
   $('choice-label').hidden=!ref||id!=='ibuprofen';
   let age=Number($('age').value.replace(',','.'))*($('age-unit').value==='years'?12:1);
   const adultIbu=Number.isFinite(age)&&age>=144;
-  const options=adultIbu?'<option value="">Selecione</option><option value="200">200 mg/dose</option><option value="400">400 mg/dose</option>':'<option value="">Selecione</option><option value="5">5 mg/kg/dose</option><option value="10">10 mg/kg/dose</option>';
+  const options=adultIbu?'<option value="">Selecione</option><option value="200">200 mg/dose</option><option value="mg-day">mg/dia — total em 24 h</option><option value="400">400 mg/dose</option><option value="mg-day">mg/dia — total em 24 h</option>':'<option value="">Selecione</option><option value="5">5 mg/kg/dose</option><option value="10">10 mg/kg/dose</option>';
   if($('choice').dataset.band!==String(adultIbu)){$('choice').innerHTML=options;$('choice').dataset.band=String(adultIbu);}
   $('frequency-label').hidden=ref&&id==='cetirizine';
  }
@@ -75,7 +75,7 @@
    line(fmt(out.mg)+' mg por tomada','med-big');line(fmt(out.daily)+' mg em 24 horas');line(out.frequency+' tomada(s) em 24 horas — intervalo regular de '+fmt(24/out.frequency)+' h.');
    if(out.ml!==null){line(fmt(out.ml)+' mL por tomada','med-big');line('Concentração: '+p.strength+' mg ÷ '+p.volume+' mL = '+fmt(out.concentration)+' mg/mL.');line('Volume: '+fmt(out.mg)+' mg ÷ '+fmt(out.concentration)+' mg/mL.');line('mL exibidos com até 6 casas; não arredondados à seringa. Confira a graduação e a viabilidade da medida.');}
    else line('Sem concentração: volume em mL não calculado.');
-   line(p.unit==='mg-kg-day'?'Fórmula: dose em mg/kg/dia × peso em kg ÷ tomadas/dia.':p.unit==='mg-kg-dose'?'Fórmula: dose em mg/kg/dose × peso em kg.':'Fórmula: dose prescrita em mg por tomada.');
+   line(p.unit==='mg-day'?'Fórmula: total prescrito em mg/dia ÷ tomadas/dia.':p.unit==='mg-kg-day'?'Fórmula: dose em mg/kg/dia × peso em kg ÷ tomadas/dia.':p.unit==='mg-kg-dose'?'Fórmula: dose em mg/kg/dose × peso em kg.':'Fórmula: dose prescrita em mg por tomada.');
    if(r){line('Dentro dos limites aritméticos deste cadastro: '+fmt(r.maxDose)+' mg/dose e '+fmt(r.maxDay)+' mg/24 h. Isso não confirma adequação clínica.');const d=document.createElement('div');d.className='med-source';d.innerHTML=sourceHtml(r.source);box.append(d);}
    else line('Limites clínicos não verificados. Dose e frequência são os valores informados pelo usuário.','med-caution');
   }catch(err){$('result').replaceChildren();const p=document.createElement('p');p.className='med-error';p.textContent=err.message;$('result').append(p);}

@@ -1,0 +1,997 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.psiquiatria",
+  "version": 1,
+  "cards": [
+    {
+      "id": "psiquiatria.depressao",
+      "title": "Depressão · anedonia e redução funcional",
+      "version": 1,
+      "category": "Psiquiatria",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Perda persistente de interesse ou prazer pode ser central na depressão. Investigue segurança, duração e prejuízo na vida cotidiana.",
+          "sources": [
+            "s15",
+            "p15",
+            "x8",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Dimensões",
+          "body": "Além do humor, avalie energia, sono, apetite, concentração, culpa e atividade psicomotora.",
+          "sources": [
+            "s15",
+            "p15",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Entrevista",
+          "body": "Pergunte quais atividades antes prazerosas foram abandonadas e como a mudança afeta autocuidado, estudo ou trabalho.",
+          "sources": [
+            "s15",
+            "p15",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Tempo",
+          "body": "Na depressão maior, o conjunto de sintomas persiste tipicamente por pelo menos duas semanas. A duração isolada não fecha diagnóstico.",
+          "sources": [
+            "s15",
+            "p15",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "História longitudinal",
+          "body": "Investigue episódios de energia anormalmente elevada com menor necessidade de sono, condições médicas e uso de substâncias.",
+          "sources": [
+            "s15",
+            "p15",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Segurança",
+          "body": "Pergunte diretamente sobre pensamentos de morte, intenção e planos. Diante de risco iminente, mantenha companhia segura e acione emergência pelo 192 no Brasil.",
+          "sources": [
+            "s15",
+            "p15",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Acompanhamento",
+          "body": "Psicoterapia e tratamento medicamentoso são possibilidades conforme avaliação profissional. Monitore funcionamento e segurança ao longo do cuidado.",
+          "sources": [
+            "s15",
+            "p15",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa nega tristeza, mas há um mês perdeu o prazer em todas as atividades e deixou de estudar. Isso afasta depressão?",
+          "sources": [
+            "s15",
+            "p15",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. A anedonia é um sintoma central. É preciso avaliar outros sintomas, repercussão, segurança e saúde física.",
+          "sources": [
+            "s15",
+            "p15",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s15",
+          "citation": "NIMH. Depressão.",
+          "url": "https://www.nimh.nih.gov/health/topics/depression",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p15",
+          "citation": "Major depressive disorder. PMID 37620370.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37620370/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "x8",
+          "citation": "Ministério da Saúde. Guia de acolhimento à crise em saúde mental.",
+          "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_acolhimento_crise_saude_mental.pdf#page=67",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "psiquiatria.tag",
+      "title": "Transtorno de ansiedade generalizada · preocupação persistente",
+      "version": 1,
+      "category": "Psiquiatria",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Preocupação excessiva sobre diferentes áreas da vida, difícil de controlar e acompanhada de prejuízo funcional, pode sugerir transtorno de ansiedade generalizada.",
+          "sources": [
+            "s16",
+            "p16",
+            "x8",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Ciclo de preocupação",
+          "body": "A antecipação persistente de ameaças pode coexistir com tensão muscular, fadiga e dificuldade para dormir.",
+          "sources": [
+            "s16",
+            "p16",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Temas",
+          "body": "Pergunte sobre estudo, trabalho, saúde e família. Explore quanto tempo a pessoa dedica a preocupações e como tenta interrompê-las.",
+          "sources": [
+            "s16",
+            "p16",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Duração",
+          "body": "A referência do NIMH descreve preocupação em mais dias do que não por pelo menos seis meses. Avalie também sintomas associados e impacto.",
+          "sources": [
+            "s16",
+            "p16",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Diferenciais",
+          "body": "Explore se os sintomas se limitam a uma situação, se há crises abruptas, uso de estimulantes ou doença clínica associada.",
+          "sources": [
+            "s16",
+            "p16",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Cuidado",
+          "body": "A terapia cognitivo-comportamental é uma opção baseada em evidências. Necessidade de medicamentos depende da avaliação individual.",
+          "sources": [
+            "s16",
+            "p16",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Reavaliação",
+          "body": "Observe sono, evitação, concentração e participação nas atividades. Investigue depressão associada e risco de autoagressão.",
+          "sources": [
+            "s16",
+            "p16",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma estudante fica preocupada apenas na semana da prova e depois volta ao funcionamento habitual. Isso basta para diagnosticar o transtorno?",
+          "sources": [
+            "s16",
+            "p16",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. É necessário investigar persistência, diversidade dos temas, dificuldade de controle e prejuízo além da situação pontual.",
+          "sources": [
+            "s16",
+            "p16",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s16",
+          "citation": "NIMH. Transtorno de ansiedade generalizada.",
+          "url": "https://www.nimh.nih.gov/health/publications/generalized-anxiety-disorder-gad",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p16",
+          "citation": "Generalized Anxiety Disorder. PMID 30934083.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30934083/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "x8",
+          "citation": "Ministério da Saúde. Guia de acolhimento à crise em saúde mental.",
+          "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_acolhimento_crise_saude_mental.pdf#page=67",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "psiquiatria.bipolar",
+      "title": "Transtorno bipolar · sono e episódios de humor",
+      "version": 1,
+      "category": "Psiquiatria",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Mudança episódica marcante de energia, atividade e humor pode indicar mania ou hipomania. Reconstrua a cronologia, incluindo períodos depressivos.",
+          "sources": [
+            "s17",
+            "p17",
+            "x8",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Sono",
+          "body": "Na elevação do humor pode haver menor necessidade de sono com sensação de energia preservada. Diferencie da insônia acompanhada de exaustão.",
+          "sources": [
+            "s17",
+            "p17",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Comportamento",
+          "body": "Investigue fala acelerada, distração, aumento de projetos e decisões arriscadas fora do padrão habitual.",
+          "sources": [
+            "s17",
+            "p17",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Gravidade",
+          "body": "Avalie duração, prejuízo funcional, necessidade de hospitalização e sintomas psicóticos. A presença de psicose é incompatível com hipomania.",
+          "sources": [
+            "s17",
+            "p17",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Contexto",
+          "body": "Considere efeitos de substâncias, medicamentos e condições clínicas. Quando consentido, complemente a história com pessoas próximas.",
+          "sources": [
+            "s17",
+            "p17",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Crise",
+          "body": "Agitação grave, comportamento que coloque alguém em perigo ou risco suicida exigem avaliação imediata em serviço de emergência.",
+          "sources": [
+            "s17",
+            "p17",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Prevenção",
+          "body": "Acompanhamento especializado e monitoramento de sono, atividade e humor ajudam a reconhecer sinais precoces de recorrência.",
+          "sources": [
+            "s17",
+            "p17",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa dorme poucas horas sem cansaço, inicia muitos projetos e faz gastos incomuns. Qual dado ajuda a diferenciar o quadro de insônia isolada?",
+          "sources": [
+            "s17",
+            "p17",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A menor necessidade de sono associada à elevação de energia e mudança comportamental justifica investigar um episódio de humor e avaliar riscos.",
+          "sources": [
+            "s17",
+            "p17",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s17",
+          "citation": "NIMH. Transtorno bipolar.",
+          "url": "https://www.nimh.nih.gov/health/topics/bipolar-disorder",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p17",
+          "citation": "Sleep abnormalities in bipolar disorders across mood phases: A systematic review and meta-analysis. PMID 40706099.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40706099/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "x8",
+          "citation": "Ministério da Saúde. Guia de acolhimento à crise em saúde mental.",
+          "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_acolhimento_crise_saude_mental.pdf#page=67",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "psiquiatria.psicose",
+      "title": "Esquizofrenia · dimensões da psicose",
+      "version": 1,
+      "category": "Psiquiatria",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Alucinações, ideias delirantes e desorganização do pensamento podem ocorrer na psicose. Um primeiro episódio exige avaliação precoce e ampla.",
+          "sources": [
+            "s18",
+            "p18",
+            "x8",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Dimensões",
+          "body": "Além de sintomas psicóticos, podem ocorrer retraimento, redução da expressão emocional e dificuldades de atenção ou planejamento.",
+          "sources": [
+            "s18",
+            "p18",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Entrevista",
+          "body": "Escute sem confronto. Pergunte como a experiência afeta a pessoa, se gera medo e se envolve ordens que possam colocar alguém em risco.",
+          "sources": [
+            "s18",
+            "p18",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Evolução",
+          "body": "Reconstrua início, curso e mudanças funcionais. Avalie relação temporal com alterações de humor, medicamentos e substâncias.",
+          "sources": [
+            "s18",
+            "p18",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Alerta clínico",
+          "body": "Confusão súbita com atenção flutuante ou febre requer avaliação médica emergencial para investigar causas clínicas agudas.",
+          "sources": [
+            "s18",
+            "p18",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Cuidado",
+          "body": "Sintomas psicóticos recentes precisam de avaliação especializada. Risco imediato de dano ou incapacidade grave de autocuidado requer atendimento de emergência.",
+          "sources": [
+            "s18",
+            "p18",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Recuperação",
+          "body": "O cuidado pode integrar tratamento médico, apoio familiar consentido, reabilitação e suporte aos objetivos de estudo ou trabalho.",
+          "sources": [
+            "s18",
+            "p18",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Ouvir uma voz uma única vez confirma esquizofrenia?",
+          "sources": [
+            "s18",
+            "p18",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. É preciso compreender o contexto, o curso temporal, os sintomas associados e outras causas possíveis. O risco atual orienta a urgência.",
+          "sources": [
+            "s18",
+            "p18",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s18",
+          "citation": "NIMH. Esquizofrenia.",
+          "url": "https://www.nimh.nih.gov/health/topics/schizophrenia",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p18",
+          "citation": "Schizophrenia. PMID 41309720.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41309720/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "x8",
+          "citation": "Ministério da Saúde. Guia de acolhimento à crise em saúde mental.",
+          "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_acolhimento_crise_saude_mental.pdf#page=67",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "psiquiatria.toc",
+      "title": "Transtorno obsessivo-compulsivo · obsessões e rituais",
+      "version": 1,
+      "category": "Psiquiatria",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Pensamentos intrusivos recorrentes e rituais que consomem tempo ou causam sofrimento podem indicar transtorno obsessivo-compulsivo.",
+          "sources": [
+            "s19",
+            "p19",
+            "x8",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Ciclo",
+          "body": "Uma compulsão pode aliviar a ansiedade por pouco tempo e contribuir para a repetição do ritual.",
+          "sources": [
+            "s19",
+            "p19",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Além do visível",
+          "body": "Pergunte sobre checagem, lavagem, contagem e repetição mental de frases. Rituais mentais podem passar despercebidos.",
+          "sources": [
+            "s19",
+            "p19",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Impacto",
+          "body": "Estime tempo gasto, interferência nos compromissos e situações evitadas. Explore o sofrimento sem julgamento.",
+          "sources": [
+            "s19",
+            "p19",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Distinção",
+          "body": "Gostar de organização é diferente de sentir necessidade de repetir atos para reduzir medo ou prevenir um evento temido.",
+          "sources": [
+            "s19",
+            "p19",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Tratamento",
+          "body": "Exposição e prevenção de resposta é uma abordagem de terapia cognitivo-comportamental conduzida com orientação profissional.",
+          "sources": [
+            "s19",
+            "p19",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Seguimento",
+          "body": "Acompanhe tempo dedicado aos rituais, evitação e recuperação de atividades. Avalie condições associadas e segurança.",
+          "sources": [
+            "s19",
+            "p19",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa repete frases mentalmente para neutralizar pensamentos indesejados e se atrasa diariamente. A ausência de ritual visível exclui compulsão?",
+          "sources": [
+            "s19",
+            "p19",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. Atos mentais também podem funcionar como compulsões. A função do ritual e o prejuízo são fundamentais para a avaliação.",
+          "sources": [
+            "s19",
+            "p19",
+            "x8"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s19",
+          "citation": "NIMH. Transtorno obsessivo-compulsivo.",
+          "url": "https://www.nimh.nih.gov/health/topics/obsessive-compulsive-disorder-ocd",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p19",
+          "citation": "Obsessive-Compulsive Disorder: Diagnosis, Clinical Features, Nosology, and Epidemiology. PMID 36740346.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36740346/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "x8",
+          "citation": "Ministério da Saúde. Guia de acolhimento à crise em saúde mental.",
+          "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_acolhimento_crise_saude_mental.pdf#page=67",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    }
+  ]
+}

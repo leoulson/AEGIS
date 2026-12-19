@@ -159,6 +159,7 @@ def install(upgrade=False, database=None, pending=None):
             print("Backup do acervo em", backup)
         if upgrade:
             previous = target.with_name(target.name + "-anterior-" + uuid4().hex)
+            recovery.arm(staged, previous, target)
             target.rename(previous)
             try:
                 staged.rename(target)
@@ -287,6 +288,8 @@ def diagnostics(database, validated=None):
         if ROOT == BASE:
             hashes = json.loads(manifest.read_text(encoding="utf-8"))["files"]
         for name, path in files.items():
+            if path in packages:  # integrity.load_all has already checked these same bytes.
+                continue
             if not path.is_file() or (ROOT == BASE and sha256(path.read_bytes()).hexdigest() != hashes.get(name)):
                 errors.append("Reinstale o pacote AEGIS — " + name)
     except (OSError, KeyError, ValueError, TypeError, AttributeError):
@@ -358,7 +361,8 @@ def finish_update(updater, database):
     return reopen
 
 
-def launch(kiosk, database):
+def launch(kiosk, database, trial=None):
+    started = time.monotonic()
     require_linux()
     validated = {}
     report = diagnostics(database, validated)
@@ -373,10 +377,17 @@ def launch(kiosk, database):
     state = "Pacotes pendentes" if audit["pending"] else (
         "Com edições externas" if audit["external"] else "Verificado")
     report.update(documentos=count, acervo=state)
+    elapsed = round((time.monotonic() - started) * 1000)
     initial = [report]
 
     def status():
-        return initial.pop() if initial else diagnostics(database)
+        if initial and trial and trial["source"]:
+            (target / "first-start.json").unlink(missing_ok=True)
+            trial["source"] = None
+            updates.record(updater.state, "Inicialização confirmada", __version__)
+        current = initial.pop() if initial else diagnostics(database)
+        current["preparo_ms"] = elapsed
+        return current
 
     target, menu, _ = locations()
     profile = target.parent / (APP_ID + "-perfil")
@@ -478,10 +489,26 @@ def main():
             if previous:
                 print("Cópia anterior em", previous)
         else:
+            trial = {"source": None}
+            state = target.with_name(target.name + "-updates")
+            if ROOT == target.resolve() and not target.is_symlink():
+                try:
+                    trial["source"] = recovery.trial_source(target, __version__)
+                except (ValueError, TypeError, KeyError, OSError, RecursionError):
+                    updates.record(state, "Falha na conferência da cópia anterior", __version__)
             try:
-                return launch(args.kiosk, database)
+                return launch(args.kiosk, database, trial)
             except (RuntimeError, OSError, ValueError, sqlite3.Error, subprocess.SubprocessError) as error:
                 print("Falha na sessão.", error, file=sys.stderr)
+                updates.record(state, "Falha na sessão · " + type(error).__name__, __version__)
+                if trial["source"] and browser_path() and (os.getenv("DISPLAY") or os.getenv("WAYLAND_DISPLAY")):
+                    # A failed first startup must never overwrite the user's database.
+                    release, _ = recovery.rollback(target, trial["source"])
+                    print("Versão recuperada", release, file=sys.stderr)
+                    restart = [sys.executable, str(target / "aegis.py"), "--db", str(database)]
+                    if args.kiosk:
+                        restart.append("--kiosk")
+                    os.execv(sys.executable, restart)
                 print("Recuperação offline:", shlex.join([sys.executable, str(ROOT / "aegis.py"),
                                                          "--db", str(database), "--recovery"]), file=sys.stderr)
                 if sys.stdin and sys.stdin.isatty() and input("Abrir recuperação? [s/N] ").strip().lower() == "s":

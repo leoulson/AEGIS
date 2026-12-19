@@ -58,6 +58,7 @@
 #aegis-library #updates input{flex:none;width:18px;height:18px;accent-color:var(--accent)}
 #aegis-library #update-now{display:block;width:100%;font-weight:600;color:var(--panel);background:var(--accent);border:none;border-radius:10px;min-height:44px;margin:12px 0;padding:10px;cursor:pointer}
 #aegis-library #update-install,#aegis-library #update-stop{width:100%;margin-bottom:10px;cursor:pointer;border:1px solid var(--line);min-height:44px}
+#aegis-library #download-progress{width:100%;accent-color:var(--accent)}
 #aegis-library #update-mode{color:var(--blue);font-weight:600}
 #aegis-library #update-dialog{width:min(440px,92vw);line-height:1.6}
 #aegis-library #update-confirm{background:var(--accent);color:var(--panel)}
@@ -129,16 +130,24 @@
    <div id="home-tools" role="group" aria-label="Acesso rápido" hidden></div>
    <p id="study-error" role="status"></p>
    <details class="tools"><summary>Atalhos de teclado</summary>
-    <p>Alt+W para Wi-Fi · Alt+1 a Alt+3 para os atalhos configurados · Ctrl+K ou / para buscar · ↓ e ↑ para percorrer resultados · Enter para abrir · Esc para voltar · Alt+M para calcular · Alt+U para atualizações · Tab para os demais controles.</p>
+    <p>Alt+R para registros · Alt+W para Wi-Fi · Alt+1 a Alt+3 para os atalhos configurados · Ctrl+K ou / para buscar · ↓ e ↑ para percorrer resultados · Enter para abrir · Esc para voltar · Alt+M para calcular · Alt+U para atualizações · Tab para os demais controles.</p>
    </details>
    <label class="search"><i data-lucide="search" aria-hidden="true"></i><input id="aegis-search" type="search" maxlength="512" aria-label="Buscar na biblioteca" placeholder="Busque por tema, título ou fonte"></label>
    <div class="columns"><section aria-label="Acervo"><h2 id="aegis-list-title">Explore o acervo</h2><div class="filters"></div><div id="aegis-books" aria-live="polite"></div></section>
    <aside class="assistant"><h2>Diagnóstico do dispositivo</h2>
     <div id="device-status" role="status"></div><button id="refresh" class="suggestion">Verificar novamente</button>
+    <details id="recent-errors" class="tools">
+     <summary aria-keyshortcuts="Alt+R">Falhas e recuperações</summary>
+     <div id="error-log"></div>
+    </details>
     <section id="updates" hidden aria-label="Atualizações do AEGIS">
      <h2 tabindex="-1">Atualizações</h2>
      <p class="meta" id="update-mode"></p>
      <p class="meta" id="update-info" role="status" aria-live="polite"></p>
+     <div id="transfer" hidden>
+      <progress id="download-progress" aria-label="Download da atualização"></progress>
+      <p id="download-size" class="meta"></p>
+     </div>
      <button type="button" id="update-now">Atualizar AEGIS</button>
      <button type="button" class="suggestion" id="update-install" hidden>Instalar no Linux</button>
      <button type="button" class="suggestion" id="update-stop" hidden>Cancelar nova tentativa</button>

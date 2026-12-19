@@ -21,7 +21,9 @@ NEUROLOGIA = DEMO.parent / "neurologia" / "neurologia.json"
 GASTRO = DEMO.parent / "gastroenterologia" / "gastroenterologia.json"
 NEFRO = DEMO.parent / "nefrologia" / "nefrologia.json"
 HEMATO = DEMO.parent / "hematologia" / "hematologia.json"
-BUNDLED = (DENGUE, INFECTOLOGIA, CARDIOLOGIA, PNEUMOLOGIA, ENDOCRINOLOGIA, NEUROLOGIA, GASTRO, NEFRO, HEMATO)
+BUNDLED = (DENGUE, INFECTOLOGIA, CARDIOLOGIA, PNEUMOLOGIA, ENDOCRINOLOGIA, NEUROLOGIA, GASTRO, NEFRO, HEMATO) + tuple(
+    DEMO.parent / area / (area + ".json")
+    for area in ("reumatologia", "dermatologia", "pediatria", "psiquiatria"))
 FIELDS = ("id", "title", "category", "source", "reviewed", "body")
 
 

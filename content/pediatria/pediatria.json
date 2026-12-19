@@ -1,0 +1,922 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.pediatria",
+  "version": 1,
+  "cards": [
+    {
+      "id": "pediatria.febre",
+      "title": "Febre em menores de cinco anos · sinais de gravidade",
+      "version": 1,
+      "category": "Pediatria",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Comece pela idade e pelo estado geral. Em lactente com menos de três meses, temperatura de 38 °C ou mais indica alto risco e exige avaliação médica imediata.",
+          "sources": [
+            "s10",
+            "p10",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Resposta à infecção",
+          "body": "A elevação da temperatura pode acompanhar infecções de gravidades distintas. Crianças pequenas podem ter sinais pouco específicos.",
+          "sources": [
+            "s10",
+            "p10"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Observação",
+          "body": "Observe interação, nível de alerta, cor, respiração e ingestão de líquidos. Pergunte o que mudou em relação ao comportamento habitual.",
+          "sources": [
+            "s10",
+            "p10"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Exame",
+          "body": "Registre sinais vitais, enchimento capilar e hidratação. Investigue focos respiratório, urinário e outros conforme o quadro.",
+          "sources": [
+            "s10",
+            "p10"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Sinais críticos",
+          "body": "Dificuldade para despertar, cianose, esforço respiratório importante ou manchas que não desaparecem à pressão exigem atendimento emergencial.",
+          "sources": [
+            "s10",
+            "p10"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Estratificação",
+          "body": "A queda da temperatura após antitérmico não diferencia de forma confiável doenças graves das demais.",
+          "sources": [
+            "s10",
+            "p10"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Reavaliação",
+          "body": "Oriente retorno diante de piora. Febre por cinco dias ou mais exige avaliar a possibilidade de doença de Kawasaki, entre outras causas.",
+          "sources": [
+            "s10",
+            "p10"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um bebê de sete semanas teve temperatura de 38,1 °C e voltou a mamar. É suficiente aguardar em casa porque melhorou?",
+          "sources": [
+            "s10",
+            "p10"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. A idade e a temperatura medida mantêm a indicação de avaliação imediata, mesmo com melhora aparente.",
+          "sources": [
+            "s10",
+            "p10"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s10",
+          "citation": "NICE. NG143. Febre em menores de 5 anos.",
+          "url": "https://www.nice.org.uk/guidance/ng143/chapter/Recommendations",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p10",
+          "citation": "Pediatric Fever. PMID 34215406.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34215406/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "pediatria.bronquiolite",
+      "title": "Bronquiolite · esforço respiratório no lactente",
+      "version": 1,
+      "category": "Pediatria",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Em menores de dois anos, coriza seguida de tosse, taquipneia e sibilos ou estertores pode indicar bronquiolite. Apneia relatada já é sinal de emergência.",
+          "sources": [
+            "s11",
+            "p11",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Pequenas vias aéreas",
+          "body": "Inflamação viral, edema e secreções estreitam os bronquíolos. Lactentes pequenos têm menor reserva respiratória.",
+          "sources": [
+            "s11",
+            "p11"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Alimentação",
+          "body": "Pergunte sobre duração e volume das mamadas, pausas respiratórias e fraldas molhadas. Dificuldade de alimentação pode sinalizar esforço excessivo.",
+          "sources": [
+            "s11",
+            "p11"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Diagnóstico clínico",
+          "body": "Avalie frequência respiratória, tiragens, hidratação e saturação de oxigênio. Radiografia não é exame de rotina no quadro típico.",
+          "sources": [
+            "s11",
+            "p11"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Maior risco",
+          "body": "Idade muito baixa, prematuridade e doenças cardíacas ou pulmonares aumentam a preocupação com piora.",
+          "sources": [
+            "s11",
+            "p11"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Suporte",
+          "body": "A equipe avalia necessidade de oxigênio e suporte à hidratação. Antibióticos e broncodilatadores não são tratamentos rotineiros da bronquiolite típica.",
+          "sources": [
+            "s11",
+            "p11"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Emergência",
+          "body": "Cianose central, apneia ou esforço respiratório intenso exigem atendimento imediato. Exaustão pode reduzir o esforço visível.",
+          "sources": [
+            "s11",
+            "p11"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um lactente pequeno teve pausa respiratória relatada pela família e agora parece tranquilo. É possível aguardar a próxima consulta?",
+          "sources": [
+            "s11",
+            "p11"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. Apneia relatada exige encaminhamento emergencial. Em lactentes muito jovens pode ser a manifestação inicial.",
+          "sources": [
+            "s11",
+            "p11"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s11",
+          "citation": "NICE. NG9. Bronquiolite.",
+          "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p11",
+          "citation": "Bronchiolitis. PMID 35785792.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35785792/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "pediatria.gastroenterite",
+      "title": "Gastroenterite infantil · desidratação",
+      "version": 1,
+      "category": "Pediatria",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Em menores de cinco anos com diarreia ou vômitos agudos, a prioridade é reconhecer desidratação e sinais de choque.",
+          "sources": [
+            "s12",
+            "p12",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Balanço hídrico",
+          "body": "Perdas digestivas somadas à redução da ingestão diminuem o volume circulante. Lactentes podem deteriorar rapidamente.",
+          "sources": [
+            "s12",
+            "p12"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "História",
+          "body": "Pergunte sobre evacuações, vômitos, ingestão, amamentação e diurese. Registre presença de sangue nas fezes.",
+          "sources": [
+            "s12",
+            "p12"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação",
+          "body": "Observe responsividade, olhos, umidade das mucosas, turgor e perfusão. Considere o conjunto de sinais e sua evolução.",
+          "sources": [
+            "s12",
+            "p12"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outras causas",
+          "body": "Vômito verde, dor localizada intensa ou distensão importante sugerem diagnósticos alternativos e exigem avaliação urgente.",
+          "sources": [
+            "s12",
+            "p12"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Reposição",
+          "body": "Quando indicada e tolerada, a solução de reidratação oral repõe água e eletrólitos. Manter o aleitamento faz parte do cuidado.",
+          "sources": [
+            "s12",
+            "p12"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Choque",
+          "body": "Extremidades frias, redução da consciência, pulsos fracos e enchimento capilar prolongado exigem atendimento emergencial imediato.",
+          "sources": [
+            "s12",
+            "p12"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Após diarreia, uma criança está sonolenta, com extremidades frias e pulsos fracos. Basta oferecer líquidos em casa?",
+          "sources": [
+            "s12",
+            "p12"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. O conjunto sugere choque. É necessário atendimento de emergência imediato para avaliar e restaurar a circulação.",
+          "sources": [
+            "s12",
+            "p12"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s12",
+          "citation": "NICE. CG84. Gastroenterite em menores de 5 anos.",
+          "url": "https://www.nice.org.uk/guidance/cg84/chapter/Recommendations",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p12",
+          "citation": "Gastroenteritis in Children. PMID 30702253.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30702253/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "pediatria.itu",
+      "title": "Infecção urinária pediátrica · coleta e interpretação",
+      "version": 1,
+      "category": "Pediatria",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Febre sem foco pode ser a manifestação de infecção urinária em lactentes. Crianças maiores podem descrever disúria e aumento da frequência urinária.",
+          "sources": [
+            "s13",
+            "p13",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Localização",
+          "body": "A infecção pode envolver bexiga ou trato urinário superior. Febre e dor lombar na presença de bacteriúria sugerem envolvimento alto.",
+          "sources": [
+            "s13",
+            "p13"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Suspeita",
+          "body": "Pergunte sobre ingestão, vômitos, alterações urinárias e infecções prévias. Um sintoma isolado tem valor limitado.",
+          "sources": [
+            "s13",
+            "p13"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Amostra",
+          "body": "Prefira coleta limpa quando possível, antes de antibióticos. Em criança gravemente doente, a dificuldade de obter amostra não deve atrasar tratamento urgente.",
+          "sources": [
+            "s13",
+            "p13"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Interpretação",
+          "body": "Idade, método de coleta e quadro clínico orientam o uso de fita reagente, microscopia e cultura. Contaminação pode confundir os resultados.",
+          "sources": [
+            "s13",
+            "p13"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Lactentes pequenos",
+          "body": "Menores de três meses com suspeita de infecção urinária requerem encaminhamento pediátrico imediato e amostra para microscopia e cultura urgentes.",
+          "sources": [
+            "s13",
+            "p13"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Acompanhamento",
+          "body": "Reveja o resultado da cultura e a resposta clínica. Recorrência ou apresentação atípica podem exigir investigação adicional.",
+          "sources": [
+            "s13",
+            "p13"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Bebê de dois meses com febre e suspeita de infecção urinária pode aguardar em casa o resultado da cultura?",
+          "sources": [
+            "s13",
+            "p13"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. A idade exige avaliação pediátrica imediata. A investigação microbiológica deve integrar o atendimento urgente.",
+          "sources": [
+            "s13",
+            "p13"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s13",
+          "citation": "NICE. NG224. Infecção urinária em menores de 16 anos.",
+          "url": "https://www.nice.org.uk/guidance/ng224/chapter/Recommendations",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p13",
+          "citation": "Urinary Tract Infections in Children. PMID 38689106.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38689106/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "pediatria.ictericia",
+      "title": "Icterícia neonatal · idade em horas",
+      "version": 1,
+      "category": "Pediatria",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Icterícia visível nas primeiras 24 horas de vida requer avaliação médica urgente e dosagem sérica de bilirrubina. Registre a idade exata em horas.",
+          "sources": [
+            "s14",
+            "p14",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Metabolismo",
+          "body": "A degradação das hemácias produz bilirrubina. A capacidade de conjugação hepática ainda está amadurecendo no recém-nascido.",
+          "sources": [
+            "s14",
+            "p14"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Inspeção",
+          "body": "Observe pele, escleras e gengivas com iluminação adequada. A alteração pode ser menos perceptível em pele mais pigmentada.",
+          "sources": [
+            "s14",
+            "p14"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Quantificação",
+          "body": "A inspeção visual isolada não estima com precisão a concentração. A idade gestacional e pós-natal orientam a interpretação da medida.",
+          "sources": [
+            "s14",
+            "p14"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Causas",
+          "body": "Início precoce exige investigar causas patológicas, incluindo hemólise. Fezes claras ou urina escura que mancha a fralda também exigem investigação.",
+          "sources": [
+            "s14",
+            "p14"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Tratamento",
+          "body": "A equipe compara a bilirrubina com os limiares apropriados à idade e à gestação. Exposição ao sol não substitui fototerapia indicada.",
+          "sources": [
+            "s14",
+            "p14"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Risco",
+          "body": "Hiperbilirrubinemia grave pode causar lesão neurológica. Sonolência anormal e dificuldade para mamar exigem avaliação imediata.",
+          "sources": [
+            "s14",
+            "p14"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Dois recém-nascidos têm a mesma bilirrubina, um com 12 e outro com 72 horas. A interpretação é necessariamente igual?",
+          "sources": [
+            "s14",
+            "p14"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. A idade em horas e a idade gestacional alteram a interpretação. A icterícia nas primeiras 24 horas é especialmente preocupante.",
+          "sources": [
+            "s14",
+            "p14"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s14",
+          "citation": "NICE. CG98. Icterícia neonatal.",
+          "url": "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p14",
+          "citation": "Neonatal Hyperbilirubinemia. PMID 40619190.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40619190/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    }
+  ]
+}

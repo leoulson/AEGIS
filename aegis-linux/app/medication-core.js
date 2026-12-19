@@ -13,10 +13,10 @@
   const frequency=number(p.frequency,'tomadas em 24 horas');
   if(!Number.isInteger(frequency)||frequency>24) throw Error('Informe de 1 a 24 tomadas inteiras em 24 horas.');
   const dose=number(p.dose,'dose prescrita');
-  const units=['mg-dose','mg-kg-dose','mg-kg-day'];
+  const units=['mg-dose','mg-day','mg-kg-dose','mg-kg-day'];
   if(!units.includes(p.unit)) throw Error('Unidade de dose inválida.');
-  const weight=p.unit==='mg-dose'?null:number(p.weight,'peso em kg');
-  let mg=p.unit==='mg-dose'?dose:dose*weight/(p.unit==='mg-kg-day'?frequency:1);
+  const weight=p.unit.startsWith('mg-kg-')?number(p.weight,'peso em kg'):null;
+  const mg=dose*(weight??1)/(p.unit.endsWith('-day')?frequency:1);
   const daily=mg*frequency;
   if(!Number.isFinite(daily)||daily<=0) throw Error('Resultado fora do intervalo numérico.');
   let concentration=null,ml=null;

@@ -45,6 +45,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await wifiButton('Conectar');
     await wifi.getByText('Conectado · Clínica',{exact:true}).waitFor();
     assert.equal(await wifi.locator('input[type=password]').count(),0);
+    await wifi.getByText('Reconexão automática',{exact:true}).waitFor();
     await wifiButton('Desconectar');
     await wifiButton('Confirmar');
     await wifiButton('Usar perfil');
@@ -71,10 +72,10 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
       await page.locator('#study-close').click();
       await study.waitFor({state:'hidden'});
     };
-    await page.getByText('Pacotes verificados · 9').click();
+    await page.getByText('Pacotes verificados · 13').click();
     await page.getByText('Verificado · aegis.neurologia', {exact:true}).waitFor();
     await tools('cards');
-    await study.getByText(/1 de 40$/).waitFor();
+    await study.getByText(/1 de 60$/).waitFor();
     await study.getByLabel('Especialidade dos flashcards').selectOption('Neurologia');
     await study.getByRole('button',{name:'Mostrar resposta'}).click();
     await study.locator('.study-answer').waitFor();
@@ -125,6 +126,9 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await update.click();
     await page.locator('#update-info').getByText(/GitHub indisponível/).waitFor();
     await page.locator('#network').getByText(/GitHub indisponível/).waitFor();
+    await page.keyboard.press('Alt+r');
+    await page.locator('#error-log').getByText(/GitHub indisponível/).waitFor();
+    assert.equal(await page.evaluate(()=>document.activeElement.parentElement.id),'recent-errors');
     await page.locator('#update-stop').click();
     await page.locator('#update-stop').waitFor({state:'hidden'});
     const automatic = page.locator('#update-auto');
@@ -156,6 +160,11 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
         'Ficha de dengue com rolagem horizontal em ' + width);
     }
     for (const [query, title, explanation] of [
+
+      ["sinovite persistente punhos", "Artrite reumatoide", "Não. A distribuição e a persistência da sinovi"],
+      ["urticaria rouquidao", "Urticária", "Não. Há possível comprometimento da via aérea."],
+      ["bronquiolite apneia", "Bronquiolite", "Não. Apneia relatada exige encaminhamento emer"],
+      ["rituais neutralizar", "Transtorno obsessivo-compulsivo", "Não. Atos mentais também podem funcionar como"],
       ["lesao hipoperfusao parenquima", "Lesão renal aguda", "A elevação de 0,4 mg/dL em menos de 48 h"],
       ["renal cga", "Doença renal crônica", "A albuminúria persistente é marcador de"],
       ["hipercalemia redistribuicao", "Hipercalemia", "A redistribuição reduz temporariamente a"],
@@ -312,6 +321,8 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await check.click();
     await direct.getByText(/Versão 9.0.0 verificada/).waitFor();
     assert.equal(await check.innerText(),'Instalar e reabrir');
+    assert.equal(await direct.locator('#download-progress').evaluate(p=>p.position),1);
+    await direct.locator('#download-size').getByText(/100%.*KiB\/s/).waitFor();
     await direct.locator('#update-stop').click();
     await direct.getByText('Instalação cancelada.',{exact:true}).waitFor();
     await check.click();
