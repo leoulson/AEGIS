@@ -1,0 +1,26 @@
+#!/bin/bash
+set -eu
+export AEGIS_VIEW=webkit
+export XDG_CURRENT_DESKTOP=AEGIS
+export XDG_SESSION_TYPE=x11
+export LIBGL_ALWAYS_SOFTWARE=1
+if [ -S "$XDG_RUNTIME_DIR/bus" ]; then
+    export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+elif [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
+    exec dbus-run-session -- "$0"
+fi
+dbus-update-activation-environment --systemd DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP || true
+openbox --config-file /etc/aegis/openbox.xml &
+wm=$!
+trap 'kill "$wm" 2>/dev/null || true' EXIT
+xsetroot -solid '#142b26'
+xset s off
+xset -dpms || true
+cd /opt/aegis
+layout=$(/usr/bin/python3 -c 'from pathlib import Path; from aegis.control import preferences; print(preferences(Path.home()/".config/aegis")["layout"])')
+setxkbmap -layout "$layout" || true
+app="$HOME/.local/share/aegis-prototipo/aegis.py"
+if [ ! -e "$app" ]; then
+    /usr/bin/python3 aegis-linux/aegis.py --install
+fi
+/usr/bin/python3 "$app" --kiosk

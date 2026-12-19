@@ -45,6 +45,8 @@ def verified_copy(source, destination):
     if version >= (0, 3, 9):
         for area in ("reumatologia", "dermatologia", "pediatria", "psiquiatria"):
             required.add(f"content/{area}/{area}.json")
+    if version >= (0, 4, 0):
+        required.update({"aegis/control.py", "aegis/desktop.py", "app/control.js", "app/control.css"})
     if not required <= files.keys():
         raise ValueError("Aplicativo incompleto.")
     for name, expected in files.items():

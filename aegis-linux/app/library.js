@@ -642,6 +642,7 @@
     setupImport();
     setupUpdates();
     setupPower();
+    window.setupControls({root, request, element, button});
     root.querySelector('#refresh').onclick = refresh;
     refresh();
   }
