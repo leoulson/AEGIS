@@ -42,6 +42,9 @@ def verified_copy(source, destination):
     if version >= (0, 3, 7):
         required.update({"aegis/wifi.py", "aegis/readiness.py", "app/wifi.js", "app/wifi.css",
                          "content/nefrologia/nefrologia.json", "content/hematologia/hematologia.json"})
+    if version >= (0, 3, 9):
+        for area in ("reumatologia", "dermatologia", "pediatria", "psiquiatria"):
+            required.add(f"content/{area}/{area}.json")
     if not required <= files.keys():
         raise ValueError("Aplicativo incompleto.")
     for name, expected in files.items():
@@ -88,6 +91,42 @@ def rollback(target, source):
             raise
     updates.record(state, "Versão recuperada", release)
     return release, old if old.exists() else None
+
+
+def arm(staged, previous, target):
+    """Tie one startup attempt to the exact installation being replaced."""
+    info = dict(previous=previous.name, digest=sha256((target / "manifest.json").read_bytes()).hexdigest())
+    (staged / "first-start.json").write_text(json.dumps(info), encoding="utf-8")
+
+
+def trial_source(target, release):
+    trial = target / "first-start.json"
+    if trial.is_file():
+        info = json.loads(trial.read_bytes())
+        source = target.parent / info["previous"]
+        if (source.parent != target.parent or not source.name.startswith(target.name + "-anterior-")
+                or source.is_symlink() or sha256((source / "manifest.json").read_bytes()).hexdigest() != info["digest"]):
+            raise ValueError("Origem da recuperação alterada.")
+        return source
+
+    # The 0.3.8 launcher had no trial marker. Only accept a known 0.3.8 payload
+    # (local install or downloaded ZIP) immediately after it installed 0.3.9.
+    rows = updates.history(target.with_name(target.name + "-updates"))
+    if (release != "0.3.9" or not rows or rows[0]["version"] != release
+            or rows[0]["event"] != "Atualização instalada" or updates.requires_signature()):
+        return None
+    for source in candidates(target.parent, target.name + "-anterior-*", True):
+        try:
+            data = json.loads((source / "manifest.json").read_bytes())
+            digest = sha256(json.dumps(data["files"], sort_keys=True).encode()).hexdigest()
+            if data["version"] == "0.3.8" and digest in {
+                "9d4349ef5a096473bb3281d9774c00d954bc6ffc252aad6534b352d8d25927c1",
+                "0dc69dbc732bd1a950ba654ad910c0534de399dce913084ece45028e11523e50",
+            }:
+                return source
+        except (ValueError, TypeError, KeyError, OSError):
+            continue
+    return None
 
 
 def menu(target, database):

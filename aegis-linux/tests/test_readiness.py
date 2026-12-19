@@ -23,9 +23,9 @@ class ReadinessTests(unittest.TestCase):
 
     def test_review_has_every_section_and_no_signoff(self):
         rows = list(csv.reader(io.StringIO(readiness.review_csv()),delimiter=";"))[1:]
-        self.assertEqual(len(rows),468)
-        self.assertEqual(len({(r[4],r[6]) for r in rows}),468)
-        self.assertEqual(len({r[4] for r in rows}),40)
+        self.assertEqual(len(rows),648)
+        self.assertEqual(len({(r[4],r[6]) for r in rows}),648)
+        self.assertEqual(len({r[4] for r in rows}),60)
         for r in rows:
             self.assertIn("https://",r[9])
             self.assertEqual(r[10: ],["pending","","","",""])

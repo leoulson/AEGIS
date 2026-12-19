@@ -87,5 +87,5 @@ class RecoveryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "neurologia.avc"):
             library.inspect_db(self.db)
         self.menu("3", "REPARAR")
-        self.assertEqual(library.inspect_db(self.db), 43)
+        self.assertEqual(library.inspect_db(self.db), 63)
         self.assertEqual(len(list(self.root.glob("*.antes-do-reparo-*"))), 1)

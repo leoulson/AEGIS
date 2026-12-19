@@ -1,0 +1,937 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.dermatologia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "dermatologia.atopia",
+      "title": "Dermatite atópica · prurido e barreira cutânea",
+      "version": 1,
+      "category": "Dermatologia",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Prurido recorrente, ressecamento e eczema com períodos de melhora e piora sugerem dermatite atópica.",
+          "sources": [
+            "s5",
+            "p5",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Barreira e inflamação",
+          "body": "A barreira cutânea alterada favorece perda de água e contato com irritantes. Coçar amplia a lesão.",
+          "sources": [
+            "s5",
+            "p5"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Distribuição",
+          "body": "A distribuição varia com a idade. Observe áreas flexurais e sinais de escoriação ou espessamento.",
+          "sources": [
+            "s5",
+            "p5"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "História",
+          "body": "Investigue início, recorrência, exposição a irritantes e impacto do prurido no sono.",
+          "sources": [
+            "s5",
+            "p5"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Aspecto",
+          "body": "Em pele mais pigmentada, a vermelhidão pode ser discreta. Textura, descamação e mudança de cor também importam.",
+          "sources": [
+            "s5",
+            "p5"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Cuidados",
+          "body": "Hidratação regular e redução de irritantes ajudam a proteger a barreira. O controle da inflamação depende da avaliação de gravidade.",
+          "sources": [
+            "s5",
+            "p5"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Complicação",
+          "body": "Vesículas dolorosas agrupadas com piora rápida ou febre exigem avaliação urgente por possível infecção.",
+          "sources": [
+            "s5",
+            "p5"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma criança com eczema crônico passa a apresentar lesões dolorosas e febre. É uma piora habitual?",
+          "sources": [
+            "s5",
+            "p5"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A mudança de prurido para dor com sintomas gerais sugere complicação infecciosa e requer avaliação urgente.",
+          "sources": [
+            "s5",
+            "p5"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s5",
+          "citation": "DermNet. Dermatite atópica.",
+          "url": "https://dermnetnz.org/topics/atopic-dermatitis",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p5",
+          "citation": "Atopic dermatitis. PMID 39955121.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39955121/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "dermatologia.psoriase",
+      "title": "Psoríase · pele, unhas e articulações",
+      "version": 1,
+      "category": "Dermatologia",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Placas bem delimitadas e descamativas em cotovelos, joelhos ou couro cabeludo sugerem psoríase.",
+          "sources": [
+            "s6",
+            "p6",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Inflamação",
+          "body": "A ativação imune acelera a renovação epidérmica e contribui para a formação de escamas.",
+          "sources": [
+            "s6",
+            "p6"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Unhas",
+          "body": "Procure pequenas depressões na lâmina ungueal e separação do leito. Os achados devem ser correlacionados com as lesões de pele.",
+          "sources": [
+            "s6",
+            "p6"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Exame",
+          "body": "Observe simetria e extensão. Nas dobras, a psoríase pode apresentar pouca descamação.",
+          "sources": [
+            "s6",
+            "p6"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Articulações",
+          "body": "Dor com rigidez matinal, dedo difusamente inchado ou dor inflamatória na coluna podem indicar comprometimento musculoesquelético.",
+          "sources": [
+            "s6",
+            "p6"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Plano",
+          "body": "A extensão, as áreas atingidas e o impacto na vida diária orientam o tratamento dermatológico.",
+          "sources": [
+            "s6",
+            "p6"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Acompanhamento",
+          "body": "Investigue sintomas articulares mesmo com pouca doença de pele e encaminhe para avaliação quando houver suspeita de artrite.",
+          "sources": [
+            "s6",
+            "p6"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa com poucas placas relata rigidez lombar que melhora ao se movimentar. A pequena extensão cutânea afasta doença articular?",
+          "sources": [
+            "s6",
+            "p6"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. O padrão inflamatório justifica avaliar envolvimento axial, independentemente da extensão das placas.",
+          "sources": [
+            "s6",
+            "p6"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s6",
+          "citation": "DermNet. Psoríase.",
+          "url": "https://dermnetnz.org/topics/psoriasis",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p6",
+          "citation": "Axial psoriatic arthritis: An update for dermatologists. PMID 32747079.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32747079/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "dermatologia.acne",
+      "title": "Acne vulgar · lesões elementares",
+      "version": 1,
+      "category": "Dermatologia",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "A presença de comedões abertos ou fechados junto de pápulas e pústulas na face ou no tronco favorece acne vulgar.",
+          "sources": [
+            "s7",
+            "p7",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Folículo",
+          "body": "Obstrução folicular, produção de sebo, microrganismos e inflamação contribuem para diferentes lesões.",
+          "sources": [
+            "s7",
+            "p7"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Morfologia",
+          "body": "Diferencie comedões de pápulas inflamadas, pústulas e nódulos profundos dolorosos.",
+          "sources": [
+            "s7",
+            "p7"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Gravidade",
+          "body": "Registre distribuição, lesões profundas, cicatrizes, alterações pigmentares e impacto emocional.",
+          "sources": [
+            "s7",
+            "p7"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Diferencial",
+          "body": "Pústulas muito semelhantes entre si sem comedões justificam considerar foliculite e rever exposições.",
+          "sources": [
+            "s7",
+            "p7"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Cuidado",
+          "body": "Evitar manipulação e avaliar tratamento conforme gravidade e risco de cicatrizes. Lesões profundas justificam avaliação precoce.",
+          "sources": [
+            "s7",
+            "p7"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Resposta",
+          "body": "Acompanhe lesões novas e tolerância ao tratamento. Manchas residuais podem persistir após cessar a inflamação.",
+          "sources": [
+            "s7",
+            "p7"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa tem poucas lesões, mas são nódulos profundos e já existem cicatrizes. A contagem basta para classificar o impacto?",
+          "sources": [
+            "s7",
+            "p7"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. Profundidade, risco de cicatriz e sofrimento associado também orientam a avaliação.",
+          "sources": [
+            "s7",
+            "p7"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s7",
+          "citation": "DermNet. Acne vulgar.",
+          "url": "https://dermnetnz.org/topics/acne-vulgaris",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p7",
+          "citation": "Acne vulgaris: a clinical update. PMID 42621352.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42621352/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "dermatologia.escabiose",
+      "title": "Escabiose · prurido entre contatos",
+      "version": 1,
+      "category": "Dermatologia",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Prurido intenso, sobretudo à noite, associado a sintomas semelhantes em conviventes sugere escabiose.",
+          "sources": [
+            "s8",
+            "p8",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Infestação",
+          "body": "O ácaro Sarcoptes scabiei escava o estrato córneo. A reação de hipersensibilidade contribui para o prurido.",
+          "sources": [
+            "s8",
+            "p8"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Exposição",
+          "body": "O contato prolongado de pele com pele favorece transmissão. Pessoas infestadas podem permanecer assintomáticas inicialmente.",
+          "sources": [
+            "s8",
+            "p8"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Exame",
+          "body": "Procure pápulas e sulcos em espaços interdigitais, punhos e cintura. A distribuição pode variar com a idade.",
+          "sources": [
+            "s8",
+            "p8"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Confirmação",
+          "body": "Dermatoscopia ou exame de raspado podem auxiliar em casos duvidosos. Escoriações podem ocultar os sulcos.",
+          "sources": [
+            "s8",
+            "p8"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Controle",
+          "body": "A equipe orienta tratamento simultâneo dos contatos próximos e cuidados com roupas e roupa de cama para evitar reinfestação.",
+          "sources": [
+            "s8",
+            "p8"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Persistência",
+          "body": "O prurido pode persistir após tratamento eficaz. Lesões novas e contatos sem tratamento justificam reavaliação.",
+          "sources": [
+            "s8",
+            "p8"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Vários moradores apresentam coceira noturna. Por que avaliar também os contatos ainda sem sintomas?",
+          "sources": [
+            "s8",
+            "p8"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A primeira infestação pode demorar a causar sintomas. A abordagem simultânea dos contatos ajuda a interromper a transmissão.",
+          "sources": [
+            "s8",
+            "p8"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s8",
+          "citation": "DermNet. Escabiose.",
+          "url": "https://dermnetnz.org/topics/scabies",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p8",
+          "citation": "Common skin infections: dermatophytosis and scabies. PMID 43126382.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43126382/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "dermatologia.urticaria",
+      "title": "Urticária · duração da lesão e angioedema",
+      "version": 1,
+      "category": "Dermatologia",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Vergões elevados, pruriginosos e transitórios sugerem urticária. Avalie imediatamente sinais respiratórios ou circulatórios.",
+          "sources": [
+            "s9",
+            "p9",
+            "x2",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Mediadores",
+          "body": "Substâncias liberadas pelos mastócitos aumentam a permeabilidade vascular e favorecem edema.",
+          "sources": [
+            "s9",
+            "p9",
+            "x2"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Tempo de cada lesão",
+          "body": "Uma lesão típica desaparece em menos de 24 horas, enquanto outras podem surgir em locais diferentes.",
+          "sources": [
+            "s9",
+            "p9",
+            "x2"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Angioedema",
+          "body": "O edema em planos mais profundos pode envolver lábios e pálpebras. Pergunte sobre língua, voz e deglutição.",
+          "sources": [
+            "s9",
+            "p9",
+            "x2"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Padrão atípico",
+          "body": "Lesões fixas dolorosas que deixam púrpura justificam investigação de outros diagnósticos, incluindo vasculite.",
+          "sources": [
+            "s9",
+            "p9",
+            "x2"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Segurança",
+          "body": "Edema de língua ou garganta, falta de ar ou desmaio exigem atendimento de emergência imediato por possível anafilaxia. Acione o SAMU 192 no Brasil.",
+          "sources": [
+            "s9",
+            "p9",
+            "x2"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "História",
+          "body": "Registre infecções, medicamentos e relação temporal com exposições. Não presuma alergia alimentar em todo quadro recorrente.",
+          "sources": [
+            "s9",
+            "p9",
+            "x2"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Vergões associados a rouquidão súbita e dificuldade para respirar podem aguardar investigação ambulatorial?",
+          "sources": [
+            "s9",
+            "p9",
+            "x2"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. Há possível comprometimento da via aérea. Acione imediatamente o serviço de emergência.",
+          "sources": [
+            "s9",
+            "p9",
+            "x2"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s9",
+          "citation": "DermNet. Urticária.",
+          "url": "https://dermnetnz.org/topics/urticaria-an-overview",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p9",
+          "citation": "The Definition, Classification, and History of Urticaria. PMID 38937006.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38937006/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "x2",
+          "citation": "NHS. Anafilaxia.",
+          "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    }
+  ]
+}

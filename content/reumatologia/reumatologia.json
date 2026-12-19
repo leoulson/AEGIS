@@ -1,0 +1,952 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.reumatologia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "reumatologia.ar",
+      "title": "Artrite reumatoide · sinovite persistente",
+      "version": 1,
+      "category": "Reumatologia",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Dor com inchaço persistente de pequenas articulações das mãos ou dos pés exige avaliação precoce. Pergunte sobre rigidez ao despertar e tarefas que ficaram difíceis.",
+          "sources": [
+            "s0",
+            "p0",
+            "x0",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Sinóvia",
+          "body": "A inflamação autoimune do revestimento articular pode comprometer cartilagem e osso ao longo do tempo.",
+          "sources": [
+            "s0",
+            "p0",
+            "x0"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Padrão",
+          "body": "Compare punhos e articulações dos dedos dos dois lados. Registre duração, simetria e número de articulações afetadas.",
+          "sources": [
+            "s0",
+            "p0",
+            "x0"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Exame",
+          "body": "Procure tumefação sinovial e limitação de movimento. Fator reumatoide e anti-CCP contribuem para a investigação, mas a negatividade não exclui a doença.",
+          "sources": [
+            "s0",
+            "p0",
+            "x0"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Encaminhamento",
+          "body": "Sinovite persistente de causa incerta em várias articulações ou em pequenas articulações justifica avaliação reumatológica urgente, mesmo com provas inflamatórias normais.",
+          "sources": [
+            "s0",
+            "p0",
+            "x0"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Tratamento precoce",
+          "body": "O especialista avalia medicamentos modificadores da doença para controlar inflamação e prevenir dano estrutural.",
+          "sources": [
+            "s0",
+            "p0",
+            "x0"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Função",
+          "body": "Registre a capacidade de abotoar roupas, escrever e caminhar. Acompanhe função e atividade inflamatória.",
+          "sources": [
+            "s0",
+            "p0",
+            "x0"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Há seis semanas uma pessoa tem punhos e dedos inchados pela manhã. O fator reumatoide negativo permite adiar a avaliação?",
+          "sources": [
+            "s0",
+            "p0",
+            "x0"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. A distribuição e a persistência da sinovite justificam encaminhamento urgente. Exames complementares não devem atrasá-lo.",
+          "sources": [
+            "s0",
+            "p0",
+            "x0"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s0",
+          "citation": "American College of Rheumatology. Artrite reumatoide.",
+          "url": "https://rheumatology.org/patients/rheumatoid-arthritis",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p0",
+          "citation": "Rheumatoid Arthritis Before and Beyond the Joint: Early Recognition, Targeted Treatment, and Primary Care Co-Management. PMID 42263815.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42263815/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "x0",
+          "citation": "NICE NG100. Artrite reumatoide em adultos.",
+          "url": "https://www.nice.org.uk/guidance/ng100/chapter/Recommendations",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "reumatologia.les",
+      "title": "Lúpus eritematoso sistêmico · padrões multissistêmicos",
+      "version": 1,
+      "category": "Reumatologia",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Lesões cutâneas após exposição solar, dor articular e úlceras orais recorrentes podem fazer parte de um quadro sistêmico. Investigue a sequência temporal.",
+          "sources": [
+            "s1",
+            "p1",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Autoimunidade",
+          "body": "A resposta imune contra componentes do próprio organismo pode causar inflamação em órgãos diferentes.",
+          "sources": [
+            "s1",
+            "p1"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "História dirigida",
+          "body": "Pergunte sobre febre, fadiga, queda de cabelo, inchaço e dor ao respirar. Investigue medicamentos e infecções.",
+          "sources": [
+            "s1",
+            "p1"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Rim",
+          "body": "Avalie pressão arterial, função renal e urina. Proteinúria pode ocorrer antes de sintomas renais evidentes.",
+          "sources": [
+            "s1",
+            "p1"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Interpretação",
+          "body": "O fator antinuclear pode ser positivo em outras condições e em pessoas saudáveis. Interprete o resultado junto do exame e de outros achados.",
+          "sources": [
+            "s1",
+            "p1"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Cuidado longitudinal",
+          "body": "Fotoproteção, acompanhamento especializado e identificação dos órgãos envolvidos orientam o plano individual de cuidado.",
+          "sources": [
+            "s1",
+            "p1"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Atividade",
+          "body": "Novos sintomas podem indicar infecção ou atividade da doença. A distinção é especialmente importante durante imunossupressão.",
+          "sources": [
+            "s1",
+            "p1"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa com lúpus sente-se bem, mas a urina mostra proteína. É seguro ignorar esse achado?",
+          "sources": [
+            "s1",
+            "p1"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. É preciso confirmar e quantificar a perda e investigar envolvimento renal, mesmo na ausência de dor ou edema.",
+          "sources": [
+            "s1",
+            "p1"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "citation": "American College of Rheumatology. Lúpus.",
+          "url": "https://rheumatology.org/patients/lupus",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p1",
+          "citation": "Systemic lupus erythematosus. PMID 38642569.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38642569/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "reumatologia.gota",
+      "title": "Gota · monoartrite aguda",
+      "version": 1,
+      "category": "Reumatologia",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Dor intensa de início rápido com calor e edema articular sugere artrite aguda. A primeira articulação metatarsofalângica é uma localização clássica.",
+          "sources": [
+            "s2",
+            "p2",
+            "x1",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Cristais",
+          "body": "O depósito de cristais de urato monossódico pode provocar uma resposta inflamatória intensa.",
+          "sources": [
+            "s2",
+            "p2",
+            "x1"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Entre crises",
+          "body": "Períodos assintomáticos podem alternar com crises. Procure episódios prévios, tofos e doença renal.",
+          "sources": [
+            "s2",
+            "p2",
+            "x1"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Investigação",
+          "body": "A uricemia pode diminuir durante a crise. Se houver dúvida, a equipe pode analisar líquido sinovial para pesquisar cristais e infecção.",
+          "sources": [
+            "s2",
+            "p2",
+            "x1"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Prioridade",
+          "body": "Suspeita de artrite séptica exige avaliação imediata. Febre e comprometimento geral aumentam a preocupação.",
+          "sources": [
+            "s2",
+            "p2",
+            "x1"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Dois objetivos",
+          "body": "Diferencie controle da inflamação aguda e redução sustentada do urato. A escolha considera função renal e outras doenças.",
+          "sources": [
+            "s2",
+            "p2",
+            "x1"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Reavaliação",
+          "body": "Se o urato estiver baixo durante a crise e a suspeita persistir, a NICE orienta nova dosagem pelo menos duas semanas após resolução.",
+          "sources": [
+            "s2",
+            "p2",
+            "x1"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa com gota conhecida apresenta joelho quente, muito doloroso e febre. Basta atribuir o episódio à gota?",
+          "sources": [
+            "s2",
+            "p2",
+            "x1"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. É urgente investigar infecção articular. História de gota não exclui artrite séptica.",
+          "sources": [
+            "s2",
+            "p2",
+            "x1"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s2",
+          "citation": "American College of Rheumatology. Gota.",
+          "url": "https://rheumatology.org/patients/gout",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p2",
+          "citation": "Gout. PMID 40063960.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40063960/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "x1",
+          "citation": "NICE NG219. Gota.",
+          "url": "https://www.nice.org.uk/guidance/ng219/chapter/Recommendations",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "reumatologia.artrose",
+      "title": "Osteoartrite · dor e função",
+      "version": 1,
+      "category": "Reumatologia",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Dor relacionada à atividade em joelho, quadril ou mãos com rigidez breve ao iniciar movimentos pode sugerir osteoartrite.",
+          "sources": [
+            "s3",
+            "p3",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Articulação inteira",
+          "body": "Alterações de cartilagem, osso e tecidos periarticulares contribuem para sintomas e limitação.",
+          "sources": [
+            "s3",
+            "p3"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Entrevista",
+          "body": "Pergunte por quanto tempo a rigidez persiste e quais movimentos agravam a dor.",
+          "sources": [
+            "s3",
+            "p3"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Exame físico",
+          "body": "Avalie mobilidade, força e impacto na marcha. Crepitação isolada é insuficiente para explicar incapacidade.",
+          "sources": [
+            "s3",
+            "p3"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Imagem e sintomas",
+          "body": "Alterações radiográficas e intensidade da dor podem divergir. Correlacione o exame com a história.",
+          "sources": [
+            "s3",
+            "p3"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Cuidado",
+          "body": "Atividade física adaptada e fortalecimento orientado ajudam a manter a função. Discuta redução de peso quando pertinente.",
+          "sources": [
+            "s3",
+            "p3"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Meta funcional",
+          "body": "Escolha com a pessoa uma tarefa mensurável, como caminhar até o mercado, para acompanhar a resposta.",
+          "sources": [
+            "s3",
+            "p3"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "A radiografia mostra alterações importantes, mas a pessoa mantém suas atividades. A imagem define sozinha o grau de incapacidade?",
+          "sources": [
+            "s3",
+            "p3"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. Dor, mobilidade e desempenho nas atividades habituais precisam ser avaliados diretamente.",
+          "sources": [
+            "s3",
+            "p3"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s3",
+          "citation": "American College of Rheumatology. Osteoartrite.",
+          "url": "https://rheumatology.org/patients/osteoarthritis",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p3",
+          "citation": "Osteoarthritis. PMID 39755397.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39755397/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "reumatologia.fibromialgia",
+      "title": "Fibromialgia · dor difusa e sono",
+      "version": 1,
+      "category": "Reumatologia",
+      "status": "pending",
+      "summary": "Material para estudo · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Dor disseminada persistente, cansaço e sono pouco reparador formam um padrão frequente. Investigue repercussão cognitiva e funcional.",
+          "sources": [
+            "s4",
+            "p4",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Processamento da dor",
+          "body": "Alterações na modulação dos estímulos dolorosos podem aumentar a sensibilidade sem lesão inflamatória proporcional.",
+          "sources": [
+            "s4",
+            "p4"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Contexto",
+          "body": "Mapeie a distribuição da dor, sua duração e a qualidade do sono. Explore condições coexistentes.",
+          "sources": [
+            "s4",
+            "p4"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação clínica",
+          "body": "Não há exame de sangue confirmatório isolado. Achados da história e do exame orientam a investigação de outras causas.",
+          "sources": [
+            "s4",
+            "p4"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Evitar atribuição indevida",
+          "body": "Edema articular objetivo ou febre nova merecem investigação independente. Outras doenças podem coexistir.",
+          "sources": [
+            "s4",
+            "p4"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Estratégias",
+          "body": "Educação, atividade física gradual individualizada e atenção ao sono integram o cuidado multidisciplinar.",
+          "sources": [
+            "s4",
+            "p4"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Evolução",
+          "body": "Acompanhe sono, participação social e tolerância ao esforço junto da intensidade da dor.",
+          "sources": [
+            "s4",
+            "p4"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa com fibromialgia apresenta sinovite nova no punho. Isso é esperado apenas pela alteração da percepção dolorosa?",
+          "sources": [
+            "s4",
+            "p4"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. A sinovite é um sinal objetivo que exige investigação de outra causa.",
+          "sources": [
+            "s4",
+            "p4"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s4",
+          "citation": "American College of Rheumatology. Fibromialgia.",
+          "url": "https://rheumatology.org/patients/fibromyalgia",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "p4",
+          "citation": "Fibromyalgia. PMID 42456138.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42456138/",
+          "accessed": "2026-12-19"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-19"
+        }
+      ]
+    }
+  ]
+}

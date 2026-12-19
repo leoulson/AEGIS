@@ -60,12 +60,14 @@ def audit(db, bundles):
             if current["digest"] != cards.digest(pack):
                 report["conflicts"].append(name)
                 continue
-            cards.store(expected, pack)
             ids = {c["id"] for c in pack["cards"]}
             owned = {r[0] for r in db.execute("SELECT id FROM cards WHERE package=?", (name,))}
             if owned - ids:
                 report["conflicts"].append(name)
                 continue
+            # Reuse SQLite pages. Only one reference package needs to reside in RAM.
+            expected.execute("SAVEPOINT reference_pack")
+            cards.store(expected, pack)
             before = len(report["damaged"])
             for card in pack["cards"]:
                 key = card["id"]
@@ -74,6 +76,8 @@ def audit(db, bundles):
                     break
                 if any(left != right for left, right in zip(projection(db, key), projection(expected, key))):
                     report["damaged"].append(key)
+            expected.execute("ROLLBACK TO reference_pack")
+            expected.execute("RELEASE reference_pack")
             if name not in report["conflicts"] and before == len(report["damaged"]):
                 report["verified"].append(name)
     report["foreign_key_error"] = db.execute("PRAGMA foreign_key_check").fetchone() is not None

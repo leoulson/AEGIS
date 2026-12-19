@@ -83,13 +83,25 @@ Se faltar apenas o vínculo Python, instale `python3-gi` pelo gerenciador do Lin
 
 ### Corrigir o botão desativado em versões anteriores
 
-Até a 0.3.7, iniciar pela pasta extraída desativava a atualização. Para instalar a correção pela primeira vez, feche o AEGIS, extraia o ZIP completo da 0.3.8 e execute na nova pasta, como usuário comum
+Até a 0.3.7, iniciar pela pasta extraída desativava a atualização. Para instalar a correção pela primeira vez, feche o AEGIS, extraia o ZIP completo da 0.3.9 e execute na nova pasta, como usuário comum
 
 ```bash
 python3 aegis-linux/aegis.py
 ```
 
-Pressione **Alt+U** e confirme que o painel mostra **Pasta extraída v0.3.8**. Use **Instalar v0.3.8 no Linux → Confirmar e reabrir**. A instalação da cópia local funciona sem internet e preserva a pasta de origem. Caso a janela não feche sozinha, use **Alt+F4**. Na reabertura, confira **Instalada v0.3.8**. Se o painel já identificar uma instalação igual ou mais recente, abra-a pelo menu do Linux. Em sistemas com chave pública provisionada, use uma atualização assinada.
+Pressione **Alt+U** e confirme que o painel mostra **Pasta extraída v0.3.9**. Use **Instalar v0.3.9 no Linux → Confirmar e reabrir**. A instalação da cópia local funciona sem internet e preserva a pasta de origem. Caso a janela não feche sozinha, use **Alt+F4**. Na reabertura, confira **Instalada v0.3.9**. Se o painel já identificar uma instalação igual ou mais recente, abra-a pelo menu do Linux. Em sistemas com chave pública provisionada, use uma atualização assinada.
+
+### Ensaio da 0.3.9 no Raspberry Pi 2
+
+A validação física está pendente. Use Raspberry Pi OS 32 bits, um usuário comum, teclado e um adaptador Wi-Fi USB reconhecido pelo NetworkManager. Registre versão do sistema, adaptador e resultados. Faça o ensaio com dados fictícios e um backup verificado.
+
+1. Inicie a instalação 0.3.8 pelo menu. Salve uma ficha, avalie um flashcard e ajuste o tamanho do texto. Quando o manifesto em `main` anunciar 0.3.9, pressione **Alt+U**, **Atualizar AEGIS**, **Instalar e reabrir** e confirme. Se necessário use **Alt+F4**. Confira a versão, o favorito, o texto e a avaliação.
+2. Desligue a rede e reinicie o aparelho com uma única forma de início automático habilitada. Após login, confira abertura em tela cheia, 13 pacotes verificados e busca por `bronquiolite apneia`. Abra o caso sem mouse. Registre em três partidas o tempo até a primeira busca, o preparo interno em ms, a RAM disponível e a temperatura. O tempo interno exclui o boot e a abertura do Chromium.
+3. Com **Alt+W**, conecte a uma rede protegida própria com a opção de salvar habilitada. Confira a indicação de reconexão automática. Desligue e religue o ponto de acesso. Atualize a lista e confira se a rede voltou sem redigitar a senha. Uma desconexão manual pode inibir a reconexão no Linux.
+4. Teste uma consulta sem rede e confira **Alt+R**. Ao restabelecer a rede, espere a nova tentativa ou consulte manualmente. Com o canal já em 0.3.9, a resposta esperada é que não existe versão mais recente. Progresso em KiB/s e cancelamento durante o download entram em uso a partir do cliente 0.3.9.
+5. Em uma cópia de teste, confira o backup local, a restauração manual e o estado dos dados. O aceite físico exige registrar o resultado de cada etapa.
+
+O lançador registra a cópia anterior ao trocar instalações. Se detectar uma exceção antes do primeiro pedido de diagnóstico da interface, com sessão gráfica e navegador disponíveis, tenta restaurar os arquivos conferidos, pausa a automação e reabre a versão anterior. O banco pessoal é mantido. Na migração da 0.3.8 sem marcador, o recurso exige o evento de instalação e uma das duas cópias 0.3.8 reconhecidas, sem política de assinatura ativa. Não há garantia de recuperação automática em falta de energia, falha antes de carregar o lançador, travamento sem erro, banco incompatível ou cópia anterior inválida. Nesses casos use `--recovery` a partir de uma cópia íntegra.
 
 ### Uso do atualizador
 
@@ -105,7 +117,7 @@ O processo Python consulta `downloads/update.json` e `downloads/AEGIS-Linux-atua
 
 A 0.3.7 introduz suporte à assinatura destacada do manifesto com Ed25519 via OpenSSL 3. O canal atual não contém uma assinatura oficial. Sem chave local, o atualizador mantém a política de HTTPS, SHA-256 e validação do ZIP. O hash sozinho não autentica a origem.
 
-Em distribuição administrada, o responsável guarda a chave privada fora do projeto, executa `python3 aegis-linux/package.py --sign-key /caminho/externo/chave-privada.pem` e publica juntos ZIP, manifesto e assinatura. A chave pública correspondente deve ser conferida por canal independente e provisionada pelo administrador em `/etc/aegis/update.pem`, protegida contra escrita por usuários comuns. Só configure a chave quando houver um canal assinado disponível. Com a chave configurada, a falta de assinatura, chave inválida ou falha do OpenSSL bloqueia a atualização. Não há retorno automático ao modo sem assinatura.
+Em distribuição administrada, o responsável guarda a chave privada fora do projeto, executa `python3 aegis-linux/package.py --sign-key /caminho/externo/chave-privada.pem --public-key /caminho/externo/chave-publica.pem` e publica juntos ZIP, manifesto e assinatura. A chave pública correspondente deve ser conferida por canal independente e provisionada pelo administrador em `/etc/aegis/update.pem`, protegida contra escrita por usuários comuns. Só configure a chave quando houver um canal assinado disponível. Com a chave configurada, a falta de assinatura, chave inválida ou falha do OpenSSL bloqueia a atualização. Não há retorno automático ao modo sem assinatura.
 
 Para instalar por pendrive com a política assinada ativa, use o lançador **já instalado** a partir da 0.3.7 e a pasta contendo `update.json`, `update.sig` e `AEGIS-Linux-atualizado.zip` de uma versão posterior. Feche o aplicativo antes de executar
 
@@ -114,6 +126,8 @@ python3 "${XDG_DATA_HOME:-$HOME/.local/share}/aegis-prototipo/aegis.py" --update
 ```
 
 O instalador verifica a assinatura dos bytes do manifesto, a versão, o tamanho, o hash e a estrutura antes de preparar a troca. A primeira instalação e a recuperação de instalações antigas ainda dependem de uma cópia confiável. Clientes anteriores à 0.3.7 não verificam a assinatura.
+
+A opção `--public-key` verifica a assinatura com a chave indicada antes de substituir os arquivos de distribuição. Teste a cadeia com chaves descartáveis fora do repositório. Para o canal oficial, mantenha a chave privada em ambiente controlado e distribua a pública por meio independente. Não instale uma chave de teste nos aparelhos. Nesta versão, o canal continua sem assinatura oficial e compatível com a 0.3.8.
 
 ### Conectividade e histórico
 
@@ -168,7 +182,7 @@ A verificação de conteúdo ocorre na inicialização, nos diagnósticos e na v
 
 Use **Recuperação → Criar backup verificado**. O arquivo `backup-*.sqlite3` fica ao lado do banco e inclui acervo, favoritos, leituras, preferências e avaliações. Guarde uma cópia em outro dispositivo para se proteger de falha no cartão SD. Os arquivos contêm dados locais de estudo e devem ser protegidos.
 
-Se a interface não abrir, feche as instâncias do AEGIS. Em um terminal, como o mesmo usuário Linux, abra a raiz de um pacote 0.3.8 íntegro e execute
+Se a interface não abrir, feche as instâncias do AEGIS. Em um terminal, como o mesmo usuário Linux, abra a raiz de um pacote 0.3.9 íntegro e execute
 
 ```bash
 python3 aegis-linux/aegis.py --recovery
@@ -210,7 +224,7 @@ O histórico de testes da versão inicial está em [VALIDACAO.md](VALIDACAO.md).
 
 ### Revisão clínica e novos pacotes
 
-Na versão 0.3.7 há 40 fichas de estudo em oito especialidades, nove pacotes e três exemplos de navegação. Os pacotes `content/nefrologia/nefrologia.json` e `content/hematologia/hematologia.json` podem ser importados separadamente. Em uma instalação nova, confira 43 documentos, 40 flashcards e os termos `renal cga` e `hemolitica coombs`.
+Na versão 0.3.9 há 60 fichas de estudo em 12 especialidades, 13 pacotes e três exemplos de navegação. Os pacotes `content/nefrologia/nefrologia.json` e `content/hematologia/hematologia.json` podem ser importados separadamente. Em uma instalação nova, confira 63 documentos, 60 flashcards e os termos `renal cga` e `hemolitica coombs`.
 
 Na raiz do pacote, execute `python3 aegis-linux/aegis.py --export-review revisao.csv`. O arquivo novo, em UTF-8 e separado por ponto e vírgula, contém uma linha por seção dos pacotes distribuídos, com texto, fontes, versão e campos para revisor, data, parecer e correção. Um arquivo existente é preservado. O CSV exclui o banco pessoal e edições locais. Nenhuma marcação na planilha libera uma ficha automaticamente. O responsável deve conferir as fontes originais, revisar o material, registrar o parecer e publicar uma nova revisão do pacote validado.
 
