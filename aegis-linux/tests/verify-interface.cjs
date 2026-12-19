@@ -31,19 +31,50 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
       await page.setViewportSize({width:1440,height:810});
     }
     await page.getByRole('button',{name:'Próximas →'}).click();
-    await page.waitForFunction(() => document.querySelectorAll('.book').length === 3);
+    await page.waitForFunction(() => document.querySelectorAll('.book').length === 13);
     await page.getByRole('button',{name:'← Anteriores'}).click();
     await page.locator('.book').nth(29).waitFor();
+    const wifi = page.locator('#wifi-dialog');
+    const wifiButton = name => wifi.getByRole('button',{name,exact:true}).click();
+    await page.keyboard.press('Alt+w');
+    await wifiButton('Buscar redes');
+    await wifi.getByText('Busca concluída.').waitFor();
+    await wifiButton('Conectar · Clínica');
+    await wifi.getByLabel('Senha da rede').fill('test-only');
+    await wifi.getByLabel('Salvar no Linux e conectar automaticamente').check();
+    await wifiButton('Conectar');
+    await wifi.getByText('Conectado · Clínica',{exact:true}).waitFor();
+    assert.equal(await wifi.locator('input[type=password]').count(),0);
+    await wifiButton('Desconectar');
+    await wifiButton('Confirmar');
+    await wifiButton('Usar perfil');
+    await wifi.getByText('Conectado · Clínica',{exact:true}).waitFor();
+    await wifiButton('Esquecer');
+    await wifiButton('Cancelar');
+    await wifiButton('Esquecer');
+    await wifiButton('Confirmar');
+    await wifi.getByText('Perfil removido do NetworkManager.').waitFor();
+    await wifiButton('Desativar Wi-Fi');
+    await wifiButton('Confirmar');
+    await wifiButton('Ativar Wi-Fi');
+    await wifiButton('Adicionar rede oculta');
+    await page.setViewportSize({width:390,height:810});
+    assert.ok(await wifi.evaluate(d => d.scrollWidth <= d.clientWidth));
+    await wifi.getByLabel('Nome da rede').fill('Rede de testes');
+    await wifi.getByLabel('Senha da rede').fill('test-only');
+    await page.keyboard.press('Escape');
+    await wifi.waitFor({state:'hidden'});
+    await page.setViewportSize({width:1440,height:810});
     const study = page.locator('#study-dialog');
     const tools = action => page.locator('nav [data-study="' + action + '"]').click();
     const closeStudy = async () => {
       await page.locator('#study-close').click();
       await study.waitFor({state:'hidden'});
     };
-    await page.getByText('Pacotes verificados · 7').click();
+    await page.getByText('Pacotes verificados · 9').click();
     await page.getByText('Verificado · aegis.neurologia', {exact:true}).waitFor();
     await tools('cards');
-    await study.getByText(/1 de 30$/).waitFor();
+    await study.getByText(/1 de 40$/).waitFor();
     await study.getByLabel('Especialidade dos flashcards').selectOption('Neurologia');
     await study.getByRole('button',{name:'Mostrar resposta'}).click();
     await study.locator('.study-answer').waitFor();
@@ -58,6 +89,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await closeStudy();
     await tools('settings');
     await study.getByLabel('Tamanho do texto').selectOption('130');
+    await study.getByLabel('Alto contraste').check();
     await study.getByLabel('Atalho 1').selectOption('search');
     await study.getByRole('button',{name:'Salvar preferências'}).click();
     await study.getByText('Preferências salvas neste dispositivo.').waitFor();
@@ -124,6 +156,16 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
         'Ficha de dengue com rolagem horizontal em ' + width);
     }
     for (const [query, title, explanation] of [
+      ["lesao hipoperfusao parenquima", "Lesão renal aguda", "A elevação de 0,4 mg/dL em menos de 48 h"],
+      ["renal cga", "Doença renal crônica", "A albuminúria persistente é marcador de"],
+      ["hipercalemia redistribuicao", "Hipercalemia", "A redistribuição reduz temporariamente a"],
+      ["litiase hidronefrose", "Litíase urinária", "A febre com obstrução sugere infecção de"],
+      ["nefrotica edema", "Síndrome nefrótica", "A creatinina pode permanecer normal apes"],
+      ["ferropriva estoques", "Anemia ferropriva", "A resposta à reposição apoia a deficiênc"],
+      ["cobalamina parestesias", "Deficiência de vitamina B12", "Macrocitose e anemia podem faltar na def"],
+      ["trombocitopenia agregados", "Trombocitopenia imune", "Os agregados podem causar pseudotromboci"],
+      ["falciforme toracica", "Doença falciforme", "A combinação sugere síndrome torácica ag"],
+      ["hemolitica coombs", "Anemia hemolítica", "O conjunto laboratorial favorece hemólis"],
       ["avc penumbra", "AVC isquêmico", "A tomografia inicial pode ser normal no A"],
       ["epilepsia crise", "Epilepsia", "O EEG normal entre crises não exclui epil"],
       ["enxaqueca cgrp", "Enxaqueca", "O início explosivo muda a prioridade. A h"],
@@ -172,6 +214,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await page.getByText('Referência salva.', {exact:true}).waitFor();
     await page.reload();
     await page.waitForFunction(() => document.querySelector('#aegis-library').dataset.font === '130');
+    assert.equal(await page.locator('#aegis-library').getAttribute('data-contrast'),'true');
     await page.locator('.book').nth(29).waitFor();
     await page.getByRole('button',{name:'Salvos',exact:true}).click();
     await page.waitForFunction(() => document.querySelectorAll('.book').length === 1);
@@ -256,6 +299,6 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     assert.deepEqual(external,[]);
     await page.getByRole('button',{name:'Biblioteca',exact:true}).click();
     assert.equal(await page.locator('#medication').isVisible(),false);
-    console.log(JSON.stringify({browser:browser.version(),cards:true,packAudit:true,progress:true,referenceReset:true,neurologia:true,gastroenterologia:true,loopbackOnly:true,dengue:true,infectologia:true,cardiologia:true,pneumologia:true,endocrinologia:true,keyboard:true,powerCancel:true,history:true,updateOffline:true,search:true,filters:true,saved:true,sources:true,diagnostics:true,icons:true,medication_manual:true,medication_reference:true,medication_blocks:true,external_requests:external,js_errors:errors,responsive_widths:[1440,1024,390]}));
+    console.log(JSON.stringify({browser:browser.version(),cards:true,wifiSimulated:true,nefrologia:true,hematologia:true,packAudit:true,progress:true,referenceReset:true,neurologia:true,gastroenterologia:true,loopbackOnly:true,dengue:true,infectologia:true,cardiologia:true,pneumologia:true,endocrinologia:true,keyboard:true,powerCancel:true,history:true,updateOffline:true,search:true,filters:true,saved:true,sources:true,diagnostics:true,icons:true,medication_manual:true,medication_reference:true,medication_blocks:true,external_requests:external,js_errors:errors,responsive_widths:[1440,1024,390]}));
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

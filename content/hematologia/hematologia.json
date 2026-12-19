@@ -1,0 +1,1029 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.hematologia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "hematologia.ferropriva",
+      "title": "Anemia ferropriva · estoques e perdas",
+      "version": 1,
+      "category": "Hematologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Fadiga, palidez e dispneia aos esforços podem acompanhar anemia por deficiência de ferro. Procure a origem da deficiência mesmo quando houver melhora após reposição. Sangramento importante, síncope ou dor torácica exigem atendimento urgente.",
+          "sources": [
+            "p5",
+            "a5",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Ferro e hemoglobina",
+          "body": "Com o esgotamento das reservas, diminui o ferro disponível para síntese de hemoglobina. A deficiência pode preceder a queda da hemoglobina e o aparecimento de microcitose.",
+          "sources": [
+            "p5",
+            "a5"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "História dirigida",
+          "body": "Investigue perdas menstruais e digestivas, dieta, doação de sangue, cirurgias gastrointestinais e condições de má absorção. Uma causa aparente pode coexistir com outra.",
+          "sources": [
+            "p5",
+            "a5"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Hemograma e ferritina",
+          "body": "O hemograma identifica anemia e descreve os índices das hemácias. Ferritina baixa favorece deficiência absoluta. Como a inflamação pode elevar a ferritina, considere saturação de transferrina e contexto inflamatório.",
+          "sources": [
+            "p5",
+            "a5"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outras microcitoses",
+          "body": "Traços talassêmicos e anemia associada à inflamação podem apresentar microcitose. Interpretar as reservas de ferro antes de atribuir o quadro a baixa ingestão ou iniciar reposição prolongada.",
+          "sources": [
+            "p5",
+            "a5"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Reposição e causa",
+          "body": "A equipe planeja reposição oral ou intravenosa conforme tolerância, absorção e necessidade de correção. A investigação da causa deve acompanhar o tratamento da deficiência.",
+          "sources": [
+            "p5",
+            "a5"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Perdas ocultas",
+          "body": "Em homens adultos e mulheres após a menopausa com anemia ferropriva nova e sem causa evidente, investigar o trato gastrointestinal é prioritário. Doença celíaca também pode explicar deficiência de ferro.",
+          "sources": [
+            "p5",
+            "a5"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Resposta insuficiente",
+          "body": "Reavaliar hemoglobina, tolerância, adesão, perda persistente e possibilidade de má absorção. Após correção da anemia, acompanhar a recuperação dos estoques e eventual recorrência.",
+          "sources": [
+            "p5",
+            "a5"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Homem adulto com microcitose e ferritina baixa melhora após reposição de ferro. Sem sintomas digestivos, pode encerrar a investigação?",
+          "sources": [
+            "p5",
+            "a5"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A resposta à reposição apoia a deficiência de ferro, mas não esclarece sua origem. A ausência de sintomas digestivos não exclui sangramento oculto ou doença gastrointestinal relevante. A investigação deve prosseguir.",
+          "sources": [
+            "p5",
+            "a5"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p5",
+          "citation": "Iron Deficiency in Adults: A Review. PMID 40159291.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40159291/",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "a5",
+          "citation": "British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults",
+          "url": "https://gut.bmj.com/content/early/2021/09/15/gutjnl-2021-325210",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "hematologia.b12",
+      "title": "Deficiência de vitamina B12 · parestesias e macrocitose",
+      "version": 1,
+      "category": "Hematologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Parestesias, desequilíbrio, fadiga ou dificuldades cognitivas podem acompanhar deficiência de cobalamina. Alterações neurológicas podem estar presentes mesmo com hemograma normal.",
+          "sources": [
+            "p6",
+            "a6",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Absorção da cobalamina",
+          "body": "O fator intrínseco produzido no estômago participa da absorção no íleo terminal. Gastrite autoimune, gastrectomia e ressecção ileal podem comprometer o processo e orientar a via de reposição.",
+          "sources": [
+            "p6",
+            "a6"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Sinais e contexto",
+          "body": "Pergunte sobre dieta, cirurgia gastrointestinal, medicamentos e exposição ao óxido nitroso. Dificuldade para caminhar, queda de sensibilidade e alteração da propriocepção merecem exame neurológico.",
+          "sources": [
+            "p6",
+            "a6"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Primeiros exames",
+          "body": "Em muitos adultos, B12 total ou ativa é o teste inicial. Registrar suplementação prévia, que pode interferir no resultado. Quando possível, colher amostras antes da reposição sem atrasar cuidados urgentes.",
+          "sources": [
+            "p6",
+            "a6"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Resultado indeterminado",
+          "body": "Sintomas compatíveis com teste inicial inconclusivo podem justificar dosagem de ácido metilmalônico. A suspeita de uso de óxido nitroso muda a escolha dos testes iniciais. Interpretar segundo o laboratório e o quadro clínico.",
+          "sources": [
+            "p6",
+            "a6"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Conduta orientada pela causa",
+          "body": "A equipe decide via e duração da reposição conforme a causa, sintomas e absorção. Se houver suspeita de gastrite autoimune, pode ser indicada pesquisa de anticorpos contra fator intrínseco.",
+          "sources": [
+            "p6",
+            "a6"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Risco neurológico",
+          "body": "Na suspeita de anemia megaloblástica acompanhada por sintomas neurológicos, o NICE recomenda iniciar reposição sem aguardar resultados. Piora neurológica exige avaliação rápida e investigação de outras causas.",
+          "sources": [
+            "p6",
+            "a6"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Reavaliação",
+          "body": "Revisar sintomas, função diária e resposta à reposição. Sintomas persistentes ou novos exigem reavaliar adesão, absorção, necessidade de ajustar a estratégia e diagnósticos alternativos.",
+          "sources": [
+            "p6",
+            "a6"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Após cirurgia envolvendo o íleo terminal, uma pessoa relata formigamento e marcha instável. O volume corpuscular médio é normal. Isso encerra a investigação de B12?",
+          "sources": [
+            "p6",
+            "a6"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Macrocitose e anemia podem faltar na deficiência de vitamina B12. O antecedente cirúrgico e os sintomas justificam avaliação clínica e neurológica rápida, com investigação da absorção e de outras causas.",
+          "sources": [
+            "p6",
+            "a6"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p6",
+          "citation": "Evidence review for diagnostic tests: Vitamin B12 deficiency in over 16s: diagnosis and management PMID 38713794.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38713794/",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "a6",
+          "citation": "Recommendations | Vitamin B12 deficiency in over 16s: diagnosis and management | Guidance | NICE",
+          "url": "https://www.nice.org.uk/guidance/ng239/chapter/recommendations",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "hematologia.pti",
+      "title": "Trombocitopenia imune · exclusão de outras causas",
+      "version": 1,
+      "category": "Hematologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Petéquias, equimoses e sangramento de mucosas podem acompanhar plaquetopenia. A trombocitopenia imune primária (PTI) é um diagnóstico de exclusão. Sangramento intenso ou sinais neurológicos são emergências.",
+          "sources": [
+            "p7",
+            "a7",
+            "b7",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Destruição e produção",
+          "body": "Na PTI, mecanismos imunes aceleram a remoção das plaquetas e podem reduzir sua produção pelos megacariócitos. A contagem isolada não resume o risco individual de sangramento.",
+          "sources": [
+            "p7",
+            "a7",
+            "b7"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Confirmar o resultado",
+          "body": "Verificar hemogramas anteriores, medicamentos recentes, infecções, história familiar e padrão de sangramento. O esfregaço ajuda a reconhecer agregados plaquetários que podem reduzir artificialmente a contagem.",
+          "sources": [
+            "p7",
+            "a7",
+            "b7"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Padrão esperado",
+          "body": "A trombocitopenia costuma ser isolada. História, exame físico, hemograma e revisão do sangue periférico orientam a exclusão de causas alternativas. Nenhum exame isolado confirma todos os casos.",
+          "sources": [
+            "p7",
+            "a7",
+            "b7"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Pistas contra PTI típica",
+          "body": "Esquizócitos, anemia hemolítica, alterações de outras linhagens ou esplenomegalia importante sugerem ampliar a investigação. Trombocitopenia com hemólise microangiopática exige avaliação imediata.",
+          "sources": [
+            "p7",
+            "a7",
+            "b7"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Estratificação",
+          "body": "A decisão entre observar e tratar considera sangramento, contagem de plaquetas, idade, comorbidades, medicamentos e procedimentos previstos. O acompanhamento hematológico orienta a escolha terapêutica.",
+          "sources": [
+            "p7",
+            "a7",
+            "b7"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Sinais de gravidade",
+          "body": "Cefaleia súbita intensa, alteração neurológica, sangramento digestivo ou hemorragia persistente exigem emergência. Não aguardar nova contagem ambulatorial diante desses sinais.",
+          "sources": [
+            "p7",
+            "a7",
+            "b7"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Evolução e causas secundárias",
+          "body": "Rever a hipótese ao longo do tempo. Investigar causas secundárias conforme contexto, incluindo infecções como HIV e hepatite C e doenças autoimunes.",
+          "sources": [
+            "p7",
+            "a7",
+            "b7"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Adulto sem sangramento tem plaquetas baixas em exame de rotina. O laboratório descreve agregados plaquetários no esfregaço. É suficiente para diagnosticar PTI?",
+          "sources": [
+            "p7",
+            "a7",
+            "b7"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Os agregados podem causar pseudotrombocitopenia. A contagem deve ser confirmada com o laboratório, que pode repetir a análise com outro anticoagulante. Só então se investiga uma plaquetopenia verdadeira.",
+          "sources": [
+            "p7",
+            "a7",
+            "b7"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p7",
+          "citation": "Diagnosing Immune Thrombocytopenia: An Update. PMID 42660536.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42660536/",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "a7",
+          "citation": "Updated international consensus report on the investigation and management of primary immune thrombocytopenia - PMC",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6880896/",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "b7",
+          "citation": "Ministério da Saúde. PCDT de trombocitopenia imune primária, 2026.",
+          "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/2026/portaria-conjunta-no-41-pcdt-trombocitopenia#page=2",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "hematologia.falciforme",
+      "title": "Doença falciforme · síndrome torácica aguda",
+      "version": 1,
+      "category": "Hematologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Febre, dor torácica, tosse ou dificuldade respiratória em pessoa com doença falciforme exigem avaliação de emergência. A síndrome torácica aguda pode progredir rapidamente, inclusive durante internação por dor.",
+          "sources": [
+            "p8",
+            "a8",
+            "b8",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Falcização e hipóxia",
+          "body": "A desoxigenação favorece polimerização da hemoglobina S e alteração das hemácias. Obstrução microvascular e inflamação pulmonar podem agravar a hipóxia e perpetuar a falcização.",
+          "sources": [
+            "p8",
+            "a8",
+            "b8"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Vigilância durante crise dolorosa",
+          "body": "Acompanhar surgimento de tosse, taquipneia, febre e queda da saturação em relação ao basal. Um quadro inicialmente dominado por dor pode ganhar manifestações respiratórias.",
+          "sources": [
+            "p8",
+            "a8",
+            "b8"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Conceito diagnóstico",
+          "body": "Em paciente com doença falciforme, novo infiltrado pulmonar em exame de imagem associado a febre ou sintomas respiratórios sustenta síndrome torácica aguda. Avaliar oxigenação, hemograma e evolução radiológica.",
+          "sources": [
+            "p8",
+            "a8",
+            "b8"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Processos associados",
+          "body": "Infecção pulmonar pode desencadear ou acompanhar a síndrome. Outros mecanismos incluem infarto pulmonar e embolização gordurosa. A hipótese infecciosa não exclui a complicação falciforme.",
+          "sources": [
+            "p8",
+            "a8",
+            "b8"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Suporte hospitalar",
+          "body": "A equipe avalia oxigênio em caso de hipoxemia, analgesia com vigilância respiratória, antibióticos empíricos, hidratação individualizada e espirometria de incentivo quando indicada.",
+          "sources": [
+            "p8",
+            "a8",
+            "b8"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Agravamento",
+          "body": "Aumento da necessidade de oxigênio, dificuldade respiratória progressiva ou extensão dos infiltrados exigem reavaliação imediata. Hematologia e terapia intensiva podem ser necessárias para suporte e decisão transfusional.",
+          "sources": [
+            "p8",
+            "a8",
+            "b8"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Planejamento após a crise",
+          "body": "Revisar eventos prévios com a equipe de referência. Oriente reconhecimento de sinais de alerta e acesso rápido à emergência caso voltem febre, dor torácica ou dispneia.",
+          "sources": [
+            "p8",
+            "a8",
+            "b8"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Durante internação por dor óssea, adulto com doença falciforme desenvolve febre, queda de saturação e novo infiltrado pulmonar. Considerar apenas pneumonia é suficiente?",
+          "sources": [
+            "p8",
+            "a8",
+            "b8"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A combinação sugere síndrome torácica aguda. Pneumonia pode coexistir e desencadear o quadro. A prioridade é avaliação hospitalar imediata da oxigenação e da gravidade, com tratamento e vigilância de progressão.",
+          "sources": [
+            "p8",
+            "a8",
+            "b8"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p8",
+          "citation": "High risk and low prevalence diseases: Acute chest syndrome in sickle cell disease. PMID 35717760.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35717760/",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "a8",
+          "citation": "Complications of SCD: Acute Chest Syndrome | Sickle Cell Disease (SCD) | CDC",
+          "url": "https://www.cdc.gov/sickle-cell/complications/acute-chest-syndrome.html",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "b8",
+          "citation": "Ministério da Saúde. Doença falciforme, sinais de alerta.",
+          "url": "https://bvsms.saude.gov.br/bvs/cartazes/doenca_falciforme_eventos_agudos_sinais.pdf#page=1",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "hematologia.hemolise",
+      "title": "Anemia hemolítica · reticulócitos e haptoglobina",
+      "version": 1,
+      "category": "Hematologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Anemia acompanhada de icterícia, urina escura ou aumento do baço pode sugerir hemólise. Queda rápida da hemoglobina, instabilidade ou sintomas após transfusão exigem avaliação urgente.",
+          "sources": [
+            "p9",
+            "a9",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Dois compartimentos",
+          "body": "Na hemólise intravascular, hemácias se rompem na circulação e liberam hemoglobina. Na extravascular, predominam remoção e degradação por macrófagos no baço e no fígado. Os mecanismos podem coexistir.",
+          "sources": [
+            "p9",
+            "a9"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Resposta da medula",
+          "body": "O aumento de reticulócitos sugere resposta medular à perda de hemácias. Uma resposta pequena pode ocorrer na fase inicial ou quando também existe limitação da produção. Sangramento pode igualmente elevar reticulócitos.",
+          "sources": [
+            "p9",
+            "a9"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Padrão laboratorial",
+          "body": "Aumento de desidrogenase lática (LDH), bilirrubina indireta e reticulócitos com queda da haptoglobina apoia hemólise. Interpretar o conjunto porque esses marcadores também se alteram em outras condições.",
+          "sources": [
+            "p9",
+            "a9"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Morfologia das hemácias",
+          "body": "Esferócitos podem aparecer na esferocitose hereditária e na hemólise imune. Esquizócitos sugerem fragmentação mecânica, incluindo microangiopatia. A morfologia orienta exames adicionais.",
+          "sources": [
+            "p9",
+            "a9"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Classificação imunológica",
+          "body": "O teste direto de antiglobulina, também chamado Coombs direto, pesquisa imunoglobulina ou complemento ligados às hemácias. Positividade em contexto de hemólise favorece causa imune. Integrar o resultado com história e esfregaço.",
+          "sources": [
+            "p9",
+            "a9"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Quando agir rapidamente",
+          "body": "Hemólise com esquizócitos, plaquetopenia e sinais de lesão orgânica levanta suspeita de microangiopatia trombótica. Requer avaliação hospitalar urgente, mesmo sem todos os sinais clássicos.",
+          "sources": [
+            "p9",
+            "a9"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Investigação dirigida",
+          "body": "Rever exposição a fármacos, infecções, transfusões e antecedentes familiares. O acompanhamento de hemoglobina e marcadores de hemólise ajuda a avaliar a evolução enquanto a equipe trata a causa.",
+          "sources": [
+            "p9",
+            "a9"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Paciente com anemia, reticulocitose, LDH e bilirrubina indireta elevadas e haptoglobina reduzida tem esferócitos. A morfologia define causa imune?",
+          "sources": [
+            "p9",
+            "a9"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O conjunto laboratorial favorece hemólise. Esferócitos também podem ocorrer em doenças hereditárias. O teste direto de antiglobulina ajuda a investigar mecanismo imune, em conjunto com a história e os demais achados.",
+          "sources": [
+            "p9",
+            "a9"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p9",
+          "citation": "Hemolytic Anemia: Evaluation and Differential Diagnosis. PMID 30215915.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30215915/",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "a9",
+          "citation": "Visão geral da anemia hemolítica - Hematologia - Manuais MSD edição para profissionais",
+          "url": "https://www.msdmanuals.com/pt/profissional/hematologia/anemias-causadas-por-hem%C3%B3lise/vis%C3%A3o-geral-da-anemia-hemol%C3%ADtica?autoredirectid=51327&ruleredirectid=763autoredirectid%3D9455",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-18"
+        }
+      ]
+    }
+  ]
+}

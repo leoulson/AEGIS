@@ -42,6 +42,41 @@ O modo labwc gerencia uma linha marcada em `~/.config/labwc/autostart`. Remova q
 
 No menu do AEGIS, **Reiniciar** e **Desligar** afetam o computador inteiro. Salve o trabalho de todos os programas. A confirmação expira em 30 segundos e o foco inicial fica em **Cancelar**. O aplicativo recusa o pedido durante a verificação ou com pacote aguardando instalação. Nesse caso, termine ou cancele a atualização antes. O pedido usa systemctl com os privilégios da sessão, sem sudo. A política do Linux pode recusar a operação.
 
+## Wi-Fi e diagnóstico do Raspberry Pi
+
+A v0.3.7 continua sendo um aplicativo Linux. O [Raspberry Pi 2 Model B](https://www.raspberrypi.com/documentation/computers/getting-started.html) precisa de adaptador Wi-Fi USB com driver e firmware compatíveis. Verifique se o país da WLAN está correto nas configurações do Raspberry Pi OS. Uma ligação Ethernet também pode ser usada para atualizar o aplicativo.
+
+### Requisitos opcionais para Wi-Fi
+
+Use uma sessão gráfica local de usuário comum com D-Bus, NetworkManager ativo e PyGObject do Python do sistema. Em Raspberry Pi OS com NetworkManager, confira
+
+```bash
+systemctl is-active NetworkManager
+/usr/bin/python3 -c "from gi.repository import Gio, GLib"
+nmcli device status
+/usr/bin/python3 aegis-linux/aegis.py --device-report
+```
+
+Se faltar apenas o vínculo Python, instale `python3-gi` pelo gerenciador do Linux e use `/usr/bin/python3` para iniciar ou instalar o AEGIS. Em sistemas com outro gerenciador, planeje a migração localmente antes de ativar o NetworkManager, pois trocar serviços pode derrubar o acesso remoto. O AEGIS não altera serviços, regras do Polkit ou o país da WLAN. Não execute o aplicativo com sudo. Se o desktop solicitar autorização, use a janela nativa. Falta de autorização, adaptador ou bibliotecas não impede estudar offline.
+
+### Conectar pelo teclado
+
+1. Pressione **Alt+W** ou selecione **Wi-Fi** em **Dispositivo**. Use Tab, Shift+Tab, Enter e Esc. Em **Preferências**, Wi-Fi também pode ocupar um atalho Alt+1 a Alt+3. O modo **Alto contraste** fica no mesmo painel.
+2. Selecione o adaptador quando houver mais de um. **Buscar redes** solicita uma nova varredura. **Atualizar lista** consulta o estado atual. A lista mostra intensidade do sinal e segurança.
+3. Selecione uma rede WPA2 ou WPA3 Pessoal ou use **Adicionar rede oculta**. Digite a senha. Marque **Salvar no Linux e conectar automaticamente** se quiser guardar um perfil para seu usuário. A configuração IP é automática. Para perfis corporativos, certificados e IP fixo, configure primeiro o perfil no Linux. Use **Usar perfil** quando estiver disponível.
+4. **Conectar sem senha** cria uma conexão temporária em rede aberta. A conexão temporária pode permanecer ativa após fechar o AEGIS, até ser desconectada. As credenciais seguem pela interface local de sessão e por D-Bus ao NetworkManager. O AEGIS não as grava em arquivos, histórico, argumentos de processo ou backups do acervo.
+5. Confirme antes de desconectar, desativar o rádio ou esquecer um perfil. O rádio afeta todos os adaptadores Wi-Fi. Esquecer remove o perfil do Linux, inclusive se compartilhado. Fechar a janela do painel durante a tentativa não cancela a solicitação já enviada.
+6. Uma conexão local não comprova acesso à internet. O retorno da rede antecipa uma tentativa de atualização pendente. Sem autorização anterior ou busca manual, o AEGIS não inicia downloads.
+
+### Ensaio no Raspberry Pi 2
+
+`--device-report` gera JSON local com modelo, arquitetura, largura do Python, interfaces sem fio, estado do NetworkManager, gatilhos de LED que o kernel expõe, recursos, sessão e diagnóstico do acervo. Não lista nomes de redes ou credenciais. O comando retorna zero ao emitir o relatório. Verifique `erros` e `dispositivo` separadamente. A presença de um gatilho não comprova que o LED piscou.
+
+- [ ] Registrar modelo, sistema, adaptador USB, versão e resultado de `--check` na sessão gráfica.
+- [ ] Reiniciar com o início automático habilitado e testar busca, leitura, flashcards e calculadora com a rede desligada.
+- [ ] Conectar a uma rede de teste, confirmar falha de senha incorreta e reconexão do perfil salvo. Testar a remoção do perfil de teste e a ausência do adaptador.
+- [ ] Verificar o canal de atualização, backup e recuperação em cópia de teste do banco. Observar o LED e conferir temperatura, RAM e espaço após uso continuado.
+
 ## Atualização
 
 ### Pelo aplicativo instalado
@@ -52,9 +87,21 @@ No menu do AEGIS, **Reiniciar** e **Desligar** afetam o computador inteiro. Salv
 4. Aguarde a confirmação da versão verificada. Feche a janela normalmente com Alt+F4 e aguarde a instalação antes de reabrir. Se desistir, selecione **Cancelar instalação** antes de fechar. Desmarcar a automação interrompe buscas futuras. Para cancelar também um pacote pronto, use o botão de cancelamento. Fechar durante o download descarta a transferência incompleta.
 5. Na próxima abertura, verifique a versão no diagnóstico. Se a instalação falhar, confira o espaço livre, a data e a hora do dispositivo e as permissões de escrita. Para falhas de conexão, verifique também os certificados do sistema e o acesso a `raw.githubusercontent.com`.
 
-Somente o processo Python acessa pela rede os caminhos fixos `downloads/update.json` e `downloads/AEGIS-Linux-atualizado.zip`. Não são enviados termos de busca, dados da calculadora ou informações do acervo. A versão instalada permanece ativa durante a leitura. O instalador testa o pacote em diretório temporário antes de trocar a pasta e conserva a instalação anterior e um backup do banco. Não desligue o aparelho durante a instalação.
+O processo Python consulta `downloads/update.json` e `downloads/AEGIS-Linux-atualizado.zip` em `raw.githubusercontent.com/leoulson/AEGIS/main`. Quando existe chave pública configurada, consulta também `downloads/update.sig`. Termos de busca, credenciais e dados clínicos não fazem parte dessas requisições. A troca de versão preserva o banco e mantém uma cópia da instalação anterior. Não desligue o dispositivo durante a instalação.
 
-**Limite de confiança.** O manifesto e o ZIP vêm do mesmo repositório via HTTPS. O hash verifica a integridade da transferência. Não há assinatura independente contra alteração da origem. Quem precisa operar sem essa confiança deve manter a automação desativada e conferir a procedência da cópia usada manualmente.
+### Assinatura opcional e instalação por mídia
+
+A 0.3.7 introduz suporte à assinatura destacada do manifesto com Ed25519 via OpenSSL 3. O canal atual não contém uma assinatura oficial. Sem chave local, o atualizador mantém a política de HTTPS, SHA-256 e validação do ZIP. O hash sozinho não autentica a origem.
+
+Em distribuição administrada, o responsável guarda a chave privada fora do projeto, executa `python3 aegis-linux/package.py --sign-key /caminho/externo/chave-privada.pem` e publica juntos ZIP, manifesto e assinatura. A chave pública correspondente deve ser conferida por canal independente e provisionada pelo administrador em `/etc/aegis/update.pem`, protegida contra escrita por usuários comuns. Só configure a chave quando houver um canal assinado disponível. Com a chave configurada, a falta de assinatura, chave inválida ou falha do OpenSSL bloqueia a atualização. Não há retorno automático ao modo sem assinatura.
+
+Para instalar por pendrive com a política assinada ativa, use o lançador **já instalado** a partir da 0.3.7 e a pasta contendo `update.json`, `update.sig` e `AEGIS-Linux-atualizado.zip` de uma versão posterior. Feche o aplicativo antes de executar
+
+```bash
+python3 "${XDG_DATA_HOME:-$HOME/.local/share}/aegis-prototipo/aegis.py" --update-from /caminho/da/pasta
+```
+
+O instalador verifica a assinatura dos bytes do manifesto, a versão, o tamanho, o hash e a estrutura antes de preparar a troca. A primeira instalação e a recuperação de instalações antigas ainda dependem de uma cópia confiável. Clientes anteriores à 0.3.7 não verificam a assinatura.
 
 ### Conectividade e histórico
 
@@ -88,7 +135,7 @@ O painel de progresso contabiliza todos os cartões da especialidade selecionada
 - **Leituras** mostra os últimos 20 documentos distintos abertos, com horário do sistema. **Limpar histórico** pede confirmação e mantém os favoritos e as avaliações. Desmarcar o registro em **Preferências** interrompe novas gravações e mantém as anteriores. Os backups antigos ainda contêm o histórico salvo na ocasião.
 - Em **Preferências**, selecione 100%, 115%, 130% ou 150% para o texto de leitura e os flashcards. Escolha três atalhos diferentes para a tela inicial e salve. O padrão de **Alt+1**, **Alt+2** e **Alt+3** é abrir flashcards, leituras e calculadora, respectivamente. Também é possível escolher busca, salvos ou atualizações. Os botões continuam disponíveis se o desktop interceptar as teclas.
 
-## Verificação do acervo na 0.3.6
+## Verificação do acervo
 
 O painel **Diagnóstico do dispositivo → Pacotes verificados** detalha as edições incluídas. Use **Verificar novamente** para repetir a conferência. Para testar o banco pelo terminal, sem Chromium ou sessão gráfica, use
 
@@ -96,7 +143,7 @@ O painel **Diagnóstico do dispositivo → Pacotes verificados** detalha as edi�
 python3 aegis-linux/aegis.py --verify-library
 ```
 
-Em instalação nova, abra o aplicativo uma vez para criar o banco. Para um acervo personalizado, acrescente `--db CAMINHO`. O comando retorna 0 quando todos os sete pacotes incluídos puderam ser confrontados com a mesma edição. O código 1 indica falha ou verificação parcial. Confira os campos do relatório.
+Em instalação nova, abra o aplicativo uma vez para criar o banco. Para um acervo personalizado, acrescente `--db CAMINHO`. O comando retorna 0 quando todos os nove pacotes incluídos puderam ser confrontados com a mesma edição. O código 1 indica falha ou verificação parcial. Confira os campos do relatório.
 
 - `verified` lista os pacotes conferidos, incluindo textos, seções, referências, vínculos e ações. A comparação usa a cópia local do pacote. O manifesto da instalação verifica hashes e não tem assinatura digital.
 - `pending` indica pacote ausente ou antigo. O lançador tenta importá-lo na próxima abertura. Um identificador já ocupado por outra origem pode impedir a importação.
@@ -109,7 +156,7 @@ A verificação de conteúdo ocorre na inicialização, nos diagnósticos e na v
 
 Use **Recuperação → Criar backup verificado**. O arquivo `backup-*.sqlite3` fica ao lado do banco e inclui acervo, favoritos, leituras, preferências e avaliações. Guarde uma cópia em outro dispositivo para se proteger de falha no cartão SD. Os arquivos contêm dados locais de estudo e devem ser protegidos.
 
-Se a interface não abrir, feche as instâncias do AEGIS. Em um terminal, como o mesmo usuário Linux, abra a raiz de um pacote 0.3.6 íntegro e execute
+Se a interface não abrir, feche as instâncias do AEGIS. Em um terminal, como o mesmo usuário Linux, abra a raiz de um pacote 0.3.7 íntegro e execute
 
 ```bash
 python3 aegis-linux/aegis.py --recovery
@@ -148,6 +195,13 @@ O lançador reaproveita a verificação de pacotes, banco e navegador durante a 
 O histórico de testes da versão inicial está em [VALIDACAO.md](VALIDACAO.md). A execução física da versão atual ainda requer validação.
 
 ## Biblioteca médica
+
+### Revisão clínica e novos pacotes
+
+Na versão 0.3.7 há 40 fichas de estudo em oito especialidades, nove pacotes e três exemplos de navegação. Os pacotes `content/nefrologia/nefrologia.json` e `content/hematologia/hematologia.json` podem ser importados separadamente. Em uma instalação nova, confira 43 documentos, 40 flashcards e os termos `renal cga` e `hemolitica coombs`.
+
+Na raiz do pacote, execute `python3 aegis-linux/aegis.py --export-review revisao.csv`. O arquivo novo, em UTF-8 e separado por ponto e vírgula, contém uma linha por seção dos pacotes distribuídos, com texto, fontes, versão e campos para revisor, data, parecer e correção. Um arquivo existente é preservado. O CSV exclui o banco pessoal e edições locais. Nenhuma marcação na planilha libera uma ficha automaticamente. O responsável deve conferir as fontes originais, revisar o material, registrar o parecer e publicar uma nova revisão do pacote validado.
+
 
 ### Neurologia e Gastroenterologia
 

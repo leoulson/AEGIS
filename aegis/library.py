@@ -19,7 +19,9 @@ PNEUMOLOGIA = DEMO.parent / "pneumologia" / "pneumologia.json"
 ENDOCRINOLOGIA = DEMO.parent / "endocrinologia" / "endocrinologia.json"
 NEUROLOGIA = DEMO.parent / "neurologia" / "neurologia.json"
 GASTRO = DEMO.parent / "gastroenterologia" / "gastroenterologia.json"
-BUNDLED = (DENGUE, INFECTOLOGIA, CARDIOLOGIA, PNEUMOLOGIA, ENDOCRINOLOGIA, NEUROLOGIA, GASTRO)
+NEFRO = DEMO.parent / "nefrologia" / "nefrologia.json"
+HEMATO = DEMO.parent / "hematologia" / "hematologia.json"
+BUNDLED = (DENGUE, INFECTOLOGIA, CARDIOLOGIA, PNEUMOLOGIA, ENDOCRINOLOGIA, NEUROLOGIA, GASTRO, NEFRO, HEMATO)
 FIELDS = ("id", "title", "category", "source", "reviewed", "body")
 
 

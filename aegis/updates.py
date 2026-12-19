@@ -1,10 +1,11 @@
-"""Updates from the project's main branch. HTTPS is the trust boundary."""
+"""Updates from the project's main branch. Optional detached manifest signature anchored outside the installation."""
 from datetime import datetime, timezone
 from tempfile import TemporaryDirectory
 from hashlib import sha256
 from http.client import HTTPException
 from io import BytesIO
 import json
+import subprocess
 from pathlib import Path, PurePosixPath
 import re
 from stat import S_IFMT, S_IFREG
@@ -22,6 +23,66 @@ LIMIT = 8 * 1024 * 1024
 EXPANDED = 32 * 1024 * 1024
 RETRY = 300
 INTERVAL = 6 * 3600
+
+
+PUBLIC_KEY = Path("/etc/aegis/update.pem")
+
+
+def requires_signature():
+    try:
+        PUBLIC_KEY.lstat()
+    except FileNotFoundError:
+        return False
+    except OSError:
+        return True
+    return True
+
+
+class SignatureError(ValueError):
+    pass
+
+
+def verify_signature(raw, signature):
+    if not 0 < len(signature) <= 1024:
+        raise SignatureError("Assinatura inválida.")
+    with TemporaryDirectory() as folder:
+        manifest = Path(folder) / "update.json"
+        detached = Path(folder) / "update.sig"
+        manifest.write_bytes(raw)
+        detached.write_bytes(signature)
+        try:
+            subprocess.run(["/usr/bin/openssl", "pkeyutl", "-verify", "-pubin", "-rawin",
+                            "-inkey", str(PUBLIC_KEY), "-in", str(manifest), "-sigfile", str(detached)],
+                           capture_output=True, check=True, timeout=10, stdin=subprocess.DEVNULL)
+        except (OSError, subprocess.SubprocessError):
+            raise SignatureError("A assinatura da atualização não pôde ser confirmada.") from None
+
+
+def checked_manifest(download):
+    raw = download("update.json", 4096)
+    if requires_signature():
+        try:
+            verify_signature(raw, download("update.sig", 1024))
+        except (OSError, HTTPException, ValueError) as exc:
+            raise SignatureError("Assinatura ausente ou inválida. Atualização bloqueada.") from exc
+    return available(raw)
+
+
+def offline_update(folder):
+    def read(name, limit):
+        path = folder / name
+        if path.is_symlink() or not path.is_file():
+            raise ValueError("Arquivo ausente ou inválido — " + name)
+        with path.open("rb") as stream:
+            return stream.read(limit + 1)
+    if not requires_signature():
+        raise ValueError("Atualização por mídia requer chave pública configurada em /etc/aegis/update.pem.")
+    info = checked_manifest(read)
+    if not info:
+        raise ValueError("A versão precisa ser mais recente que a instalada.")
+    data = read(PACKAGE, info["size"])
+    verify(data, info)
+    return info["version"], data
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -194,7 +255,7 @@ class Updater:
         message = "Falha na verificação. A versão atual foi mantida."
         retry = False
         try:
-            info = available(self.download("update.json", 4096))
+            info = checked_manifest(self.download)
             github = "connected"
             if info is None:
                 message = "Nenhuma versão mais recente na main."
@@ -206,6 +267,9 @@ class Updater:
                 pending = (info["version"], data)
                 message = ("Versão " + info["version"] + " verificada. Feche normalmente (Alt+F4) "
                            "para instalar. Depois, abra o AEGIS novamente.")
+        except SignatureError as error:
+            record(self.state, "Assinatura rejeitada", __version__)
+            message = str(error)
         except (OSError, HTTPException):
             github = "unavailable"
             retry = True

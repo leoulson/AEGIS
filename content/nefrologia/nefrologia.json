@@ -1,0 +1,1029 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.nefrologia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "nefrologia.lra",
+      "title": "Lesão renal aguda · creatinina e diurese",
+      "version": 1,
+      "category": "Nefrologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Uma queda recente da função renal pode ocorrer mesmo com diurese preservada. Compare creatinina, débito urinário e evolução clínica. Anúria, falta de ar ou alteração de consciência exigem avaliação imediata.",
+          "sources": [
+            "p0",
+            "a0",
+            "k0",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Perfusão, parênquima e drenagem",
+          "body": "A filtração pode cair por redução da perfusão, dano no próprio rim ou obstrução urinária. Mais de um mecanismo pode coexistir. Hipoperfusão prolongada pode evoluir com lesão tubular.",
+          "sources": [
+            "p0",
+            "a0",
+            "k0"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Linha do tempo",
+          "body": "Procure o último resultado estável, perdas digestivas, infecção, hipotensão, retenção urinária, exposição a contraste e medicamentos recentes. A creatinina pode demorar a subir após o insulto.",
+          "sources": [
+            "p0",
+            "a0",
+            "k0"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Critérios KDIGO",
+          "body": "Basta um dos seguintes critérios. Aumento de creatinina de pelo menos 0,3 mg/dL em 48 horas, elevação para pelo menos 1,5 vez o basal em até sete dias ou diurese abaixo de 0,5 mL/kg/h durante seis horas.",
+          "sources": [
+            "p0",
+            "a0",
+            "k0"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Avaliação da causa",
+          "body": "Examine perfusão e congestão, faça análise de urina e procure obstrução. Hematúria associada a proteinúria sem causa evidente sugere investigação de nefrite. Ultrassom ajuda quando há risco de obstrução ou causa incerta.",
+          "sources": [
+            "p0",
+            "a0",
+            "k0"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Prioridades",
+          "body": "Corrigir a causa e reavaliar medicamentos e balanço hídrico com a equipe. Distinguir hipovolemia de sobrecarga antes de decidir sobre fluidos. Acompanhar eletrólitos e equilíbrio ácido-base.",
+          "sources": [
+            "p0",
+            "a0",
+            "k0"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Quando escalar",
+          "body": "Hipercalemia, acidose, edema pulmonar ou manifestações urêmicas sem resposta às medidas clínicas exigem avaliação urgente para suporte renal. Uma creatinina isolada não define necessidade de diálise.",
+          "sources": [
+            "p0",
+            "a0",
+            "k0"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Depois da fase aguda",
+          "body": "Registrar a evolução da função renal e organizar reavaliação após a alta. Recuperação parcial e comorbidades influenciam a frequência de controle e a indicação de nefrologia.",
+          "sources": [
+            "p0",
+            "a0",
+            "k0"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Creatinina passou de 0,9 a 1,3 mg/dL em 36 horas. O volume urinário está preservado. O critério de lesão renal aguda foi atendido?",
+          "sources": [
+            "p0",
+            "a0",
+            "k0"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A elevação de 0,4 mg/dL em menos de 48 horas atende ao critério de creatinina. Diurese preservada não exclui a lesão. A causa ainda precisa ser investigada.",
+          "sources": [
+            "p0",
+            "a0",
+            "k0"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p0",
+          "citation": "Acute Kidney Injury PMID 28722925.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28722925/",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "a0",
+          "citation": "Recommendations | Acute kidney injury: prevention, detection and management | Guidance | NICE",
+          "url": "https://www.nice.org.uk/guidance/ng148/chapter/Recommendations",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "k0",
+          "citation": "KDIGO. Critérios de lesão renal aguda.",
+          "url": "https://kdigo.org/wp-content/uploads/2017/04/KDIGO-AKI-Guideline_Cass-2014.pdf#page=9",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "nefrologia.drc",
+      "title": "Doença renal crônica · filtração e albuminúria",
+      "version": 1,
+      "category": "Nefrologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Doença renal crônica implica alteração estrutural ou funcional com repercussão para a saúde por pelo menos três meses. Sintomas podem faltar. Avalie simultaneamente filtração e lesão renal.",
+          "sources": [
+            "p1",
+            "a1",
+            "k1",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Dois eixos",
+          "body": "A taxa de filtração glomerular estimada (TFGe) representa função de filtração. A relação albumina/creatinina na urina (RAC) avalia perda de albumina. Pode existir albuminúria importante com TFGe preservada.",
+          "sources": [
+            "p1",
+            "a1",
+            "k1"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Quem investigar",
+          "body": "Diabetes, hipertensão, antecedente familiar e episódio prévio de lesão renal aguda ajudam a identificar risco. Verifique resultados anteriores e revise medicamentos e exposições.",
+          "sources": [
+            "p1",
+            "a1",
+            "k1"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Confirmar cronicidade",
+          "body": "TFGe abaixo de 60 mL/min/1,73 m² ou marcador persistente de dano, como RAC de pelo menos 30 mg/g, pode preencher critério. Procure exames anteriores ou repita a avaliação para documentar duração e excluir alteração transitória.",
+          "sources": [
+            "p1",
+            "a1",
+            "k1"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Resultado isolado",
+          "body": "Uma TFGe entre 60 e 89 sem outros marcadores de dano não estabelece doença. Diante de piora recente, investigue alteração aguda imediatamente. Não aguarde três meses para avaliar uma situação aguda.",
+          "sources": [
+            "p1",
+            "a1",
+            "k1"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Classificação CGA",
+          "body": "Registre causa, categoria de filtração glomerular e categoria de albuminúria. A combinação orienta a estimativa de risco, frequência de acompanhamento e necessidade de avaliação especializada.",
+          "sources": [
+            "p1",
+            "a1",
+            "k1"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Risco de progressão",
+          "body": "Maior albuminúria e menor filtração associam-se a maior risco renal e cardiovascular. Deterioração inesperada requer revisar o quadro clínico e possíveis fatores reversíveis.",
+          "sources": [
+            "p1",
+            "a1",
+            "k1"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Acompanhamento",
+          "body": "Monitorar pressão, TFGe e RAC. Discutir com a equipe controle de fatores de risco, segurança dos medicamentos e indicação de terapias protetoras conforme a causa e o estágio.",
+          "sources": [
+            "p1",
+            "a1",
+            "k1"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Adulto com TFGe de 85 mL/min/1,73 m² e RAC de 110 e 125 mg/g em amostras separadas por quatro meses, sem causa transitória. A filtração exclui doença crônica?",
+          "sources": [
+            "p1",
+            "a1",
+            "k1"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A albuminúria persistente é marcador de dano renal mesmo com filtração relativamente preservada. Neste exemplo, a duração e a magnitude sustentam doença renal crônica. É preciso investigar a causa.",
+          "sources": [
+            "p1",
+            "a1",
+            "k1"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p1",
+          "citation": "Executive summary of the KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease: known knowns and known unknowns. PMID 38519239.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38519239/",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "a1",
+          "citation": "KDIGO. Diretriz de avaliação e manejo da doença renal crônica, 2024.",
+          "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=34",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "k1",
+          "citation": "National Kidney Foundation. Critérios de doença renal crônica.",
+          "url": "https://www.kidney.org/what-criteria-ckd",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "nefrologia.hipercalemia",
+      "title": "Hipercalemia · ECG e redistribuição",
+      "version": 1,
+      "category": "Nefrologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Potássio elevado pode causar arritmias graves, às vezes sem sintomas prévios. Fraqueza intensa, palpitação, síncope ou elevação importante conhecida exigem avaliação de emergência.",
+          "sources": [
+            "p2",
+            "a2",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Gradiente de potássio",
+          "body": "O aumento do potássio extracelular altera o potencial de membrana e a condução cardíaca. O valor sérico pode subir por menor excreção, saída de potássio das células ou combinação desses mecanismos.",
+          "sources": [
+            "p2",
+            "a2"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Contexto clínico",
+          "body": "Procure lesão renal, doença renal crônica, destruição tecidual e medicamentos que diminuem a eliminação de potássio. Avalie a velocidade de elevação e o estado circulatório.",
+          "sources": [
+            "p2",
+            "a2"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "ECG e monitorização",
+          "body": "A UK Kidney Association orienta ECG urgente em adultos hospitalizados com potássio a partir de 6,0 mmol/L. Ondas T apiculadas e alargamento do QRS são possíveis. Traçado normal não afasta gravidade.",
+          "sources": [
+            "p2",
+            "a2"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Pseudo-hipercalemia",
+          "body": "Hemólise da amostra pode elevar o resultado. Confira a coleta e solicite confirmação rápida se houver dúvida. Instabilidade ou alterações compatíveis exigem medidas emergenciais sem aguardar uma repetição de rotina.",
+          "sources": [
+            "p2",
+            "a2"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Objetivos distintos",
+          "body": "No hospital, a equipe avalia proteção cardíaca com cálcio quando indicada, deslocamento temporário para dentro das células e remoção efetiva de potássio. Cada medida tem objetivo próprio.",
+          "sources": [
+            "p2",
+            "a2"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Recorrência",
+          "body": "Insulina desloca potássio para as células e pode causar hipoglicemia. A redistribuição é transitória. Sem eliminação adequada, o potássio pode subir novamente. A equipe deve monitorar glicemia e potássio.",
+          "sources": [
+            "p2",
+            "a2"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Eliminação",
+          "body": "Diuréticos em pacientes selecionados, agentes que ligam potássio no intestino e diálise atuam na remoção. A escolha depende da urgência, função renal, diurese e resposta clínica.",
+          "sources": [
+            "p2",
+            "a2"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Paciente com doença renal e hipercalemia grave melhora após medidas de redistribuição. A queda inicial demonstra eliminação do excesso?",
+          "sources": [
+            "p2",
+            "a2"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A redistribuição reduz temporariamente a concentração sérica sem necessariamente reduzir o estoque corporal. É preciso reavaliar potássio e glicemia e definir a estratégia de eliminação com a equipe.",
+          "sources": [
+            "p2",
+            "a2"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p2",
+          "citation": "Acute hyperkalemia in the emergency department: a summary from a Kidney Disease: Improving Global Outcomes conference. PMID 32852924.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32852924/",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "a2",
+          "citation": "11.1.2. II Hyperkalaemia in Hospital (Guidelines 14.1 - 14.2) - UK Kidney Association",
+          "url": "https://guidelines.ukkidney.org/hyperkalaemia/11-1-ii-hyperkalaemia-in-hospital/11-1-2-ii-hyperkalaemia-in-hospital-14-1-14-2/",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "nefrologia.litiase",
+      "title": "Litíase urinária · cólica e obstrução",
+      "version": 1,
+      "category": "Nefrologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Dor súbita em flanco irradiada para a virilha com náusea pode sugerir cálculo ureteral. Febre, calafrios, anúria ou rim único exigem avaliação imediata.",
+          "sources": [
+            "p3",
+            "a3",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Origem da cólica",
+          "body": "Um cálculo pode impedir a drenagem de urina. A pressão a montante e a atividade da musculatura ureteral contribuem para a dor. Sua intensidade isolada não mede a gravidade da obstrução.",
+          "sources": [
+            "p3",
+            "a3"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Perguntas essenciais",
+          "body": "Investigue febre, sintomas urinários, episódios prévios, volume urinário e possibilidade de gestação. Procure instabilidade e sinais de infecção sistêmica.",
+          "sources": [
+            "p3",
+            "a3"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Confirmar localização",
+          "body": "Avalie urina e função renal. Ultrassom identifica dilatação e alguns cálculos. Em adultos não gestantes, tomografia sem contraste pode confirmar posição e tamanho após avaliação inicial. A escolha depende do contexto.",
+          "sources": [
+            "p3",
+            "a3"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Diagnósticos alternativos",
+          "body": "Dor abdominal ou lombar também pode ter origem vascular, digestiva ou ginecológica. Instabilidade, apresentação atípica ou dúvida diagnóstica exigem investigação imediata de outras causas.",
+          "sources": [
+            "p3",
+            "a3"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Decisão clínica",
+          "body": "A equipe controla dor e náuseas e avalia chance de eliminação conforme tamanho e posição. Observação só cabe quando não há infecção, dor refratária ou deterioração da função renal e existe acompanhamento.",
+          "sources": [
+            "p3",
+            "a3"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Obstrução infectada",
+          "body": "Obstrução com sinais de infecção é emergência urológica. A equipe deve avaliar drenagem urgente, culturas e antimicrobianos. O tratamento definitivo do cálculo costuma aguardar o controle da infecção.",
+          "sources": [
+            "p3",
+            "a3"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Prevenção",
+          "body": "Confirmar a eliminação e a recuperação da função renal. Quando possível, analisar o cálculo e estratificar risco de recorrência para orientar investigação metabólica e prevenção individual.",
+          "sources": [
+            "p3",
+            "a3"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Pessoa com cálculo ureteral, hidronefrose, febre e calafrios relata alívio após analgesia. Basta aguardar a eliminação?",
+          "sources": [
+            "p3",
+            "a3"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A febre com obstrução sugere infecção de um sistema obstruído. Alívio da dor não elimina esse risco. É necessária avaliação hospitalar imediata com urologia para controle da infecção e desobstrução.",
+          "sources": [
+            "p3",
+            "a3"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p3",
+          "citation": "European Association of Urology Guidelines on the Diagnosis and Treatment of Urolithiasis. PMID 40268592.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40268592/",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "a3",
+          "citation": "Guidelines - EAU Guidelines on Urolithiasis - Uroweb",
+          "url": "https://uroweb.org/guidelines/urolithiasis/chapter/guidelines",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "nefrologia.nefrotica",
+      "title": "Síndrome nefrótica · edema e proteinúria",
+      "version": 1,
+      "category": "Nefrologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecimento e prioridades",
+          "body": "Edema periférico ou ao redor dos olhos, ganho de peso por líquido e urina espumosa podem sugerir síndrome nefrótica. Confirme a perda de proteína e procure a causa.",
+          "sources": [
+            "p4",
+            "a4",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Barreira glomerular",
+          "body": "A lesão da barreira de filtração permite perda urinária de proteínas, especialmente albumina. A queda da pressão oncótica e a retenção renal de sódio contribuem para o edema.",
+          "sources": [
+            "p4",
+            "a4"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Conjunto típico",
+          "body": "Proteinúria acentuada, hipoalbuminemia, edema e hiperlipidemia compõem o quadro clássico. Urina espumosa isolada é inespecífica.",
+          "sources": [
+            "p4",
+            "a4"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Quantificar a perda",
+          "body": "A relação proteína/creatinina em amostra urinária ou a coleta de 24 horas ajuda a dimensionar a proteinúria. Avaliar também albumina sérica, função renal, urina e perfil lipídico.",
+          "sources": [
+            "p4",
+            "a4"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Causas",
+          "body": "Considerar glomerulopatias primárias e causas secundárias, incluindo diabetes, lúpus, infecções e determinados medicamentos. O contexto orienta exames adicionais e eventual biópsia renal.",
+          "sources": [
+            "p4",
+            "a4"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Planejamento",
+          "body": "O tratamento depende da doença de base. A equipe avalia controle do edema, pressão arterial e proteinúria. A escolha de imunossupressão exige definição etiológica e avaliação especializada.",
+          "sources": [
+            "p4",
+            "a4"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Trombose e infecção",
+          "body": "A síndrome aumenta o risco de trombose e infecção. Dor torácica, falta de ar súbita, edema unilateral doloroso ou febre com piora clínica requerem avaliação urgente.",
+          "sources": [
+            "p4",
+            "a4"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Resposta ao tratamento",
+          "body": "Acompanhar peso, edema, pressão, proteinúria e função renal. Menos edema pode refletir melhora do balanço de líquidos mesmo quando a perda de proteínas continua.",
+          "sources": [
+            "p4",
+            "a4"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Adulto com edema bilateral, albumina baixa e proteinúria importante apresenta creatinina normal. Isso descarta doença glomerular?",
+          "sources": [
+            "p4",
+            "a4"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A creatinina pode permanecer normal apesar da perda glomerular de proteínas. O padrão sustenta investigação de síndrome nefrótica e de sua causa, com quantificação da proteinúria e avaliação especializada.",
+          "sources": [
+            "p4",
+            "a4"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p4",
+          "citation": "Renal and Urinary Conditions: Nephrotic Syndrome. PMID 39163011.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39163011/",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "a4",
+          "citation": "Nephrotic Syndrome in Adults - NIDDK",
+          "url": "https://www.niddk.nih.gov/health-information/kidney-disease/nephrotic-syndrome-adults",
+          "accessed": "2026-12-18"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-18"
+        }
+      ]
+    }
+  ]
+}

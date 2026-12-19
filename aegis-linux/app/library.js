@@ -216,6 +216,11 @@
       network.textContent = captions[key];
     }
     window.addEventListener('offline', () => { github = 'unknown'; showConnection(); });
+    window.addEventListener('aegis-connected', () => {
+      github = 'unknown';
+      showConnection();
+      if (!syncing && (auto.checked || retry)) sync('online');
+    });
     window.addEventListener('online', () => {
       showConnection();
       if (!syncing && (auto.checked || retry)) sync('online');
@@ -429,6 +434,12 @@
         ['RAM disponível', metric(info.memoria_livre_mib, 'MiB')],
         ['Temperatura', metric(info.temperatura_c, '°C')]
       ];
+      if (info.dispositivo) {
+        const device = info.dispositivo;
+        values.push(['Modelo',device.modelo], ['Python',device.bits_python + ' bits'],
+          ['Wi-Fi',device.interfaces_wifi + ' interface(s)'],
+          ['Assinatura',device.assinatura_obrigatoria ? 'Obrigatória' : 'Sem chave configurada']);
+      }
       status.replaceChildren();
       for (const [key, value] of values) {
         const line = element('div', '', 'metric');
@@ -498,6 +509,7 @@
     status.textContent = 'Prévia HTML · exemplos e favoritos temporários. Abra pelo lançador para consultar o SQLite.';
     root.querySelector('#refresh').hidden = true;
   } else {
+    window.setupWifi({root, request, element, button});
     recordRead = window.setupStudy({root, request, element, button, openBook});
     setupImport();
     setupUpdates();
