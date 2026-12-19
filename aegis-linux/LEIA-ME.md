@@ -2,6 +2,14 @@
 
 Execute os comandos na raiz do repositório ou do ZIP extraído, mantendo juntas as pastas `aegis`, `aegis-linux` e `content`. Use Raspberry Pi OS de 32 bits com sessão gráfica, Python 3.9+ com SQLite e Chromium ou Chrome instalado. Use seu usuário comum. A operação diária dispensa internet. Os links para as fontes externas da calculadora exigem conexão.
 
+## Central de configurações da 0.4.0
+
+Use **Alt+S** ou **Sistema** e navegue com Tab e Enter. A central indica recursos ausentes. A versão do aplicativo é independente da versão da imagem. **Alt+U** atualiza somente o aplicativo após a publicação em `main`. Este ZIP é para uma instalação Linux existente. O [guia da imagem](https://github.com/leoulson/AEGIS/tree/main/os) descreve a gravação em um segundo cartão.
+
+A instalação tradicional usa Chromium ou Chrome. Para testar a janela GTK 3 com WebKitGTK 4.1 em Linux compatível, instale os pacotes `python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1` e execute `AEGIS_VIEW=webkit /usr/bin/python3 aegis-linux/aegis.py`. A janela restringe navegação à sessão local. Na imagem esse modo vem configurado.
+
+Os controles opcionais usam NetworkManager, BlueZ, Blueman, amixer, brightnessctl, setxkbmap no X11 e timedatectl. As permissões da sessão continuam valendo. O aplicativo não solicita senhas de administrador. Se não houver saída ALSA ou controle de brilho, use as opções do equipamento. O fuso e o relógio afetam todo o Linux. A escolha de tema é salva em `~/.config/aegis/display.json`. A imagem reaplica o teclado na abertura.
+
 ## Conferência e primeira abertura
 
 ```bash
@@ -83,13 +91,13 @@ Se faltar apenas o vínculo Python, instale `python3-gi` pelo gerenciador do Lin
 
 ### Corrigir o botão desativado em versões anteriores
 
-Até a 0.3.7, iniciar pela pasta extraída desativava a atualização. Para instalar a correção pela primeira vez, feche o AEGIS, extraia o ZIP completo da 0.3.9 e execute na nova pasta, como usuário comum
+Até a 0.3.7, iniciar pela pasta extraída desativava a atualização. Para instalar a correção pela primeira vez, feche o AEGIS, extraia o ZIP completo da 0.4.0 e execute na nova pasta, como usuário comum
 
 ```bash
 python3 aegis-linux/aegis.py
 ```
 
-Pressione **Alt+U** e confirme que o painel mostra **Pasta extraída v0.3.9**. Use **Instalar v0.3.9 no Linux → Confirmar e reabrir**. A instalação da cópia local funciona sem internet e preserva a pasta de origem. Caso a janela não feche sozinha, use **Alt+F4**. Na reabertura, confira **Instalada v0.3.9**. Se o painel já identificar uma instalação igual ou mais recente, abra-a pelo menu do Linux. Em sistemas com chave pública provisionada, use uma atualização assinada.
+Pressione **Alt+U** e confirme que o painel mostra **Pasta extraída v0.4.0**. Use **Instalar v0.4.0 no Linux → Confirmar e reabrir**. A instalação da cópia local funciona sem internet e preserva a pasta de origem. Caso a janela não feche sozinha, use **Alt+F4**. Na reabertura, confira **Instalada v0.4.0**. Se o painel já identificar uma instalação igual ou mais recente, abra-a pelo menu do Linux. Em sistemas com chave pública provisionada, use uma atualização assinada.
 
 ### Ensaio da 0.3.9 no Raspberry Pi 2
 
@@ -182,7 +190,7 @@ A verificação de conteúdo ocorre na inicialização, nos diagnósticos e na v
 
 Use **Recuperação → Criar backup verificado**. O arquivo `backup-*.sqlite3` fica ao lado do banco e inclui acervo, favoritos, leituras, preferências e avaliações. Guarde uma cópia em outro dispositivo para se proteger de falha no cartão SD. Os arquivos contêm dados locais de estudo e devem ser protegidos.
 
-Se a interface não abrir, feche as instâncias do AEGIS. Em um terminal, como o mesmo usuário Linux, abra a raiz de um pacote 0.3.9 íntegro e execute
+Se a interface não abrir, feche as instâncias do AEGIS. Em um terminal, como o mesmo usuário Linux, abra a raiz de um pacote 0.4.0 íntegro e execute
 
 ```bash
 python3 aegis-linux/aegis.py --recovery

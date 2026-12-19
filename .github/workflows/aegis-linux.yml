@@ -25,3 +25,16 @@ jobs:
       - run: python3 aegis-linux/tests/browser.py
         env:
           AEGIS_CHROME: /usr/bin/google-chrome
+  gtk:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Instalar componentes de teste da sessão GTK
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 xvfb xauth dbus-x11
+      - name: Abrir o catálogo local e concluir o assistente
+        run: xvfb-run -a dbus-run-session -- /usr/bin/python3 aegis-linux/tests/gtk.py

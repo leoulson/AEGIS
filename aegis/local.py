@@ -12,6 +12,8 @@ from . import library, cards, lookup, study
 ASSETS = {
     "index.html": "text/html",
     "library.js": "text/javascript",
+    "control.js": "text/javascript",
+    "control.css": "text/css",
     "wifi.js": "text/javascript",
     "wifi.css": "text/css",
     "study.js": "text/javascript",
@@ -36,7 +38,7 @@ def catalog(path, args):
 
 
 @contextmanager
-def session(app, database, diagnostics, updater=None, power=None, wifi=None):
+def session(app, database, diagnostics, updater=None, power=None, wifi=None, controls=None):
     prefix = "/" + token_urlsafe(24) + "/"
 
     class Handler(BaseHTTPRequestHandler):
@@ -69,7 +71,7 @@ def session(app, database, diagnostics, updater=None, power=None, wifi=None):
             endpoint = parts.path[len(prefix):]
             args = {k: v[0] for k, v in parse_qs(parts.query).items()}
             if self.command == "POST":
-                if (endpoint not in ("favorite", "import", "update", "power", "study", "wifi") or self.headers.get("Origin") != origin
+                if (endpoint not in ("favorite", "import", "update", "power", "study", "wifi", "control") or self.headers.get("Origin") != origin
                         or self.headers.get_content_type() != "application/json"):
                     return self.reply({}, 403)
                 length = int(self.headers.get("Content-Length", 0))
@@ -87,6 +89,10 @@ def session(app, database, diagnostics, updater=None, power=None, wifi=None):
                 body = json.loads(raw)
                 if not isinstance(body, dict):
                     return self.reply({}, 400)
+                if endpoint == "control":
+                    if controls is None:
+                        return self.reply({}, 403)
+                    return self.reply(controls.request(body))
                 if endpoint == "wifi":
                     if wifi is None:
                         return self.reply({}, 403)

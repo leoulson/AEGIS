@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT.parent))
 from aegis import device, library, local, updates, wifi, __version__
 from test_wifi import Network
+from test_controls import Simulated
+from aegis import control
 from test_updates import archive, manifest
 import json
 
@@ -36,7 +38,8 @@ with TemporaryDirectory() as temporary:
         assert name == updates.PACKAGE
         return package
     direct = updates.Updater(Path(temporary) / "direct", False, release)
-    with local.session(ROOT / "app", database, status, updater, power, wifi.Wifi(lambda: simulated)) as url, \
+    controls = control.Controls(database, Path(temporary), Simulated(), Path(temporary)/"image")
+    with local.session(ROOT / "app", database, status, updater, power, wifi.Wifi(lambda: simulated), controls) as url, \
             local.session(ROOT / "app", database, status, direct) as extracted:
         result = subprocess.run(["node", str(ROOT / "tests/verify-interface.cjs")],
                                 env=dict(os.environ, AEGIS_TEST_URL=url, AEGIS_DIRECT_URL=extracted))

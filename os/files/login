@@ -1,0 +1,4 @@
+# A login on the dedicated virtual terminal opens one private session.
+if [ "$(id -un)" = aegis ] && [ "$(tty)" = /dev/tty1 ] && [ -z "${DISPLAY:-}" ]; then
+    exec /usr/local/lib/aegis/console
+fi

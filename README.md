@@ -4,7 +4,7 @@
 
 ![Identidade visual AEGIS — escudo laranja e nome completo](docs/assets/aegis-intro-logo.webp)
 
-Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.3.9 · uso educacional experimental, sem validação clínica.**
+Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.4.0 · uso educacional experimental, sem validação clínica.**
 
 ## Objetivo
 Preservar localmente acesso a materiais educativos e referências em saúde em contextos de conectividade instável. O terminal e a interface Linux compartilham um banco SQLite local. O lançador abre o Chromium com um serviço Python restrito a 127.0.0.1 durante a sessão. A pesquisa, os favoritos e os cálculos funcionam sem internet.
@@ -21,7 +21,13 @@ Site de divulgação (independente do aplicativo): https://aegis-offline.leoulso
 ### Arquitetura técnica
 ![Fluxo de dados local](docs/assets/aegis-architecture.svg)
 
-## AEGIS Linux 0.3.9
+## AEGIS OS 0.4.0 · edição experimental
+
+A [imagem para o Raspberry Pi 2](os/README.md) usa Raspberry Pi OS Lite de 32 bits, inicia a biblioteca em uma janela GTK 3 com WebKitGTK e oferece um menu de recuperação por teclado. O assistente inicial permite configurar o dispositivo sem internet. A validação física continua pendente.
+
+Para testar a imagem use um segundo cartão microSD. A gravação elimina os dados do cartão selecionado. O atualizador do aplicativo mantém o Linux instalado e o banco de estudo. Ele não grava a imagem do sistema.
+
+## AEGIS Linux 0.4.0
 
 [Baixar pacote Linux](downloads/AEGIS-Linux-atualizado.zip) · [Instalação, atualização e recuperação](aegis-linux/LEIA-ME.md)
 
@@ -38,15 +44,22 @@ O início após login aceita XDG ou labwc. A tela mostra diagnóstico, busca por
 
 ### Atualizar pelo aplicativo
 
-Na v0.3.9, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
+Na v0.4.0, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
 
-**Se o botão antigo estiver desativado**, feche o AEGIS, extraia o ZIP completo da v0.3.9 e execute `python3 aegis-linux/aegis.py` na raiz extraída. Pressione **Alt+U**, escolha **Instalar v0.3.9 no Linux** e confirme. Se a janela continuar aberta, feche com **Alt+F4**. A cópia instalada reabre com o mesmo banco. Depois, use o menu do Linux para abrir o aplicativo e, se desejar, habilitar as atualizações automáticas.
+**Se o botão antigo estiver desativado**, feche o AEGIS, extraia o ZIP completo da v0.4.0 e execute `python3 aegis-linux/aegis.py` na raiz extraída. Pressione **Alt+U**, escolha **Instalar v0.4.0 no Linux** e confirme. Se a janela continuar aberta, feche com **Alt+F4**. A cópia instalada reabre com o mesmo banco. Depois, use o menu do Linux para abrir o aplicativo e, se desejar, habilitar as atualizações automáticas.
 
 Veja [instalação e atualização](aegis-linux/LEIA-ME.md#atualização) para os detalhes de verificação, assinatura e recuperação.
 
 ### Uso sem mouse
 
 Pressione **Ctrl+K** para buscar, use as setas para percorrer os resultados e Enter para abrir. **Esc** volta à lista. **Alt+M** abre a calculadora e **Alt+U** leva às atualizações. O indicador de rede distingue a conexão local do resultado da última consulta ao GitHub. O painel mostra os 20 eventos mais recentes de instalação e atualização. O AEGIS solicita confirmação antes de reiniciar ou desligar o dispositivo.
+
+### Novidades da 0.4.0
+
+- **Alt+S** abre a central de configurações. Ela reúne Wi-Fi, estado da Ethernet, Bluetooth, tema, teclado, brilho, som, data, fuso, armazenamento, diagnóstico e acesso a backups.
+- A 0.3.9 instalada poderá receber a 0.4.0 após a integração em `main`. A atualização do aplicativo preserva o modo de inicialização existente. A imagem do OS tem um fluxo próprio de inicialização.
+- Na imagem, use uma tecla durante o aviso de abertura ou Alt+F4 para entrar na recuperação. A cópia de fábrica permanece separada da instalação atualizável.
+- O acervo permanece com 60 fichas educacionais e revisão clínica pendente. A distribuição experimental ainda não possui assinatura oficial.
 
 ### Novidades da 0.3.9
 

@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AEGIS — Biblioteca local</title><style>html,body{margin:0;min-height:100%;background:#191b21}#aegis-library{min-height:100vh;display:flex;flex-direction:column;border:0!important;border-radius:0!important}#aegis-library .shell{flex:1}</style><link rel="stylesheet" href="medication.css"><link rel="stylesheet" href="study.css"><link rel="stylesheet" href="wifi.css"></head><body><style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AEGIS — Biblioteca local</title><style>html,body{margin:0;min-height:100%;background:#191b21}#aegis-library{min-height:100vh;display:flex;flex-direction:column;border:0!important;border-radius:0!important}#aegis-library .shell{flex:1}</style><link rel="stylesheet" href="medication.css"><link rel="stylesheet" href="study.css"><link rel="stylesheet" href="wifi.css"><link rel="stylesheet" href="control.css"></head><body><style>
 #aegis-library{--paper:light-dark(#f6f7f4,#141c1b);--panel:light-dark(#ffffff,#1c2624);--ink:light-dark(#203a32,#e2eee8);--soft:light-dark(#61736b,#a3b6ad);--line:light-dark(#dce3dc,#35453e);--accent:light-dark(#21694f,#9bd6b8);--wash:light-dark(#e7efe8,#293e32);font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);border-radius:14px;overflow:hidden;font-size:14px;line-height:1.5;color-scheme:light dark}
 #aegis-library *{box-sizing:border-box}#aegis-library button,#aegis-library input{font:inherit}#aegis-library button{color:inherit}#aegis-library header{display:flex;align-items:center;gap:18px;padding:20px 110px 20px 24px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}#aegis-library .brand{font-size:20px;letter-spacing:3px;font-weight:650}#aegis-library .subbrand{font-size:12px;color:var(--soft)}#aegis-library .offline{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--accent)}#aegis-library .shell{display:grid;grid-template-columns:168px minmax(0,1fr)}#aegis-library nav{border-right:1px solid var(--line);padding:22px 12px;display:flex;flex-direction:column;gap:6px}#aegis-library button{border:0;background:transparent;border-radius:7px;text-align:left;padding:10px 12px;display:flex;align-items:center;gap:9px;min-height:42px}#aegis-library button:hover{background:var(--wash)}#aegis-library button[aria-pressed=true]{background:var(--wash);color:var(--accent)}#aegis-library .nav-label{font-size:11px;letter-spacing:1.5px;color:var(--soft);margin:20px 12px 6px}#aegis-library .aside-note{margin:auto 12px 0;padding-top:36px;font-size:12px;color:var(--soft)}#aegis-library main{min-width:0;padding:30px}#aegis-library h1{font-size:29px;line-height:1.2;font-weight:550;letter-spacing:-1px;margin:7px 0 10px}#aegis-library p{margin:0}#aegis-library .eyebrow{font-size:11px;letter-spacing:1.7px;color:var(--accent)}#aegis-library .muted{color:var(--soft)}#aegis-library .search{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px 15px;margin:25px 0 20px}#aegis-library input{width:100%;min-width:0;color:var(--ink);background:transparent;border:0;outline-offset:5px}#aegis-library .columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,1fr);gap:22px}#aegis-library h2{font-size:15px;font-weight:600;margin:0 0 14px}#aegis-library .filters{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:18px}#aegis-library .filters button{font-size:12px;padding:5px 10px;min-height:32px;border:1px solid var(--line)}#aegis-library .book{display:flex;gap:13px;padding:17px 0;border-bottom:1px solid var(--line);align-items:flex-start}#aegis-library .cover{width:42px;height:57px;flex-shrink:0;background:var(--wash);border-left:3px solid var(--accent);display:grid;place-items:center;color:var(--accent);font-family:Georgia,serif;font-size:22px;border-radius:2px 5px 5px 2px}#aegis-library .book-name{font-weight:550;font-size:14px}#aegis-library .meta{font-size:12px;color:var(--soft);margin-top:3px}#aegis-library .book button{padding:5px 0;min-height:30px;font-size:12px;color:var(--accent)}#aegis-library .assistant{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;align-self:start}#aegis-library .assistant h2{display:flex;gap:9px;align-items:center}#aegis-library .suggestion{border:1px solid var(--line);margin-top:12px;width:100%;font-size:13px;justify-content:space-between}#aegis-library .composer{display:flex;border:1px solid var(--line);padding:5px 7px 5px 10px;border-radius:8px;margin-top:20px;gap:3px}#aegis-library .composer button{padding:6px;flex-shrink:0;color:var(--accent)}#aegis-library .answer{margin-top:15px;font-size:13px;border-left:2px solid var(--accent);padding-left:12px}#aegis-library .answer:empty{display:none}#aegis-library footer{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;font-size:11px;color:var(--soft);border-top:1px solid var(--line);padding:12px 24px;background:var(--panel)}#aegis-library .detail{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:22px;margin-top:18px}#aegis-library [hidden]{display:none!important}#aegis-library .detail h2{margin:12px 0}#aegis-library svg{flex-shrink:0;width:17px;height:17px}#aegis-library .detail button{border:1px solid var(--line);margin-top:15px}#aegis-library .empty{padding:25px 0;color:var(--soft)}
 @media(max-width:850px){#aegis-library .shell{grid-template-columns:140px minmax(0,1fr)}#aegis-library main{padding:24px 20px}#aegis-library .columns{grid-template-columns:1fr}#aegis-library .assistant{margin-top:4px}}
@@ -94,11 +94,12 @@
 #aegis-library .book>div:last-child{min-width:0}
 </style>
 <div id="aegis-library" lang="pt-BR" aria-label="Proposta de biblioteca médica AEGIS">
- <header><div><div class="brand">AEGIS<span style="color:var(--accent)">.</span></div><div class="subbrand">Biblioteca médica</div></div><span class="offline" id="network" role="status">Acervo local</span></header>
+ <header><div><div class="brand">AEGIS<span style="color:var(--accent)">.</span></div><div class="subbrand">Biblioteca médica</div></div><span class="offline" id="network" role="status">Acervo local</span><time id="os-time" hidden></time></header>
  <div class="shell">
   <nav aria-label="Navegação principal"><button class="cursor-interaction" data-nav="all" aria-pressed="true"><i data-lucide="library" aria-hidden="true"></i> Biblioteca</button><button class="cursor-interaction" data-nav="saved" aria-pressed="false"><i data-lucide="bookmark" aria-hidden="true"></i> Salvos</button><button class="cursor-interaction" data-nav="sources" aria-pressed="false"><i data-lucide="file-check-2" aria-hidden="true"></i> Fontes</button><button data-study="cards" hidden>Flashcards</button>
    <button data-study="history" hidden>Leituras</button>
    <div class="nav-label">Dispositivo</div>
+   <button type="button" id="show-control" aria-keyshortcuts="Alt+S" hidden>Sistema</button>
    <button type="button" id="show-wifi" aria-keyshortcuts="Alt+W" hidden>Wi-Fi</button>
    <button data-study="settings" hidden>Preferências</button>
    <button data-study="backup" hidden>Recuperação</button>
@@ -106,6 +107,14 @@
    <button type="button" data-power="reboot" hidden>Reiniciar</button>
    <button type="button" data-power="poweroff" hidden>Desligar</button>
   </nav>
+  <dialog id="control-dialog" aria-labelledby="ctl-title">
+   <div class="ctl-head"><h2 id="ctl-title" tabindex="-1">Central de configurações</h2>
+    <button type="button" id="ctl-refresh">Recarregar</button>
+    <button type="button" id="ctl-close">Fechar</button>
+    <p id="ctl-status" role="status"></p>
+   </div>
+   <div class="ctl-content" id="ctl-content"></div>
+  </dialog>
   <dialog id="wifi-dialog" aria-labelledby="wifi-title">
    <div class="wifi-header"><h2 id="wifi-title" tabindex="-1">Wi-Fi</h2><button type="button" id="wifi-close">Fechar</button></div>
    <div id="wifi-status" role="status"></div><div id="wifi-body"></div>
@@ -130,7 +139,7 @@
    <div id="home-tools" role="group" aria-label="Acesso rápido" hidden></div>
    <p id="study-error" role="status"></p>
    <details class="tools"><summary>Atalhos de teclado</summary>
-    <p>Alt+R para registros · Alt+W para Wi-Fi · Alt+1 a Alt+3 para os atalhos configurados · Ctrl+K ou / para buscar · ↓ e ↑ para percorrer resultados · Enter para abrir · Esc para voltar · Alt+M para calcular · Alt+U para atualizações · Tab para os demais controles.</p>
+    <p>Alt+S para o sistema · Alt+R para registros · Alt+W para Wi-Fi · Alt+1 a Alt+3 para os atalhos configurados · Ctrl+K ou / para buscar · ↓ e ↑ para percorrer resultados · Enter para abrir · Esc para voltar · Alt+M para calcular · Alt+U para atualizações · Tab para os demais controles.</p>
    </details>
    <label class="search"><i data-lucide="search" aria-hidden="true"></i><input id="aegis-search" type="search" maxlength="512" aria-label="Buscar na biblioteca" placeholder="Busque por tema, título ou fonte"></label>
    <div class="columns"><section aria-label="Acervo"><h2 id="aegis-list-title">Explore o acervo</h2><div class="filters"></div><div id="aegis-books" aria-live="polite"></div></section>
@@ -168,5 +177,5 @@
   </main>
  </div><footer><span>Protótipo educacional · Acervo local</span><span>Calculadora experimental</span></footer>
 </div>
-<script src="wifi.js"></script><script src="study.js"></script><script src="library.js"></script>
+<script src="control.js"></script><script src="wifi.js"></script><script src="study.js"></script><script src="library.js"></script>
 <script src="vendor/icons.js"></script><script src="medication-sources.js"></script><script src="medication-core.js"></script><script src="medication-ui.js"></script></body></html>

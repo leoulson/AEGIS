@@ -18,7 +18,7 @@ from hashlib import sha256
 ROOT = Path(__file__).resolve().parent
 BASE = ROOT if (ROOT / "aegis/__init__.py").exists() else ROOT.parent
 sys.path.insert(0, str(BASE))
-from aegis import __version__, device, library, local, updates, recovery, integrity, wifi, readiness
+from aegis import __version__, device, library, local, updates, recovery, integrity, wifi, readiness, control
 
 APP_ID = "aegis-prototipo"
 BROWSERS = ("chromium", "chromium-browser", "google-chrome", "google-chrome-stable")
@@ -33,6 +33,14 @@ def locations():
 
 
 def browser_path():
+    if os.environ.get("AEGIS_VIEW") == "webkit":
+        try:
+            import gi
+            gi.require_version("Gtk", "3.0")
+            gi.require_version("WebKit2", "4.1")
+            return "WebKitGTK"
+        except (ValueError, ImportError):
+            pass
     for name in BROWSERS:
         path = shutil.which(name)
         if path:
@@ -78,7 +86,7 @@ def payload():
     for name in (*local.ASSETS, "vendor/LICENSE-lucide"):
         files["app/" + name] = ROOT / "app" / name
     for name in ("__init__.py", "__main__.py", "library.py", "local.py", "cards.py", "lookup.py", "updates.py", "device.py",
-                 "study.py", "recovery.py", "integrity.py", "wifi.py", "readiness.py"):
+                 "study.py", "recovery.py", "integrity.py", "wifi.py", "readiness.py", "control.py", "desktop.py"):
         files["aegis/" + name] = BASE / "aegis" / name
     files["content/demo.json"] = library.DEMO
     for source in library.BUNDLED:
@@ -248,6 +256,8 @@ def command(root, browser, kiosk, profile, url=None):
     if not entry.is_file():
         raise RuntimeError("Interface app/index.html não encontrada.")
     url = url or entry.as_uri()
+    if browser == "WebKitGTK":
+        return [sys.executable, str(BASE / "aegis/desktop.py"), url, "kiosk" if kiosk else "window"]
     args = [browser, "--user-data-dir=" + str(profile), "--no-first-run", "--no-default-browser-check"]
     if kiosk:
         args += ["--kiosk", url]
@@ -270,7 +280,7 @@ def diagnostics(database, validated=None):
     if not graphical:
         errors.append("Sessão gráfica ausente")
     if not browser:
-        errors.append("Chromium/Chrome indisponível")
+        errors.append("Chromium/Chrome indisponível e WebKitGTK inativo")
     if platform.system() != "Linux" or sys.version_info < (3, 9) or getattr(os, "geteuid", lambda: 0)() == 0:
         errors.append("Use Linux, Python 3.9+ e usuário comum")
     files = payload()
@@ -393,14 +403,14 @@ def launch(kiosk, database, trial=None):
     profile = target.parent / (APP_ID + "-perfil")
     profile.mkdir(parents=True, exist_ok=True)
     updater = prepare_updater(target, menu)
-    with local.session(ROOT / "app", database, status, updater, device.Power(updater), wifi.Wifi()) as url:
+    with local.session(ROOT / "app", database, status, updater, device.Power(updater), wifi.Wifi(), control.Controls(database)) as url:
         args = command(ROOT, report["navegador"], kiosk, profile, url)
         attempts = 3 if kiosk else 1
         for attempt in range(attempts):
             result = subprocess.call(args)
             if result == 0:
                 break
-            print("Chromium encerrou com código", result, file=sys.stderr)
+            print("Interface encerrou com código", result, file=sys.stderr)
             if attempt + 1 < attempts:
                 time.sleep(2)
         else:
