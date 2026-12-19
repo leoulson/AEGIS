@@ -28,11 +28,12 @@
   return {mg,daily,ml,concentration,frequency,weight};
  }
  function reference(id, ageMonths, weight, choice, frequency, special) {
-  if(!sources[id]) throw Error('Escolha um medicamento cadastrado.');
+  if(typeof id!=='string'||!Object.prototype.hasOwnProperty.call(sources,id)) throw Error('Escolha um medicamento cadastrado.');
   if(special) throw Error('Condições especiais: esta referência não fornece ajuste individualizado. Solicite revisão clínica da prescrição.');
   const age=number(ageMonths,'idade em meses',true), w=number(weight,'peso em kg');
   if(age>1440) throw Error('Confira a idade informada.');
-  let dose,unit,freq=Number(frequency),maxDose,maxDay;
+  let dose,unit,freq,maxDose,maxDay;
+  if(id!=='cetirizine') freq=number(frequency,'tomadas em 24 horas');
   if(id==='paracetamol') {
    if(age<1) throw Error('Neonatos estão fora do escopo desta versão.');
    if(age>=216&&w<50) throw Error('Adultos abaixo de 50 kg exigem prescrição individualizada fora desta referência.');
@@ -44,13 +45,13 @@
    const older=age>=144;
    dose=number(choice,'dose selecionada'); unit=older?'mg-dose':'mg-kg-dose';
    if(!(older?[200,400]:[5,10]).includes(dose)) throw Error('Selecione uma das doses cadastradas para a idade.');
-   maxDose=older?400:400; maxDay=older?1200:Math.min(30*w,1200);
+   maxDose=400; maxDay=older?1200:Math.min(30*w,1200);
    if(![3,4].includes(freq)) throw Error('A referência permite 3 ou 4 tomadas em 24 horas.');
-  } else {
+  } else if(id==='cetirizine') {
    if(age<24) throw Error('Cetirizina: menores de 2 anos estão fora deste módulo.');
    dose=age<72?2.5:age<144?5:10;unit='mg-dose';freq=age<144?2:1;
    maxDose=dose;maxDay=dose*freq;
-  }
+  } else throw Error('Referência sem regra de cálculo.');
   const result=calculate({dose,unit,weight:w,frequency:freq});
   if(result.mg>maxDose+1e-9||result.daily>maxDay+1e-9) throw Error('Esquema excede o limite desta referência ('+maxDose+' mg/dose; '+maxDay+' mg/24 h). Revise dose/frequência. Nenhuma dose foi reduzida automaticamente.');
   return {dose,unit,frequency:freq,maxDose,maxDay,source:sources[id]};

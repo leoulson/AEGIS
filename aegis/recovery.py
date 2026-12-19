@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
-from . import library, updates
+from . import library, updates, integrity
 
 
 def candidates(parent, pattern, directories):
@@ -23,9 +23,23 @@ def verified_copy(source, destination):
     data = json.loads(raw)
     if not isinstance(data, dict) or not isinstance(data.get("files"), dict):
         raise ValueError("Manifesto incompleto.")
-    updates.version(data.get("version"))
+    version = updates.version(data.get("version"))
     files = data["files"]
-    if not {"aegis.py", "aegis/__init__.py", "aegis/library.py", "app/index.html"} <= files.keys():
+    required = {"aegis.py", "aegis/__init__.py", "aegis/library.py", "app/index.html"}
+    if version >= (0, 3, 5):
+        required.update({"aegis/local.py", "aegis/cards.py", "aegis/lookup.py", "aegis/device.py",
+                         "aegis/updates.py", "aegis/study.py", "aegis/recovery.py",
+                         "app/library.js", "app/study.js", "app/study.css", "app/medication-core.js",
+                         "app/medication-sources.js", "app/medication-ui.js", "app/medication.css",
+                         "content/demo.json", "app/vendor/icons.js"})
+        # Freeze the 0.3.5 baseline so future new bundles cannot invalidate older backups.
+        required.add("content/infectologia/dengue.json")
+        for area in ("infectologia", "cardiologia", "pneumologia", "endocrinologia",
+                     "neurologia", "gastroenterologia"):
+            required.add(f"content/{area}/{area}.json")
+    if version >= (0, 3, 6):
+        required.add("aegis/integrity.py")
+    if not required <= files.keys():
         raise ValueError("Aplicativo incompleto.")
     for name, expected in files.items():
         rel = Path(name)
@@ -77,8 +91,21 @@ def menu(target, database):
     print("Recuperação offline do AEGIS")
     print("1  Restaurar o banco de um backup local")
     print("2  Voltar a uma instalação anterior e pausar atualizações automáticas")
+    print("3  Verificar e reparar fichas dos pacotes incluídos")
     print("0  Sair")
     action = input("Escolha uma opção > ").strip()
+    if action == "3":
+        def confirm(keys):
+            print("Banco", database)
+            print("Regravar apenas estas fichas da mesma edição", ", ".join(keys))
+            return input("Digite REPARAR para confirmar > ").strip() == "REPARAR"
+        packs = integrity.load_all(library.BUNDLED)
+        old = integrity.repair(database, packs.values(), confirm)
+        if old:
+            print("Fichas recuperadas. Banco anterior em", old)
+        else:
+            print("Nenhuma ficha alterada.")
+        return
     if action not in ("1", "2"):
         return
     db = action == "1"

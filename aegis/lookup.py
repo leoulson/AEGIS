@@ -11,6 +11,20 @@ def exists(db, table):
     return db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone()
 
 
+def ensure_markers(db):
+    if not exists(db, "pending_index"):
+        return
+    # UPSERT on documents can override INSERT OR IGNORE in older triggers.
+    for event, alias in (("INSERT", "new"), ("UPDATE", "new"), ("DELETE", "old")):
+        name = "mark_" + event
+        row = db.execute("SELECT sql FROM sqlite_master WHERE type='trigger' AND name=?", (name,)).fetchone()
+        if row and "INSERT OR IGNORE INTO pending_index" in row[0]:
+            db.execute(f"DROP TRIGGER {name}")
+        db.execute(f"""CREATE TRIGGER IF NOT EXISTS {name} AFTER {event} ON documents
+            WHEN NOT EXISTS (SELECT 1 FROM pending_index WHERE id={alias}.rowid)
+            BEGIN INSERT INTO pending_index VALUES ({alias}.rowid); END""")
+
+
 def refresh(db):
     # Ordinary triggers only mark modified rows. A v0.2 writer can still use this DB.
     new = not exists(db, "document_index")
@@ -22,9 +36,7 @@ def refresh(db):
             return
         raise
     db.execute("CREATE TABLE IF NOT EXISTS pending_index (id INTEGER PRIMARY KEY)")
-    for event, alias in (("INSERT", "new"), ("UPDATE", "new"), ("DELETE", "old")):
-        db.execute(f"""CREATE TRIGGER IF NOT EXISTS mark_{event} AFTER {event} ON documents
-            BEGIN INSERT OR IGNORE INTO pending_index VALUES ({alias}.rowid); END""")
+    ensure_markers(db)
     if new:
         db.execute("INSERT OR IGNORE INTO pending_index SELECT rowid FROM documents")
     if not db.execute("SELECT 1 FROM pending_index LIMIT 1").fetchone():

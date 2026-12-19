@@ -16,10 +16,14 @@ def offline(name, limit):
 with TemporaryDirectory() as temporary:
     database = Path(temporary) / "test.db"
     library.prepare(database, bundled=library.BUNDLED)
-    status = {"versao": __version__, "acervo": "Íntegro", "documentos": library.inspect_db(database), "erros": []}
+    def status():
+        report = {}
+        count = library.inspect_db(database, report=report)
+        return {"versao": __version__, "acervo": "Verificado", "documentos": count,
+                "pacotes": report, "erros": []}
     updater = updates.Updater(Path(temporary) / "settings", True, download=offline)
     power = device.Power(updater, run=lambda *a, **kw: None)  # Never submit a real power request.
-    with local.session(ROOT / "app", database, lambda: status, updater, power) as url:
+    with local.session(ROOT / "app", database, status, updater, power) as url:
         result = subprocess.run(["node", str(ROOT / "tests/verify-interface.cjs")],
                                 env=dict(os.environ, AEGIS_TEST_URL=url))
         sys.exit(result.returncode)

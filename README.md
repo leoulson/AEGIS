@@ -4,7 +4,7 @@
 
 ![Identidade visual AEGIS — escudo laranja e nome completo](docs/assets/aegis-intro-logo.webp)
 
-Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.3.5 · uso educacional experimental, sem validação clínica.**
+Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.3.6 · uso educacional experimental, sem validação clínica.**
 
 ## Objetivo
 Preservar localmente acesso a materiais educativos e referências em saúde em contextos de conectividade instável. O terminal e a interface Linux compartilham um banco SQLite local. O lançador abre o Chromium com um serviço Python restrito a 127.0.0.1 durante a sessão. A pesquisa, os favoritos e os cálculos funcionam sem internet.
@@ -21,7 +21,7 @@ Site de divulgação (independente do aplicativo): https://aegis-offline.leoulso
 ### Arquitetura técnica
 ![Fluxo de dados local](docs/assets/aegis-architecture.svg)
 
-## AEGIS Linux 0.3.5
+## AEGIS Linux 0.3.6
 
 [Baixar pacote Linux](downloads/AEGIS-Linux-atualizado.zip) · [Instalação, atualização e recuperação](aegis-linux/LEIA-ME.md)
 
@@ -44,7 +44,14 @@ A partir da instalação da versão 0.3.3, abra o AEGIS pelo menu do Linux e use
 
 Pressione **Ctrl+K** para buscar, use as setas para percorrer os resultados e Enter para abrir. **Esc** volta à lista. **Alt+M** abre a calculadora e **Alt+U** leva às atualizações. O indicador de rede distingue a conexão local do resultado da última consulta ao GitHub. O painel mostra os 20 eventos mais recentes de instalação e atualização. O AEGIS solicita confirmação antes de reiniciar ou desligar o dispositivo.
 
-### Estudos e recuperação na 0.3.5
+### Novidades da 0.3.6
+
+- **Integridade do acervo**. O diagnóstico compara as fichas instaladas com os sete pacotes de referência. Em um terminal, `python3 aegis-linux/aegis.py --verify-library` também funciona sem sessão gráfica. A opção 3 de `--recovery` repara fichas danificadas da mesma edição, após confirmação e cópia do banco.
+- **Calculadora**. Mudar o modo ou o medicamento limpa os valores da apresentação anterior. Ao editar dados, confira novamente o escopo da referência. As doses cadastradas permanecem as mesmas.
+- **Estudo**. O painel de flashcards mostra o progresso na especialidade escolhida. Ao abrir uma leitura, o botão de favorito reflete o estado atual do banco.
+- **Correções**. A versão trata falhas na atualização do índice de busca, rejeita instalações anteriores com manifesto incompleto e volta a consultar o estado da atualização após interrupção da interface local.
+
+### Estudos e recuperação
 
 Abra **Flashcards** para estudar os 30 casos por especialidade. Use **Mostrar resposta**, leia a explicação e marque **Rever** ou **Já sei**. A opção **Abrir ficha e fontes** leva ao texto completo. **Leituras** guarda até 20 referências recentes no dispositivo. Em **Preferências**, ajuste o texto, desative o histórico ou escolha o que abrir com **Alt+1**, **Alt+2** e **Alt+3**.
 

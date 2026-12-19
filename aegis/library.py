@@ -8,7 +8,7 @@ import sqlite3
 import tempfile
 import warnings
 from uuid import uuid4
-from . import cards, lookup
+from . import cards, lookup, integrity
 
 DB_DEFAULT = Path.home() / ".local/share/aegis/library.sqlite3"
 DEMO = Path(__file__).resolve().parents[1] / "content/demo.json"
@@ -68,6 +68,7 @@ def write(path, *, docs=None, package=None):
             id TEXT PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL,
             source TEXT NOT NULL, reviewed TEXT NOT NULL, body TEXT NOT NULL)""")
         cards.migrate(db)
+        lookup.ensure_markers(db)
         db.execute("CREATE TABLE IF NOT EXISTS favorites (id TEXT PRIMARY KEY)")
         if package is not None:
             changed = cards.store(db, package)
@@ -84,13 +85,21 @@ def write(path, *, docs=None, package=None):
     return len(docs)
 
 
-def inspect_db(path):
+def inspect_db(path, *, packages=None, report=None, structural_only=False):
     with closing(connect(path)) as db:
+        db.execute("BEGIN")
         if db.execute("PRAGMA quick_check").fetchone()[0] != "ok":
             raise ValueError("Falha de integridade do banco.")
         db.execute("SELECT id,title,category,source,reviewed,body FROM documents LIMIT 0")
         if db.execute("SELECT 1 FROM sqlite_master WHERE name='favorites'").fetchone():
             db.execute("SELECT id FROM favorites LIMIT 0")
+        if not structural_only:
+            if packages is None:
+                packages = integrity.load_all(BUNDLED)
+            result = integrity.audit(db, packages.values())
+            if report is not None:
+                report.update(result)
+            integrity.require_valid(result)
         return db.execute("SELECT count(*) FROM documents").fetchone()[0]
 
 
@@ -98,15 +107,17 @@ def prepare(path, *, bundled=(), validated=None):
     if not path.exists():
         initialize(path)
     if validated is None:
-        inspect_db(path)
+        validated = integrity.load_all(bundled)
+        inspect_db(path, packages=validated)
     with closing(connect(path, "rw")) as db, db:
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS favorites (id TEXT PRIMARY KEY)")
         cards.migrate(db)
+        lookup.ensure_markers(db)
         from . import study
         study.migrate(db)
         for source in bundled:
-            package = validated[source] if validated is not None else cards.load(source)
+            package = validated[source]
             # A separate import may already have installed a newer editorial revision.
             current = db.execute("SELECT version FROM packages WHERE id=?",
                                  (package["package"],)).fetchone()
@@ -138,6 +149,8 @@ def read(database, document_id):
         if not row:
             return None
         result = dict(row)
+        if lookup.exists(db, "favorites"):
+            result["saved"] = bool(db.execute("SELECT 1 FROM favorites WHERE id=?", (document_id,)).fetchone())
         if lookup.exists(db, "cards"):
             card = cards.details(db, document_id)
             if card:
@@ -157,7 +170,7 @@ def favorite(path, identifier, saved):
             db.execute("DELETE FROM favorites WHERE id=?", (identifier,))
 
 
-def snapshot(source, destination):
+def snapshot(source, destination, *, structural_only=False):
     """Publish a verified SQLite snapshot, including committed WAL pages."""
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent) as folder:
@@ -165,7 +178,7 @@ def snapshot(source, destination):
         with closing(connect(source)) as original, closing(connect(temporary, "rwc")) as copy:
             original.backup(copy)
             copy.execute("PRAGMA journal_mode=DELETE")
-        inspect_db(temporary)
+        inspect_db(temporary, structural_only=structural_only)
         temporary.chmod(0o600)
         os.replace(temporary, destination)
 
