@@ -1,0 +1,404 @@
+"""Small GTK3 client for the on-device SQLite catalog, without a web process."""
+from contextlib import closing
+import os
+import sqlite3
+
+import gi
+gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
+from gi.repository import Gdk, GLib, Gtk, Pango
+from . import __version__, library, lookup, study, medication as med
+
+CSS = b"""
+window, dialog, textview text {background:#f1f6f4; color:#142f32;}
+#bar, #bar label {background:#123d40; color:white;}
+#brand {font-size:18px; font-weight:bold; letter-spacing:3px;}
+#bar button {background:#205457; color:white; border:none; box-shadow:none; text-shadow:none;}
+#bar button:hover {background:#116664;}
+#bar button:focus, button:focus, entry:focus {box-shadow:inset 0 0 0 2px #f4af4f;}
+treeview {background:#ffffff; color:#183a3b;}
+treeview:selected {background:#146666; color:white;}
+treeview.view { -GtkTreeView-vertical-separator:12; }
+textview {font-size:16px;}
+#status {color:#265958; padding:3px;}
+"""
+
+
+def button(label, action):
+    b = Gtk.Button.new_with_mnemonic(label)
+    b.connect("clicked", lambda *_: action())
+    return b
+
+
+def combo(labels):
+    field = Gtk.ComboBoxText()
+    for label in labels:
+        field.append_text(label)
+    field.set_active(0)
+    return field
+
+
+def text_area():
+    view = Gtk.TextView(editable=False, cursor_visible=True, wrap_mode=Gtk.WrapMode.WORD_CHAR,
+                        left_margin=14, right_margin=14, top_margin=10, bottom_margin=10,
+                        pixels_below_lines=4)
+    scroll = Gtk.ScrolledWindow()
+    scroll.add(view)
+    return scroll, view
+
+
+def message(parent, content):
+    dialog = Gtk.MessageDialog(transient_for=parent, modal=True, buttons=Gtk.ButtonsType.OK,
+                               text=content)
+    dialog.run()
+    dialog.destroy()
+
+
+class Calculator(Gtk.Dialog):
+    def __init__(self, parent):
+        super().__init__(title="Calculadora · uso educacional", transient_for=parent, modal=True)
+        w, h = parent.get_size()
+        self.set_default_size(min(720, w-36), min(620, h-48))
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        self.get_content_area().pack_start(scroll, True, True, 0)
+        form = Gtk.Grid(column_spacing=10, row_spacing=7, margin=14)
+        scroll.add(form)
+        self.fields = {}
+        self.rows = {}
+
+        def label(text):
+            return Gtk.Label(label=text, xalign=0, wrap=True, max_width_chars=52, hexpand=True)
+
+        def field(name, caption, options=None):
+            item = combo(options) if options else Gtk.Entry(max_length=16)
+            row = len(self.fields) + 1
+            title = label(caption)
+            form.attach(title, 0, row, 1, 1)
+            form.attach(item, 1, row, 1, 1)
+            self.fields[name] = item
+            self.rows[name] = (title, item)
+            item.connect("changed", self.changed)
+
+        form.attach(label("Somente para estudo. Confira a prescrição, a bula e as unidades. "
+                          "Nenhum dado informado aqui é gravado."), 0, 0, 2, 1)
+        field("drug", "Modo", ["Dose prescrita", *med.DRUGS.values()])
+        field("adult", "População", ["Menor de 18 anos", "Adulto"])
+        field("age", "Idade em meses")
+        field("weight", "Peso em kg")
+        field("unit", "Unidade", list(med.UNITS.values()))
+        field("dose", "Dose prescrita")
+        field("choice", "Ibuprofeno · dose prescrita", ["Selecione"])
+        field("frequency", "Tomadas em 24 h", ["Selecione", "1", "2", "3", "4", "6"])
+        field("strength", "Rótulo · mg (opcional)")
+        field("volume", "Rótulo · mL (opcional)")
+        self.source = label("")
+        self.special = Gtk.CheckButton()
+        self.special.add(label("Há condições especiais, alergia, interação, gestação ou necessidade de ajuste."))
+        self.reviewed = Gtk.CheckButton()
+        self.reviewed.add(label("Conferi indicação, via, precauções e outros medicamentos. O caso está no escopo."))
+        for row, widget in enumerate((self.source, self.special, self.reviewed), 11):
+            form.attach(widget, 0, row, 2, 1)
+        self.special.connect("toggled", lambda *_: self.reviewed.set_active(False))
+        self.add_button("Fechar", Gtk.ResponseType.CLOSE)
+        self.get_action_area().pack_start(button("_Calcular", self.compute), False, False, 0)
+        self.band = None
+        self.show_all()
+        self.changed(self.fields["drug"])
+
+    def drug(self):
+        return ["", *med.DRUGS][self.fields["drug"].get_active()]
+
+    def changed(self, widget):
+        self.reviewed.set_active(False)
+        f = self.fields
+        drug = self.drug()
+        if widget == f["drug"]:
+            for name in ("dose", "strength", "volume"):
+                f[name].set_text("")
+            f["frequency"].set_active(0)
+            f["choice"].set_active(0)
+            self.special.set_active(False)
+        if widget == f["unit"]:
+            f["dose"].set_text("")
+        for key, visible in (("dose", not drug), ("unit", not drug), ("choice", drug == "ibuprofen"),
+                             ("frequency", drug != "cetirizine")):
+            for item in self.rows[key]:
+                item.set_visible(visible)
+        for item in (self.source, self.reviewed, self.special):
+            item.set_visible(bool(drug))
+        if drug:
+            s = med.SOURCES[drug]
+            self.source.set_text("\n".join((s["indication"], s["summary"], s["cautions"], s["name"],
+                                           s["dateKind"] + " · " + (s["updated"] or "não informada"),
+                                           "Consulta · " + s["consulted"], s["url"])))
+            self.source.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR)
+        try:
+            older = med.number(f["age"].get_text(), "idade", True) >= 144
+        except ValueError:
+            older = False
+        if self.band != older:
+            self.band = older
+            choice = f["choice"]
+            choice.remove_all()
+            choice.append_text("Selecione")
+            for item in (("200 mg/dose", "400 mg/dose") if older else ("5 mg/kg/dose", "10 mg/kg/dose")):
+                choice.append_text(item)
+            choice.set_active(0)
+
+    def result(self):
+        f = self.fields
+        data = {name: item.get_text() for name, item in f.items() if isinstance(item, Gtk.Entry)}
+        return med.calculate(**data, adult=f["adult"].get_active() == 1,
+                             unit=list(med.UNITS)[f["unit"].get_active()], drug=self.drug(),
+                             choice=f["choice"].get_active_text().split()[0],
+                             frequency=f["frequency"].get_active_text(),
+                             special=self.special.get_active(), reviewed=self.reviewed.get_active())
+
+    def compute(self):
+        try:
+            result = self.result()
+        except ValueError as exc:
+            result = str(exc)
+        message(self, result)
+
+
+class Window(Gtk.Window):
+    def __init__(self, database, updater, safe=False):
+        super().__init__(title="AEGIS · Biblioteca offline")
+        self.database, self.updater, self.safe = database, updater, safe
+        self.set_default_size(800, 480)
+        self.connect("key-press-event", self.keys)
+        self.set_name("aegis")
+        outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        self.add(outer)
+        header = Gtk.Box(spacing=5, name="bar")
+        outer.pack_start(header, False, False, 0)
+        header.pack_start(Gtk.Label(label="AEGIS", name="brand", margin=9), False, False, 0)
+        for title, action in (("_Acervo", self.home), ("_Cálculo", self.calculate),
+                              ("At_ualizar", self.update), ("_Sair", self.close)):
+            header.pack_start(button(title, action), False, False, 0)
+        self.status = Gtk.Label(xalign=0, name="status", margin_start=8, ellipsize=Pango.EllipsizeMode.END)
+        outer.pack_end(self.status, False, False, 0)
+        self.stack = Gtk.Stack()
+        outer.pack_start(self.stack, True, True, 0)
+        catalog = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, margin_start=8, margin_end=8)
+        self.stack.add_named(catalog, "catalog")
+        row = Gtk.Box(spacing=6)
+        catalog.pack_start(row, False, False, 0)
+        self.filter = combo(["Todo o acervo", "Favoritos", "Flashcards", "Histórico"])
+        self.filter.connect("changed", lambda *_: self.search())
+        row.pack_start(self.filter, False, False, 0)
+        self.query = Gtk.Entry(placeholder_text="Buscar no acervo · Ctrl+K", max_length=512)
+        self.query.connect("activate", lambda *_: self.search(True))
+        row.pack_start(self.query, True, True, 0)
+        row.pack_end(button("_Buscar", lambda: self.search(True)), False, False, 0)
+        self.store = Gtk.ListStore(str, str)
+        self.table = Gtk.TreeView(model=self.store, headers_visible=False)
+        self.table.set_enable_search(False)
+        for index in (0, 1):
+            cell = Gtk.CellRendererText(ellipsize=Pango.EllipsizeMode.END)
+            column = Gtk.TreeViewColumn("", cell, text=index)
+            column.set_expand(index == 1)
+            column.set_sizing(Gtk.TreeViewColumnSizing.FIXED)
+            column.set_fixed_width(155 if index == 0 else 240)
+            self.table.append_column(column)
+        self.table.connect("row-activated", lambda tree, path, col: self.open_row(path[0]))
+        scroll = Gtk.ScrolledWindow()
+        scroll.add(self.table)
+        catalog.pack_start(scroll, True, True, 0)
+        reader = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self.stack.add_named(reader, "reader")
+        self.actions = Gtk.Box(spacing=6, margin_start=8)
+        reader.pack_start(self.actions, False, False, 0)
+        self.scroll, self.text = text_area()
+        reader.pack_start(self.scroll, True, True, 0)
+        self.search()
+
+    def keys(self, window, event):
+        key = Gdk.keyval_name(event.keyval)
+        if key == "Escape" and self.stack.get_visible_child_name() == "reader":
+            self.home()
+        elif key in ("k", "K") and event.state & Gdk.ModifierType.CONTROL_MASK:
+            self.home()
+            self.query.grab_focus()
+            self.query.select_region(0, -1)
+        elif key == "F2":
+            self.calculate()
+        elif key == "F10":
+            self.close()
+        else:
+            return False
+        return True
+
+    def search(self, focus=False):
+        mode = self.filter.get_active()
+        term = self.query.get_text().strip()
+        self.store.clear()
+        self.rows = []
+        try:
+            if mode in (2, 3):
+                words = lookup.fold(term).split()
+                for item in study.read(self.database, "cards" if mode == 2 else "history"):
+                    title = lookup.fold(item["title"] + " " + item["category"])
+                    if all(word in title for word in words):
+                        self.rows.append(item)
+            else:
+                with closing(library.connect(self.database)) as db:
+                    self.rows = lookup.find(db, term, 500, saved=mode == 1)
+        except (ValueError, sqlite3.Error) as exc:
+            self.status.set_text(str(exc))
+            return
+        for item in self.rows:
+            self.store.append([item["category"], ("★  " if item["saved"] else "") + item["title"]])
+        self.status.set_text(f'{len(self.rows)} itens  ·  Enter abre  ·  F2 cálculo  ·  F10 sair  ·  '
+                             + ("Modo seguro" if self.safe else "GTK " + __version__))
+        if self.rows:
+            self.table.set_cursor(0)
+            if focus:
+                self.table.grab_focus()
+
+    def home(self):
+        self.stack.set_visible_child_name("catalog")
+        self.search()
+        self.query.grab_focus()
+
+    def open_row(self, index):
+        item = self.rows[index]
+        doc = library.read(self.database, item["id"])
+        if not doc:
+            return self.home()
+        study.change(self.database, dict(action="open", id=item["id"]))
+        for child in self.actions.get_children():
+            child.destroy()
+        self.actions.pack_start(button("_Voltar · Esc", self.home), False, False, 0)
+
+        def display(body):
+            buf = self.text.get_buffer()
+            buf.set_text(doc["title"] + "\n\n" + body)
+            buf.place_cursor(buf.get_start_iter())
+            self.text.scroll_to_iter(buf.get_start_iter(), 0, True, 0, 0)
+            self.text.grab_focus()
+
+        def favorite():
+            library.favorite(self.database, doc["id"], not doc["saved"])
+            doc["saved"] = not doc["saved"]
+            star.set_label("Remover favorito" if doc["saved"] else "Favoritar")
+
+        def grade(value):
+            study.change(self.database, dict(action="grade", id=item["id"], digest=item["digest"], grade=value))
+            self.home()
+
+        def reveal():
+            answer.destroy()
+            display(item["question"] + "\n\n" + item["answer"] + "\n\n" + doc["body"])
+            self.actions.add(button("Rever", lambda: grade("again")))
+            self.actions.add(button("Aprendi", lambda: grade("known")))
+            self.actions.show_all()
+
+        star = button("Remover favorito" if doc["saved"] else "Favoritar", favorite)
+        self.actions.add(star)
+        if "question" in item:
+            answer = button("_Resposta", reveal)
+            self.actions.add(answer)
+        self.stack.set_visible_child_name("reader")
+        self.status.set_text("Uso educacional · revisão clínica pendente · Esc para voltar")
+        self.actions.show_all()
+        display(item.get("question", doc["body"]))
+
+    def calculate(self):
+        dialog = Calculator(self)
+        dialog.run()
+        dialog.destroy()
+
+    def update(self):
+        dialog = Gtk.Dialog(title="Atualizar aplicativo", transient_for=self, modal=True)
+        status = Gtk.Label(wrap=True, max_width_chars=48, margin=16)
+        dialog.get_content_area().add(status)
+        dialog.add_button("Fechar", Gtk.ResponseType.CLOSE)
+        cancel = dialog.add_button("Cancelar consulta", 1)
+        check = dialog.add_button("Verificar", 2)
+        apply = dialog.add_button("Instalar e reabrir", 3)
+
+        def poll():
+            data = self.updater.request("status")
+            status.set_text("AEGIS " + __version__ + " · apenas aplicativo\n" + data["message"])
+            check.set_sensitive(not data["busy"] and not data["pending"])
+            apply.set_sensitive(data["pending"] and not data["blocked"])
+            cancel.set_sensitive(data["pending"] or data["busy"])
+            return True
+
+        poll()
+        source = GLib.timeout_add(500, poll)
+        dialog.show_all()
+        try:
+            while True:
+                action = dialog.run()
+                if action not in (1, 2, 3):
+                    break
+                self.updater.request({1:"cancel", 2:"check", 3:"apply"}[action])
+                if action == 3:
+                    self.close()
+                    break
+                poll()
+        finally:
+            GLib.source_remove(source)
+            dialog.destroy()
+
+
+def splash():
+    window = Gtk.Window(type=Gtk.WindowType.POPUP)
+    window.set_position(Gtk.WindowPosition.CENTER_ALWAYS)
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=15, margin=30)
+    window.add(box)
+    box.add(Gtk.Label(label="AEGIS   ·   Biblioteca offline"))
+    label = Gtk.Label()
+    box.add(label)
+    bar = Gtk.ProgressBar()
+    box.add(bar)
+    window.show_all()
+
+    def step(value, title):
+        if value == 1:
+            window.destroy()
+        else:
+            label.set_text(title)
+            bar.set_fraction(value)
+        while Gtk.events_pending():
+            Gtk.main_iteration_do(False)
+    step(0.35, "2/3   Verificando o acervo…")
+    return step
+
+
+def main(database, updater, ready, kiosk):
+    if not Gtk.init_check()[0]:
+        raise RuntimeError("Sem conexão com X11.")
+    safe = os.getenv("AEGIS_SAFE") == "1"
+    if not safe:
+        css = Gtk.CssProvider()
+        css.load_from_data(CSS)
+        Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), css, 600)
+    Gtk.Settings.get_default().set_property("gtk-enable-animations", False)
+    window = Window(database, updater, safe)
+    window.connect("destroy", lambda *_: Gtk.main_quit())
+    if kiosk and not safe:
+        window.fullscreen()
+    if safe:
+        screen = Gdk.Screen.get_default()
+        window.set_decorated(False)
+        window.move(0, 0)
+        window.resize(min(800, screen.get_width()), min(480, screen.get_height()))
+    window.show_all()
+    window.query.grab_focus()
+
+    def visible():
+        if not window.get_mapped():
+            return True
+        ready()
+        return False
+
+    GLib.timeout_add(200, visible)
+    repeating = GLib.timeout_add_seconds(30, lambda: bool(updater.request("tick")))
+    Gtk.main()
+    GLib.source_remove(repeating)
+    return 0

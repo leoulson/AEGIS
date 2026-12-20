@@ -48,6 +48,11 @@ def main(url, mode):
     def changed(widget, event):
         if event == WebKit2.LoadEvent.FINISHED:
             loaded[0] = True
+            if __package__:
+                from .startup import mark
+            else:
+                from startup import mark
+            mark("READY")
 
     def timeout():
         if not loaded[0]:

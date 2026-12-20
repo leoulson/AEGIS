@@ -18,7 +18,7 @@ from hashlib import sha256
 ROOT = Path(__file__).resolve().parent
 BASE = ROOT if (ROOT / "aegis/__init__.py").exists() else ROOT.parent
 sys.path.insert(0, str(BASE))
-from aegis import __version__, device, library, local, updates, recovery, integrity, wifi, readiness, control
+from aegis import __version__, device, library, local, updates, recovery, integrity, wifi, readiness, control, startup
 
 APP_ID = "aegis-prototipo"
 BROWSERS = ("chromium", "chromium-browser", "google-chrome", "google-chrome-stable")
@@ -33,7 +33,14 @@ def locations():
 
 
 def browser_path():
-    if os.environ.get("AEGIS_VIEW") == "webkit":
+    if startup.view() == "native":
+        try:
+            import gi
+            gi.require_version("Gtk", "3.0")
+            return "GTK3"
+        except (ValueError, ImportError):
+            return None
+    if startup.view() == "webkit":
         try:
             import gi
             gi.require_version("Gtk", "3.0")
@@ -86,7 +93,8 @@ def payload():
     for name in (*local.ASSETS, "vendor/LICENSE-lucide"):
         files["app/" + name] = ROOT / "app" / name
     for name in ("__init__.py", "__main__.py", "library.py", "local.py", "cards.py", "lookup.py", "updates.py", "device.py",
-                 "study.py", "recovery.py", "integrity.py", "wifi.py", "readiness.py", "control.py", "desktop.py"):
+                 "study.py", "recovery.py", "integrity.py", "wifi.py", "readiness.py", "control.py", "desktop.py",
+                 "native.py", "medication.py", "startup.py", "reader.py"):
         files["aegis/" + name] = BASE / "aegis" / name
     files["content/demo.json"] = library.DEMO
     for source in library.BUNDLED:
@@ -280,7 +288,7 @@ def diagnostics(database, validated=None):
     if not graphical:
         errors.append("Sessão gráfica ausente")
     if not browser:
-        errors.append("Chromium/Chrome indisponível e WebKitGTK inativo")
+        errors.append("Interface gráfica selecionada indisponível. Verifique GTK ou o navegador.")
     if platform.system() != "Linux" or sys.version_info < (3, 9) or getattr(os, "geteuid", lambda: 0)() == 0:
         errors.append("Use Linux, Python 3.9+ e usuário comum")
     files = payload()
@@ -374,6 +382,11 @@ def finish_update(updater, database):
 def launch(kiosk, database, trial=None):
     started = time.monotonic()
     require_linux()
+    startup.mark("VERIFY")
+    step = None
+    if startup.view() == "native" and os.getenv("AEGIS_STAGE") and browser_path() == "GTK3":
+        from aegis import native
+        step = native.splash()
     validated = {}
     report = diagnostics(database, validated)
     if report["erros"]:
@@ -403,18 +416,34 @@ def launch(kiosk, database, trial=None):
     profile = target.parent / (APP_ID + "-perfil")
     profile.mkdir(parents=True, exist_ok=True)
     updater = prepare_updater(target, menu)
-    with local.session(ROOT / "app", database, status, updater, device.Power(updater), wifi.Wifi(), control.Controls(database)) as url:
-        args = command(ROOT, report["navegador"], kiosk, profile, url)
-        attempts = 3 if kiosk else 1
-        for attempt in range(attempts):
-            result = subprocess.call(args)
-            if result == 0:
-                break
-            print("Interface encerrou com código", result, file=sys.stderr)
-            if attempt + 1 < attempts:
-                time.sleep(2)
-        else:
-            raise RuntimeError("Falha ao abrir o AEGIS. Execute --check e verifique o registro do Linux.")
+    if report["navegador"] == "GTK3":
+        startup.mark("GTK")
+        from aegis import native
+
+        if step:
+            step(0.85, "3/3   Abrindo a biblioteca…")
+
+        def ready():
+            if step:
+                step(1, "")
+            status()
+            startup.mark("READY")
+
+        native.main(database, updater, ready, kiosk)
+    else:
+        startup.mark("WEB")
+        with local.session(ROOT / "app", database, status, updater, device.Power(updater), wifi.Wifi(), control.Controls(database)) as url:
+            args = command(ROOT, report["navegador"], kiosk, profile, url)
+            attempts = 3 if kiosk else 1
+            for attempt in range(attempts):
+                result = subprocess.call(args)
+                if result == 0:
+                    break
+                print("Interface encerrou com código", result, file=sys.stderr)
+                if attempt + 1 < attempts:
+                    time.sleep(2)
+            else:
+                raise RuntimeError("Falha ao abrir o AEGIS. Execute --check e verifique o registro do Linux.")
     if finish_update(updater, database):
         # exec closes the non-inheritable session lock. The new launcher acquires it afresh.
         args = [sys.executable, str(target / "aegis.py"), "--db", str(database)]
@@ -521,7 +550,7 @@ def main():
                     os.execv(sys.executable, restart)
                 print("Recuperação offline:", shlex.join([sys.executable, str(ROOT / "aegis.py"),
                                                          "--db", str(database), "--recovery"]), file=sys.stderr)
-                if sys.stdin and sys.stdin.isatty() and input("Abrir recuperação? [s/N] ").strip().lower() == "s":
+                if not os.getenv("AEGIS_STAGE") and sys.stdin and sys.stdin.isatty() and input("Abrir recuperação? [s/N] ").strip().lower() == "s":
                     recovery.menu(target, database)
                 return 1
     return 0

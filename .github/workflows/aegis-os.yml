@@ -1,11 +1,8 @@
-name: AEGIS OS · Raspberry Pi 2
+name: AEGIS OS · Pi 1 B+ e Pi 2
 on:
   workflow_dispatch:
   push:
-    branches: [codex/aegis-os-0.4.0]
-    paths:
-      - 'os/**'
-      - 'downloads/AEGIS-Linux-atualizado.zip'
+    branches: [codex/aegis-os-0.4.1]
 permissions:
   contents: read
 concurrency:
@@ -14,26 +11,29 @@ concurrency:
 jobs:
   image:
     runs-on: ubuntu-24.04
-    timeout-minutes: 100
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Preparar o ambiente de construção
-        run: bash os/dependencies.sh
-      - uses: actions/cache@v4
-        id: base
-        with:
-          path: .base/pi2.img
-          key: pi2-${{ hashFiles('os/base.sh','os/packages','os/dependencies.sh') }}-040
-      - name: Gerar a base Lite com pi-gen
-        if: steps.base.outputs.cache-hit != 'true'
-        run: bash os/base.sh
-      - name: Gerar e conferir a imagem armhf
-        run: bash os/build.sh
+      - name: Testar recuperação e tela nativa
+        run: |
+          python3 os/test_startup.py
+          sudo apt-get update
+          sudo apt-get install -y xvfb python3-gi gir1.2-gtk-3.0
+          xvfb-run -a /usr/bin/python3 aegis-linux/tests/native_gtk.py
+      - name: Preparar base 0.4.0 verificada
+        run: |
+          bash os/dependencies.sh
+          bash os/from-release.sh
+      - name: Gerar imagem e executar GTK em ARM1176 e Cortex-A7
+        run: |
+          Xvfb :15 -ac -nolisten tcp -screen 0 800x480x24 &
+          trap 'kill "$!" || true' EXIT
+          AEGIS_ARM_TEST=1 bash os/build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: AEGIS-OS-0.4.0-RPi2-armhf
+          name: AEGIS-OS-0.4.1-Pi1Bplus-Pi2-armhf
           path: dist/
           if-no-files-found: error
           compression-level: 0
