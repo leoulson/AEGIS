@@ -105,6 +105,7 @@ class Calculator(Gtk.Dialog):
         self.band = None
         self.show_all()
         self.changed(self.fields["drug"])
+        self.fields["drug"].grab_focus()
 
     def drug(self):
         return ["", *med.DRUGS][self.fields["drug"].get_active()]
@@ -259,9 +260,14 @@ class Window(Gtk.Window):
                 self.table.grab_focus()
 
     def home(self):
+        previous = self.table.get_cursor()[0]
         self.stack.set_visible_child_name("catalog")
         self.search()
-        self.query.grab_focus()
+        if previous is not None and self.rows:
+            self.table.set_cursor(min(previous[0], len(self.rows)-1))
+            self.table.grab_focus()
+        else:
+            self.query.grab_focus()
 
     def open_row(self, index):
         item = self.rows[index]
@@ -316,7 +322,12 @@ class Window(Gtk.Window):
         status = Gtk.Label(wrap=True, max_width_chars=48, margin=16)
         dialog.get_content_area().add(status)
         dialog.add_button("Fechar", Gtk.ResponseType.CLOSE)
-        cancel = dialog.add_button("Cancelar consulta", 1)
+        auto = Gtk.CheckButton(label="Verificar automaticamente ao abrir e a cada 6 h")
+        auto.set_active(self.updater.auto)
+        auto.set_sensitive(self.updater.installed)
+        auto.connect("toggled", lambda w: self.updater.request("enable" if w.get_active() else "disable"))
+        dialog.get_content_area().add(auto)
+        cancel = dialog.add_button("Cancelar", 1)
         check = dialog.add_button("Verificar", 2)
         apply = dialog.add_button("Instalar e reabrir", 3)
 
@@ -390,6 +401,8 @@ def main(database, updater, ready, kiosk):
         window.resize(min(800, screen.get_width()), min(480, screen.get_height()))
     window.show_all()
     window.query.grab_focus()
+    if safe:
+        window.get_window().focus(Gdk.CURRENT_TIME)
 
     def visible():
         if not window.get_mapped():
@@ -398,6 +411,7 @@ def main(database, updater, ready, kiosk):
         return False
 
     GLib.timeout_add(200, visible)
+    updater.request("tick")
     repeating = GLib.timeout_add_seconds(30, lambda: bool(updater.request("tick")))
     Gtk.main()
     GLib.source_remove(repeating)

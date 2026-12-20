@@ -2,7 +2,11 @@
 
 Execute os comandos na raiz do repositório ou do ZIP extraído, mantendo juntas as pastas `aegis`, `aegis-linux` e `content`. Use Raspberry Pi OS de 32 bits com sessão gráfica, Python 3.9+ com SQLite e Chromium ou Chrome instalado. Use seu usuário comum. A operação diária dispensa internet. Os links para as fontes externas da calculadora exigem conexão.
 
-## Central de configurações da 0.4.1
+## GTK leve para ARMv6
+
+No Raspberry Pi 1 B+ a imagem 0.4.1 usa o GTK 3 nativo. Para testar em uma sessão gráfica Linux com python3-gi e gir1.2-gtk-3.0, execute `AEGIS_VIEW=native /usr/bin/python3 aegis-linux/aegis.py`. O campo de pesquisa usa Ctrl+K, F2 abre a calculadora e F10 fecha a janela. A idade na calculadora leve é sempre informada em meses. A opção 9 da imagem permite gerenciar redes. A central completa abaixo exige a interface web. Formas de inicialização, recuperação e acesso aos registros constam no [guia da imagem](https://github.com/leoulson/AEGIS/blob/v0.4.1/os/README.md).
+
+## Central de configurações da interface completa
 
 Use **Alt+S** ou **Sistema** e navegue com Tab e Enter. A central indica recursos ausentes. A versão do aplicativo é independente da versão da imagem. **Alt+U** atualiza somente o aplicativo após a publicação em `main`. Este ZIP é para uma instalação Linux existente. O [guia da imagem](https://github.com/leoulson/AEGIS/tree/main/os) descreve a gravação em um segundo cartão.
 

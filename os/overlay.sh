@@ -94,6 +94,9 @@ CHROOT
 if [[ "${AEGIS_ARM_TEST:-0}" == 1 ]]; then
     mkdir -p "$root/tmp/.X11-unix"
     mount --bind /tmp/.X11-unix "$root/tmp/.X11-unix"
+    timeout 180 chroot "$root" runuser -u aegis -- env QEMU_CPU=arm1176 HOME=/home/aegis DISPLAY=:15 \
+        AEGIS_VIEW=auto GDK_BACKEND=x11 GSETTINGS_BACKEND=memory NO_AT_BRIDGE=1 \
+        /usr/bin/python3 - < os/test_installed.py
     for cpu in arm1176 cortex-a7; do
         timeout 210 chroot "$root" runuser -u aegis -- env QEMU_CPU="$cpu" HOME=/home/aegis DISPLAY=:15 \
             AEGIS_VIEW=auto GDK_BACKEND=x11 GSETTINGS_BACKEND=memory NO_AT_BRIDGE=1 \
