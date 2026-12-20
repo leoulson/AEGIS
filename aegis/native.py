@@ -2,6 +2,8 @@
 from contextlib import closing
 import os
 import sqlite3
+import time
+from . import startup
 
 import gi
 gi.require_version("Gtk", "3.0")
@@ -167,6 +169,7 @@ class Calculator(Gtk.Dialog):
 class Window(Gtk.Window):
     def __init__(self, database, updater, safe=False):
         super().__init__(title="AEGIS · Biblioteca offline")
+        self.confirm_button = None
         self.database, self.updater, self.safe = database, updater, safe
         self.set_default_size(800, 480)
         self.connect("key-press-event", self.keys)
@@ -218,6 +221,12 @@ class Window(Gtk.Window):
 
     def keys(self, window, event):
         key = Gdk.keyval_name(event.keyval)
+        if self.confirm_button is not None:
+            if key in ("Return", "KP_Enter"):
+                self.confirm_button.clicked()
+            elif key in ("Escape", "F10"):
+                self.close()
+            return True
         if key == "Escape" and self.stack.get_visible_child_name() == "reader":
             self.home()
         elif key in ("k", "K") and event.state & Gdk.ModifierType.CONTROL_MASK:
@@ -399,20 +408,74 @@ def main(database, updater, ready, kiosk):
         window.set_decorated(False)
         window.move(0, 0)
         window.resize(min(800, screen.get_width()), min(480, screen.get_height()))
+    watched = os.getenv("AEGIS_WATCH") == "1" and bool(os.getenv("AEGIS_STAGE"))
+    ask = watched and os.getenv("AEGIS_CONFIRM") == "1"
+    sources = []
+    painted = False
+
+    def accept():
+        if not painted:
+            return
+        if window.confirm_button:
+            window.confirm_button.destroy()
+            window.confirm_button = None
+            for child in window.get_child().get_children():
+                child.set_sensitive(True)
+            window.query.grab_focus()
+        if watched:
+            startup.pulse()
+            sources.append(GLib.timeout_add_seconds(3, startup.pulse))
+        ready()
+
+    if ask:
+        box = window.get_child()
+        for child in box.get_children():
+            child.set_sensitive(False)
+        window.confirm_button = button("Vídeo visível? Pressione Enter para continuar", accept)
+        box.pack_start(window.confirm_button, False, False, 0)
+        box.reorder_child(window.confirm_button, 0)
+
+    def first_frame(clock):
+        nonlocal painted
+        if not window.get_mapped():
+            return
+        clock.disconnect(paint_id)
+        painted = True
+        if ask:
+            startup.mark("PAINT")
+            deadline = time.monotonic() + int(os.getenv("AEGIS_SECONDS", "45"))
+
+            def countdown():
+                if window.confirm_button is None:
+                    return False
+                left = max(0, int(deadline - time.monotonic() + .99))
+                window.confirm_button.set_label(f"Vê a biblioteca? Enter confirma · Voltar ao menu em {left} s")
+                return True
+
+            countdown()
+            # Stop the timer when the window closes or the user confirms.
+            def update_label():
+                if not countdown():
+                    sources.remove(timer)
+                    return False
+                return True
+            timer = GLib.timeout_add(500, update_label)
+            sources.append(timer)
+        else:
+            GLib.idle_add(accept)
+
     window.show_all()
-    window.query.grab_focus()
+    clock = window.get_frame_clock()
+    paint_id = clock.connect_after("after-paint", first_frame)
+    window.queue_draw()
+    (window.confirm_button or window.query).grab_focus()
     if safe:
         window.get_window().focus(Gdk.CURRENT_TIME)
-
-    def visible():
-        if not window.get_mapped():
-            return True
-        ready()
-        return False
-
-    GLib.timeout_add(200, visible)
     updater.request("tick")
     repeating = GLib.timeout_add_seconds(30, lambda: bool(updater.request("tick")))
     Gtk.main()
-    GLib.source_remove(repeating)
+    for source in sources + [repeating]:
+        GLib.source_remove(source)
+    if not painted:
+        clock.disconnect(paint_id)
     return 0

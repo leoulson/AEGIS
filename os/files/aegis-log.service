@@ -2,18 +2,20 @@
 Description=Registro de abertura do AEGIS
 After=local-fs.target
 Before=getty@tty1.service
-ConditionPathIsMountPoint=/boot/firmware
 
 [Service]
 Type=simple
 Group=aegis
 RuntimeDirectory=aegis-log
 RuntimeDirectoryMode=0750
+StateDirectory=aegis-log
+StateDirectoryMode=0750
+UMask=0027
 ExecStart=/usr/bin/python3 -I -B /usr/local/lib/aegis/bootlog.py
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/boot/firmware /run/aegis-log
+ReadWritePaths=-/boot/firmware /run/aegis-log /var/lib/aegis-log
 PrivateNetwork=true
 PrivateDevices=true
 CapabilityBoundingSet=

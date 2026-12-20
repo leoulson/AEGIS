@@ -1,9 +1,24 @@
 """Read-only rescue client for the prepared catalog, including a broken X server."""
 import shutil
+import sys
+import time
 import sqlite3
 import textwrap
 from contextlib import closing
 from . import library, lookup
+
+
+def benchmark(path=library.DB_DEFAULT):
+    """Fixed, read-only workload, independent from the user's history."""
+    start = time.monotonic()
+    with closing(library.connect(path)) as db:
+        rows = lookup.find(db, "bronquiolite apneia", 500)
+    found = time.monotonic()
+    if not rows:
+        raise ValueError("Verifique a ficha de bronquiolite.")
+    library.read(path, rows[0]["id"])
+    end = time.monotonic()
+    print(f"SQLite · busca {(found-start)*1000:.0f} ms · leitura {(end-found)*1000:.0f} ms (sem tela)")
 
 
 def main(path=library.DB_DEFAULT):
@@ -43,6 +58,11 @@ def main(path=library.DB_DEFAULT):
 
 if __name__ == "__main__":
     try:
-        main()
+        if sys.argv[1:] == ["--benchmark"]:
+            benchmark()
+        else:
+            main()
+    except (OSError, sqlite3.Error, ValueError) as error:
+        print("Não foi possível medir o acervo.", error)
     except (EOFError, KeyboardInterrupt):
         pass

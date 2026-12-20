@@ -2,7 +2,7 @@ name: AEGIS OS · Raspberry Pi 1 Model B+
 on:
   workflow_dispatch:
   push:
-    branches: [codex/aegis-os-0.4.1]
+    branches: [codex/aegis-os-0.4.2]
 permissions:
   contents: read
 concurrency:
@@ -33,7 +33,7 @@ jobs:
           AEGIS_ARM_TEST=1 bash os/build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: AEGIS-OS-0.4.1-Pi1Bplus-armhf
+          name: AEGIS-OS-0.4.2-Pi1Bplus-armhf
           path: dist/
           if-no-files-found: error
           compression-level: 0

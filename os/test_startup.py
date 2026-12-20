@@ -1,20 +1,58 @@
+"""Hardware-independent simulations of the application's supervisor and exporter."""
+from io import BytesIO
 import os
 from pathlib import Path
 import sys
 import tempfile
 from unittest.mock import patch
-sys.path.insert(0,str(Path(__file__).parent/"files"))
+sys.path.insert(0, str(Path(__file__).parent/"files"))
 import watch
 import bootlog
 
-with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp):
-    path = Path(tmp)
-    bootlog.save(path, ["READY"])
-    assert "READY" in (path/"AEGIS.TXT").read_text()
-    with patch.object(watch, "record") as record:
-        assert watch.supervise("auto", ["sh","-c",'echo READY > "$AEGIS_STAGE"; sleep .6'], 2) == 0
-        assert watch.supervise("auto", ["sh","-c",'echo X11 > "$AEGIS_STAGE"; sleep 30'], .5) == 1
+with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_RUNTIME_DIR=tmp):
+    root = Path(tmp)
+    state, run, fat = root/"state", root/"run", root/"boot"
+    for folder in state, run, fat:
+        folder.mkdir()
+    with patch.object(bootlog.time, "sleep"):
+        bootlog.events(BytesIO(b"SAFE\nuser query\nPAINT\nUNSEEN\n"), run, state, fat)
+        assert not list(fat.iterdir())
+        previous = (state/"AEGIS.TXT").read_bytes()
+        assert b"UNSEEN" in previous and b"user query" not in previous
+        with patch.object(Path, "is_mount", return_value=True):
+            bootlog.events(BytesIO(b"SAFE\nREADY\nSTALL\nEXPORT\n"), run, state, fat)
+        assert (fat/"ANTERIOR.TXT").read_bytes() == previous
+        assert b"STALL" in (fat/"AEGIS.TXT").read_bytes()
+        assert (run/"result").read_bytes().startswith(b"OK ")
+        old = (fat/"AEGIS.TXT").read_bytes()
+        with patch.object(Path, "is_mount", return_value=False):
+            bootlog.events(BytesIO(b"EXPORT\nTEXT\n"), run, state, fat)
+        assert (run/"result").read_bytes().startswith(b"ERROR ")
+        assert (fat/"AEGIS.TXT").read_bytes() == old
+        assert b"TEXT" in (state/"AEGIS.TXT").read_bytes()
+    print("Registro local, exportação, filtragem e bootfs ausente OK")
+
+    with patch.object(watch, "record") as record, patch.object(watch.platform, "machine", return_value="armv6l"):
+        def launch(script, mode="auto", timeout=2):
+            return watch.supervise(mode, ["sh", "-ec", script], timeout, confirmation=.6, stall=.7)
+
+        pending = root/".local/state/aegis/video-pending"
+        assert launch('echo X11 > "$AEGIS_STAGE"; exec sleep 30', timeout=.5) == 1
         record.assert_called_with("TIMEOUT")
-        assert watch.supervise("native", ["false"], 2) == 1
+        assert pending.exists()
+        assert launch('echo PAINT > "$AEGIS_STAGE"; exec sleep 30') == 1
+        record.assert_called_with("UNSEEN")
+        assert launch('echo READY > "$AEGIS_STAGE"; exec sleep 30') == 1
+        record.assert_called_with("STALL")
+        assert launch('false', "native") == 1
         record.assert_called_with("FAIL")
-    print("Supervisão · abertura, timeout, saída inesperada e registro OK")
+        assert launch('''test "$AEGIS_VIEW:$AEGIS_SAFE:$AEGIS_CONFIRM:$AEGIS_WATCH" = native:1:1:1
+            echo PAINT > "$AEGIS_STAGE"
+            sleep .3
+            echo READY > "$AEGIS_STAGE"
+            for i in 1 2 3 4 5 6; do touch "$(dirname "$AEGIS_STAGE")/pulse"; sleep .3; done''') == 0
+        assert not pending.exists()
+        assert launch('test "$AEGIS_CONFIRM" = 0; echo READY > "$AEGIS_STAGE"; sleep .5') == 0
+        assert launch('test "$AEGIS_CONFIRM" = 1; echo READY > "$AEGIS_STAGE"; sleep .5', "safe") == 0
+        record.assert_called_with("EXIT")
+    print("B+ · tempo, confirmação, congelamento, falha, inatividade e retorno OK")

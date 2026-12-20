@@ -9,7 +9,9 @@ if [ -S "${XDG_RUNTIME_DIR:-/nonexistent}/bus" ]; then
 elif [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
     exec dbus-run-session -- "$0"
 fi
-if [[ "$AEGIS_SAFE" != 1 ]]; then
+if [[ "$AEGIS_SAFE" == 1 ]]; then
+    export GDK_RENDERING=image GDK_GL=disable
+else
     dbus-update-activation-environment --systemd DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP || true
     openbox --config-file /etc/aegis/openbox.xml &
     wm=$!

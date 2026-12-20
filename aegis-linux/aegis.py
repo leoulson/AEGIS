@@ -422,10 +422,9 @@ def launch(kiosk, database, trial=None):
 
         if step:
             step(0.85, "3/3   Abrindo a biblioteca…")
+            step(1, "")
 
         def ready():
-            if step:
-                step(1, "")
             status()
             startup.mark("READY")
 

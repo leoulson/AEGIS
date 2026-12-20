@@ -60,20 +60,31 @@ def find(db, query, limit, offset=0, category="", saved=False):
     clauses = ["(?='' OR d.category=?)", f"(?=0 OR {marked})"]
     params = [category, category, saved]
     indexed = [t for t in terms if len(t) >= 3]
-    if indexed and exists(db, "pending_index") and exists(db, "document_index") and not db.execute(
+    if terms and exists(db, "pending_index") and exists(db, "document_index") and not db.execute(
             "SELECT 1 FROM pending_index LIMIT 1").fetchone():
         try:
             db.execute("SELECT rowid FROM document_index LIMIT 0")
         except sqlite3.OperationalError:
             pass
         else:
-            clauses.append("d.rowid IN (SELECT rowid FROM document_index WHERE document_index MATCH ?)")
-            params.append(" AND ".join('"' + t.replace('"', '""') + '"' for t in indexed))
-            terms = [t for t in terms if t not in indexed]
-    db.create_function("fold", 1, fold)
-    for term in terms:
-        clauses.append("instr(fold(d.title || ' ' || d.category || ' ' || d.source || ' ' || d.body),?)>0")
-        params.append(term)
+            if indexed:
+                clauses.append("d.rowid IN (SELECT rowid FROM document_index WHERE document_index MATCH ?)")
+                params.append(" AND ".join('"' + t.replace('"', '""') + '"' for t in indexed))
+            # Short tokens cannot use MATCH. Reuse normalized content, even for one letter.
+            short = [t for t in terms if len(t) < 3]
+            if short:
+                filters = " AND ".join("instr(content,?)>0" for _ in short)
+                clauses.append(f"d.rowid IN (SELECT rowid FROM document_index WHERE {filters})")
+                params.extend(short)
+            terms = []
+    if terms:
+        # Stale index or SQLite without trigram support. Normalize each row once.
+        def contains_all(text):
+            value = fold(text)
+            return all(term in value for term in terms)
+
+        db.create_function("contains_all", 1, contains_all)
+        clauses.append("contains_all(d.title || ' ' || d.category || ' ' || d.source || ' ' || d.body)")
     return [dict(row) for row in db.execute(f"""
         SELECT d.id,d.title,d.category,d.source,d.reviewed,{marked} AS saved,{status} AS status
         FROM documents d {join} WHERE {" AND ".join(clauses)}

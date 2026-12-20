@@ -6,7 +6,7 @@
 
 O **AEGIS** é uma biblioteca médica para estudar sem depender de uma conexão com a internet. Você pode pesquisar por tema, consultar fichas e suas fontes, salvar referências e revisar casos com flashcards. O acervo e o progresso de estudo ficam no dispositivo.
 
-**Versão 0.4.1 · Protótipo educacional sem validação clínica.**
+**Versão 0.4.2 · Protótipo educacional sem validação clínica.**
 
 ## AEGIS Linux e AEGIS OS
 
@@ -36,17 +36,19 @@ O [modelo B+](https://www.raspberrypi.com/products/raspberry-pi-1-model-b-plus/)
 ### Arquitetura técnica
 ![Fluxo de dados local](docs/assets/aegis-architecture.svg)
 
-## AEGIS OS 0.4.1 · edição experimental
+## AEGIS OS 0.4.2 · edição experimental
 
-[Imagem para Raspberry Pi 1 Model B+](https://github.com/leoulson/AEGIS/releases/tag/v0.4.1) · [Guia de instalação e recuperação](os/README.md)
+[Imagem para Raspberry Pi 1 Model B+](https://github.com/leoulson/AEGIS/releases/tag/v0.4.2) · [Guia de instalação e recuperação](os/README.md)
 
 Em ARMv6, o AEGIS abre a interface nativa GTK 3 com 63 documentos no banco local. Use **Ctrl+K** para buscar, **F2** para abrir a calculadora e **F10** para voltar ao menu. A opção **9** do menu configura a rede. O primeiro boot no hardware real ainda precisa ser validado.
 
-Pressione Espaço no aviso inicial. **7** abre o modo gráfico seguro e **8** permite pesquisar e ler o acervo sem iniciar o vídeo gráfico. Depois de desligar, consulte `AEGIS.TXT` em `bootfs` pelo Windows.
+Na primeira abertura, o B+ usa vídeo sem aceleração. **Pressione Enter somente se enxergar a biblioteca**. Sem confirmação em 45 segundos após o primeiro quadro, o sistema tenta voltar ao menu. O supervisor continua verificando a resposta do GTK durante a leitura.
+
+Pressione Espaço no aviso inicial para entrar na recuperação. **7** repete o teste de vídeo e **8** pesquisa e lê o acervo sem X11. **D** mostra o diagnóstico local. Para ler no Windows, use **E**, aguarde a confirmação de exportação e desligue com **6**. A gravação de `AEGIS.TXT` e `ANTERIOR.TXT` em `bootfs` passou a ser opcional.
 
 Use um segundo microSD para testar. A gravação apaga o cartão escolhido. O pacote de atualização do aplicativo preserva o Linux e não inclui os novos recursos de inicialização.
 
-## AEGIS Linux 0.4.1
+## AEGIS Linux 0.4.2
 
 [Baixar pacote Linux](downloads/AEGIS-Linux-atualizado.zip) · [Instalação, atualização e recuperação](aegis-linux/LEIA-ME.md)
 
@@ -65,15 +67,21 @@ O início após login aceita XDG ou labwc. A tela mostra diagnóstico, busca por
 
 No B+, use **Alt+U** na janela GTK. As instruções abaixo sobre instalação pela pasta extraída e atalhos da interface completa se aplicam à edição web.
 
-Na v0.4.1, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
+Na v0.4.2, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
 
-**Se o botão antigo estiver desativado**, feche o AEGIS, extraia o ZIP completo da v0.4.1 e execute `python3 aegis-linux/aegis.py` na raiz extraída. Pressione **Alt+U**, escolha **Instalar v0.4.1 no Linux** e confirme. Se a janela continuar aberta, feche com **Alt+F4**. A cópia instalada reabre com o mesmo banco. Depois, use o menu do Linux para abrir o aplicativo e, se desejar, habilitar as atualizações automáticas.
+**Se o botão antigo estiver desativado**, feche o AEGIS, extraia o ZIP completo da v0.4.2 e execute `python3 aegis-linux/aegis.py` na raiz extraída. Pressione **Alt+U**, escolha **Instalar v0.4.2 no Linux** e confirme. Se a janela continuar aberta, feche com **Alt+F4**. A cópia instalada reabre com o mesmo banco. Depois, use o menu do Linux para abrir o aplicativo e, se desejar, habilitar as atualizações automáticas.
 
 Veja [instalação e atualização](aegis-linux/LEIA-ME.md#atualização) para os detalhes de verificação, assinatura e recuperação.
 
 ### Uso sem mouse na interface completa
 
 Pressione **Ctrl+K** para buscar, use as setas para percorrer os resultados e Enter para abrir. **Esc** volta à lista. **Alt+M** abre a calculadora e **Alt+U** leva às atualizações. O indicador de rede distingue a conexão local do resultado da última consulta ao GitHub. O painel mostra os 20 eventos mais recentes de instalação e atualização. O AEGIS solicita confirmação antes de reiniciar ou desligar o dispositivo.
+
+### Novidades da 0.4.2
+
+- O sistema evita repetir automaticamente uma sessão interrompida e oferece leitura offline direta com `AEGIS-TEXT.TXT`.
+- A pesquisa aproveita o texto normalizado do índice SQLite também para termos curtos. A opção **2** mede uma consulta e uma leitura locais.
+- O ZIP atualiza o aplicativo. Para usar a recuperação e a exportação da 0.4.2, grave a nova imagem em outro microSD.
 
 ### Novidades da 0.4.0
 
@@ -110,7 +118,7 @@ São 60 fichas, 60 flashcards e 648 seções. As novas fichas incluem referênci
 
 ### Novidades da 0.3.6
 
-- **Integridade do acervo**. O diagnóstico compara as fichas instaladas com os sete pacotes de referência. Em um terminal, `python3 aegis-linux/aegis.py --verify-library` também funciona sem sessão gráfica. A opção 3 de `--recovery` repara fichas danificadas da mesma edição, após confirmação e cópia do banco.
+- **Integridade do acervo**. O diagnóstico compara as fichas instaladas com os 13 pacotes de referência. Em um terminal, `python3 aegis-linux/aegis.py --verify-library` também funciona sem sessão gráfica. A opção 3 de `--recovery` repara fichas danificadas da mesma edição, após confirmação e cópia do banco.
 - **Calculadora**. Mudar o modo ou o medicamento limpa os valores da apresentação anterior. Ao editar dados, confira novamente o escopo da referência. As doses cadastradas permanecem as mesmas.
 - **Estudo**. O painel de flashcards mostra o progresso na especialidade escolhida. Ao abrir uma leitura, o botão de favorito reflete o estado atual do banco.
 - **Correções**. A versão trata falhas na atualização do índice de busca, rejeita instalações anteriores com manifesto incompleto e volta a consultar o estado da atualização após interrupção da interface local.

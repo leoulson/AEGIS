@@ -21,3 +21,12 @@ def mark(stage):
             temp.replace(target)
         except OSError:
             pass
+
+
+def pulse():
+    """Run only on GTK's main thread, with a private RAM-backed directory."""
+    try:
+        Path(os.environ["AEGIS_STAGE"]).with_name("pulse").touch()
+    except (OSError, KeyError):
+        return False
+    return True
