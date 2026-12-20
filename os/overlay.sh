@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 # Called from build.sh in a private mount namespace on a disposable Linux builder.
-[[ $EUID == 0 && -f "$1" && "$1" == "$PWD"/tmp.*/AEGIS-OS-0.4.1-Pi1Bplus-armhf.img ]]
+[[ $EUID == 0 && -f "$1" && "$1" == "$PWD"/tmp.*/AEGIS-OS-0.4.2-Pi1Bplus-armhf.img ]]
 root=$(mktemp -d)
 loop=$(losetup --find --show --partscan "$1")
 cleanup() {
@@ -66,7 +66,7 @@ install -Dm644 os/files/openbox.xml "$root/etc/aegis/openbox.xml"
 install -Dm644 os/files/issue "$root/etc/issue"
 install -Dm755 os/files/console "$root/usr/local/lib/aegis/console"
 install -Dm755 os/files/session "$root/usr/local/lib/aegis/session"
-echo 0.4.1 > "$root/etc/aegis/image-version"
+echo 0.4.2 > "$root/etc/aegis/image-version"
 mkdir -p "$root/opt/aegis"
 # Include only project runtime data from the checked ZIP, never the checkout or .git.
 unzip -q downloads/AEGIS-Linux-atualizado.zip 'aegis/*' 'aegis-linux/*' 'content/*' -d "$root/opt/aegis"
@@ -95,7 +95,7 @@ if [[ "${AEGIS_ARM_TEST:-0}" == 1 ]]; then
     mount --bind /tmp/.X11-unix "$root/tmp/.X11-unix"
     timeout 180 chroot "$root" runuser -u aegis -- env QEMU_CPU=arm1176 HOME=/home/aegis DISPLAY=:15 \
         AEGIS_VIEW=auto GDK_BACKEND=x11 GSETTINGS_BACKEND=memory NO_AT_BRIDGE=1 \
-        /usr/bin/python3 - < os/test_installed.py
+        GDK_GL=disable GDK_RENDERING=image /usr/bin/python3 - < os/test_installed.py
     for cpu in arm1176 cortex-a7; do
         timeout 210 chroot "$root" runuser -u aegis -- env QEMU_CPU="$cpu" HOME=/home/aegis DISPLAY=:15 \
             AEGIS_VIEW=auto GDK_BACKEND=x11 GSETTINGS_BACKEND=memory NO_AT_BRIDGE=1 \
@@ -105,3 +105,4 @@ fi
 sync
 umount -R "$root"
 e2fsck -fn "${loop}p2"
+fsck.fat -n "${loop}p1"

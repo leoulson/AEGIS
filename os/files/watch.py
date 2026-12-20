@@ -1,25 +1,45 @@
-"""Run startx in the foreground tty and supervise only this startup."""
+"""Keep X on the login tty. Watch GTK's main loop, including after first paint."""
 import os
 from pathlib import Path
+import platform
 import signal
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import time
 
-STAGES = {"X11", "APP", "VERIFY", "GTK", "WEB", "READY"}
-X = ["startx", "/usr/local/lib/aegis/session", "--", ":0", "vt1", "-keeptty", "-nolisten", "tcp"]
+STAGES = {"X11", "APP", "VERIFY", "GTK", "WEB", "PAINT", "READY"}
+X = ["startx", "/usr/local/lib/aegis/session", "--", ":0", "vt1", "-keeptty",
+     "-nolisten", "tcp", "-s", "0", "-terminate"]
+RUNTIME = Path("/run/aegis-log")
 
 
 def record(stage):
     try:
-        fd = os.open("/run/aegis-log/events", os.O_WRONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+        fd = os.open(RUNTIME/"events", os.O_WRONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
         try:
-            os.write(fd, (stage + "\n").encode("ascii"))
+            return os.write(fd, (stage + "\n").encode("ascii")) == len(stage)+1
         finally:
             os.close(fd)
     except OSError:
-        pass
+        return False
+
+
+def export():
+    reply = RUNTIME/"result"
+    before = reply.read_bytes() if reply.is_file() else b""
+    if record("EXPORT"):
+        for _ in range(80):
+            time.sleep(.1)
+            if reply.is_file():
+                result = reply.read_bytes()
+                if result != before:
+                    if result.startswith(b"OK "):
+                        print("Exportação concluída. Desligue com 6 antes de retirar o cartão.")
+                        return 0
+                    break
+    print("Exportação não confirmada. Use D e fotografe o diagnóstico.")
+    return 1
 
 
 def children(pid):
@@ -29,59 +49,103 @@ def children(pid):
         return []
 
 
-def terminate_tree(pid, sig):
+def descendants(pid):
     for child in children(pid):
-        terminate_tree(child, sig)
-    try:
-        os.kill(pid, sig)
-    except (ProcessLookupError, PermissionError):
-        pass
+        yield from descendants(child)
+        yield child
 
 
-def supervise(mode, command=X, timeout=120):
+def stop(task):
+    # Let xinit restore the virtual terminal even if the GTK process is stuck.
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        for pid in [*descendants(task.pid), task.pid]:
+            try:
+                os.kill(pid, sig)
+            except (ProcessLookupError, PermissionError):
+                pass
+        try:
+            task.wait(timeout=6)
+            return
+        except subprocess.TimeoutExpired:
+            pass
+
+
+def monitor(task, marker, native, timeout, confirmation, stall):
+    deadline = time.monotonic() + timeout
+    last, pulse = "", None
+    while task.poll() is None:
+        now = time.monotonic()
+        try:
+            stage = marker.read_text().strip()
+        except OSError:
+            stage = ""
+        if stage in STAGES and last != stage:
+            last = stage
+            record(last)
+            if last == "PAINT":
+                deadline = now + confirmation
+            elif last == "READY":
+                if not native:
+                    task.wait()
+                    break
+                deadline = now + stall
+            elif last == "VERIFY":
+                deadline = now + timeout
+        if last == "READY":
+            try:
+                stamp = marker.with_name("pulse").stat().st_mtime_ns
+                if pulse != stamp:
+                    pulse, deadline = stamp, now + stall
+            except OSError:
+                pass
+        if now >= deadline:
+            reason = {"PAINT": "UNSEEN", "READY": "STALL"}.get(last, "TIMEOUT")
+            record(reason)
+            stop(task)
+            print("Retorno ao menu ·", reason, "· última etapa", last or "STARTX")
+            return 1
+        time.sleep(.2)
+    ok = task.returncode == 0 and last == "READY"
+    record("EXIT" if ok else "FAIL")
+    if not ok:
+        print("Abertura interrompida em", last or "STARTX", "· código", task.returncode)
+    return 0 if ok else 1
+
+
+def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
+    safe = mode == "safe" or (mode == "auto" and platform.machine().startswith("armv6"))
+    native = safe or mode == "native"
     folder = Path.home()/".local/state/aegis"
     folder.mkdir(parents=True, exist_ok=True)
-    print("\n[1/3] Iniciando vídeo ·", mode, "· limite", timeout, "s", flush=True)
-    record(mode.upper())
-    safe = mode == "safe"
+    pending = folder/"video-pending"
+    confirmed = folder/("safe-ok" if safe else "native-ok")
+    ask = native and (mode == "safe" or pending.exists() or not confirmed.exists())
+    pending.touch()
+    print("\n[1/3] Iniciando vídeo ·", "compatível" if safe else mode, flush=True)
+    if ask:
+        print("Quando vir a biblioteca, confirme com Enter. Sem confirmação, o menu volta.", flush=True)
+    record("SAFE" if safe else mode.upper())
     args = command + (["-config", "aegis-safe.conf", "-extension", "GLX"] if safe else [])
-    with TemporaryDirectory() as tmp, (folder/"x11.log").open("w") as log:
+    runtime = Path(os.getenv("XDG_RUNTIME_DIR") or "/dev/shm")
+    with TemporaryDirectory(dir=runtime) as tmp, (runtime/"aegis-x11.log" if runtime != Path("/dev/shm")
+            else Path(tmp)/"x11.log").open("w") as log:
         marker = Path(tmp)/"stage"
-        env = dict(os.environ, AEGIS_VIEW="native" if safe else mode, AEGIS_SAFE=str(int(safe)),
-                   AEGIS_STAGE=str(marker))
+        env = dict(os.environ, AEGIS_VIEW="native" if native else mode, AEGIS_SAFE=str(int(safe)),
+                   AEGIS_STAGE=str(marker), AEGIS_WATCH=str(int(native)), AEGIS_CONFIRM=str(int(ask)),
+                   AEGIS_SECONDS=str(confirmation))
         task = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT, env=env)
-        deadline = time.monotonic() + timeout
-        last = ""
-        while task.poll() is None:
-            try:
-                stage = marker.read_text().strip()
-            except OSError:
-                stage = ""
-            if stage in STAGES and last != stage:
-                last = stage
-                record(last)
-            if last == "READY":
-                task.wait()
-                break
-            if time.monotonic() >= deadline:
-                record("TIMEOUT")
-                terminate_tree(task.pid, signal.SIGTERM)
-                try:
-                    task.wait(timeout=6)
-                except subprocess.TimeoutExpired:
-                    terminate_tree(task.pid, signal.SIGKILL)
-                    task.wait(timeout=4)
-                print("Tempo de abertura esgotado. Última etapa:", last or "STARTX")
-                print("Tente 7 para vídeo seguro ou 8 para ler sem interface gráfica.")
-                return 1
-            time.sleep(0.25)
-        ok = task.returncode == 0 and last == "READY"
-        record("EXIT" if ok else "FAIL")
-        if not ok:
-            print("Abertura interrompida em", last or "STARTX", "· código", task.returncode)
-            print("Use d para diagnóstico, 7 para modo seguro ou 8 para leitura em texto.")
-        return 0 if ok else 1
+        result = monitor(task, marker, native, timeout, confirmation, stall)
+    if result == 0:
+        if native and ask:
+            confirmed.touch()
+        pending.unlink(missing_ok=True)
+    else:
+        print("D mostra o diagnóstico · E exporta · 8 abre a biblioteca sem vídeo gráfico.")
+    return result
 
 
 if __name__ == "__main__":
-    sys.exit(supervise(sys.argv[1]))
+    if sys.argv[1] == "text":
+        record("TEXT")
+        sys.exit(0)
+    sys.exit(export() if sys.argv[1] == "export" else supervise(sys.argv[1]))

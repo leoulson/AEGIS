@@ -7,33 +7,51 @@ umask 077
 cd "$HOME" || exit 1
 run_session() {
     /usr/bin/python3 /usr/local/lib/aegis/watch.py "$1"
+    stty sane
 }
-printf '\033[2J\033[H\n   A E G I S   O S     /     0.4.1\n\n'
+reader() {
+    cd /opt/aegis || return
+    /usr/bin/python3 /usr/local/lib/aegis/watch.py text
+    /usr/bin/python3 -m aegis.reader
+    cd "$HOME" || exit 1
+}
+printf '\033[2J\033[H\n   A E G I S   O S     /     0.4.2\n\n'
 tr -d '\000' < /proc/device-tree/model
 printf '\n   Biblioteca médica offline · %s\n\n' "$(uname -m)"
 if ! read -rst 6 -n 1 -p '   Espaço para recuperação · abertura em 6 segundos…'; then
-    if [[ -f /boot/firmware/AEGIS-SAFE.TXT ]]; then run_session safe
+    if [[ -f /boot/firmware/AEGIS-TEXT.TXT ]]; then reader
+    elif [[ -f /boot/firmware/AEGIS-SAFE.TXT ]]; then run_session safe
+    elif [[ -e "$HOME/.local/state/aegis/video-pending" ]]; then
+        echo "Sessão anterior interrompida. Escolha 8 para ler ou 1 para testar o vídeo."
     else run_session auto; fi
 fi
 while true; do
     printf '\n\nAEGIS OS · Recuperação offline\n'
-    printf '1  Abrir AEGIS (automático)\n2  Verificar aplicativo e acervo\n3  Recuperar backup, reparar fichas ou voltar à versão anterior\n'
+    printf '1  Abrir AEGIS (vídeo compatível no B+)\n2  Verificar aplicativo e acervo\n3  Recuperar backup, reparar fichas ou voltar à versão anterior\n'
     printf '4  Reinstalar aplicativo da imagem preservando o banco\n5  Reiniciar\n6  Desligar\n'
-    printf '7  Modo gráfico seguro · GTK sem aceleração\n8  Ler o acervo em modo texto\n9  Configurar rede · NetworkManager\n'
-    printf 'g  GTK leve · qualquer modelo     d  Diagnóstico de abertura\n'
+    printf '7  Refazer a confirmação de vídeo seguro\n8  Ler o acervo em modo texto\n9  Configurar rede · NetworkManager\n'
+    printf 'G  GTK com Openbox    D  Diagnóstico de abertura    E  Exportar para Windows\n'
     read -r -p 'Escolha uma opção > ' option || exit 1
     case "$option" in
         1) run_session auto ;;
         7) run_session safe ;;
         g|G) run_session native ;;
-        8) cd /opt/aegis && /usr/bin/python3 -m aegis.reader; cd "$HOME" || exit 1 ;;
+        8) reader ;;
         9) if command -v nmtui >/dev/null; then nmtui; else echo 'nmtui indisponível'; fi ;;
-        d|D) cat /boot/firmware/AEGIS.TXT 2>/dev/null || echo 'Sem registro no cartão.'
-             tail -n 14 "$HOME/.local/state/aegis/x11.log" 2>/dev/null ;;
+        d|D) echo 'Inicialização anterior'
+             tail -n 12 /var/lib/aegis-log/ANTERIOR.TXT 2>/dev/null || echo 'Sem registro anterior.'
+             echo 'Inicialização atual'
+             cat /run/aegis-log/AEGIS.TXT 2>/dev/null || echo 'Registro indisponível.'
+             read -r -p 'Enter para detalhes do vídeo '
+             tail -n 12 "${XDG_RUNTIME_DIR:-/nonexistent}/aegis-x11.log" 2>/dev/null ;;
+        e|E) /usr/bin/python3 /usr/local/lib/aegis/watch.py export ;;
         2) /usr/bin/python3 "$installed" --device-report
            echo 'Na recuperação, a ausência de sessão gráfica é esperada.'
            tr -d '\000' < /proc/device-tree/model; printf ' · %s\n' "$(uname -m)"
-           grep -E '^Mem(Total|Available)' /proc/meminfo ;;
+           grep -E '^Mem(Total|Available)' /proc/meminfo
+           echo 'Swap e zram ativos'
+           cat /proc/swaps
+           (cd /opt/aegis && /usr/bin/python3 -m aegis.reader --benchmark) ;;
         3) /usr/bin/python3 "$factory" --recovery ;;
         4) read -r -p 'Digite REINSTALAR para repor a versão da imagem > ' confirm
            if [ "$confirm" = REINSTALAR ]; then

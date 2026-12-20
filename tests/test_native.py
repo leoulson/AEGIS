@@ -37,6 +37,26 @@ class NativeTests(unittest.TestCase):
             self.assertIn("Bronquiolite", str(out.call_args_list))
             self.assertEqual(before, db.read_bytes())
 
+    def test_benchmark_and_short_queries(self):
+        from aegis import lookup
+        from contextlib import closing
+        with TemporaryDirectory() as folder:
+            path = Path(folder)/"db"
+            library.prepare(path, bundled=library.BUNDLED)
+            before = path.read_bytes()
+            with patch("builtins.print") as out:
+                reader.benchmark(path)
+            self.assertIn("SQLite", str(out.call_args_list))
+            self.assertEqual(before, path.read_bytes())
+            with closing(library.connect(path)) as db:
+                for term in ["Á", "de", "in fó", "dengue á", "% _", "br apneia"]:
+                    actual = lookup.find(db, term, 500)
+                    original = lookup.exists
+                    def without_index(conn, table):
+                        return table != "document_index" and original(conn, table)
+                    with patch.object(lookup, "exists", without_index):
+                        self.assertEqual(actual, lookup.find(db, term, 500))
+
     def test_manual(self):
         data = dict(dose="30", frequency="3", unit="mg-kg-day", weight="12,5",
                     age="48", adult=False, strength="100", volume="5")

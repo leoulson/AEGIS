@@ -1,4 +1,4 @@
-"""Only predefined event codes and kernel counters can reach the FAT partition."""
+"""Keep diagnostics on Linux. Only an explicit export may write to bootfs."""
 from collections import deque
 import os
 from pathlib import Path
@@ -7,11 +7,18 @@ import time
 
 EVENTS = {
     "BOOT": "Linux iniciado", "AUTO": "Inicio automatico", "NATIVE": "GTK manual",
-    "SAFE": "Modo seguro", "X11": "Servidor X aberto", "APP": "Lancador",
+    "SAFE": "Video compativel", "X11": "Servidor X aberto", "APP": "Lancador",
     "VERIFY": "Verificando acervo", "GTK": "Carregando GTK", "WEB": "Carregando WebKit",
-    "READY": "Janela aberta", "EXIT": "Sessao encerrada", "FAIL": "Falha de abertura",
-    "TIMEOUT": "Tempo esgotado. Tente a opcao 7 ou 8."
+    "PAINT": "Quadro GTK pronto, aguardando Enter", "READY": "Aplicativo pronto",
+    "EXIT": "Sessao encerrada", "FAIL": "Abertura interrompida",
+    "TIMEOUT": "Tempo de abertura esgotado", "UNSEEN": "Sem confirmacao visual",
+    "STALL": "GTK deixou de responder", "TEXT": "Leitor sem X11"
 }
+CHECKPOINTS = {"BOOT", "SAFE", "AUTO", "NATIVE", "PAINT", "READY", "EXIT", "FAIL",
+               "UNSEEN", "TIMEOUT", "STALL", "TEXT"}
+RUN = Path("/run/aegis-log")
+STATE = Path("/var/lib/aegis-log")
+BOOT = Path("/boot/firmware")
 
 
 def memory():
@@ -22,34 +29,75 @@ def memory():
     return -1
 
 
-def save(folder, lines):
-    temp = folder/"AEGIS.TMP"
-    with temp.open("w", encoding="ascii", newline="\r\n") as file:
-        file.write("AEGIS OS 0.4.1 | " + platform.machine() + " | segundos desde o boot\n")
-        file.write("\n".join(lines) + "\n")
+def save(path, data):
+    # Fixed filenames in service-owned directories. Never follow a stale temp link.
+    temp = path.with_suffix(".TMP")
+    temp.unlink(missing_ok=True)
+    with temp.open("xb") as file:
+        file.write(data)
         file.flush()
         os.fsync(file.fileno())
-    temp.replace(folder/"AEGIS.TXT")
+    temp.replace(path)
+    fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def export(boot, state, data):
+    if not boot.is_mount():
+        raise OSError("bootfs ausente")
+    previous = state/"ANTERIOR.TXT"
+    old = previous.read_bytes() if previous.exists() else b"Sem registro anterior.\r\n"
+    for name, body in (("ANTERIOR.TXT", old), ("AEGIS.TXT", data)):
+        save(boot/name, body)
+        if (boot/name).read_bytes() != body:
+            raise OSError("Falha na leitura")
+
+
+def events(pipe, run=RUN, state=STATE, boot=BOOT):
+    current = state/"AEGIS.TXT"
+    try:
+        if current.is_file():
+            current.replace(state/"ANTERIOR.TXT")
+    except OSError as exc:
+        print("Falha ao preservar registro anterior", exc, flush=True)
+    header = "AEGIS OS 0.4.2 | " + platform.machine() + " | segundos desde o boot"
+    lines = deque(maxlen=32)
+    event = "BOOT"
+    while event:
+        try:
+            if event in EVENTS:
+                lines.append(f"{time.monotonic():.1f}s  {event}  {EVENTS[event]}  {memory()} MiB disponiveis")
+                data = ("\r\n".join([header, *lines]) + "\r\n").encode("ascii")
+                save(run/"AEGIS.TXT", data)
+                if event in CHECKPOINTS:
+                    save(current, data)
+            elif event == "EXPORT":
+                result = "OK"
+                try:
+                    export(boot, state, data)
+                except OSError as exc:
+                    print("Falha ao exportar", exc, flush=True)
+                    result = "ERROR"
+                save(run/"result", f"{result} {time.monotonic_ns()}".encode("ascii"))
+        except OSError as exc:
+            print("Falha no registro local", exc, flush=True)
+        time.sleep(.1)
+        raw = pipe.readline(64)
+        if not raw:
+            break
+        event = raw.strip().decode("ascii", "replace") or "?"
 
 
 def main():
-    folder = Path("/boot/firmware")
-    fifo = "/run/aegis-log/events"
+    fifo = RUN/"events"
+    fifo.unlink(missing_ok=True)
     os.mkfifo(fifo, 0o620)
     os.chmod(fifo, 0o620)
-    fd = os.open(fifo, os.O_RDWR)
-    current = folder/"AEGIS.TXT"
-    if current.is_file():
-        current.replace(folder/"ANTERIOR.TXT")
-    lines = deque(maxlen=32)
-    event = "BOOT"
-    with os.fdopen(fd, "rb") as pipe:
-        while True:
-            if event in EVENTS:
-                lines.append(f"{time.monotonic():.1f}s  {event}  {EVENTS[event]}  {memory()} MiB disponiveis")
-                save(folder, lines)
-                time.sleep(0.25)
-            event = pipe.readline(32).strip().decode("ascii", "replace")
+    with os.fdopen(os.open(fifo, os.O_RDWR), "rb") as pipe:
+        events(pipe)
 
 
 if __name__ == "__main__":
