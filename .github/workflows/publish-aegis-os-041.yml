@@ -1,0 +1,91 @@
+name: Publicar AEGIS OS 0.4.1 para Raspberry Pi 1 B+ e Pi 2
+on:
+  push:
+    branches: ['codex/publish-aegis-os-0.4.1']
+    paths: ['.github/workflows/publish-aegis-os-041.yml']
+permissions:
+  actions: read
+  contents: write
+concurrency: publish-aegis-os-041
+jobs:
+  release:
+    if: github.repository == 'leoulson/AEGIS'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GH_REPO: leoulson/AEGIS
+      TAG: v0.4.1
+      TARGET: '47a51eb995bfc49106867cec488559d29ed400a7'
+      SOURCE: 'a3b051bb007db23b7eaec15684cbea3a8ac493c7'
+      IMAGE: AEGIS-OS-0.4.1-Pi1Bplus-Pi2-armhf.img.xz
+    steps:
+      - name: Conferir a origem e obter o artefato original
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tree=$(gh api "repos/$GH_REPO/commits/$TARGET" --jq .commit.tree.sha)
+          test -n "$tree"
+          test "$tree" = "$(gh api "repos/$GH_REPO/commits/$SOURCE" --jq .commit.tree.sha)"
+          echo "Árvore comum ao build e à main $tree"
+          gh api "repos/$GH_REPO/actions/artifacts/17345783143/zip" > build.zip
+          echo '76db1c6ba307831db4bd6a4ad3d415ba41a8142cd07879cc413a2d3cfb5dd6db  build.zip' | sha256sum --check -
+      - name: Validar a imagem antes de publicar
+        run: |
+          set -euo pipefail
+          unzip -p build.zip "$IMAGE" > "$IMAGE"
+          unzip -p build.zip "$IMAGE.sha256" > "$IMAGE.sha256"
+          sha256sum "$IMAGE" | cmp - "$IMAGE.sha256"
+          sha256sum --check "$IMAGE.sha256"
+          xz --test "$IMAGE"
+          cat "$IMAGE.sha256"
+      - name: Publicar a pré-versão com os dois arquivos verificados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          **Imagem experimental de 32 bits para Raspberry Pi 1 Model B+ e Pi 2 Model B.** Em ARMv6, o AEGIS abre a biblioteca com GTK 3 e SQLite, sem iniciar WebKitGTK ou servidor HTTP. O Pi 2 mantém a interface completa e também oferece o modo leve.
+          
+          ## Gravação
+          
+          1. Em **Assets**, baixe `AEGIS-OS-0.4.1-Pi1Bplus-Pi2-armhf.img.xz` e `AEGIS-OS-0.4.1-Pi1Bplus-Pi2-armhf.img.xz.sha256`. Confira a soma seguindo o [guia para Windows 11](https://github.com/leoulson/AEGIS/blob/v0.4.1/os/README.md).
+          2. Preserve o cartão atual. Use outro microSD, de preferência com 16 GB ou mais. **A gravação apaga todos os dados do cartão de destino.**
+          3. No Raspberry Pi Imager, escolha a imagem personalizada `.img.xz`, pule a personalização e aguarde a verificação. Conecte teclado USB e monitor HDMI antes de ligar. Aguarde a preparação inicial do cartão.
+          4. Para manter o Linux instalado, a atualização do aplicativo permanece disponível em **Alt+U**. O menu de recuperação e os registros de boot requerem a imagem completa.
+          
+          ## Se a tela continuar preta
+          
+          - Pressione **Espaço** durante o aviso de seis segundos. Selecione **7** para GTK em modo seguro ou **8** para consultar os documentos em texto. A opção **g** abre o GTK leve em qualquer uma das placas. A opção **9** usa o NetworkManager para configurar a rede quando disponível.
+          - Se a abertura não for confirmada em 120 segundos, o supervisor tentará retornar ao menu. Para pedir o modo seguro no próximo boot, crie o arquivo vazio `AEGIS-SAFE.TXT` na raiz de `bootfs` com o Raspberry desligado.
+          - No menu, use **d** para diagnosticar ou **6** para desligar. No Windows, consulte `AEGIS.TXT` e `ANTERIOR.TXT` em `bootfs`. Recuse pedidos de formatação.
+          
+          ## Limites desta edição
+          
+          O modo leve inclui busca, leitura, favoritos, flashcards, histórico, calculadora e atualização. A central completa de ajustes continua na edição WebKit. A [construção em GitHub Actions](https://github.com/leoulson/AEGIS/actions/runs/50576359340) testa os componentes ARM em ambiente emulado e tela virtual. A inicialização e o desempenho em placas físicas ainda precisam ser confirmados.
+          
+          Uso educacional. As referências e os cálculos não têm validação clínica. Não insira dados de pacientes. A imagem tem verificação de integridade SHA-256 e ainda não tem assinatura oficial.
+          NOTES
+          printf '\n**SHA-256 da imagem comprimida**\n\n```text\n%s\n```\n' "$(cat "$IMAGE.sha256")" >> notes.md
+          if gh api "repos/$GH_REPO/git/ref/tags/$TAG" --silent 2>/dev/null || gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Tag ou release já existente. Publicação interrompida."
+            exit 1
+          fi
+          gh release create "$TAG" --target "$TARGET" --draft --prerelease \
+            --title 'AEGIS OS 0.4.1 · Raspberry Pi 1 B+ e Pi 2 (experimental)' --notes-file notes.md \
+            "$IMAGE" "$IMAGE.sha256"
+          verify_assets() {
+            gh api "repos/$GH_REPO/releases" | jq --arg tag "$TAG" '[.[] | select(.tag_name == $tag)] | if length == 1 then .[0] else error("release ausente ou duplicada") end' > metadata.json
+            jq '{html_url,tag_name,draft,prerelease,assets:[.assets[]|{name,state,digest,size,browser_download_url}]}' metadata.json
+            jq -e --arg tag "$TAG" --argjson draft "$1" \
+              '.tag_name == $tag and .draft == $draft and .prerelease and (.assets | length == 2)' metadata.json
+            for file in "$IMAGE" "$IMAGE.sha256"; do
+              jq -e --arg name "$file" --argjson size "$(stat -c%s "$file")" \
+                --arg hash "sha256:$(sha256sum "$file" | cut -d' ' -f1)" \
+                '.assets[] | select(.name == $name) | .state == "uploaded" and .size == $size and .digest == $hash' metadata.json
+            done
+          }
+          verify_assets true
+          gh release edit "$TAG" --draft=false --prerelease
+          verify_assets false
+          test "$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)" = "$TARGET"
