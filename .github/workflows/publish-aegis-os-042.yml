@@ -1,0 +1,93 @@
+name: Publicar AEGIS OS 0.4.2 para Raspberry Pi 1 Model B+
+on:
+  push:
+    branches: ['codex/publish-aegis-os-0.4.2']
+    paths: ['.github/workflows/publish-aegis-os-042.yml']
+permissions:
+  actions: read
+  contents: write
+concurrency: publish-aegis-os-042
+jobs:
+  release:
+    if: github.repository == 'leoulson/AEGIS'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GH_REPO: leoulson/AEGIS
+      TAG: v0.4.2
+      TARGET: '687f8e46c1e30682c4aee6b54bb2f4adca06bd65'
+      SOURCE: '14cea2ef991e5e5eee50e64ae29b508bc124a894'
+      IMAGE: AEGIS-OS-0.4.2-Pi1Bplus-armhf.img.xz
+    steps:
+      - name: Conferir a origem e obter o artefato original
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tree=$(gh api "repos/$GH_REPO/commits/$TARGET" --jq .commit.tree.sha)
+          test -n "$tree"
+          test "$tree" = "$(gh api "repos/$GH_REPO/commits/$SOURCE" --jq .commit.tree.sha)"
+          echo "Árvore comum ao build e à main $tree"
+          gh api "repos/$GH_REPO/actions/artifacts/17389674266/zip" > build.zip
+          echo 'ba99c11c9f3055a4318cda5d1eef5ae1e790e5146eaffdb0c5478a2d1db7ddac  build.zip' | sha256sum --check -
+      - name: Validar a imagem antes de publicar
+        run: |
+          set -euo pipefail
+          unzip -p build.zip "$IMAGE" > "$IMAGE"
+          unzip -p build.zip "$IMAGE.sha256" > "$IMAGE.sha256"
+          sha256sum "$IMAGE" | cmp - "$IMAGE.sha256"
+          sha256sum --check "$IMAGE.sha256"
+          xz --test "$IMAGE"
+          cat "$IMAGE.sha256"
+      - name: Publicar a pré-versão com os dois arquivos verificados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          **Imagem experimental de 32 bits para o Raspberry Pi 1 Model B+ (ARMv6).** A 0.4.2 muda a abertura da biblioteca e o retorno ao menu quando a tela fica preta. A confirmação no aparelho físico ainda está pendente.
+          
+          ## Instalação no microSD
+          
+          1. Preserve o cartão antigo. A gravação apaga os dados do cartão de destino. Use outro microSD, de preferência com 16 GB ou mais.
+          2. Baixe `AEGIS-OS-0.4.2-Pi1Bplus-armhf.img.xz` e o arquivo `.sha256` em **Assets**. Confira a soma pelo [guia para Windows 11](https://github.com/leoulson/AEGIS/blob/v0.4.2/os/README.md).
+          3. No Raspberry Pi Imager, escolha a imagem personalizada `.img.xz`, pule a personalização e aguarde a verificação. Conecte HDMI e teclado antes de ligar. A preparação inicial pode demorar.
+          4. Na primeira abertura, o B+ usa GTK 3 sem aceleração. **Pressione Enter somente quando enxergar a biblioteca**. Teste **Ctrl+K** para pesquisar e **F10** para voltar ao menu. A confirmação é lembrada depois de uma saída normal.
+          
+          ## Se a tela continuar preta
+          
+          - A partir do primeiro quadro processado pelo GTK, o sistema espera 45 segundos pela confirmação. Após a abertura, tenta voltar ao menu se a interface deixar de responder por 30 segundos. A recuperação depende de o Linux responder. O aplicativo não consegue medir o sinal HDMI.
+          - Uma sessão interrompida leva ao menu na próxima partida automática. Também é possível pressionar **Espaço** durante o aviso inicial. A opção **7** refaz a confirmação e **8** abre a leitura offline sem X11. Para abrir o leitor diretamente, crie o arquivo vazio `AEGIS-TEXT.TXT` na raiz de `bootfs` de um cartão íntegro.
+          - **D** exibe o registro local. O diagnóstico só é gravado em `bootfs` com **E**. Aguarde a mensagem de sucesso, desligue com **6** e confirme com **s** antes de remover o cartão. Consulte `AEGIS.TXT` e `ANTERIOR.TXT` no Windows. Se a exportação falhar, fotografe a tela **D**. Recuse pedidos de formatação.
+          
+          ## Desempenho e validação
+          
+          A busca reaproveita o texto do índice SQLite para termos curtos. A opção **2** mostra memória, swap e tempos da busca e da leitura locais. O [pacote Linux](https://github.com/leoulson/AEGIS/raw/v0.4.2/downloads/AEGIS-Linux-atualizado.zip) também pode ser instalado com **Alt+U** nas instalações compatíveis. A recuperação e o diagnóstico de boot requerem a imagem completa.
+          
+          A [construção no GitHub Actions](https://github.com/leoulson/AEGIS/actions/runs/50684750054) usa ARM emulado e tela virtual. O boot completo, o HDMI e o desempenho do B+ físico aguardam testes. A soma SHA-256 permite verificar a integridade. A assinatura oficial continua pendente.
+          
+          Uso educacional. O acervo e a calculadora seguem sem validação clínica. Não insira dados de pacientes.
+          NOTES
+          printf '\n**SHA-256 da imagem comprimida**\n\n```text\n%s\n```\n' "$(cat "$IMAGE.sha256")" >> notes.md
+          if gh api "repos/$GH_REPO/git/ref/tags/$TAG" --silent 2>/dev/null || gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Tag ou release já existente. Publicação interrompida."
+            exit 1
+          fi
+          gh release create "$TAG" --target "$TARGET" --draft --prerelease \
+            --title 'AEGIS OS 0.4.2 · Raspberry Pi 1 Model B+ (experimental)' --notes-file notes.md \
+            "$IMAGE" "$IMAGE.sha256"
+          verify_assets() {
+            gh api "repos/$GH_REPO/releases" | jq --arg tag "$TAG" '[.[] | select(.tag_name == $tag)] | if length == 1 then .[0] else error("release ausente ou duplicada") end' > metadata.json
+            jq '{html_url,tag_name,draft,prerelease,assets:[.assets[]|{name,state,digest,size,browser_download_url}]}' metadata.json
+            jq -e --arg tag "$TAG" --argjson draft "$1" \
+              '.tag_name == $tag and .draft == $draft and .prerelease and (.assets | length == 2)' metadata.json
+            for file in "$IMAGE" "$IMAGE.sha256"; do
+              jq -e --arg name "$file" --argjson size "$(stat -c%s "$file")" \
+                --arg hash "sha256:$(sha256sum "$file" | cut -d' ' -f1)" \
+                '.assets[] | select(.name == $name) | .state == "uploaded" and .size == $size and .digest == $hash' metadata.json
+            done
+          }
+          verify_assets true
+          gh release edit "$TAG" --draft=false --prerelease
+          verify_assets false
+          test "$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)" = "$TARGET"
