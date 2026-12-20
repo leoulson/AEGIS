@@ -1,0 +1,51 @@
+name: Ensaio de compatibilidade ARMv6 da base 0.4.0
+on:
+  push:
+    branches: [codex/validate-pi1-041]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          bash os/dependencies.sh
+          sudo apt-get install -y xvfb
+      - run: |
+          mkdir -p .base
+          curl -fL --retry 3 -o .base/source.xz https://github.com/leoulson/AEGIS/releases/download/v0.4.0/AEGIS-OS-0.4.0-RPi2-armhf.img.xz
+          echo '66c86d571cce118b43114d77ce52722b84e12fc67d56a54acf936b5b41a4f91b  .base/source.xz' | sha256sum -c -
+          xz -dc .base/source.xz > .base/pi2.img
+      - run: |
+          set -eu
+          disk=$(sudo losetup -fP --show .base/pi2.img)
+          sudo mount "${disk}p2" /mnt
+          sudo mount "${disk}p1" /mnt/boot/firmware
+          ls /mnt/boot/firmware
+          cat /mnt/boot/firmware/{cmdline,config}.txt
+          sudo mount --bind /dev /mnt/dev
+          sudo mount -t proc proc /mnt/proc
+          Xvfb :15 -ac -nolisten tcp -screen 0 800x480x24 &
+          sleep 1
+          sudo mkdir -p /mnt/tmp/.X11-unix
+          sudo mount --bind /tmp/.X11-unix /mnt/tmp/.X11-unix
+          for cpu in arm1176 cortex-a7; do
+            sudo chroot /mnt runuser -u aegis -- env QEMU_CPU=$cpu HOME=/home/aegis DISPLAY=:15 GDK_BACKEND=x11 /usr/bin/python3 - <<'PY' || echo "falha $cpu"
+          import platform, gi
+          print(platform.machine(),flush=True)
+          gi.require_version("Gtk","3.0")
+          from gi.repository import Gtk, GLib
+          w=Gtk.Window()
+          w.add(Gtk.Label(label="AEGIS"))
+          w.show_all()
+          GLib.timeout_add(500,Gtk.main_quit)
+          Gtk.main()
+          print("GTK OK")
+          PY
+          done
+          sudo umount -R /mnt
+          sudo losetup -d "$disk"
