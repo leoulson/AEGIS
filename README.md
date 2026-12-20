@@ -4,12 +4,26 @@
 
 ![Identidade visual AEGIS — escudo laranja e nome completo](docs/assets/aegis-intro-logo.webp)
 
-Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 1 Model B+**. **AEGIS 0.4.1 · uso educacional experimental, sem validação clínica.**
+O **AEGIS** é uma biblioteca médica para estudar sem depender de uma conexão com a internet. Você pode pesquisar por tema, consultar fichas e suas fontes, salvar referências e revisar casos com flashcards. O acervo e o progresso de estudo ficam no dispositivo.
 
-## Objetivo
-Preservar localmente acesso a materiais educativos e referências em saúde em contextos de conectividade instável. O terminal e a interface Linux compartilham um banco SQLite local. No B+, a interface GTK 3 acessa o banco diretamente. Em outros computadores Linux, a interface web pode usar Chromium com um serviço Python restrito a 127.0.0.1 durante a sessão. A pesquisa, os favoritos e os cálculos funcionam sem internet.
+**Versão 0.4.1 · Protótipo educacional sem validação clínica.**
 
-Site de divulgação (independente do aplicativo): https://aegis-offline.leoulson.chatgpt.site
+## AEGIS Linux e AEGIS OS
+
+[![Telas iniciais do AEGIS 0.4.1. À esquerda, a biblioteca em cartões no PC com Linux. À direita, a lista por especialidade na interface leve para o Raspberry Pi 1 Model B+.](docs/assets/aegis-comparativo-0.4.1.png)](docs/assets/aegis-comparativo-0.4.1.png?raw=true)
+
+[Abrir comparação em alta resolução (PNG, 2944 × 1488)](docs/assets/aegis-comparativo-0.4.1.png?raw=true)
+
+- **[AEGIS Linux](aegis-linux/LEIA-ME.md)** é o aplicativo para quem já tem o Linux instalado. Em um PC compatível, a interface completa reúne filtros por especialidade, cartões de leitura e diagnóstico do dispositivo.
+- **[AEGIS OS](os/README.md)** é a imagem de sistema para gravar no microSD do **Raspberry Pi 1 Model B+**. A interface leve em GTK 3 organiza o acervo em uma lista que você pode percorrer pelo teclado.
+
+No B+ (ARMv6), o aplicativo seleciona a interface leve automaticamente, mesmo quando instalado pelo pacote Linux. As duas capturas foram feitas em um ambiente Linux virtual x86-64. O teste na placa física ainda está pendente.
+
+## Funcionamento offline
+
+O terminal e as duas interfaces usam o mesmo banco SQLite local. A pesquisa, os favoritos e a calculadora funcionam sem internet. A interface GTK 3 acessa o banco diretamente. A interface completa usa Chromium, Chrome ou WebKitGTK e se comunica com um serviço Python restrito a `127.0.0.1` durante a sessão.
+
+[Conheça o projeto no site do AEGIS](https://aegis-offline.leoulson.chatgpt.site)
 
 ## Galeria visual
 
