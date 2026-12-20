@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from threading import Lock
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from . import __version__, readiness
+from . import __version__, readiness, startup
 
 IMAGE = Path("/etc/aegis/image-version")
 KEYBOARDS = ("br", "us", "pt", "es")
@@ -68,7 +68,7 @@ class Controls:
 
     def settings(self):
         return dict(**preferences(self.folder), image=readiness.read(self.image)[:32],
-                    version=__version__, zones=ZONES, embedded=os.getenv("AEGIS_VIEW")=="webkit")
+                    version=__version__, zones=ZONES, embedded=startup.view()=="webkit")
 
     def audio(self):
         available = self.run("amixer", "scontrols") or ""

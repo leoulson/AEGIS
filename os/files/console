@@ -1,25 +1,39 @@
 #!/bin/bash
-# Retain a keyboard-only rescue path even if X or the installed Python code fails.
 set -u
-export AEGIS_VIEW=webkit
+export AEGIS_VIEW=auto
 factory=/opt/aegis/aegis-linux/aegis.py
 installed="$HOME/.local/share/aegis-prototipo/aegis.py"
 umask 077
 cd "$HOME" || exit 1
-printf '\033[2J\033[H\n   A E G I S   O S     /     0.4.0\n\n'
-printf '   Biblioteca médica offline\n\n'
-if ! read -rst 3 -n 1 -p '   Pressione qualquer tecla para recuperação…'; then
-    startx /usr/local/lib/aegis/session -- :0 vt1 -keeptty -nolisten tcp
+run_session() {
+    /usr/bin/python3 /usr/local/lib/aegis/watch.py "$1"
+}
+printf '\033[2J\033[H\n   A E G I S   O S     /     0.4.1\n\n'
+tr -d '\000' < /proc/device-tree/model
+printf '\n   Biblioteca médica offline · %s\n\n' "$(uname -m)"
+if ! read -rst 6 -n 1 -p '   Espaço para recuperação · abertura em 6 segundos…'; then
+    if [[ -f /boot/firmware/AEGIS-SAFE.TXT ]]; then run_session safe
+    else run_session auto; fi
 fi
 while true; do
     printf '\n\nAEGIS OS · Recuperação offline\n'
-    printf '1  Abrir AEGIS\n2  Verificar aplicativo e acervo\n3  Recuperar backup, reparar fichas ou voltar à versão anterior\n'
+    printf '1  Abrir AEGIS (automático)\n2  Verificar aplicativo e acervo\n3  Recuperar backup, reparar fichas ou voltar à versão anterior\n'
     printf '4  Reinstalar aplicativo da imagem preservando o banco\n5  Reiniciar\n6  Desligar\n'
+    printf '7  Modo gráfico seguro · GTK sem aceleração\n8  Ler o acervo em modo texto\n9  Configurar rede · NetworkManager\n'
+    printf 'g  GTK leve · qualquer modelo     d  Diagnóstico de abertura\n'
     read -r -p 'Escolha uma opção > ' option || exit 1
     case "$option" in
-        1) startx /usr/local/lib/aegis/session -- :0 vt1 -keeptty -nolisten tcp ;;
+        1) run_session auto ;;
+        7) run_session safe ;;
+        g|G) run_session native ;;
+        8) cd /opt/aegis && /usr/bin/python3 -m aegis.reader; cd "$HOME" || exit 1 ;;
+        9) if command -v nmtui >/dev/null; then nmtui; else echo 'nmtui indisponível'; fi ;;
+        d|D) cat /boot/firmware/AEGIS.TXT 2>/dev/null || echo 'Sem registro no cartão.'
+             tail -n 14 "$HOME/.local/state/aegis/x11.log" 2>/dev/null ;;
         2) /usr/bin/python3 "$installed" --device-report
-           echo 'Na recuperação, a ausência de sessão gráfica é esperada.' ;;
+           echo 'Na recuperação, a ausência de sessão gráfica é esperada.'
+           tr -d '\000' < /proc/device-tree/model; printf ' · %s\n' "$(uname -m)"
+           grep -E '^Mem(Total|Available)' /proc/meminfo ;;
         3) /usr/bin/python3 "$factory" --recovery ;;
         4) read -r -p 'Digite REINSTALAR para repor a versão da imagem > ' confirm
            if [ "$confirm" = REINSTALAR ]; then

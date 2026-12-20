@@ -2,8 +2,8 @@
 # This file wraps a pi-gen image. Writes only to a fresh image under the build directory.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-name=AEGIS-OS-0.4.0-RPi2-armhf
-test "$(python3 aegis-linux/aegis.py --version)" = 0.4.0
+name=AEGIS-OS-0.4.1-Pi1Bplus-Pi2-armhf
+test "$(python3 aegis-linux/aegis.py --version)" = 0.4.1
 python3 - <<'PY'
 import json, zipfile
 from pathlib import Path
@@ -22,7 +22,7 @@ tmp=$(mktemp -d -p "$PWD")
 trap 'rm -rf -- "$tmp"' EXIT
 mkdir -p dist
 cp --sparse=always --reflink=auto .base/pi2.img "$tmp/$name.img"
-sudo unshare --mount --propagation private bash os/overlay.sh "$tmp/$name.img"
+sudo env AEGIS_ARM_TEST="${AEGIS_ARM_TEST:-0}" unshare --mount --propagation private bash os/overlay.sh "$tmp/$name.img"
 xz -T2 -3 --check=crc64 "$tmp/$name.img"
 xz -t "$tmp/$name.img.xz"
 mv "$tmp/$name.img.xz" dist/

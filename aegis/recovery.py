@@ -47,6 +47,8 @@ def verified_copy(source, destination):
             required.add(f"content/{area}/{area}.json")
     if version >= (0, 4, 0):
         required.update({"aegis/control.py", "aegis/desktop.py", "app/control.js", "app/control.css"})
+    if version >= (0, 4, 1):
+        required.update({"aegis/native.py", "aegis/reader.py", "aegis/medication.py", "aegis/startup.py"})
     if not required <= files.keys():
         raise ValueError("Aplicativo incompleto.")
     for name, expected in files.items():

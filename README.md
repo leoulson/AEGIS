@@ -4,10 +4,10 @@
 
 ![Identidade visual AEGIS — escudo laranja e nome completo](docs/assets/aegis-intro-logo.webp)
 
-Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 2**. **AEGIS 0.4.0 · uso educacional experimental, sem validação clínica.**
+Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 1 B+ e Pi 2**. **AEGIS 0.4.1 · uso educacional experimental, sem validação clínica.**
 
 ## Objetivo
-Preservar localmente acesso a materiais educativos e referências em saúde em contextos de conectividade instável. O terminal e a interface Linux compartilham um banco SQLite local. O lançador abre o Chromium com um serviço Python restrito a 127.0.0.1 durante a sessão. A pesquisa, os favoritos e os cálculos funcionam sem internet.
+Preservar localmente acesso a materiais educativos e referências em saúde em contextos de conectividade instável. O terminal e a interface Linux compartilham um banco SQLite local. No Linux convencional, o lançador abre o Chromium com um serviço Python restrito a 127.0.0.1 durante a sessão. A pesquisa, os favoritos e os cálculos funcionam sem internet.
 
 Site de divulgação (independente do aplicativo): https://aegis-offline.leoulson.chatgpt.site
 
@@ -21,13 +21,17 @@ Site de divulgação (independente do aplicativo): https://aegis-offline.leoulso
 ### Arquitetura técnica
 ![Fluxo de dados local](docs/assets/aegis-architecture.svg)
 
-## AEGIS OS 0.4.0 · edição experimental
+## AEGIS OS 0.4.1 · edição experimental
 
-A [imagem para o Raspberry Pi 2](os/README.md) usa Raspberry Pi OS Lite de 32 bits, inicia a biblioteca em uma janela GTK 3 com WebKitGTK e oferece um menu de recuperação por teclado. O assistente inicial permite configurar o dispositivo sem internet. A validação física continua pendente.
+[Imagem para Pi 1 B+ e Pi 2](https://github.com/leoulson/AEGIS/releases/tag/v0.4.1) · [Guia de instalação e recuperação](os/README.md)
 
-Para testar a imagem use um segundo cartão microSD. A gravação elimina os dados do cartão selecionado. O atualizador do aplicativo mantém o Linux instalado e o banco de estudo. Ele não grava a imagem do sistema.
+O Pi 1 B+ usa uma janela GTK 3 nativa, sem carregar o WebKit. O Pi 2 mantém o modo completo e oferece a interface leve pela tecla **g** no menu de recuperação. Os dois modos compartilham o banco local de 63 documentos. O primeiro boot no hardware real ainda precisa ser validado.
 
-## AEGIS Linux 0.4.0
+Pressione Espaço no aviso inicial. **7** abre o modo gráfico seguro e **8** permite pesquisar e ler o acervo sem iniciar o vídeo gráfico. Depois de desligar, consulte `AEGIS.TXT` em `bootfs` pelo Windows.
+
+Use um segundo microSD para testar. A gravação apaga o cartão escolhido. O pacote de atualização do aplicativo preserva o Linux e não inclui os novos recursos de inicialização.
+
+## AEGIS Linux 0.4.1
 
 [Baixar pacote Linux](downloads/AEGIS-Linux-atualizado.zip) · [Instalação, atualização e recuperação](aegis-linux/LEIA-ME.md)
 
@@ -44,13 +48,13 @@ O início após login aceita XDG ou labwc. A tela mostra diagnóstico, busca por
 
 ### Atualizar pelo aplicativo
 
-Na v0.4.0, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
+Na v0.4.1, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
 
-**Se o botão antigo estiver desativado**, feche o AEGIS, extraia o ZIP completo da v0.4.0 e execute `python3 aegis-linux/aegis.py` na raiz extraída. Pressione **Alt+U**, escolha **Instalar v0.4.0 no Linux** e confirme. Se a janela continuar aberta, feche com **Alt+F4**. A cópia instalada reabre com o mesmo banco. Depois, use o menu do Linux para abrir o aplicativo e, se desejar, habilitar as atualizações automáticas.
+**Se o botão antigo estiver desativado**, feche o AEGIS, extraia o ZIP completo da v0.4.1 e execute `python3 aegis-linux/aegis.py` na raiz extraída. Pressione **Alt+U**, escolha **Instalar v0.4.1 no Linux** e confirme. Se a janela continuar aberta, feche com **Alt+F4**. A cópia instalada reabre com o mesmo banco. Depois, use o menu do Linux para abrir o aplicativo e, se desejar, habilitar as atualizações automáticas.
 
 Veja [instalação e atualização](aegis-linux/LEIA-ME.md#atualização) para os detalhes de verificação, assinatura e recuperação.
 
-### Uso sem mouse
+### Uso sem mouse na interface completa
 
 Pressione **Ctrl+K** para buscar, use as setas para percorrer os resultados e Enter para abrir. **Esc** volta à lista. **Alt+M** abre a calculadora e **Alt+U** leva às atualizações. O indicador de rede distingue a conexão local do resultado da última consulta ao GitHub. O painel mostra os 20 eventos mais recentes de instalação e atualização. O AEGIS solicita confirmação antes de reiniciar ou desligar o dispositivo.
 
