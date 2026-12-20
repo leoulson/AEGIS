@@ -21,6 +21,12 @@ class NativeTests(unittest.TestCase):
                 os.environ["AEGIS_VIEW"] = "native"
                 self.assertEqual(startup.view(), "native")
 
+    def test_armv6_without_image_environment(self):
+        with patch("platform.machine", return_value="armv6l"), patch.dict(os.environ, clear=True):
+            self.assertEqual(startup.view(), "native")
+            os.environ["AEGIS_VIEW"] = "webkit"
+            self.assertEqual(startup.view(), "native")
+
     def test_text(self):
         with TemporaryDirectory() as folder:
             db = Path(folder)/"db"

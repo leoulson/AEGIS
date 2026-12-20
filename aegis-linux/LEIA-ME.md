@@ -1,16 +1,16 @@
 # AEGIS Linux · guia de operação
 
-Execute os comandos na raiz do repositório ou do ZIP extraído, mantendo juntas as pastas `aegis`, `aegis-linux` e `content`. Use Raspberry Pi OS de 32 bits com sessão gráfica, Python 3.9+ com SQLite e Chromium ou Chrome instalado. Use seu usuário comum. A operação diária dispensa internet. Os links para as fontes externas da calculadora exigem conexão.
+Execute os comandos na raiz do repositório ou do ZIP extraído, mantendo juntas as pastas `aegis`, `aegis-linux` e `content`. Use Raspberry Pi OS de 32 bits com sessão gráfica, Python 3.9+ com SQLite e GTK 3. Use seu usuário comum. A operação diária dispensa internet. Os links para as fontes externas da calculadora exigem conexão.
 
 ## GTK leve para ARMv6
 
-No Raspberry Pi 1 B+ a imagem 0.4.1 usa o GTK 3 nativo. Para testar em uma sessão gráfica Linux com python3-gi e gir1.2-gtk-3.0, execute `AEGIS_VIEW=native /usr/bin/python3 aegis-linux/aegis.py`. O campo de pesquisa usa Ctrl+K, F2 abre a calculadora e F10 fecha a janela. A idade na calculadora leve é sempre informada em meses. A opção 9 da imagem permite gerenciar redes. A central completa abaixo exige a interface web. Formas de inicialização, recuperação e acesso aos registros constam no [guia da imagem](https://github.com/leoulson/AEGIS/blob/v0.4.1/os/README.md).
+No Raspberry Pi 1 Model B+, o AEGIS OS 0.4.1 usa o GTK 3 nativo. O lançador atual do pacote Linux também seleciona essa interface automaticamente em ARMv6. Para testar em uma sessão gráfica Linux com python3-gi e gir1.2-gtk-3.0, execute `AEGIS_VIEW=native /usr/bin/python3 aegis-linux/aegis.py`. O campo de pesquisa usa Ctrl+K, F2 abre a calculadora e F10 fecha a janela. A idade na calculadora leve é sempre informada em meses. A opção 9 da imagem permite gerenciar redes. A central completa abaixo exige a interface web. Formas de inicialização, recuperação e acesso aos registros constam no [guia da imagem](https://github.com/leoulson/AEGIS/blob/main/os/README.md).
 
 ## Central de configurações da interface completa
 
 Use **Alt+S** ou **Sistema** e navegue com Tab e Enter. A central indica recursos ausentes. A versão do aplicativo é independente da versão da imagem. **Alt+U** atualiza somente o aplicativo após a publicação em `main`. Este ZIP é para uma instalação Linux existente. O [guia da imagem](https://github.com/leoulson/AEGIS/tree/main/os) descreve a gravação em um segundo cartão.
 
-A instalação tradicional usa Chromium ou Chrome. Para testar a janela GTK 3 com WebKitGTK 4.1 em Linux compatível, instale os pacotes `python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1` e execute `AEGIS_VIEW=webkit /usr/bin/python3 aegis-linux/aegis.py`. A janela restringe navegação à sessão local. Na imagem esse modo vem configurado.
+A instalação tradicional usa Chromium ou Chrome. Para testar a janela GTK 3 com WebKitGTK 4.1 em Linux compatível, instale os pacotes `python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1` e execute `AEGIS_VIEW=webkit /usr/bin/python3 aegis-linux/aegis.py`. A janela restringe navegação à sessão local. Em ARMv6, o lançador mantém o GTK nativo.
 
 Os controles opcionais usam NetworkManager, BlueZ, Blueman, amixer, brightnessctl, setxkbmap no X11 e timedatectl. As permissões da sessão continuam valendo. O aplicativo não solicita senhas de administrador. Se não houver saída ALSA ou controle de brilho, use as opções do equipamento. O fuso e o relógio afetam todo o Linux. A escolha de tema é salva em `~/.config/aegis/display.json`. A imagem reaplica o teclado na abertura.
 
@@ -22,9 +22,9 @@ python3 aegis-linux/aegis.py --check
 python3 aegis-linux/aegis.py
 ```
 
-O diagnóstico retorna 0 quando os pré-requisitos inspecionados estão presentes e 1 em falha. O teste do navegador executa `--version`. A sessão é detectada pelas variáveis gráficas do Linux. O primeiro início cria o banco demonstrativo se ausente. Um banco inválido interrompe a abertura e pode ser recuperado pelo terminal.
+O diagnóstico retorna 0 quando os pré-requisitos inspecionados estão presentes e 1 em falha. No B+, o diagnóstico verifica a disponibilidade de GTK 3. Apenas a edição para navegador externo executa `--version` no navegador. A sessão é detectada pelas variáveis gráficas do Linux. O primeiro início cria o banco demonstrativo se ausente. Um banco inválido interrompe a abertura e pode ser recuperado pelo terminal.
 
-O lançador inicia um serviço temporário em 127.0.0.1, porta aleatória e URL de sessão exclusiva. A tela consulta o mesmo banco do terminal. Os cálculos ficam no navegador. Feche a janela com Alt+F4 para encerrar.
+No modo web, o lançador inicia um serviço temporário em 127.0.0.1, porta aleatória e URL de sessão exclusiva. A tela consulta o mesmo banco do terminal. Os cálculos ficam no navegador. Feche a janela com Alt+F4 para encerrar.
 
 ## Instalação e início automático
 
@@ -41,7 +41,7 @@ O diretório padrão é `~/.local/share/aegis-prototipo`. O perfil do Chromium f
 
 O modo labwc gerencia uma linha marcada em `~/.config/labwc/autostart`. Remova qualquer entrada manual antiga antes de optar pelo gerenciamento automático. O login automático no desktop depende da configuração do Raspberry Pi OS. Em modo `--kiosk`, o lançador tenta abrir o navegador até três vezes se ele encerrar com erro. Uma saída normal encerra a sessão.
 
-## Teclado e energia
+## Teclado e energia na interface completa
 
 | Tecla | Ação |
 | --- | --- |
@@ -56,7 +56,7 @@ No menu do AEGIS, **Reiniciar** e **Desligar** afetam o computador inteiro. Salv
 
 ## Wi-Fi e diagnóstico do Raspberry Pi
 
-O AEGIS continua sendo um aplicativo Linux. O [Raspberry Pi 2 Model B](https://www.raspberrypi.com/documentation/computers/getting-started.html) precisa de adaptador Wi-Fi USB com driver e firmware compatíveis. Verifique se o país da WLAN está correto nas configurações do Raspberry Pi OS. Uma ligação Ethernet também pode ser usada para atualizar o aplicativo.
+O AEGIS continua sendo um aplicativo Linux. O [Raspberry Pi 1 Model B+](https://www.raspberrypi.com/products/raspberry-pi-1-model-b-plus/) precisa de adaptador Wi-Fi USB com driver e firmware compatíveis. Verifique se o país da WLAN está correto nas configurações do Raspberry Pi OS. Uma ligação Ethernet também pode ser usada para atualizar o aplicativo.
 
 ### Requisitos opcionais para Wi-Fi
 
@@ -73,6 +73,8 @@ Se faltar apenas o vínculo Python, instale `python3-gi` pelo gerenciador do Lin
 
 ### Conectar pelo teclado
 
+Na imagem do B+, pressione **Espaço** durante a abertura e escolha **9**. Use o menu de texto do NetworkManager. Os passos a seguir descrevem a interface web.
+
 1. Pressione **Alt+W** ou selecione **Wi-Fi** em **Dispositivo**. Use Tab, Shift+Tab, Enter e Esc. Em **Preferências**, Wi-Fi também pode ocupar um atalho Alt+1 a Alt+3. O modo **Alto contraste** fica no mesmo painel.
 2. Selecione o adaptador quando houver mais de um. **Buscar redes** solicita uma nova varredura. **Atualizar lista** consulta o estado atual. A lista mostra intensidade do sinal e segurança.
 3. Selecione uma rede WPA2 ou WPA3 Pessoal ou use **Adicionar rede oculta**. Digite a senha. Marque **Salvar no Linux e conectar automaticamente** se quiser guardar um perfil para seu usuário. A configuração IP é automática. Para perfis corporativos, certificados e IP fixo, configure primeiro o perfil no Linux. Use **Usar perfil** quando estiver disponível.
@@ -80,7 +82,9 @@ Se faltar apenas o vínculo Python, instale `python3-gi` pelo gerenciador do Lin
 5. Confirme antes de desconectar, desativar o rádio ou esquecer um perfil. O rádio afeta todos os adaptadores Wi-Fi. Esquecer remove o perfil do Linux, inclusive se compartilhado. Fechar a janela do painel durante a tentativa não cancela a solicitação já enviada.
 6. Uma conexão local não comprova acesso à internet. O retorno da rede antecipa uma tentativa de atualização pendente. Sem autorização anterior ou busca manual, o AEGIS não inicia downloads.
 
-### Ensaio no Raspberry Pi 2
+### Ensaio no Raspberry Pi 1 Model B+
+
+Na opção **2** da recuperação, confira o modelo informado pelo firmware e a arquitetura `armv6l`. O relatório atualizado inclui `dispositivo.pi1_b_plus`. O valor `true` identifica o B+ mesmo quando o firmware escreve `Model B Plus`. A imagem já publicada pode exibir o formato anterior do relatório.
 
 `--device-report` gera JSON local com modelo, arquitetura, largura do Python, interfaces sem fio, estado do NetworkManager, gatilhos de LED que o kernel expõe, recursos, sessão e diagnóstico do acervo. Não lista nomes de redes ou credenciais. O comando retorna zero ao emitir o relatório. Verifique `erros` e `dispositivo` separadamente. A presença de um gatilho não comprova que o LED piscou.
 
@@ -103,7 +107,7 @@ python3 aegis-linux/aegis.py
 
 Pressione **Alt+U** e confirme que o painel mostra **Pasta extraída v0.4.1**. Use **Instalar v0.4.1 no Linux → Confirmar e reabrir**. A instalação da cópia local funciona sem internet e preserva a pasta de origem. Caso a janela não feche sozinha, use **Alt+F4**. Na reabertura, confira **Instalada v0.4.1**. Se o painel já identificar uma instalação igual ou mais recente, abra-a pelo menu do Linux. Em sistemas com chave pública provisionada, use uma atualização assinada.
 
-### Ensaio da 0.3.9 no Raspberry Pi 2
+### Ensaio da 0.3.9 na interface completa
 
 A validação física está pendente. Use Raspberry Pi OS 32 bits, um usuário comum, teclado e um adaptador Wi-Fi USB reconhecido pelo NetworkManager. Registre versão do sistema, adaptador e resultados. Faça o ensaio com dados fictícios e um backup verificado.
 
@@ -219,9 +223,9 @@ python3 aegis-linux/aegis.py --restore ~/aegis-copia.sqlite3
 
 A restauração verifica o esquema e a integridade do backup e preserva o banco substituído com o sufixo `.anterior-…`. Se houver arquivos de diário SQLite, aguarde o encerramento dos clientes e verifique o estado do banco antes de prosseguir. Preserve o conjunto completo para recuperação. Em caso de falha do lançador instalado, use a cópia extraída do pacote. Para um banco alternativo, passe `--db CAMINHO` também nas operações de manutenção.
 
-## Verificação no Raspberry Pi 2
+## Verificação no Raspberry Pi 1 Model B+
 
-O lançador reaproveita a verificação de pacotes, banco e navegador durante a abertura. **Verificar novamente** executa um novo diagnóstico. O leitor pede apenas a representação estruturada das fichas, e o catálogo permite ao Chromium adiar a renderização de itens fora da tela. Meça o tempo até a primeira busca, RAM disponível e temperatura no aparelho para comparar versões.
+Na janela GTK 3, use **Ctrl+K** para pesquisar e **F2** para abrir a calculadora. Para testar a recuperação, use **F10** na imagem do AEGIS OS e escolha **7** para vídeo seguro ou **8** para leitura em texto. Meça o tempo até a primeira busca, RAM disponível e temperatura no aparelho para comparar versões.
 
 
 1. Confira o diagnóstico com a sessão gráfica aberta e a rede desligada.

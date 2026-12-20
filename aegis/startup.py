@@ -6,7 +6,7 @@ import platform
 
 def view():
     selected = os.environ.get("AEGIS_VIEW", "")
-    if selected in ("auto", "webkit") and platform.machine().startswith("armv6"):
+    if selected in ("", "auto", "webkit") and platform.machine().startswith("armv6"):
         return "native"
     return "webkit" if selected == "auto" else selected
 

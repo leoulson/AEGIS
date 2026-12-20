@@ -19,7 +19,7 @@ def sources():
     for name in ("README.md", ".github/workflows/aegis-linux.yml", "content/demo.json",
                  "content/exemplo-fichas.json", "aegis-linux/app/vendor/LICENSE-lucide",
                  "aegis-linux/aegis.py", "aegis-linux/package.py", "aegis-linux/LEIA-ME.md",
-                 "aegis-linux/VALIDACAO.md", "aegis-linux/origem.json", "aegis-linux/perfil-pi2.json",
+                 "aegis-linux/VALIDACAO.md", "aegis-linux/origem.json", "aegis-linux/perfil-pi1-b-plus.json",
                  "aegis-linux/tests/native_gtk.py", "aegis-linux/tests/gtk.py", "aegis-linux/tests/browser.py", "aegis-linux/tests/medication.test.cjs",
                  "aegis-linux/tests/verify-interface.cjs"):
         paths.add(ROOT / name)

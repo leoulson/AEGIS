@@ -12,7 +12,7 @@ Resultados atuais no Windows:
 - O teste antigo da biblioteca de terminal (`tests/test_app.py` na raiz) falhou na limpeza do diretório temporário no Windows: `PermissionError [WinError 32]` no SQLite ainda aberto. Não houve falha nas asserções de importar/buscar/ler antes da limpeza. Esse código já estava no `main` e não foi alterado nesta recuperação.
 - Fontes cadastradas conferidas em 03/11/2026: [paracetamol MSF](https://medicalguidelines.msf.org/en/viewport/EssDr/english/paracetamol-acetaminophen-oral-16684400.html), [ibuprofeno MSF](https://medicalguidelines.msf.org/en/viewport/EssDr/english/ibuprofen-oral-16683877.html) e [cetirizina NHS](https://www.nhs.uk/medicines/cetirizine/how-and-when-to-take-cetirizine/). As páginas MSF foram recuperadas pela busca indexada, pois a abertura direta retornou HTTP 405. Mantidas as datas declaradas e a ausência de data de atualização do ibuprofeno; a conferência não representa validação clínica.
 
-Procedência e limites: a conversa “Editar Linux проекта” registra o protótipo anterior funcionando no Debian e a calculadora implementada no workspace, com ZIP e instalação da VM ainda antigos. Os arquivos internos da VM não foram lidos nem copiados; `VBoxManage` retornou acesso negado. Não foi aplicada atualização na VM, configurado login automático ou testado Raspberry Pi 2 físico. O lançador continua apenas com as opções já existentes. A publicação remota depende de autenticação GitHub funcional; esta preparação local não comprova envio.
+Procedência e limites: a conversa “Editar Linux проекта” registra o protótipo anterior funcionando no Debian e a calculadora implementada no workspace, com ZIP e instalação da VM ainda antigos. Os arquivos internos da VM não foram lidos nem copiados; `VBoxManage` retornou acesso negado. Não foi aplicada atualização na VM, configurado login automático ou testado o hardware físico. O lançador continua apenas com as opções já existentes. A publicação remota depende de autenticação GitHub funcional; esta preparação local não comprova envio.
 
 Para reproduzir a calculadora:
 
@@ -22,10 +22,10 @@ node --test tests/medication.test.cjs
 
 ## Registro histórico da base Linux
 
-Revisão Raspberry Pi 2 — 2 de novembro de 2026.
+Revisão da plataforma — 2 de novembro de 2026.
 
-- Alvo corrigido para Raspberry Pi 2 e Raspberry Pi OS de 32 bits. A recomendação anterior de Pi 5/64 bits foi substituída no guia do software.
-- Catálogo JavaScript completo de ícones substituído pelos oito ícones usados pela interface: de 594.649 para 2.159 bytes. Isso reduz código transferido/lido e interpretado; o efeito sobre memória e velocidade no Pi 2 ainda não foi medido.
+- O guia passou a recomendar Raspberry Pi OS de 32 bits. A placa de referência atual é o Raspberry Pi 1 Model B+. Esta revisão histórica não incluiu testes físicos nessa placa.
+- Catálogo JavaScript completo de ícones substituído pelos oito ícones usados pela interface: de 594.649 para 2.159 bytes. Isso reduz código transferido/lido e interpretado; o efeito sobre memória e velocidade no hardware ainda não foi medido.
 - Os testes de navegação offline foram repetidos após a troca dos ícones e passaram, incluindo ícones renderizados, zero requisições HTTP/HTTPS, zero erros JavaScript e ausência de rolagem horizontal em 1440, 1024 e 390 pixels.
 
 Validações da implementação inicial, ainda aplicáveis ao lançador que não foi alterado nesta revisão:

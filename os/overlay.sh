@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 # Called from build.sh in a private mount namespace on a disposable Linux builder.
-[[ $EUID == 0 && -f "$1" && "$1" == "$PWD"/tmp.*/AEGIS-OS-0.4.1-Pi1Bplus-Pi2-armhf.img ]]
+[[ $EUID == 0 && -f "$1" && "$1" == "$PWD"/tmp.*/AEGIS-OS-0.4.1-Pi1Bplus-armhf.img ]]
 root=$(mktemp -d)
 loop=$(losetup --find --show --partscan "$1")
 cleanup() {
@@ -15,10 +15,9 @@ test "$(blkid -s TYPE -o value "${loop}p2")" = ext4
 test "$(blkid -s TYPE -o value "${loop}p1")" = vfat
 mount "${loop}p2" "$root"
 mount "${loop}p1" "$root/boot/firmware"
-for file in kernel.img kernel7.img bcm2708-rpi-b-plus.dtb bcm2710-rpi-2-b.dtb start.elf bootcode.bin; do
+for file in kernel.img bcm2708-rpi-b-plus.dtb start.elf bootcode.bin; do
     test -s "$root/boot/firmware/$file"
 done
-test -f "$root/boot/firmware/bcm2709-rpi-2-b.dtb"
 grep -q '^aegis:' "$root/etc/passwd"
 grep -q '^aegis:[!*]' "$root/etc/shadow"
 if grep -E '^sudo:' "$root/etc/group" | grep -qw aegis; then exit 1; fi

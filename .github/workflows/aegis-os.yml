@@ -1,4 +1,4 @@
-name: AEGIS OS · Pi 1 B+ e Pi 2
+name: AEGIS OS · Raspberry Pi 1 Model B+
 on:
   workflow_dispatch:
   push:
@@ -33,7 +33,7 @@ jobs:
           AEGIS_ARM_TEST=1 bash os/build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: AEGIS-OS-0.4.1-Pi1Bplus-Pi2-armhf
+          name: AEGIS-OS-0.4.1-Pi1Bplus-armhf
           path: dist/
           if-no-files-found: error
           compression-level: 0

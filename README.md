@@ -4,28 +4,29 @@
 
 ![Identidade visual AEGIS — escudo laranja e nome completo](docs/assets/aegis-intro-logo.webp)
 
-Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 1 B+ e Pi 2**. **AEGIS 0.4.1 · uso educacional experimental, sem validação clínica.**
+Protótipo experimental de biblioteca de conhecimento em saúde **offline-first** para **Raspberry Pi 1 Model B+**. **AEGIS 0.4.1 · uso educacional experimental, sem validação clínica.**
 
 ## Objetivo
-Preservar localmente acesso a materiais educativos e referências em saúde em contextos de conectividade instável. O terminal e a interface Linux compartilham um banco SQLite local. No Linux convencional, o lançador abre o Chromium com um serviço Python restrito a 127.0.0.1 durante a sessão. A pesquisa, os favoritos e os cálculos funcionam sem internet.
+Preservar localmente acesso a materiais educativos e referências em saúde em contextos de conectividade instável. O terminal e a interface Linux compartilham um banco SQLite local. No B+, a interface GTK 3 acessa o banco diretamente. Em outros computadores Linux, a interface web pode usar Chromium com um serviço Python restrito a 127.0.0.1 durante a sessão. A pesquisa, os favoritos e os cálculos funcionam sem internet.
 
 Site de divulgação (independente do aplicativo): https://aegis-offline.leoulson.chatgpt.site
 
 ## Galeria visual
 
-### Hardware de referência — Raspberry Pi 2 Model B
-![Raspberry Pi 2 Model B — renderização ilustrativa](docs/assets/raspberry-pi-2.webp)
+### Hardware de referência — Raspberry Pi 1 Model B+
 
-*Representação gráfica do Raspberry Pi 2 Model B, plataforma de referência do AEGIS. Esta imagem é ilustrativa, não uma fotografia do hardware real nem um modelo CAD.*
+[![Raspberry Pi 1 Model B+ · foto oficial da placa](https://assets.raspberrypi.com/static/ebce8b277e4c0f6b440173994df96e1f/3f4ea/3dc09a41-c237-4d2c-a9b8-c92eb3dc98e8_B%2B%2BANGLE%2B1%2BREFRESH.jpg)](https://www.raspberrypi.com/products/raspberry-pi-1-model-b-plus/)
+
+O [modelo B+](https://www.raspberrypi.com/products/raspberry-pi-1-model-b-plus/) usa cartão **microSD**, tem quatro portas USB e Ethernet. Para o primeiro teste, conecte um teclado USB e uma tela HDMI. A leitura do acervo funciona sem rede.
 
 ### Arquitetura técnica
 ![Fluxo de dados local](docs/assets/aegis-architecture.svg)
 
 ## AEGIS OS 0.4.1 · edição experimental
 
-[Imagem para Pi 1 B+ e Pi 2](https://github.com/leoulson/AEGIS/releases/tag/v0.4.1) · [Guia de instalação e recuperação](os/README.md)
+[Imagem para Raspberry Pi 1 Model B+](https://github.com/leoulson/AEGIS/releases/tag/v0.4.1) · [Guia de instalação e recuperação](os/README.md)
 
-O Pi 1 B+ usa uma janela GTK 3 nativa, sem carregar o WebKit. O Pi 2 mantém o modo completo e oferece a interface leve pela tecla **g** no menu de recuperação. Os dois modos compartilham o banco local de 63 documentos. O primeiro boot no hardware real ainda precisa ser validado.
+Em ARMv6, o AEGIS abre a interface nativa GTK 3 com 63 documentos no banco local. Use **Ctrl+K** para buscar, **F2** para abrir a calculadora e **F10** para voltar ao menu. A opção **9** do menu configura a rede. O primeiro boot no hardware real ainda precisa ser validado.
 
 Pressione Espaço no aviso inicial. **7** abre o modo gráfico seguro e **8** permite pesquisar e ler o acervo sem iniciar o vídeo gráfico. Depois de desligar, consulte `AEGIS.TXT` em `bootfs` pelo Windows.
 
@@ -35,7 +36,7 @@ Use um segundo microSD para testar. A gravação apaga o cartão escolhido. O pa
 
 [Baixar pacote Linux](downloads/AEGIS-Linux-atualizado.zip) · [Instalação, atualização e recuperação](aegis-linux/LEIA-ME.md)
 
-Extraia o pacote completo ou use a raiz do repositório. No Linux, use uma conta comum, Python 3.9+ com SQLite, desktop e Chromium/Chrome. O primeiro início cria o catálogo de demonstração se o banco estiver ausente.
+Extraia o pacote completo ou use a raiz do repositório. Use uma conta comum, uma sessão gráfica e Python 3.9+ com SQLite. No B+, use o Python do sistema com `python3-gi` e `gir1.2-gtk-3.0`. A interface web para outros computadores requer Chromium/Chrome ou WebKitGTK. O primeiro início cria o catálogo de demonstração se o banco estiver ausente.
 
 ```bash
 python3 aegis-linux/aegis.py --check
@@ -47,6 +48,8 @@ Para instalar pela primeira vez, use `python3 aegis-linux/aegis.py --install`. P
 O início após login aceita XDG ou labwc. A tela mostra diagnóstico, busca por conteúdo, filtros de categoria, leitura, fontes e favoritos persistentes. Abrir diretamente o HTML ativa uma prévia com exemplos temporários.
 
 ### Atualizar pelo aplicativo
+
+No B+, use **Alt+U** na janela GTK. As instruções abaixo sobre instalação pela pasta extraída e atalhos da interface completa se aplicam à edição web.
 
 Na v0.4.1, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
 
@@ -72,7 +75,7 @@ Quem usa a 0.3.8 instalada poderá obter a nova versão em **Alt+U → Atualizar
 - Acompanhe tamanho, percentual e velocidade média. Cancele durante a consulta ou descarte o pacote antes de confirmar a instalação.
 - **Alt+R** abre falhas e recuperações recentes. O diagnóstico mostra o tempo de preparo antes de iniciar a interface. A conferência em SQLite reutiliza espaço entre os pacotes e a inicialização evita reler fichas já verificadas.
 - O painel Wi-Fi indica a política de reconexão dos perfis salvos no NetworkManager. A conexão efetiva depende do Linux, do adaptador e da rede disponível.
-- O lançador tenta recuperar uma cópia anterior verificada em caso de falha detectada no primeiro início após atualização. O banco pessoal permanece no lugar. Veja [limites e ensaio no Pi 2](aegis-linux/LEIA-ME.md#ensaio-da-039-no-raspberry-pi-2).
+- O lançador tenta recuperar uma cópia anterior verificada em caso de falha detectada no primeiro início após atualização. O banco pessoal permanece no lugar. Veja [ensaio histórico da interface completa](aegis-linux/LEIA-ME.md#ensaio-da-039-na-interface-completa).
 - A calculadora aceita **mg/dia** para dividir um total diário já prescrito em tomadas iguais. As três referências de medicamentos foram mantidas.
 
 | Especialidade | Novas fichas com casos fictícios |
@@ -86,7 +89,7 @@ São 60 fichas, 60 flashcards e 648 seções. As novas fichas incluem referênci
 
 ### Novidades da 0.3.7
 
-- **Wi-Fi no aplicativo**. Abra **Dispositivo → Wi-Fi** ou pressione **Alt+W**. Busque redes, consulte o sinal e a segurança, conecte, desconecte e gerencie os perfis salvos pelo Linux. O Raspberry Pi 2 Model B requer um adaptador Wi-Fi USB compatível. A configuração é opcional e depende do NetworkManager e de `python3-gi`.
+- **Wi-Fi no aplicativo**. Abra **Dispositivo → Wi-Fi** ou pressione **Alt+W**. Busque redes, consulte o sinal e a segurança, conecte, desconecte e gerencie os perfis salvos pelo Linux. O Raspberry Pi 1 Model B+ requer um adaptador Wi-Fi USB compatível. A configuração é opcional e depende do NetworkManager e de `python3-gi`.
 - **Acessibilidade**. Ative o alto contraste em **Preferências** e, se desejar, atribua um dos três atalhos ao Wi-Fi.
 - **Preparação do dispositivo**. O [guia do Raspberry Pi](aegis-linux/LEIA-ME.md#wi-fi-e-diagnóstico-do-raspberry-pi) inclui diagnóstico de hardware, ensaio de implantação, verificação opcional de assinaturas e instalação de atualizações assinadas por mídia local.
 - **Biblioteca**. As dez novas fichas de Nefrologia e Hematologia trazem cem seções e dez casos comentados. O comando `--export-review` cria uma planilha CSV de revisão por seção.
@@ -184,7 +187,7 @@ O banco padrão fica em `~/.local/share/aegis/library.sqlite3`. Use `--db CAMINH
 
 A calculadora aceita dose prescrita e referências experimentais de paracetamol, ibuprofeno e cetirizina. O [cadastro](aegis-linux/app/medication-sources.js) identifica fontes e datas. O [motor aritmético](aegis-linux/app/medication-core.js) bloqueia resultados abaixo da precisão de exibição na apresentação. Referências internacionais exigem revisão profissional antes do uso clínico.
 
-O acervo contém 60 fichas educacionais em 12 especialidades e três exemplos de navegação. Permanecem pendentes a validação física no Raspberry Pi 2 com Raspberry Pi OS 32 bits, a curadoria clínica, a configuração de uma chave oficial de distribuição e a imagem do sistema. O [histórico anterior](aegis-linux/VALIDACAO.md) registra os ensaios do protótipo inicial.
+O acervo contém 60 fichas educacionais em 12 especialidades e três exemplos de navegação. Permanecem pendentes a validação física no Raspberry Pi 1 Model B+ com Raspberry Pi OS de 32 bits, a curadoria clínica e a configuração de uma chave oficial de distribuição. O [histórico anterior](aegis-linux/VALIDACAO.md) registra os ensaios do protótipo inicial.
 
 ## Testes
 

@@ -14,7 +14,7 @@ STORED = NM + ".Settings.Connection"
 WIFI = "802-11-wireless"
 SEC = WIFI + "-security"
 PROPS = "org.freedesktop.DBus.Properties"
-NO_RADIO = "Nenhum adaptador Wi-Fi detectado. No Raspberry Pi 2, conecte um adaptador USB compatível."
+NO_RADIO = "Nenhum adaptador Wi-Fi detectado. No Raspberry Pi 1 Model B+, conecte um adaptador USB compatível."
 
 
 class Problem(Exception):

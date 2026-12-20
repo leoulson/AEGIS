@@ -8,7 +8,7 @@ from .library import DB_DEFAULT, DEMO, exclusive, initialize, search, read
 
 
 def main():
-    p = argparse.ArgumentParser(description='AEGIS — biblioteca local offline para Raspberry Pi 2')
+    p = argparse.ArgumentParser(description='AEGIS — biblioteca local offline para Raspberry Pi 1 Model B+')
     p.add_argument('--db', default=str(DB_DEFAULT), help='Caminho do banco SQLite local')
     sub = p.add_subparsers(dest='command', required=True)
     boot = sub.add_parser('init', help='Importa o catálogo de demonstração')

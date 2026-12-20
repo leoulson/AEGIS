@@ -14,6 +14,20 @@ from aegis import readiness, updates, wifi
 
 
 class ReadinessTests(unittest.TestCase):
+    def test_identify_reference_board(self):
+        for model, expected in [
+            ("Raspberry Pi Model B Plus Rev 1.2", True),
+            ("Raspberry Pi Model B+", True),
+            ("Raspberry Pi 1 Model B+ Rev 1.2", True),
+            ("Raspberry Pi Model B Rev 2", False),
+            ("Raspberry Pi 3 Model B Plus Rev 1.3", False),
+            ("", False),
+        ]:
+            with self.subTest(model=model), patch.object(readiness, "read", return_value=model):
+                report = readiness.hardware()
+                self.assertEqual(report["pi1_b_plus"], expected)
+                self.assertEqual(report["modelo"], model or "Modelo indisponível")
+
     def test_report_without_networkmanager(self):
         with patch.object(wifi, "Bus", side_effect=wifi.Problem("Indisponível")):
             info = readiness.survey()

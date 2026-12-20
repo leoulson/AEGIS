@@ -2,6 +2,7 @@
 import csv
 import io
 from pathlib import Path
+import re
 import struct
 
 from . import __version__, integrity, library, updates, wifi
@@ -18,7 +19,9 @@ def hardware():
     model = read("/proc/device-tree/model") or "Modelo indisponível"
     devices = list(Path("/sys/class/net").glob("*/wireless"))
     leds = sorted(Path("/sys/class/leds").glob("*"))
-    return dict(modelo=model, pi2=model.startswith("Raspberry Pi 2 Model B"),
+    # Firmware may spell B+ as "B Plus" and omit the generation number.
+    target = re.fullmatch(r"Raspberry Pi (?:1 )?Model B(?:\+| Plus)(?: Rev [\d.]+)?", model)
+    return dict(modelo=model, pi1_b_plus=target is not None,
                 bits_python=struct.calcsize("P") * 8, interfaces_wifi=len(devices),
                 leds=[{"nome": led.name, "gatilho": next(
                     (t[1:-1] for t in read(led / "trigger").split() if t.startswith("[")), None)}

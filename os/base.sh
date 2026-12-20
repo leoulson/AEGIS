@@ -59,4 +59,4 @@ fi
 images=(deploy/*.img)
 test "${#images[@]}" -eq 1
 mkdir -p "$root/.base"
-sudo install -m 0644 -o "$(id -u)" -g "$(id -g)" "${images[0]}" "$root/.base/pi2.img"
+sudo install -m 0644 -o "$(id -u)" -g "$(id -g)" "${images[0]}" "$root/.base/armhf.img"
