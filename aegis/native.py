@@ -254,6 +254,10 @@ class Window(Gtk.Window):
     def current_mode(self):
         return self.filter.get_active()
 
+    def result_status(self):
+        return (f"{len(self.rows)} itens  ·  Enter abre  ·  F2 cálculo  ·  F10 sair  ·  "
+                + ("Modo seguro" if self.safe else "GTK " + __version__))
+
     def search(self, focus=False):
         mode = self.current_mode()
         term = self.query.get_text().strip()
@@ -274,8 +278,7 @@ class Window(Gtk.Window):
             return
         for item in self.rows:
             self.store.append([item["category"], ("★  " if item["saved"] else "") + item["title"]])
-        self.status.set_text(f'{len(self.rows)} itens  ·  Enter abre  ·  F2 cálculo  ·  F10 sair  ·  '
-                             + ("Modo seguro" if self.safe else "GTK " + __version__))
+        self.status.set_text(self.result_status())
         if self.rows:
             self.table.set_cursor(0)
             if focus:
@@ -445,7 +448,7 @@ def main(database, updater, ready, kiosk):
             window.confirm_button = None
             for child in window.get_child().get_children():
                 child.set_sensitive(True)
-            window.query.grab_focus()
+            (window.explore if window.is_modern else window.query).grab_focus()
         if watched:
             startup.pulse()
             sources.append(GLib.timeout_add_seconds(3, startup.pulse))
@@ -493,7 +496,8 @@ def main(database, updater, ready, kiosk):
     clock = window.get_frame_clock()
     paint_id = clock.connect_after("after-paint", first_frame)
     window.queue_draw()
-    (window.confirm_button or window.query).grab_focus()
+    initial = window.explore if window.is_modern else window.query
+    (window.confirm_button or initial).grab_focus()
     if safe:
         window.get_window().focus(Gdk.CURRENT_TIME)
     updater.request("tick")

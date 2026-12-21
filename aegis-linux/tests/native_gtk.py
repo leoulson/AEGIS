@@ -38,13 +38,19 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert len(win.specialties) == 12 and len(win.recent.get_children()) > 0
                 assert win.get_size()[0] <= win.get_screen().get_width()
                 assert win.get_size()[1] <= win.get_screen().get_height()
-                if safe == "1" and os.environ.get("AEGIS_SHOTS"):
+                if os.environ.get("AEGIS_SHOTS"):
                     folder = Path(os.environ["AEGIS_SHOTS"])
                     folder.mkdir(exist_ok=True)
                     w, h = win.get_size()
-                    print("Dashboard", w, h, win.get_preferred_size()[0], flush=True)
-                    Gdk.pixbuf_get_from_window(win.get_window(), 0, 0, w, h).savev(
-                        str(folder/f"home-{w}.png"), "png", [], [])
+                    shot = Gdk.pixbuf_get_from_window(win.get_window(), 0, 0, w, h)
+                    prefix = "home" if safe == "1" else "dark"
+                    shot.savev(str(folder/f"{prefix}-{w}.png"), "png", [], [])
+                    # The title is white. A transparent header on light paper is unreadable.
+                    x, y = win.banner.translate_coordinates(win, 12, 18)
+                    pos = y * shot.get_rowstride() + x * shot.get_n_channels()
+                    color = tuple(shot.get_pixels()[pos:pos+3])
+                    print("Dashboard", w, h, prefix, "header", color, flush=True)
+                    assert max(color) < 125, color
                 win.specialties["Pediatria"].clicked()
                 assert len(win.rows) == 5 and all(r["category"] == "Pediatria" for r in win.rows)
                 win.show_home()

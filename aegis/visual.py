@@ -9,7 +9,6 @@ PATHS = {
     "cards": "M3 9h15v12H3z M6 6h15v12 M9 3h11 M7 13h7 M7 17h4",
     "clock": "M3 11a9 9 0 1 1 2 7 M3 5v6h5 M12 7v6l4 2",
     "calc": "M5 2h14v20H5z M8 6h8v3H8z M9 13h.4 M15 13h.4 M9 17h.4 M15 17h.4",
-    "search": "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0 M15 15l6 6",
     "menu": "M3 5h18 M3 12h18 M3 19h18",
     "power": "M12 2v10 M6 5a9 9 0 1 0 12 0",
     "update": "M21 4v6h-6 M21 10a9 9 0 0 0-16-4 M3 20v-6h6 M3 14a9 9 0 0 0 16 4",
@@ -28,11 +27,11 @@ SHIELD = ('<path fill="#ff8b50" d="M12 1 22 5v6c0 6-5 10-10 12C7 21 2 17 2 11V5Z
 
 # Static illustration is rendered once at the chosen size, not on every redraw.
 BOOK = """
-<circle cx="161" cy="83" r="80" fill="#20605f"/>
-<circle cx="161" cy="83" r="92" fill="none" stroke="#38807a" stroke-dasharray="2,5"/>
+<circle cx="161" cy="75" r="73" fill="#20605f"/>
+<circle cx="161" cy="75" r="86" fill="none" stroke="#38807a" stroke-dasharray="2,5"/>
 <path d="M2 67h34l6-7 7 18 8-36 9 25h32m120 0h20l6-9 6 17 7-26 6 18h31"
       stroke="#65c1ab" stroke-width="1.6" fill="none"/>
-<g transform="translate(85 26)" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(85 16)" stroke-linecap="round" stroke-linejoin="round">
  <path fill="#0e383f" d="M3 30l59-8 14 9 15-9 61 8v77H94l-18 7-18-7H3z"/>
  <path fill="#76c6b3" d="M4 24l68 13h8l68-13v75c-28-4-50-5-72 6C54 94 32 95 4 99z"/>
  <path fill="#bbe8d7" d="M11 18q32-7 65 13 33-20 65-13v74q-36-6-65 10-29-16-65-10z"/>

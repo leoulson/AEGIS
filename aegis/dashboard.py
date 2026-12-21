@@ -161,6 +161,9 @@ class Dashboard(Window):
             self.icons[name] = Gtk.Image()
             return self.icons[name]
 
+        self.small_logo = pack(self.tools, visual.icon("shield", size=22))
+        self.small_logo.set_margin_start(10)
+        self.small_logo.set_no_show_all(True)
         self.burger = tool("Menu de navegação · F9", self.toggle_side, symbol("menu"))
         self.burger.set_margin_start(5)
         self.query = Gtk.SearchEntry(placeholder_text="Buscar no acervo  ·  Ctrl+K", max_length=512,
@@ -168,7 +171,7 @@ class Dashboard(Window):
         self.query.connect("activate", lambda *_: self.search(True))
         self.query.connect("stop-search", lambda *_: self.show_home())
         pack(self.tools, self.query, True)
-        self.find_button = tool("Buscar · Enter", lambda: self.search(True), symbol("search"))
+        self.find_button = tool("Buscar · Enter", lambda: self.search(True), label("Buscar"))
         self.smaller = tool("Diminuir texto de leitura · Ctrl+−", lambda: self.appearance(-2), label("A−"))
         self.bigger = tool("Aumentar texto de leitura · Ctrl++", lambda: self.appearance(2), label("A+"))
         self.theme_btn = tool("Alternar tema · Ctrl+T", self.appearance, symbol("theme"))
@@ -200,7 +203,9 @@ class Dashboard(Window):
             self.status.set_text("Aparência aplicada somente nesta sessão")
 
     def build_home(self):
-        hero = pack(self.landing, Gtk.Overlay(name="cover"))
+        # GtkOverlay does not paint its CSS background in GTK 3. Use a box.
+        self.banner = pack(self.landing, Gtk.Box(name="cover"))
+        hero = pack(self.banner, Gtk.Overlay(), True)
         self.intro = Gtk.Box(orientation=VERT, spacing=4)
         hero.add(self.intro)
         pack(self.intro, label("Biblioteca médica", "title"))
@@ -212,6 +217,7 @@ class Dashboard(Window):
         self.explore.set_halign(Gtk.Align.START)
         self.explore.set_margin_top(6)
         self.cover = Gtk.Image(halign=Gtk.Align.END, valign=Gtk.Align.CENTER)
+        self.cover.set_margin_end(10)
         self.cover.set_no_show_all(True)
         hero.add_overlay(self.cover)
         hero.set_overlay_pass_through(self.cover, True)
@@ -257,14 +263,21 @@ class Dashboard(Window):
         self.intro.set_margin_bottom(27 if large else 13)
         self.intro.set_spacing(8 if large else 4)
         self.cover.set_from_pixbuf(visual.pixbuf("cover", "", 160 if large else 110))
-        self.cover.set_visible(not tiny)
+        self.fit_header()
         self.quick.set_orientation(VERT if tiny else Gtk.Orientation.HORIZONTAL)
         self.free.set_visible(not tiny)
         self.table.get_column(0).set_visible(not tiny)
 
+    def fit_header(self):
+        if self.layout:
+            _, narrow, tiny = self.layout
+            self.cover.set_visible(not tiny and not (narrow and self.side.get_visible()))
+            self.small_logo.set_visible(not self.side.get_visible() and not tiny)
+
     def toggle_side(self):
         self.collapsed = self.side.get_visible()
         self.side.set_visible(not self.collapsed)
+        self.fit_header()
         if not self.collapsed:
             self.navigation["home"].grab_focus()
         else:
@@ -276,6 +289,7 @@ class Dashboard(Window):
             (ctx.add_class if key == selected else ctx.remove_class)("active")
         if self.layout and self.layout[1]:
             self.side.hide()
+            self.fit_header()
 
     def show_home(self, summary=None):
         self.query.set_text("")
@@ -286,7 +300,8 @@ class Dashboard(Window):
         super().search()
         data = summary if summary is not None else panel.summary(self.database)
         self.subtitle.set_text(f'{data["total"]} documentos   ·   {len(self.specialties)} especialidades')
-        self.metrics[0].set_text(f'{data["favorites"]} salvos')
+        saved = data["favorites"]
+        self.metrics[0].set_text("1 salvo" if saved == 1 else f"{saved} salvos")
         self.metrics[1].set_text(f'{data["cards"]} cartões')
         self.status.set_text("AEGIS " + __version__ + "    ·    Uso educacional")
         for child in self.recent.get_children():
@@ -308,7 +323,7 @@ class Dashboard(Window):
             pack(self.recent, styled(entry, "row"))
         self.recent.show_all()
         self.start_scroll.get_vadjustment().set_value(0)
-        self.query.grab_focus()
+        self.explore.grab_focus()
 
     def show_catalog(self, mode=0, category=""):
         self.query.set_text("")
@@ -328,8 +343,9 @@ class Dashboard(Window):
         if not self.rows:
             self.empty.set_text("Nenhum resultado. Altere a busca ou selecione Acervo.")
             self.query.grab_focus()
-        if self.status.get_text().startswith(str(len(self.rows)) + " itens"):
-            self.status.set_text("Enter abre   ·   Esc volta   ·   F2 cálculo   ·   F10 sair")
+
+    def result_status(self):
+        return "Enter abre   ·   Esc volta   ·   F2 cálculo   ·   F10 sair"
 
     def open_row(self, index):
         self.return_home = self.stack.get_visible_child_name() == "home"
@@ -351,7 +367,9 @@ class Dashboard(Window):
         elif key == "F9":
             self.toggle_side()
         elif ctrl and key in ("k", "K"):
-            self.mode, self.category = 0, ""
+            if self.category or self.mode:
+                self.mode, self.category = 0, ""
+                self.search()
             self.query.grab_focus()
             self.query.select_region(0, -1)
         elif ctrl and key in ("t", "T"):
