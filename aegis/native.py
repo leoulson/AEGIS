@@ -167,12 +167,19 @@ class Calculator(Gtk.Dialog):
 
 
 class Window(Gtk.Window):
+    is_modern = False
+
     def __init__(self, database, updater, safe=False):
         super().__init__(title="AEGIS · Biblioteca offline")
         self.confirm_button = None
         self.database, self.updater, self.safe = database, updater, safe
-        self.set_default_size(800, 480)
+        screen = self.get_screen()
+        self.set_default_size(min(800, screen.get_width()), min(480, screen.get_height()))
         self.connect("key-press-event", self.keys)
+        self.category = ""
+        self.build()
+
+    def build(self):
         self.set_name("aegis")
         outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         self.add(outer)
@@ -197,6 +204,10 @@ class Window(Gtk.Window):
         self.query.connect("activate", lambda *_: self.search(True))
         row.pack_start(self.query, True, True, 0)
         row.pack_end(button("_Buscar", lambda: self.search(True)), False, False, 0)
+        self.build_pages(catalog)
+        self.search()
+
+    def build_pages(self, catalog):
         self.store = Gtk.ListStore(str, str)
         self.table = Gtk.TreeView(model=self.store, headers_visible=False)
         self.table.set_enable_search(False)
@@ -217,7 +228,6 @@ class Window(Gtk.Window):
         reader.pack_start(self.actions, False, False, 0)
         self.scroll, self.text = text_area()
         reader.pack_start(self.scroll, True, True, 0)
-        self.search()
 
     def keys(self, window, event):
         key = Gdk.keyval_name(event.keyval)
@@ -241,8 +251,11 @@ class Window(Gtk.Window):
             return False
         return True
 
+    def current_mode(self):
+        return self.filter.get_active()
+
     def search(self, focus=False):
-        mode = self.filter.get_active()
+        mode = self.current_mode()
         term = self.query.get_text().strip()
         self.store.clear()
         self.rows = []
@@ -255,7 +268,7 @@ class Window(Gtk.Window):
                         self.rows.append(item)
             else:
                 with closing(library.connect(self.database)) as db:
-                    self.rows = lookup.find(db, term, 500, saved=mode == 1)
+                    self.rows = lookup.find(db, term, 500, category=self.category, saved=mode == 1)
         except (ValueError, sqlite3.Error) as exc:
             self.status.set_text(str(exc))
             return
@@ -394,12 +407,18 @@ def main(database, updater, ready, kiosk):
     if not Gtk.init_check()[0]:
         raise RuntimeError("Sem conexão com X11.")
     safe = os.getenv("AEGIS_SAFE") == "1"
-    if not safe:
+    # A 0.4.2 OS can still request its original safe UI after an app-only update.
+    classic = os.getenv("AEGIS_CLASSIC", "1" if safe else "0") == "1"
+    if classic and not safe:
         css = Gtk.CssProvider()
         css.load_from_data(CSS)
         Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), css, 600)
     Gtk.Settings.get_default().set_property("gtk-enable-animations", False)
-    window = Window(database, updater, safe)
+    if classic:
+        window = Window(database, updater, safe)
+    else:
+        from .dashboard import Dashboard
+        window = Dashboard(database, updater, safe)
     window.connect("destroy", lambda *_: Gtk.main_quit())
     if kiosk and not safe:
         window.fullscreen()
@@ -407,7 +426,12 @@ def main(database, updater, ready, kiosk):
         screen = Gdk.Screen.get_default()
         window.set_decorated(False)
         window.move(0, 0)
-        window.resize(min(800, screen.get_width()), min(480, screen.get_height()))
+        if classic:
+            window.resize(min(800, screen.get_width()), min(480, screen.get_height()))
+        else:
+            window.resize(screen.get_width(), screen.get_height())
+            change = screen.connect("size-changed", lambda s: window.resize(s.get_width(), s.get_height()))
+            window.connect("destroy", lambda *_: screen.disconnect(change))
     watched = os.getenv("AEGIS_WATCH") == "1" and bool(os.getenv("AEGIS_STAGE"))
     ask = watched and os.getenv("AEGIS_CONFIRM") == "1"
     sources = []
@@ -432,6 +456,7 @@ def main(database, updater, ready, kiosk):
         for child in box.get_children():
             child.set_sensitive(False)
         window.confirm_button = button("Vídeo visível? Pressione Enter para continuar", accept)
+        window.confirm_button.set_name("confirm")
         box.pack_start(window.confirm_button, False, False, 0)
         box.reorder_child(window.confirm_button, 0)
 

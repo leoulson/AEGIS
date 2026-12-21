@@ -6,7 +6,7 @@
 
 O **AEGIS** é uma biblioteca médica para estudar sem depender de uma conexão com a internet. Você pode pesquisar por tema, consultar fichas e suas fontes, salvar referências e revisar casos com flashcards. O acervo e o progresso de estudo ficam no dispositivo.
 
-**Versão 0.4.2 · Protótipo educacional sem validação clínica.**
+**Versão 0.4.3 · Protótipo educacional sem validação clínica.**
 
 ## AEGIS Linux e AEGIS OS
 
@@ -15,7 +15,7 @@ O **AEGIS** é uma biblioteca médica para estudar sem depender de uma conexão 
 [Abrir comparação em alta resolução (PNG, 2944 × 1488)](docs/assets/aegis-comparativo-0.4.1.png?raw=true)
 
 - **[AEGIS Linux](aegis-linux/LEIA-ME.md)** é o aplicativo para quem já tem o Linux instalado. Em um PC compatível, a interface completa reúne filtros por especialidade, cartões de leitura e diagnóstico do dispositivo.
-- **[AEGIS OS](os/README.md)** é a imagem de sistema para gravar no microSD do **Raspberry Pi 1 Model B+**. A interface leve em GTK 3 organiza o acervo em uma lista que você pode percorrer pelo teclado.
+- **[AEGIS OS](os/README.md)** é a imagem de sistema para gravar no microSD do **Raspberry Pi 1 Model B+**. A interface GTK 3 reúne especialidades, favoritos, flashcards, histórico e calculadora na tela inicial. A imagem comparativa acima mostra a interface anterior, disponível pela opção **7**.
 
 No B+ (ARMv6), o aplicativo seleciona a interface leve automaticamente, mesmo quando instalado pelo pacote Linux. As duas capturas foram feitas em um ambiente Linux virtual x86-64. O teste na placa física ainda está pendente.
 
@@ -36,19 +36,19 @@ O [modelo B+](https://www.raspberrypi.com/products/raspberry-pi-1-model-b-plus/)
 ### Arquitetura técnica
 ![Fluxo de dados local](docs/assets/aegis-architecture.svg)
 
-## AEGIS OS 0.4.2 · edição experimental
+## AEGIS OS 0.4.3 · edição experimental
 
-[Imagem para Raspberry Pi 1 Model B+](https://github.com/leoulson/AEGIS/releases/tag/v0.4.2) · [Guia de instalação e recuperação](os/README.md)
+[Imagem para Raspberry Pi 1 Model B+](https://github.com/leoulson/AEGIS/releases/tag/v0.4.3) · [Guia de instalação e recuperação](os/README.md)
 
 Em ARMv6, o AEGIS abre a interface nativa GTK 3 com 63 documentos no banco local. Use **Ctrl+K** para buscar, **F2** para abrir a calculadora e **F10** para voltar ao menu. A opção **9** do menu configura a rede. O primeiro boot no hardware real ainda precisa ser validado.
 
 Na primeira abertura, o B+ usa vídeo sem aceleração. **Pressione Enter somente se enxergar a biblioteca**. Sem confirmação em 45 segundos após o primeiro quadro, o sistema tenta voltar ao menu. O supervisor continua verificando a resposta do GTK durante a leitura.
 
-Pressione Espaço no aviso inicial para entrar na recuperação. **7** repete o teste de vídeo e **8** pesquisa e lê o acervo sem X11. **D** mostra o diagnóstico local. Para ler no Windows, use **E**, aguarde a confirmação de exportação e desligue com **6**. A gravação de `AEGIS.TXT` e `ANTERIOR.TXT` em `bootfs` passou a ser opcional.
+Pressione Espaço no aviso inicial para entrar na recuperação. **7** abre a interface clássica com nova confirmação e **8** pesquisa e lê o acervo sem X11. **D** mostra o diagnóstico local. Para ler no Windows, use **E**, aguarde a confirmação de exportação e desligue com **6**. A gravação de `AEGIS.TXT` e `ANTERIOR.TXT` em `bootfs` passou a ser opcional.
 
 Use um segundo microSD para testar. A gravação apaga o cartão escolhido. O pacote de atualização do aplicativo preserva o Linux e não inclui os novos recursos de inicialização.
 
-## AEGIS Linux 0.4.2
+## AEGIS Linux 0.4.3
 
 [Baixar pacote Linux](downloads/AEGIS-Linux-atualizado.zip) · [Instalação, atualização e recuperação](aegis-linux/LEIA-ME.md)
 
@@ -67,15 +67,22 @@ O início após login aceita XDG ou labwc. A tela mostra diagnóstico, busca por
 
 No B+, use **Alt+U** na janela GTK. As instruções abaixo sobre instalação pela pasta extraída e atalhos da interface completa se aplicam à edição web.
 
-Na v0.4.2, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
+Na v0.4.3, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
 
-**Se o botão antigo estiver desativado**, feche o AEGIS, extraia o ZIP completo da v0.4.2 e execute `python3 aegis-linux/aegis.py` na raiz extraída. Pressione **Alt+U**, escolha **Instalar v0.4.2 no Linux** e confirme. Se a janela continuar aberta, feche com **Alt+F4**. A cópia instalada reabre com o mesmo banco. Depois, use o menu do Linux para abrir o aplicativo e, se desejar, habilitar as atualizações automáticas.
+**Se o botão antigo estiver desativado**, feche o AEGIS, extraia o ZIP completo da v0.4.3 e execute `python3 aegis-linux/aegis.py` na raiz extraída. Pressione **Alt+U**, escolha **Instalar v0.4.3 no Linux** e confirme. Se a janela continuar aberta, feche com **Alt+F4**. A cópia instalada reabre com o mesmo banco. Depois, use o menu do Linux para abrir o aplicativo e, se desejar, habilitar as atualizações automáticas.
 
 Veja [instalação e atualização](aegis-linux/LEIA-ME.md#atualização) para os detalhes de verificação, assinatura e recuperação.
 
 ### Uso sem mouse na interface completa
 
 Pressione **Ctrl+K** para buscar, use as setas para percorrer os resultados e Enter para abrir. **Esc** volta à lista. **Alt+M** abre a calculadora e **Alt+U** leva às atualizações. O indicador de rede distingue a conexão local do resultado da última consulta ao GitHub. O painel mostra os 20 eventos mais recentes de instalação e atualização. O AEGIS solicita confirmação antes de reiniciar ou desligar o dispositivo.
+
+### Novidades da 0.4.3
+
+- A opção **1** abre o novo painel nativo no B+. Use **F9** para o menu de especialidades, **Ctrl+K** para pesquisa geral e **Esc** para voltar.
+- O painel tem tema claro e escuro (**Ctrl+T**), fonte de leitura ajustável (**A− / A+**), hora, espaço livre e estado da rede local.
+- **7** preserva a janela clássica. **8** continua dando acesso ao acervo sem X11. As confirmações visuais são independentes.
+- A imagem do sistema contém o novo menu. Atualizar somente o aplicativo em uma imagem 0.4.2 mantém o perfil seguro clássico e permite testar o novo painel com **G**.
 
 ### Novidades da 0.4.2
 

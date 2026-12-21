@@ -7,10 +7,13 @@ import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from aegis import native, library, study, updates, startup
-from gi.repository import Gtk, GLib
+from gi.repository import Gtk, GLib, Gdk
+from aegis import panel
+from types import SimpleNamespace
 
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
+    os.environ["XDG_CONFIG_HOME"] = str(root/"config")
     db = root/"test.db"
     assert library.prepare(db, bundled=library.BUNDLED) == 63
     updater = updates.Updater(root/"updates", True)
@@ -21,14 +24,52 @@ with tempfile.TemporaryDirectory() as tmp:
     if os.environ.get("QEMU_CPU") == "cortex-a7":
         assert platform.machine() == "armv7l" and startup.view() == "webkit"
 
-    for safe in ("0", "1"):
-        os.environ["AEGIS_SAFE"] = safe
+    for safe, classic in (("1", "0"), ("1", "1"), ("0", "0")):
+        os.environ.update(AEGIS_SAFE=safe, AEGIS_CLASSIC=classic)
         splash = native.splash()
         done = []
         def exercise():
             splash(1, "")
             win = next(w for w in Gtk.Window.list_toplevels() if isinstance(w, native.Window))
             assert win.get_mapped() and len(win.rows) == 63
+            assert win.is_modern == (classic == "0")
+            if win.is_modern:
+                assert win.stack.get_visible_child_name() == "home"
+                assert len(win.specialties) == 12 and len(win.recent.get_children()) > 0
+                assert win.get_size()[0] <= win.get_screen().get_width()
+                assert win.get_size()[1] <= win.get_screen().get_height()
+                if safe == "1" and os.environ.get("AEGIS_SHOTS"):
+                    folder = Path(os.environ["AEGIS_SHOTS"])
+                    folder.mkdir(exist_ok=True)
+                    w, h = win.get_size()
+                    print("Dashboard", w, h, win.get_preferred_size()[0], flush=True)
+                    Gdk.pixbuf_get_from_window(win.get_window(), 0, 0, w, h).savev(
+                        str(folder/f"home-{w}.png"), "png", [], [])
+                win.specialties["Pediatria"].clicked()
+                assert len(win.rows) == 5 and all(r["category"] == "Pediatria" for r in win.rows)
+                win.show_home()
+                win.recent.get_children()[0].clicked()
+                assert win.stack.get_visible_child_name() == "reader"
+                win.home()
+                assert win.stack.get_visible_child_name() == "home"
+                assert win.recent_heading.get_text() == "Leituras recentes"
+                win.tiles[0].clicked()
+                assert win.mode == 1
+                win.show_catalog()
+                win.query.set_text("zzznada")
+                win.query.emit("activate")
+                assert not win.rows and win.empty.get_visible()
+                win.keys(win, SimpleNamespace(keyval=Gdk.KEY_k, state=Gdk.ModifierType.CONTROL_MASK))
+                assert win.query.get_text() == "zzznada"
+                win.theme_btn.clicked()
+                win.bigger.clicked()
+                assert panel.load_settings() == win.theme
+                if safe == "1":
+                    assert win.theme == {"theme":"dark", "font":18}
+                else:
+                    assert win.theme == {"theme":"light", "font":20}
+                win.toggle_side()
+                win.toggle_side()
             win.query.set_text("bronquiolite apneia")
             win.search(True)
             assert win.rows[0]["id"] == "pediatria.bronquiolite"
@@ -37,7 +78,11 @@ with tempfile.TemporaryDirectory() as tmp:
             win.actions.get_children()[1].clicked()
             win.home()
             win.query.set_text("")
-            win.filter.set_active(2)
+            if win.is_modern:
+                win.show_home()
+                win.tiles[1].clicked()
+            else:
+                win.filter.set_active(2)
             assert len(win.rows) == 60
             win.open_row(0)
             win.actions.get_children()[2].clicked()
@@ -62,8 +107,8 @@ with tempfile.TemporaryDirectory() as tmp:
             calc.destroy()
             done.append(True)
             win.destroy()
-        limit = GLib.timeout_add_seconds(30, lambda: Gtk.main_quit() or False)
+        limit = GLib.timeout_add_seconds(60, lambda: Gtk.main_quit() or False)
         assert native.main(db, updater, exercise, True) == 0 and done
         GLib.source_remove(limit)
-        print("Janela, pesquisa, leitura, favoritos, flashcards e calculadora OK · seguro", safe, flush=True)
+        print("Janela, pesquisa, leitura, favoritos, flashcards e calculadora OK · seguro", safe, "clássico", classic, flush=True)
     assert "gi.repository.WebKit2" not in sys.modules

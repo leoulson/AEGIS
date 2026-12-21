@@ -7,15 +7,14 @@ import time
 
 EVENTS = {
     "BOOT": "Linux iniciado", "AUTO": "Inicio automatico", "NATIVE": "GTK manual",
-    "SAFE": "Video compativel", "X11": "Servidor X aberto", "APP": "Lancador",
+    "SAFE": "Interface nova, video compativel", "CLASSIC": "Interface classica, video compativel",
+    "X11": "Servidor X aberto", "APP": "Lancador",
     "VERIFY": "Verificando acervo", "GTK": "Carregando GTK", "WEB": "Carregando WebKit",
     "PAINT": "Quadro GTK pronto, aguardando Enter", "READY": "Aplicativo pronto",
     "EXIT": "Sessao encerrada", "FAIL": "Abertura interrompida",
     "TIMEOUT": "Tempo de abertura esgotado", "UNSEEN": "Sem confirmacao visual",
     "STALL": "GTK deixou de responder", "TEXT": "Leitor sem X11"
 }
-CHECKPOINTS = {"BOOT", "SAFE", "AUTO", "NATIVE", "PAINT", "READY", "EXIT", "FAIL",
-               "UNSEEN", "TIMEOUT", "STALL", "TEXT"}
 RUN = Path("/run/aegis-log")
 STATE = Path("/var/lib/aegis-log")
 BOOT = Path("/boot/firmware")
@@ -63,7 +62,7 @@ def events(pipe, run=RUN, state=STATE, boot=BOOT):
             current.replace(state/"ANTERIOR.TXT")
     except OSError as exc:
         print("Falha ao preservar registro anterior", exc, flush=True)
-    header = "AEGIS OS 0.4.2 | " + platform.machine() + " | segundos desde o boot"
+    header = "AEGIS OS 0.4.3 | " + platform.machine() + " | segundos desde o boot"
     lines = deque(maxlen=32)
     event = "BOOT"
     while event:
@@ -72,8 +71,9 @@ def events(pipe, run=RUN, state=STATE, boot=BOOT):
                 lines.append(f"{time.monotonic():.1f}s  {event}  {EVENTS[event]}  {memory()} MiB disponiveis")
                 data = ("\r\n".join([header, *lines]) + "\r\n").encode("ascii")
                 save(run/"AEGIS.TXT", data)
-                if event in CHECKPOINTS:
-                    save(current, data)
+                # Preserve the last observed stage even if power fails before PAINT.
+                # No periodic heartbeats, X11 output or user input go to the card.
+                save(current, data)
             elif event == "EXPORT":
                 result = "OK"
                 try:
