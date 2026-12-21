@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import platform
+from select import select
 import signal
 import subprocess
 import sys
@@ -12,6 +13,7 @@ STAGES = {"X11", "APP", "VERIFY", "GTK", "WEB", "PAINT", "READY"}
 X = ["startx", "/usr/local/lib/aegis/session", "--", ":0", "vt1", "-keeptty",
      "-nolisten", "tcp", "-s", "0", "-terminate"]
 RUNTIME = Path("/run/aegis-log")
+TAIL_LIMIT = 32 * 1024
 
 
 def record(stage):
@@ -70,10 +72,28 @@ def stop(task):
             pass
 
 
-def monitor(task, marker, native, timeout, confirmation, stall):
+def collect(stream, tail, wait):
+    """Drain X output without spilling to disk or filling tmpfs with warnings."""
+    end = time.monotonic() + wait
+    while True:
+        left = max(0, end - time.monotonic())
+        if not select([stream], [], [], left)[0]:
+            return
+        block = os.read(stream.fileno(), TAIL_LIMIT)
+        if not block:
+            time.sleep(left)
+            return
+        tail.extend(block)
+        del tail[:-TAIL_LIMIT]
+        if time.monotonic() >= end:
+            return
+
+
+def monitor(task, marker, native, timeout, confirmation, stall, tail):
     deadline = time.monotonic() + timeout
     last, pulse = "", None
-    while task.poll() is None:
+    while True:
+        exited = task.poll() is not None
         now = time.monotonic()
         try:
             stage = marker.read_text().strip()
@@ -85,13 +105,15 @@ def monitor(task, marker, native, timeout, confirmation, stall):
             if last == "PAINT":
                 deadline = now + confirmation
             elif last == "READY":
-                if not native:
-                    task.wait()
-                    break
                 deadline = now + stall
             elif last == "VERIFY":
                 deadline = now + timeout
+        if exited:
+            break
         if last == "READY":
+            if not native:
+                collect(task.stdout, tail, 1)
+                continue
             try:
                 stamp = marker.with_name("pulse").stat().st_mtime_ns
                 if pulse != stamp:
@@ -104,7 +126,7 @@ def monitor(task, marker, native, timeout, confirmation, stall):
             stop(task)
             print("Retorno ao menu ·", reason, "· última etapa", last or "STARTX")
             return 1
-        time.sleep(.2)
+        collect(task.stdout, tail, .2)
     ok = task.returncode == 0 and last == "READY"
     record("EXIT" if ok else "FAIL")
     if not ok:
@@ -113,34 +135,45 @@ def monitor(task, marker, native, timeout, confirmation, stall):
 
 
 def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
-    safe = mode == "safe" or (mode == "auto" and platform.machine().startswith("armv6"))
+    classic = mode == "safe"
+    safe = classic or (mode == "auto" and platform.machine().startswith("armv6"))
     native = safe or mode == "native"
     folder = Path.home()/".local/state/aegis"
     folder.mkdir(parents=True, exist_ok=True)
     pending = folder/"video-pending"
-    confirmed = folder/("safe-ok" if safe else "native-ok")
-    ask = native and (mode == "safe" or pending.exists() or not confirmed.exists())
+    # A classic session or a 0.4.2 marker cannot vouch for the new interface.
+    profile = "classic" if classic else "safe" if safe else mode
+    confirmed = folder/f"{profile}-043-ok"
+    ask = native and (classic or pending.exists() or not confirmed.exists())
     pending.touch()
-    print("\n[1/3] Iniciando vídeo ·", "compatível" if safe else mode, flush=True)
+    label = "interface clássica" if classic else "interface nova" if native else mode
+    print("\n[1/3] Iniciando vídeo ·", label, flush=True)
     if ask:
         print("Quando vir a biblioteca, confirme com Enter. Sem confirmação, o menu volta.", flush=True)
-    record("SAFE" if safe else mode.upper())
+    record(profile.upper())
     args = command + (["-config", "aegis-safe.conf", "-extension", "GLX"] if safe else [])
     runtime = Path(os.getenv("XDG_RUNTIME_DIR") or "/dev/shm")
-    with TemporaryDirectory(dir=runtime) as tmp, (runtime/"aegis-x11.log" if runtime != Path("/dev/shm")
-            else Path(tmp)/"x11.log").open("w") as log:
+    with TemporaryDirectory(dir=runtime) as tmp:
         marker = Path(tmp)/"stage"
         env = dict(os.environ, AEGIS_VIEW="native" if native else mode, AEGIS_SAFE=str(int(safe)),
                    AEGIS_STAGE=str(marker), AEGIS_WATCH=str(int(native)), AEGIS_CONFIRM=str(int(ask)),
-                   AEGIS_SECONDS=str(confirmation))
-        task = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT, env=env)
-        result = monitor(task, marker, native, timeout, confirmation, stall)
+                   AEGIS_SECONDS=str(confirmation), AEGIS_CLASSIC=str(int(classic)))
+        tail = bytearray()
+        task = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
+        with task.stdout:
+            result = monitor(task, marker, native, timeout, confirmation, stall, tail)
+            collect(task.stdout, tail, .02)
+        if runtime != Path("/dev/shm"):
+            try:
+                (runtime/"aegis-x11.log").write_bytes(tail)
+            except OSError:
+                print("Registro do X11 indisponível.")
     if result == 0:
         if native and ask:
             confirmed.touch()
         pending.unlink(missing_ok=True)
     else:
-        print("D mostra o diagnóstico · E exporta · 8 abre a biblioteca sem vídeo gráfico.")
+        print("D mostra o diagnóstico · E exporta · 7 abre a interface clássica · 8 abre o leitor em texto.")
     return result
 
 

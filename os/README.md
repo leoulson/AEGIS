@@ -1,14 +1,14 @@
-# AEGIS OS 0.4.2 · Raspberry Pi 1 Model B+
+# AEGIS OS 0.4.3 · Raspberry Pi 1 Model B+
 
 Edição experimental de 32 bits para estudo offline. O sistema identifica a arquitetura que o Linux informa. Em ARMv6, abre o catálogo nativo em GTK 3 sem carregar WebKitGTK, Chromium ou servidor HTTP. A opção **g** abre diretamente o cliente leve. A revisão clínica do acervo e os testes na placa física continuam pendentes.
 
 ## Gravar no Windows 11
 
 1. Preserve o cartão anterior. Use um segundo microSD vazio, de preferência de 16 GB ou mais. **A gravação apaga o cartão escolhido.** O botão de atualização do aplicativo não instala as mudanças de inicialização da imagem.
-2. Em [Releases](https://github.com/leoulson/AEGIS/releases/tag/v0.4.2), baixe a imagem `.img.xz` identificada por `Pi1Bplus` e o arquivo correspondente `.img.xz.sha256`. Na pasta dos dois arquivos, abra o PowerShell e faça a verificação abaixo. Se falhar, descarte a imagem. A soma permite conferir a integridade e não substitui uma assinatura oficial.
+2. Em [Releases](https://github.com/leoulson/AEGIS/releases/tag/v0.4.3), baixe a imagem `.img.xz` identificada por `Pi1Bplus` e o arquivo correspondente `.img.xz.sha256`. Na pasta dos dois arquivos, abra o PowerShell e faça a verificação abaixo. Se falhar, descarte a imagem. A soma permite conferir a integridade e não substitui uma assinatura oficial.
 
    ```powershell
-   $imagens = @(Get-ChildItem -File -Filter "AEGIS-OS-0.4.2-Pi1Bplus*.img.xz")
+   $imagens = @(Get-ChildItem -File -Filter "AEGIS-OS-0.4.3-Pi1Bplus*.img.xz")
    if ($imagens.Count -ne 1) { throw "Mantenha apenas a imagem que deseja verificar nesta pasta" }
    $img = $imagens[0].Name
    $esperado = ((Get-Content "$img.sha256" -Raw) -split '\s+')[0]
@@ -23,27 +23,35 @@ Edição experimental de 32 bits para estudo offline. O sistema identifica a arq
 
 Confira o modelo e a arquitetura no console. O Linux pode exibir `Raspberry Pi Model B Plus Rev 1.2` e `armv6l`. Aguarde a abertura automática ou pressione Espaço durante os seis segundos de recuperação e escolha **1**. O progresso indica o início do vídeo, a verificação do acervo e a abertura do catálogo. Na primeira abertura, **confirme com Enter apenas quando enxergar a biblioteca**. Saia com F10 para guardar o resultado de uma sessão bem-sucedida. Para pesquisar, pressione **Ctrl+K**, procure `bronquiolite apneia`, pressione Enter, depois Enter para ler e Esc para voltar. **F2** abre a calculadora. **F10** volta ao menu.
 
-No cliente leve, a lista ao lado da pesquisa alterna entre acervo, favoritos, flashcards e histórico. O cálculo aceita dose prescrita ou referência cadastrada, com idade em meses. O painel **Alt+U** consulta atualizações do aplicativo. A central completa, os ajustes de Bluetooth, os atalhos personalizáveis e o assistente da edição WebKit não fazem parte da janela leve. Para redes, use a opção 9. As fichas são educacionais. Não use dados de pacientes.
+A tela inicial da 0.4.3 mostra o acervo, as especialidades e as últimas leituras. Sem histórico, mostra sugestões de leitura. Use **F9** para abrir ou recolher o menu, **Tab** e **Shift+Tab** para percorrer os controles, **Enter** para abrir e **Esc** para voltar. A barra superior permanece acessível durante a leitura. A busca na especialidade respeita o filtro atual. **Ctrl+K** inicia uma busca geral.
+
+Os botões **A− / A+** ajustam a fonte da leitura, de 14 a 22 px. **Ctrl+T** alterna o tema. A aparência fica em `$XDG_CONFIG_HOME/aegis/panel.json` ou `~/.config/aegis/panel.json`. O rodapé mostra a hora do sistema, o espaço no volume do acervo e o enlace de rede local. Um enlace ativo não garante acesso à internet. Em telas pequenas, abra o menu com **F9** ou use o botão ao lado da busca. Os botões e as linhas respondem a um clique ou toque. A compatibilidade física com telas táteis depende do Linux e do periférico.
+
+O cálculo aceita dose prescrita ou referência cadastrada, com idade em meses. O painel **Alt+U** consulta atualizações do aplicativo. A central completa, os ajustes de Bluetooth, os atalhos personalizáveis e o assistente da edição WebKit não fazem parte da janela leve. Para redes, use a opção 9. As fichas são educacionais. Não use dados de pacientes.
+
+### Teste comparativo com um único cartão novo
+
+Se ainda não testou a 0.4.2, pressione **Espaço** no início, selecione **7**, confirme apenas se a lista aparecer e pesquise um documento. Volte com **F10** e repita com **1**. As duas opções usam o mesmo Linux e o mesmo caminho gráfico no B+. Isso ajuda a separar falhas da interface de problemas comuns às duas janelas. A opção **7** não reproduz o sistema 0.4.2 inteiro.
 
 ## Recuperação por teclado
 
 | Tecla | Função |
 | --- | --- |
-| 1 | Usa GTK sem aceleração e sem Openbox no B+ |
+| 1 | Abre a tela inicial 0.4.3 sem aceleração e sem Openbox no B+ |
 | 2 | Confere o banco e a instalação. A sessão gráfica ausente é esperada nesse menu |
 | 3 | Gerencia o backup, reparo e restauração do aplicativo |
 | 4 | Repõe o aplicativo de fábrica com confirmação e preserva o banco |
 | 5 / 6 | Reinicia ou desliga com confirmação |
-| 7 | Repete a confirmação no GTK sem Openbox, animações, tema próprio ou aceleração do driver modesetting |
+| 7 | Abre a interface clássica da 0.4.2 e repete a confirmação visual |
 | 8 | Pesquisa e lê o banco em modo texto, sem X11. Use /sair para voltar |
 | 9 | Abre o NetworkManager em modo texto quando nmtui está disponível |
 | g | Abre o GTK leve com o gerenciador de janelas |
-| D | Mostra os eventos anteriores e atuais. Enter exibe o fim do registro local do X11, quando disponível |
+| D | Mostra o registro anterior. Enter avança para o atual e outro Enter mostra as últimas linhas do X11 |
 | E | Exporta os dois registros para leitura no Windows |
 
-O supervisor espera até 120 segundos pela abertura e renova esse prazo ao entrar na verificação do acervo. No GTK, a primeira sessão exige **Enter** ou clique na faixa de confirmação até 45 segundos após o primeiro quadro. A opção **7** repete a confirmação. Depois de uma saída normal, a opção **1** pode abrir direto. Com a biblioteca pronta, o GTK envia um sinal em memória a cada três segundos. Após 30 segundos sem sinal, o supervisor tenta encerrar a sessão. Ler sem tocar no teclado não causa expiração.
+O supervisor espera até 120 segundos pela abertura e renova esse prazo ao entrar na verificação do acervo. No GTK, a primeira sessão exige **Enter** ou clique na faixa de confirmação até 45 segundos após o primeiro quadro. A opção **7** sempre repete a confirmação. O sucesso na janela clássica não dispensa o primeiro teste da nova interface. Depois de uma saída normal, a opção **1** pode abrir direto. Com a biblioteca pronta, o GTK envia um sinal em memória a cada três segundos. Após 30 segundos sem sinal, o supervisor tenta encerrar a sessão. Ler sem tocar no teclado não causa expiração.
 
-**Se a tela ficar preta**, evite confirmar às cegas. O retorno ao menu depende de o Linux e o vídeo responderem. O monitor não detecta perda de HDMI com o GTK ativo. Se conseguir voltar, use **D**, **E** e **8**. Após uma sessão interrompida, o próximo início automático para no menu. Para entrar direto no leitor sem X11, com o equipamento desligado, crie um arquivo vazio `AEGIS-TEXT.TXT` na raiz de `bootfs` de um cartão íntegro. A opção de texto tem precedência sobre `AEGIS-SAFE.TXT`, que força o teste gráfico. No Windows, exiba as extensões e recuse pedidos de formatação. Remova o arquivo de seleção para retornar ao comportamento padrão.
+**Se a tela ficar preta**, evite confirmar às cegas. O retorno ao menu depende de o Linux e o vídeo responderem. O monitor não detecta perda de HDMI com o GTK ativo. Se conseguir voltar, use **D** e **E** antes de tentar **7**. Se os dois modos gráficos falharem, use **8**. Após uma sessão interrompida, o próximo início automático para no menu. Para entrar direto no leitor sem X11, com o equipamento desligado, crie um arquivo vazio `AEGIS-TEXT.TXT` na raiz de `bootfs` de um cartão íntegro. A opção de texto tem precedência sobre `AEGIS-SAFE.TXT`, que abre a interface clássica. No Windows, exiba as extensões e recuse pedidos de formatação. Remova o arquivo de seleção para retornar ao comportamento padrão.
 
 ## Diagnóstico no aparelho e no Windows
 
@@ -51,7 +59,7 @@ O histórico da sessão fica em memória e o serviço salva etapas importantes e
 
 Para consultar no Windows, selecione **E**, aguarde a mensagem de sucesso e desligue com **6** e **s**. Só retire o microSD após o desligamento. Veja `AEGIS.TXT` e `ANTERIOR.TXT` na raiz de `bootfs`. Sem nova exportação, os arquivos podem ser antigos. A exportação inclui até 32 etapas por registro, arquitetura, segundos desde o boot e memória disponível, sem consultas, credenciais ou dados clínicos. Algumas etapas rápidas podem ser agrupadas.
 
-- **SAFE / NATIVE / AUTO** identifica a tentativa escolhida. **X11 / APP / VERIFY** indica servidor de vídeo, lançador e verificação.
+- **SAFE** identifica o painel novo no B+ e **CLASSIC** a janela clássica. **NATIVE / AUTO** indicam as demais tentativas de abertura. **X11 / APP / VERIFY** indica servidor de vídeo, lançador e verificação.
 - **GTK / WEB** identifica o mecanismo. **PAINT** indica que o GTK processou um quadro e aguarda confirmação. **READY** indica que o aplicativo chegou ao estado pronto. Esses sinais não medem a saída HDMI.
 - **UNSEEN** indica falta de confirmação, **STALL** indica perda do sinal do GTK e **TIMEOUT** indica demora na abertura. **FAIL** registra a sessão interrompida. **EXIT** indica saída normal. **TEXT** indica abertura do leitor de terminal.
 

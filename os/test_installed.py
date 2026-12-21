@@ -12,7 +12,7 @@ app = Path.home()/".local/share/aegis-prototipo/aegis.py"
 with tempfile.TemporaryDirectory() as tmp:
     stage = Path(tmp)/"stage"
     pulse = Path(tmp)/"pulse"
-    os.environ.update(AEGIS_STAGE=str(stage), AEGIS_SAFE="1", AEGIS_WATCH="1",
+    os.environ.update(AEGIS_STAGE=str(stage), AEGIS_SAFE="1", AEGIS_WATCH="1", AEGIS_CLASSIC="0",
                       AEGIS_CONFIRM="1", GDK_RENDERING="image", GDK_GL="disable")
     sys.argv = [str(app), "--kiosk", "--db", str(Path(tmp)/"smoke.db")]
     signals = []
@@ -23,9 +23,12 @@ with tempfile.TemporaryDirectory() as tmp:
         for window in Gtk.Window.list_toplevels():
             if window.get_mapped() and hasattr(window, "rows") and len(window.rows) == 63:
                 if stage.read_text() == "PAINT" and not signals:
-                    assert not pulse.exists()
+                    assert window.is_modern and not pulse.exists()
                     window.confirm_button.clicked()
                     assert stage.read_text() == "READY" and window.confirm_button is None
+                    window.show_catalog()
+                    assert len(window.rows) == 63
+                    window.show_home()
                     signals.append(pulse.stat().st_mtime_ns)
                 elif signals and pulse.stat().st_mtime_ns != signals[0]:
                     signals.append("alive")
@@ -40,4 +43,4 @@ with tempfile.TemporaryDirectory() as tmp:
     except SystemExit as result:
         assert result.code == 0
     assert len(signals) == 2
-    print("ARMv6 · 63 documentos, PAINT, confirmação, READY, pulso GTK e saída OK")
+    print("ARMv6 · nova interface, início, catálogo, 63 documentos, PAINT, confirmação, READY, pulso GTK e saída OK")
