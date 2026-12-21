@@ -1,0 +1,109 @@
+name: Publicar AEGIS OS 0.4.3 para Raspberry Pi 1 Model B+
+on:
+  push:
+    branches: ['codex/publish-aegis-os-0.4.3']
+    paths: ['.github/workflows/publish-aegis-os-043.yml']
+permissions:
+  actions: read
+  contents: write
+concurrency: publish-aegis-os-043
+jobs:
+  release:
+    if: github.repository == 'leoulson/AEGIS'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GH_REPO: leoulson/AEGIS
+      TAG: v0.4.3
+      TARGET: '03b75780d01d35354411993c42f2401b3049314d'
+      SOURCE: '8ddcfa22a2eef5ccbf6426964f4184f3548b6b5b'
+      IMAGE: AEGIS-OS-0.4.3-Pi1Bplus-armhf.img.xz
+    steps:
+      - name: Conferir a origem e obter o artefato original
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tree=$(gh api "repos/$GH_REPO/commits/$TARGET" --jq .commit.tree.sha)
+          test -n "$tree"
+          test "$tree" = "$(gh api "repos/$GH_REPO/commits/$SOURCE" --jq .commit.tree.sha)"
+          echo "Árvore comum ao build e à main $tree"
+          gh api "repos/$GH_REPO/actions/artifacts/17490396599/zip" > build.zip
+          echo 'f4032c74cc71c8086fc89e73b5023f87df6796dcdc0c3bb95f71e913df3421b2  build.zip' | sha256sum --check -
+          gh api "repos/$GH_REPO/actions/artifacts/17488114142/zip" > gtk.zip
+          echo '167b99a862288d8397df0d9e1304b2964a8999af1ccf9a8ea2626f43dc293ad8  gtk.zip' | sha256sum --check -
+          unzip -p gtk.zip home-800.png > AEGIS-0.4.3-claro.png
+          unzip -p gtk.zip dark-800.png > AEGIS-0.4.3-escuro.png
+          test -s AEGIS-0.4.3-claro.png && test -s AEGIS-0.4.3-escuro.png
+      - name: Validar a imagem antes de publicar
+        run: |
+          set -euo pipefail
+          unzip -p build.zip "$IMAGE" > "$IMAGE"
+          unzip -p build.zip "$IMAGE.sha256" > "$IMAGE.sha256"
+          sha256sum "$IMAGE" | cmp - "$IMAGE.sha256"
+          sha256sum --check "$IMAGE.sha256"
+          xz --test "$IMAGE"
+          cat "$IMAGE.sha256"
+      - name: Publicar a pré-versão com a imagem e as capturas verificadas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          **Edição experimental para Raspberry Pi 1 Model B+ de 32 bits.** O painel GTK 3 traz a biblioteca, as especialidades e as ferramentas de estudo para a tela inicial. A janela clássica e o leitor em texto continuam disponíveis no mesmo cartão.
+          
+          ![Tela inicial da biblioteca em 800 × 480](https://github.com/leoulson/AEGIS/releases/download/v0.4.3/AEGIS-0.4.3-claro.png)
+          
+          [Ver tema escuro](https://github.com/leoulson/AEGIS/releases/download/v0.4.3/AEGIS-0.4.3-escuro.png) · As duas capturas são da aplicação em tela virtual com dados de teste. Horário, rede e armazenamento correspondem ao ambiente de teste.
+          
+          ## O que mudou
+          
+          - Tela inicial com 63 documentos, 12 especialidades, favoritos, flashcards, histórico e acesso à calculadora. Ao abrir pela primeira vez, há sugestões de leitura.
+          - Busca permanente, navegação por teclado, tema claro e escuro, tamanho do texto e menu recolhível. O indicador de rede representa o enlace local.
+          - Confirmação visual independente para a interface nova, registro da última etapa observada no Linux e limite de 32 KiB no registro local do X11. A escrita dos diagnósticos em `bootfs` exige a opção **E**.
+          - O acervo e as regras de cálculo foram preservados. Uso educacional, sem validação clínica.
+          
+          ## Instalação e primeiro teste
+          
+          1. Em **Assets**, baixe `AEGIS-OS-0.4.3-Pi1Bplus-armhf.img.xz` e o arquivo correspondente `.sha256`. [Confira a soma no Windows 11](https://github.com/leoulson/AEGIS/blob/v0.4.3/os/README.md). A assinatura oficial ainda está pendente.
+          2. Preserve o cartão antigo e use outro microSD, preferencialmente de 16 GB ou mais. A gravação apaga o cartão de destino. No Raspberry Pi Imager, escolha a imagem personalizada, pule a personalização e aguarde a verificação. Ligue com HDMI e teclado USB conectados.
+          3. Para comparar as interfaces, pressione **Espaço** durante o aviso inicial. Comece com **7** para testar a janela clássica. Confirme com **Enter somente quando enxergar a biblioteca**. Volte com **F10** e selecione **1** para a interface nova. As duas opções usam o mesmo Linux. O modo clássico conserva a janela anterior e não equivale a testar toda a imagem 0.4.2.
+          4. Na interface nova, **F9** abre ou recolhe o menu, **Ctrl+K** pesquisa no acervo, **F2** abre a calculadora e **Ctrl+T** troca o tema. Para procurar uma ficha, digite `bronquiolite apneia`, pressione Enter para buscar e Enter novamente para ler.
+          
+          ## Recuperação
+          
+          Se o vídeo ficar preto, não confirme às cegas. A janela tem 45 segundos para confirmação após o primeiro quadro. A abertura pode levar mais tempo. Depois de aberta, o supervisor tenta voltar ao menu após 30 segundos sem resposta do GTK. A recuperação depende do Linux e da saída de vídeo. O supervisor não identifica uma perda isolada do sinal HDMI.
+          
+          - **D** mostra os registros. **E** exporta para o Windows. Aguarde a conclusão, desligue com **6** e confirme com **s** antes de retirar o cartão. Recuse pedidos de formatação.
+          - **8** permite ler em texto. Para iniciar direto nesse modo, crie `AEGIS-TEXT.TXT` vazio na raiz de `bootfs` de um cartão íntegro. `AEGIS-SAFE.TXT` solicita a janela clássica.
+          - [Pacote Linux](https://github.com/leoulson/AEGIS/raw/v0.4.3/downloads/AEGIS-Linux-atualizado.zip) · A atualização pelo aplicativo mantém o sistema instalado. Na imagem 0.4.2, o perfil seguro continua clássico e **G** permite testar o painel novo com Openbox.
+          
+          ## Verificação
+          
+          [Testes no Linux e capturas da interface](https://github.com/leoulson/AEGIS/actions/runs/50919727922) · [Construção da imagem e testes em ARM emulado](https://github.com/leoulson/AEGIS/actions/runs/50919718425)
+          
+          A inicialização completa, o HDMI, o toque e o desempenho no B+ físico continuam pendentes. As versões 0.4.2 e 0.4.3 precisam de validação no aparelho.
+          NOTES
+          printf '\n**SHA-256 da imagem comprimida**\n\n```text\n%s\n```\n' "$(cat "$IMAGE.sha256")" >> notes.md
+          if gh api "repos/$GH_REPO/git/ref/tags/$TAG" --silent 2>/dev/null || gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Tag ou release já existente. Publicação interrompida."
+            exit 1
+          fi
+          gh release create "$TAG" --target "$TARGET" --draft --prerelease \
+            --title 'AEGIS OS 0.4.3 · Raspberry Pi 1 Model B+ (experimental)' --notes-file notes.md \
+            "$IMAGE" "$IMAGE.sha256" AEGIS-0.4.3-claro.png AEGIS-0.4.3-escuro.png
+          verify_assets() {
+            gh api "repos/$GH_REPO/releases" | jq --arg tag "$TAG" '[.[] | select(.tag_name == $tag)] | if length == 1 then .[0] else error("release ausente ou duplicada") end' > metadata.json
+            jq '{html_url,tag_name,draft,prerelease,assets:[.assets[]|{name,state,digest,size,browser_download_url}]}' metadata.json
+            jq -e --arg tag "$TAG" --argjson draft "$1" \
+              '.tag_name == $tag and .draft == $draft and .prerelease and (.assets | length == 4)' metadata.json
+            for file in "$IMAGE" "$IMAGE.sha256" AEGIS-0.4.3-claro.png AEGIS-0.4.3-escuro.png; do
+              jq -e --arg name "$file" --argjson size "$(stat -c%s "$file")" \
+                --arg hash "sha256:$(sha256sum "$file" | cut -d' ' -f1)" \
+                '.assets[] | select(.name == $name) | .state == "uploaded" and .size == $size and .digest == $hash' metadata.json
+            done
+          }
+          verify_assets true
+          gh release edit "$TAG" --draft=false --prerelease
+          verify_assets false
+          test "$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)" = "$TARGET"
