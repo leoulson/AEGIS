@@ -18,8 +18,9 @@ def _config():
     return root / "aegis" / "panel.json"
 
 
-def _valid(theme, font):
-    return theme in ("light", "dark") and type(font) is int and 14 <= font <= 22
+def _valid(theme, font, scale=100, contrast=False):
+    return (theme in ("light", "dark") and type(font) is int and 14 <= font <= 22
+            and type(contrast) is bool and type(scale) is int and scale in (100, 110, 120))
 
 
 def load_settings():
@@ -28,15 +29,17 @@ def load_settings():
             raw = stream.read(1025)
         if len(raw) <= 1024:
             data = json.loads(raw)
-            if isinstance(data, dict) and _valid(data.get("theme"), data.get("font")):
-                return dict(theme=data["theme"], font=data["font"])
+            if isinstance(data, dict):
+                options = {k: data[k] for k in ("contrast", "scale") if k in data}
+                if _valid(data.get("theme"), data.get("font"), **options):
+                    return dict(theme=data["theme"], font=data["font"], **options)
     except (OSError, ValueError, RuntimeError):
         pass
     return dict(theme="light", font=16)
 
 
-def save_settings(theme, font):
-    if not _valid(theme, font):
+def save_settings(theme, font, **options):
+    if set(options) - {"contrast", "scale"} or not _valid(theme, font, **options):
         return False
     temp = None
     try:
@@ -44,7 +47,7 @@ def save_settings(theme, font):
         target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         with NamedTemporaryFile(mode="w", encoding="utf-8", dir=target.parent, delete=False) as out:
             temp = Path(out.name)
-            json.dump(dict(theme=theme, font=font), out)
+            json.dump(dict(theme=theme, font=font, **options), out)
             out.flush()
             os.fsync(out.fileno())
         temp.replace(target)
@@ -95,7 +98,7 @@ def system_status(database):
     return _link(), label
 
 
-def summary(database):
+def summary(database, *, home=False):
     """Read all counters and recent titles in one SQLite snapshot, without loading bodies."""
     with closing(library.connect(database)) as db:
         db.execute("BEGIN")
@@ -115,4 +118,8 @@ def summary(database):
         if lookup.exists(db, "recent_reads"):
             result["recent"] = [dict(row) for row in db.execute("""SELECT d.id,d.title,d.category
                 FROM recent_reads r JOIN documents d ON d.id=r.doc ORDER BY r.seq DESC LIMIT 3""")]
+        if home:
+            result["entries"] = result["recent"] or [dict(row) for row in db.execute(
+                """SELECT id,title,category FROM documents WHERE category NOT IN
+                   ('Tecnologia','Governança','Sobre o projeto') ORDER BY title,id LIMIT 3""")]
         return result

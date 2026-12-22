@@ -6,7 +6,7 @@
 
 O **AEGIS** é uma biblioteca médica para estudar sem depender de uma conexão com a internet. Você pode pesquisar por tema, consultar fichas e suas fontes, salvar referências e revisar casos com flashcards. O acervo e o progresso de estudo ficam no dispositivo.
 
-**Versão 0.4.3 · Protótipo educacional sem validação clínica.**
+**Versão 0.4.4 · Protótipo educacional sem validação clínica.**
 
 ## AEGIS Linux e AEGIS OS
 
@@ -36,9 +36,9 @@ O [modelo B+](https://www.raspberrypi.com/products/raspberry-pi-1-model-b-plus/)
 ### Arquitetura técnica
 ![Fluxo de dados local](docs/assets/aegis-architecture.svg)
 
-## AEGIS OS 0.4.3 · edição experimental
+## AEGIS OS 0.4.4 · edição experimental
 
-[Imagem para Raspberry Pi 1 Model B+](https://github.com/leoulson/AEGIS/releases/tag/v0.4.3) · [Guia de instalação e recuperação](os/README.md)
+[Imagem para Raspberry Pi 1 Model B+](https://github.com/leoulson/AEGIS/releases/tag/v0.4.4) · [Guia de instalação e recuperação](os/README.md)
 
 Em ARMv6, o AEGIS abre a interface nativa GTK 3 com 63 documentos no banco local. Use **Ctrl+K** para buscar, **F2** para abrir a calculadora e **F10** para voltar ao menu. A opção **9** do menu configura a rede. O primeiro boot no hardware real ainda precisa ser validado.
 
@@ -48,7 +48,7 @@ Pressione Espaço no aviso inicial para entrar na recuperação. **7** abre a in
 
 Use um segundo microSD para testar. A gravação apaga o cartão escolhido. O pacote de atualização do aplicativo preserva o Linux e não inclui os novos recursos de inicialização.
 
-## AEGIS Linux 0.4.3
+## AEGIS Linux 0.4.4
 
 [Baixar pacote Linux](downloads/AEGIS-Linux-atualizado.zip) · [Instalação, atualização e recuperação](aegis-linux/LEIA-ME.md)
 
@@ -67,9 +67,9 @@ O início após login aceita XDG ou labwc. A tela mostra diagnóstico, busca por
 
 No B+, use **Alt+U** na janela GTK. As instruções abaixo sobre instalação pela pasta extraída e atalhos da interface completa se aplicam à edição web.
 
-Na v0.4.3, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
+Na v0.4.4, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
 
-**Se o botão antigo estiver desativado**, feche o AEGIS, extraia o ZIP completo da v0.4.3 e execute `python3 aegis-linux/aegis.py` na raiz extraída. Pressione **Alt+U**, escolha **Instalar v0.4.3 no Linux** e confirme. Se a janela continuar aberta, feche com **Alt+F4**. A cópia instalada reabre com o mesmo banco. Depois, use o menu do Linux para abrir o aplicativo e, se desejar, habilitar as atualizações automáticas.
+**Se o botão antigo estiver desativado**, feche o AEGIS, extraia o ZIP completo da v0.4.4 e execute `python3 aegis-linux/aegis.py` na raiz extraída. Pressione **Alt+U**, escolha **Instalar v0.4.4 no Linux** e confirme. Se a janela continuar aberta, feche com **Alt+F4**. A cópia instalada reabre com o mesmo banco. Depois, use o menu do Linux para abrir o aplicativo e, se desejar, habilitar as atualizações automáticas.
 
 Veja [instalação e atualização](aegis-linux/LEIA-ME.md#atualização) para os detalhes de verificação, assinatura e recuperação.
 

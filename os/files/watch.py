@@ -143,7 +143,7 @@ def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
     pending = folder/"video-pending"
     # A classic session or a 0.4.2 marker cannot vouch for the new interface.
     profile = "classic" if classic else "safe" if safe else mode
-    confirmed = folder/f"{profile}-043-ok"
+    confirmed = folder/f"{profile}-044-ok"
     ask = native and (classic or pending.exists() or not confirmed.exists())
     pending.touch()
     label = "interface clássica" if classic else "interface nova" if native else mode

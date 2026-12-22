@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as tmp:
         def exercise():
             splash(1, "")
             win = next(w for w in Gtk.Window.list_toplevels() if isinstance(w, native.Window))
-            assert win.get_mapped() and len(win.rows) == 63
+            assert win.get_mapped() and (1 <= len(win.rows) <= 3 if win.is_modern else len(win.rows) == 63)
             assert win.is_modern == (classic == "0")
             if win.is_modern:
                 assert win.stack.get_visible_child_name() == "home"
@@ -45,12 +45,12 @@ with tempfile.TemporaryDirectory() as tmp:
                     shot = Gdk.pixbuf_get_from_window(win.get_window(), 0, 0, w, h)
                     prefix = "home" if safe == "1" else "dark"
                     shot.savev(str(folder/f"{prefix}-{w}.png"), "png", [], [])
-                    # The title is white. A transparent header on light paper is unreadable.
+                    # The home page now uses dark ink on paper in the light theme.
                     x, y = win.banner.translate_coordinates(win, 12, 18)
                     pos = y * shot.get_rowstride() + x * shot.get_n_channels()
                     color = tuple(shot.get_pixels()[pos:pos+3])
                     print("Dashboard", w, h, prefix, "header", color, flush=True)
-                    assert max(color) < 125, color
+                    assert (min(color) > 205 if prefix == 'home' else max(color) < 125), color
                 win.specialties["Pediatria"].clicked()
                 assert len(win.rows) == 5 and all(r["category"] == "Pediatria" for r in win.rows)
                 win.show_home()
@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 win.home()
                 assert win.stack.get_visible_child_name() == "home"
                 assert win.recent_heading.get_text() == "Leituras recentes"
-                win.tiles[0].clicked()
+                win.navigation[1].clicked()
                 assert win.mode == 1
                 win.show_catalog()
                 win.query.set_text("zzznada")
@@ -86,7 +86,7 @@ with tempfile.TemporaryDirectory() as tmp:
             win.query.set_text("")
             if win.is_modern:
                 win.show_home()
-                win.tiles[1].clicked()
+                win.navigation[2].clicked()
             else:
                 win.filter.set_active(2)
             assert len(win.rows) == 60

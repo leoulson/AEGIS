@@ -4,11 +4,11 @@ Execute os comandos na raiz do repositório ou do ZIP extraído, mantendo juntas
 
 ## GTK leve para ARMv6
 
-No Raspberry Pi 1 Model B+, o AEGIS OS 0.4.3 usa o GTK 3 nativo. O lançador atual do pacote Linux também seleciona essa interface automaticamente em ARMv6. Para testar em uma sessão gráfica Linux com python3-gi e gir1.2-gtk-3.0, execute `AEGIS_VIEW=native /usr/bin/python3 aegis-linux/aegis.py`. O campo de pesquisa usa Ctrl+K, F2 abre a calculadora e F10 fecha a janela. A idade na calculadora leve é sempre informada em meses. A opção 9 da imagem permite gerenciar redes. A central completa abaixo exige a interface web. Formas de inicialização, recuperação e acesso aos registros constam no [guia da imagem](https://github.com/leoulson/AEGIS/blob/main/os/README.md).
+No Raspberry Pi 1 Model B+, o AEGIS OS 0.4.4 usa o GTK 3 nativo. O lançador atual do pacote Linux também seleciona essa interface automaticamente em ARMv6. Para testar em uma sessão gráfica Linux com python3-gi e gir1.2-gtk-3.0, execute `AEGIS_VIEW=native /usr/bin/python3 aegis-linux/aegis.py`. O campo de pesquisa usa Ctrl+K, F2 abre a calculadora e F10 fecha a janela. A idade na calculadora leve é sempre informada em meses. A opção 9 da imagem permite gerenciar redes. A central completa abaixo exige a interface web. Formas de inicialização, recuperação e acesso aos registros constam no [guia da imagem](https://github.com/leoulson/AEGIS/blob/main/os/README.md).
 
 No painel nativo, **F9** mostra o menu de especialidades. Use **Ctrl+K** para buscar no acervo inteiro, **Ctrl+T** para alternar entre tema claro e escuro e **Ctrl++ / Ctrl+−** para ajustar o texto da leitura. O histórico já existente é compartilhado com a edição completa. A preferência visual é local. O estado da rede indica somente o enlace local.
 
-Para abrir a lista clássica em uma sessão gráfica, execute `AEGIS_CLASSIC=1 AEGIS_VIEW=native /usr/bin/python3 aegis-linux/aegis.py`. Ao atualizar apenas o aplicativo na imagem 0.4.2, o modo seguro continua clássico. A opção **G** usa o painel novo com Openbox. A separação entre os modos **1** e **7** no B+ depende da imagem 0.4.3.
+Para abrir a lista clássica em uma sessão gráfica, execute `AEGIS_CLASSIC=1 AEGIS_VIEW=native /usr/bin/python3 aegis-linux/aegis.py`. Ao atualizar apenas o aplicativo na imagem 0.4.2, o modo seguro continua clássico. A opção **G** usa o painel novo com Openbox. A separação entre os modos **1** e **7** no B+ depende da imagem 0.4.4.
 
 ## Central de configurações da interface completa
 
@@ -103,13 +103,13 @@ Na opção **2** da recuperação, confira o modelo informado pelo firmware e a 
 
 ### Corrigir o botão desativado em versões anteriores
 
-Até a 0.3.7, iniciar pela pasta extraída desativava a atualização. Para instalar a correção pela primeira vez, feche o AEGIS, extraia o ZIP completo da 0.4.3 e execute na nova pasta, como usuário comum
+Até a 0.3.7, iniciar pela pasta extraída desativava a atualização. Para instalar a correção pela primeira vez, feche o AEGIS, extraia o ZIP completo da 0.4.4 e execute na nova pasta, como usuário comum
 
 ```bash
 python3 aegis-linux/aegis.py
 ```
 
-Pressione **Alt+U** e confirme que o painel mostra **Pasta extraída v0.4.3**. Use **Instalar v0.4.3 no Linux → Confirmar e reabrir**. A instalação da cópia local funciona sem internet e preserva a pasta de origem. Caso a janela não feche sozinha, use **Alt+F4**. Na reabertura, confira **Instalada v0.4.3**. Se o painel já identificar uma instalação igual ou mais recente, abra-a pelo menu do Linux. Em sistemas com chave pública provisionada, use uma atualização assinada.
+Pressione **Alt+U** e confirme que o painel mostra **Pasta extraída v0.4.4**. Use **Instalar v0.4.4 no Linux → Confirmar e reabrir**. A instalação da cópia local funciona sem internet e preserva a pasta de origem. Caso a janela não feche sozinha, use **Alt+F4**. Na reabertura, confira **Instalada v0.4.4**. Se o painel já identificar uma instalação igual ou mais recente, abra-a pelo menu do Linux. Em sistemas com chave pública provisionada, use uma atualização assinada.
 
 ### Ensaio da 0.3.9 na interface completa
 
@@ -202,7 +202,7 @@ A verificação de conteúdo ocorre na inicialização, nos diagnósticos e na v
 
 Use **Recuperação → Criar backup verificado**. O arquivo `backup-*.sqlite3` fica ao lado do banco e inclui acervo, favoritos, leituras, preferências e avaliações. Guarde uma cópia em outro dispositivo para se proteger de falha no cartão SD. Os arquivos contêm dados locais de estudo e devem ser protegidos.
 
-Se a interface não abrir, feche as instâncias do AEGIS. Em um terminal, como o mesmo usuário Linux, abra a raiz de um pacote 0.4.3 íntegro e execute
+Se a interface não abrir, feche as instâncias do AEGIS. Em um terminal, como o mesmo usuário Linux, abra a raiz de um pacote 0.4.4 íntegro e execute
 
 ```bash
 python3 aegis-linux/aegis.py --recovery

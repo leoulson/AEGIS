@@ -20,7 +20,7 @@ def sources():
                  "content/exemplo-fichas.json", "aegis-linux/app/vendor/LICENSE-lucide",
                  "aegis-linux/aegis.py", "aegis-linux/package.py", "aegis-linux/LEIA-ME.md",
                  "aegis-linux/VALIDACAO.md", "aegis-linux/origem.json", "aegis-linux/perfil-pi1-b-plus.json",
-                 "aegis-linux/tests/native_gtk.py", "aegis-linux/tests/gtk.py", "aegis-linux/tests/browser.py", "aegis-linux/tests/medication.test.cjs",
+                 "aegis-linux/tests/settings_gtk.py", "aegis-linux/tests/native_gtk.py", "aegis-linux/tests/gtk.py", "aegis-linux/tests/browser.py", "aegis-linux/tests/medication.test.cjs",
                  "aegis-linux/tests/verify-interface.cjs"):
         paths.add(ROOT / name)
     for pattern in ("aegis/*.py", "tests/test_*.py", "aegis-linux/tests/test_*.py"):

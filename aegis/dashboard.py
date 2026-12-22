@@ -64,8 +64,12 @@ class Dashboard(Window):
         self.connect("destroy", self.cleanup)
         outer = Gtk.Box(orientation=VERT)
         self.add(outer)
-        shell = pack(outer, Gtk.Box(), True)
-        summary = panel.summary(self.database)
+        self.areas = pack(outer, Gtk.Stack(homogeneous=False), True)
+        shell = Gtk.Box()
+        self.areas.add_named(shell, "library")
+        self.center = None
+        self.connect("delete-event", self.guard_exit)
+        summary = panel.summary(self.database, home=True)
         self.side = pack(shell, self.sidebar(summary))
         self.side.show_all()
         self.side.set_no_show_all(True)
@@ -102,6 +106,35 @@ class Dashboard(Window):
         self.connect("size-allocate", self.resize_layout)
         self.show_home(summary)
 
+    def guard_exit(self, *_):
+        return bool(self.center and self.center.busy)
+
+    def open_settings(self, section="appearance"):
+        if self.confirm_button is not None:
+            return
+        if self.center is None:
+            from .settings import Settings
+            self.center = Settings(self)
+            self.areas.add_named(self.center, "settings")
+            self.center.show_all()
+        if self.areas.get_visible_child_name() == "library":
+            self.last_focus = self.get_focus()
+            self.last_status = self.status.get_text()
+        self.areas.set_visible_child_name("settings")
+        self.status.set_text("Configurações     ·     Esc para voltar")
+        self.center.open(section)
+
+    def close_settings(self):
+        if not self.center or self.center.busy:
+            return
+        self.areas.set_visible_child_name("library")
+        self.status.set_text(self.last_status)
+        self.poll()
+        if self.last_focus and self.last_focus.get_mapped():
+            self.last_focus.grab_focus()
+        else:
+            self.query.grab_focus()
+
     def cleanup(self, *_):
         if hasattr(self, "timer"):
             GLib.source_remove(self.timer)
@@ -137,13 +170,20 @@ class Dashboard(Window):
         add("home", "Início", "home", self.show_home)
         for i, symbol in enumerate(("books", "saved", "cards", "clock")):
             add(i, MODES[i], symbol, lambda m=i: self.show_catalog(m))
+        add("calc", "Calculadora", "calc", self.calculate)
         pack(items, Gtk.Separator(name="divider", margin=6))
-        heading = pack(items, label("ESPECIALIDADES", "sideheading"))
+        heading = pack(items, label("Especialidades", "sideheading"))
         heading.set_margin_start(10)
         heading.set_margin_bottom(6)
         for name, count in summary["categories"]:
             if name not in OTHER:
                 self.specialties[name] = add(name, name, None, lambda c=name: self.show_catalog(0, c), count)
+        footer = Gtk.Box(spacing=10)
+        pack(footer, visual.icon("settings", "#dae8e1"))
+        pack(footer, label("Configurações"))
+        self.preferences = pack(side, action("Configurações", self.open_settings, footer))
+        self.preferences.set_name("preferences")
+        self.preferences.set_tooltip_text("Configurações · Alt+S")
         return side
 
     def toolbar(self):
@@ -175,8 +215,9 @@ class Dashboard(Window):
         self.smaller = tool("Diminuir texto de leitura · Ctrl+−", lambda: self.appearance(-2), label("A−"))
         self.bigger = tool("Aumentar texto de leitura · Ctrl++", lambda: self.appearance(2), label("A+"))
         self.theme_btn = tool("Alternar tema · Ctrl+T", self.appearance, symbol("theme"))
-        tool("Atualizar aplicativo · Alt+U", self.update, symbol("update"))
-        tool("Sair do AEGIS · F10", self.close, symbol("power")).set_margin_end(6)
+        self.gear = tool("Configurações · Alt+S", self.open_settings, symbol("settings"))
+        self.gear.set_no_show_all(True)
+        tool("Energia e saída · F10 para sair", lambda: self.open_settings("power"), symbol("power")).set_margin_end(6)
         self.refresh_icons()
 
     def refresh_icons(self):
@@ -190,7 +231,8 @@ class Dashboard(Window):
         self.bigger.set_sensitive(self.theme["font"] < 22)
 
     def apply_style(self):
-        self.css.load_from_data(visual.style(self.theme["theme"] == "dark", self.theme["font"], self.large))
+        self.css.load_from_data(visual.style(self.theme["theme"] == "dark", self.theme["font"], self.large,
+                                              self.theme.get("scale", 100), self.theme.get("contrast", False)))
 
     def appearance(self, delta=0):
         if delta:
@@ -203,43 +245,20 @@ class Dashboard(Window):
             self.status.set_text("Aparência aplicada somente nesta sessão")
 
     def build_home(self):
-        # GtkOverlay does not paint its CSS background in GTK 3. Use a box.
-        self.banner = pack(self.landing, Gtk.Box(name="cover"))
-        hero = pack(self.banner, Gtk.Overlay(), True)
-        self.intro = Gtk.Box(orientation=VERT, spacing=4)
-        hero.add(self.intro)
-        pack(self.intro, label("Biblioteca médica", "title"))
+        self.banner = pack(self.landing, Gtk.Box(spacing=10, name="cover"))
+        self.intro = pack(self.banner, Gtk.Box(orientation=VERT, spacing=6, valign=Gtk.Align.CENTER), True)
+        pack(self.intro, label("Biblioteca médica", "title", True))
         self.subtitle = pack(self.intro, label("", "subtitle", True))
-        line = Gtk.Box(spacing=9)
-        pack(line, styled(label("Explorar acervo"), "heavy"))
-        pack(line, visual.icon("arrow", "#182d37", 16))
-        self.explore = pack(self.intro, action("Explorar acervo", self.show_catalog, line))
+        self.explore = pack(self.intro, styled(action("Abrir acervo", self.show_catalog), "primary"))
         self.explore.set_halign(Gtk.Align.START)
-        self.explore.set_margin_top(6)
-        self.cover = Gtk.Image(halign=Gtk.Align.END, valign=Gtk.Align.CENTER)
-        self.cover.set_margin_end(10)
+        self.explore.set_margin_top(8)
+        self.cover = pack(self.banner, Gtk.Image(valign=Gtk.Align.CENTER))
         self.cover.set_no_show_all(True)
-        hero.add_overlay(self.cover)
-        hero.set_overlay_pass_through(self.cover, True)
-        self.quick = pack(self.landing, Gtk.Box(spacing=10, homogeneous=True))
-        self.metrics = []
-        self.tiles = []
-        for title, glyph, tone, shade, callback in (
-            ("Favoritos", "saved", "a", "#b25420", lambda: self.show_catalog(1)),
-            ("Flashcards", "cards", "b", "#146c64", lambda: self.show_catalog(2)),
-            ("Calculadora", "calc", "c", "#385eab", self.calculate)):
-            row = Gtk.Box(spacing=9)
-            badge = pack(row, styled(Gtk.Box(valign=Gtk.Align.CENTER), "badge", tone))
-            pack(badge, visual.icon(glyph, shade, 19), True)
-            captions = pack(row, Gtk.Box(orientation=VERT, spacing=2), True)
-            pack(captions, label(title, "heavy", True))
-            self.metrics.append(pack(captions, label("", "hint", True)))
-            self.tiles.append(pack(self.quick, styled(action(title, callback, row), "tile")))
-        self.metrics[2].set_text("Doses  ·  F2")
         self.section = pack(self.landing, Gtk.Box())
         self.recent_heading = pack(self.section, label("", "heading", True), True)
-        pack(self.section, styled(action("Histórico", lambda: self.show_catalog(3)), "link"))
-        self.recent = pack(self.landing, Gtk.Box(orientation=VERT, spacing=4))
+        pack(self.section, styled(action("Ver histórico", lambda: self.show_catalog(3)), "link"))
+        self.recent = pack(self.landing, Gtk.Box(orientation=VERT))
+        self.recent.set_name("recent")
 
     def resize_layout(self, _window, area):
         large = area.width >= 1000 and area.height >= 620
@@ -250,29 +269,30 @@ class Dashboard(Window):
             return
         self.layout = key
         self.large = large
-        self.side.set_size_request(228 if large else 193, -1)
+        self.side.set_size_request(222 if large else 186, -1)
         self.side.set_visible(not narrow and not self.collapsed)
         self.apply_style()
-        self.landing.set_spacing(18 if large else 9)
-        self.landing.set_margin_start(28 if large else 12)
-        self.landing.set_margin_end(28 if large else 12)
-        self.landing.set_margin_top(22 if large else 12)
-        self.landing.set_margin_bottom(15)
-        self.intro.set_margin_start(26 if large else 16)
-        self.intro.set_margin_top(27 if large else 13)
-        self.intro.set_margin_bottom(27 if large else 13)
-        self.intro.set_spacing(8 if large else 4)
-        self.cover.set_from_pixbuf(visual.pixbuf("cover", "", 160 if large else 110))
+        self.landing.set_spacing(9 if large else 4)
+        self.landing.set_margin_start(38 if large else 20)
+        self.landing.set_margin_end(38 if large else 20)
+        self.landing.set_margin_top(16 if large else 6)
+        self.landing.set_margin_bottom(12)
+        self.intro.set_margin_top(34 if large else 14)
+        self.intro.set_margin_bottom(36 if large else 18)
+        self.cover.set_from_pixbuf(visual.pixbuf("cover", "", 144 if large else 102))
         self.fit_header()
-        self.quick.set_orientation(VERT if tiny else Gtk.Orientation.HORIZONTAL)
         self.free.set_visible(not tiny)
         self.table.get_column(0).set_visible(not tiny)
 
     def fit_header(self):
         if self.layout:
             _, narrow, tiny = self.layout
-            self.cover.set_visible(not tiny and not (narrow and self.side.get_visible()))
-            self.small_logo.set_visible(not self.side.get_visible() and not tiny)
+            visible = self.side.get_visible()
+            self.cover.set_visible(not tiny and not (narrow and visible))
+            self.small_logo.set_visible(not visible and not tiny)
+            self.gear.set_visible(not visible)
+            self.smaller.set_visible(not tiny and not (narrow and visible))
+            self.bigger.set_visible(not tiny and not (narrow and visible))
 
     def toggle_side(self):
         self.collapsed = self.side.get_visible()
@@ -297,27 +317,22 @@ class Dashboard(Window):
         self.return_home = False
         self.stack.set_visible_child_name("home")
         self.highlight("home")
-        super().search()
-        data = summary if summary is not None else panel.summary(self.database)
+        # Fetch only the three visible entries. Build the full tree model on demand.
+        self.store.clear()
+        data = summary if summary is not None else panel.summary(self.database, home=True)
+        self.rows = data["entries"]
         self.subtitle.set_text(f'{data["total"]} documentos   ·   {len(self.specialties)} especialidades')
-        saved = data["favorites"]
-        self.metrics[0].set_text("1 salvo" if saved == 1 else f"{saved} salvos")
-        self.metrics[1].set_text(f'{data["cards"]} cartões')
         self.status.set_text("AEGIS " + __version__ + "    ·    Uso educacional")
         for child in self.recent.get_children():
             child.destroy()
-        self.recent_heading.set_text("Leituras recentes" if data["recent"] else "Para começar")
-        by_id = {item["id"]: i for i, item in enumerate(self.rows)}
-        entries = data["recent"] or [item for item in self.rows if item["category"] not in OTHER][:3]
-        for item in entries:
-            if item["id"] not in by_id:
-                continue
-            row = Gtk.Box(spacing=10)
-            pack(row, visual.icon("read", "#45998d"))
-            pack(row, label(item["title"], trim=True), True)
-            pack(row, label(item["category"], "hint", True))
-            pack(row, visual.icon("next", "#7595a2", 14))
-            index = by_id[item["id"]]
+        self.recent_heading.set_text("Leituras recentes" if data["recent"] else "Sugestões de leitura")
+        for index, item in enumerate(self.rows):
+            row = Gtk.Box(spacing=13)
+            pack(row, visual.icon("read", "#72988c" if self.theme["theme"] == "dark" else "#4a786d", 20))
+            content = pack(row, Gtk.Box(orientation=VERT, spacing=3), True)
+            pack(content, label(item["title"], "heavy", True))
+            pack(content, label(item["category"], "hint", True))
+            pack(row, visual.icon("next", "#8a9691", 15))
             entry = action(item["title"], lambda i=index: self.open_row(i), row)
             entry.set_tooltip_text(item["title"])
             pack(self.recent, styled(entry, "row"))
@@ -362,7 +377,19 @@ class Dashboard(Window):
             return super().keys(window, event)
         key = Gdk.keyval_name(event.keyval)
         ctrl = event.state & Gdk.ModifierType.CONTROL_MASK
-        if key == "Escape" and self.stack.get_visible_child_name() != "reader":
+        alt = event.state & Gdk.ModifierType.MOD1_MASK
+        if self.areas.get_visible_child_name() == "settings":
+            if key == "Escape" or (alt and key in ("s", "S")):
+                self.close_settings()
+                return True
+            if key == "F10":
+                if not self.center.busy:
+                    self.close()
+                return True
+            return False
+        if alt and key in ("s", "S", "w", "W"):
+            self.open_settings("network" if key.lower() == "w" else "appearance")
+        elif key == "Escape" and self.stack.get_visible_child_name() != "reader":
             self.show_home()
         elif key == "F9":
             self.toggle_side()

@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
         assert not list(fat.iterdir())
         previous = (state/"AEGIS.TXT").read_bytes()
         assert b"GTK" in (state/"ANTERIOR.TXT").read_bytes()
-        assert b"0.4.3" in previous and b"CLASSIC" in previous
+        assert b"0.4.4" in previous and b"CLASSIC" in previous
         assert b"UNSEEN" in previous and b"user query" not in previous
         with patch.object(Path, "is_mount", return_value=True):
             bootlog.events(BytesIO(b"SAFE\nREADY\nSTALL\nEXPORT\n"), run, state, fat)
@@ -57,6 +57,25 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
         record.assert_called_with("UNSEEN")
         assert launch('echo READY > "$AEGIS_STAGE"; exec sleep 30') == 1
         record.assert_called_with("STALL")
+        # Installing after GTK stops can exceed the stall threshold. A true
+        # installer hang is still bounded by the normal VERIFY deadline.
+        install = '''echo READY > "$AEGIS_STAGE"
+            sleep .4
+            echo VERIFY > "$AEGIS_STAGE"
+            sleep 1
+        '''
+        for followup in ('echo READY > "$AEGIS_STAGE"', '''echo APP > "$AEGIS_STAGE"
+            sleep .3
+            echo VERIFY > "$AEGIS_STAGE"
+            sleep .3
+            echo READY > "$AEGIS_STAGE"'''):
+            record.reset_mock()
+            assert launch(install + followup) == 0
+            record.assert_has_calls([call("READY"), call("VERIFY")])
+            record.assert_called_with("EXIT")
+            assert not pending.exists()
+        assert launch(install + 'exec sleep 30', timeout=1.2) == 1
+        record.assert_called_with("TIMEOUT")
         assert launch('false', "native") == 1
         record.assert_called_with("FAIL")
         assert launch('''test "$AEGIS_VIEW:$AEGIS_SAFE:$AEGIS_CONFIRM:$AEGIS_WATCH:$AEGIS_CLASSIC" = native:1:1:1:0

@@ -94,7 +94,8 @@ def payload():
         files["app/" + name] = ROOT / "app" / name
     for name in ("__init__.py", "__main__.py", "library.py", "local.py", "cards.py", "lookup.py", "updates.py", "device.py",
                  "study.py", "recovery.py", "integrity.py", "wifi.py", "readiness.py", "control.py", "desktop.py",
-                 "native.py", "medication.py", "startup.py", "reader.py", "panel.py", "dashboard.py", "visual.py"):
+                 "native.py", "medication.py", "startup.py", "reader.py", "panel.py", "dashboard.py", "visual.py",
+                 "settings.py", "network_page.py", "hardware_page.py", "hardware.py"):
         files["aegis/" + name] = BASE / "aegis" / name
     files["content/demo.json"] = library.DEMO
     for source in library.BUNDLED:
@@ -357,6 +358,11 @@ def finish_update(updater, database):
     pending, reopen = updater.finish()
     if not pending and not reopen:
         return False
+    # GTK has stopped pulsing. The staged --check may take 45 s on its own.
+    # VERIFY gives the install a bounded 120 s even with the 0.4.3 supervisor.
+    watched = os.getenv("AEGIS_WATCH") == "1"
+    if watched:
+        startup.mark("VERIFY")
     target, menu, _ = locations()
     updater.state.mkdir(parents=True, exist_ok=True)
     marker = updater.state / "failed"
@@ -376,6 +382,10 @@ def finish_update(updater, database):
         updates.record(updater.state, "Falha na instalação", release)
         raise
     marker.unlink(missing_ok=True)
+    if watched:
+        # A clean exit must end on READY. A replacement process must earn
+        # READY again after exec and its first frame.
+        startup.mark("APP" if reopen else "READY")
     return reopen
 
 

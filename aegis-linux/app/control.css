@@ -11,11 +11,11 @@
 #aegis-library #control-dialog .ctl-primary{background:var(--accent);color:var(--panel)}
 #aegis-library #control-dialog .ctl-content{padding:18px}
 #aegis-library #control-dialog .ctl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px;margin:14px 0}
-#aegis-library #control-dialog .ctl-card{min-width:0;padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
+#aegis-library #control-dialog .ctl-card{min-width:0;padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
 #aegis-library #control-dialog .ctl-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px}
 #aegis-library #control-dialog .ctl-row>*{min-width:0;max-width:100%}
-#aegis-library #control-dialog select,#aegis-library #control-dialog input{font:inherit;accent-color:var(--accent);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:8px;min-width:0;width:100%}
+#aegis-library #control-dialog select,#aegis-library #control-dialog input{font:inherit;accent-color:var(--accent);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:8px;min-width:0;width:100%}
 #aegis-library #control-dialog progress{width:100%;margin:10px 0;accent-color:var(--accent)}
 #aegis-library #control-dialog p{color:var(--soft);font-size:.94em;margin-top:6px}
 #aegis-library #control-dialog #ctl-status{margin:0;flex-basis:100%;color:var(--ink)}
-#aegis-library #control-dialog .ctl-key{font-size:.8em;color:var(--accent);letter-spacing:.09em;text-transform:uppercase}
+#aegis-library #control-dialog .ctl-key{font-size:.8em;color:var(--accent);letter-spacing:.01em;font-weight:600}

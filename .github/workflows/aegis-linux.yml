@@ -25,6 +25,13 @@ jobs:
       - run: python3 aegis-linux/tests/browser.py
         env:
           AEGIS_CHROME: /usr/bin/google-chrome
+          AEGIS_QA: /tmp/aegis-linux
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AEGIS-Linux
+          path: /tmp/aegis-linux/inicio.png
+          retention-days: 7
   gtk:
     runs-on: ubuntu-22.04
     timeout-minutes: 10
@@ -42,6 +49,7 @@ jobs:
         run: |
           for screen in 800x480 1280x720 640x480; do
             xvfb-run -a -s "-screen 0 ${screen}x24" dbus-run-session -- /usr/bin/python3 aegis-linux/tests/native_gtk.py
+            xvfb-run -a -s "-screen 0 ${screen}x24" dbus-run-session -- /usr/bin/python3 aegis-linux/tests/settings_gtk.py
           done
       - uses: actions/upload-artifact@v4
         if: always()
