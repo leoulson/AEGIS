@@ -10,12 +10,12 @@ O **AEGIS** é uma biblioteca médica para estudar sem depender de uma conexão 
 
 ## AEGIS Linux e AEGIS OS
 
-[![Telas iniciais do AEGIS 0.4.1. À esquerda, a biblioteca em cartões no PC com Linux. À direita, a lista por especialidade na interface leve para o Raspberry Pi 1 Model B+.](docs/assets/aegis-comparativo-0.4.1.png)](docs/assets/aegis-comparativo-0.4.1.png?raw=true)
+[![Telas iniciais do AEGIS 0.4.3. À esquerda, o AEGIS Linux em tema escuro com cartões e diagnóstico. À direita, o painel do AEGIS OS com menu de especialidades e atalhos para favoritos, flashcards e calculadora.](docs/assets/aegis-comparativo-0.4.3.png)](docs/assets/aegis-comparativo-0.4.3.png?raw=true)
 
-[Abrir comparação em alta resolução (PNG, 2944 × 1488)](docs/assets/aegis-comparativo-0.4.1.png?raw=true)
+[Abrir comparação em alta resolução (PNG, 2944 × 1488)](docs/assets/aegis-comparativo-0.4.3.png?raw=true)
 
 - **[AEGIS Linux](aegis-linux/LEIA-ME.md)** é o aplicativo para quem já tem o Linux instalado. Em um PC compatível, a interface completa reúne filtros por especialidade, cartões de leitura e diagnóstico do dispositivo.
-- **[AEGIS OS](os/README.md)** é a imagem de sistema para gravar no microSD do **Raspberry Pi 1 Model B+**. A interface GTK 3 reúne especialidades, favoritos, flashcards, histórico e calculadora na tela inicial. A imagem comparativa acima mostra a interface anterior, disponível pela opção **7**.
+- **[AEGIS OS](os/README.md)** é a imagem de sistema para gravar no microSD do **Raspberry Pi 1 Model B+**. A interface GTK 3 reúne especialidades, favoritos, flashcards, histórico e calculadora na tela inicial. A opção **7** do menu de recuperação abre a interface clássica.
 
 No B+ (ARMv6), o aplicativo seleciona a interface leve automaticamente, mesmo quando instalado pelo pacote Linux. As duas capturas foram feitas em um ambiente Linux virtual x86-64. O teste na placa física ainda está pendente.
 
