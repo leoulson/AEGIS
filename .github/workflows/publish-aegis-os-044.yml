@@ -34,7 +34,7 @@ jobs:
           echo '36682bac4f1ee5a279d3b23a5f6721b006ab8bc0e5534eeeaac6eb1f38c0e228  gtk.zip' | sha256sum --check -
           gh api "repos/$GH_REPO/actions/artifacts/17574700474/zip" > linux.zip
           echo '325d33d3f0ea21ceae1fa624c4922b8f5329daaa08efbcd696670dc617953ce3  linux.zip' | sha256sum --check -
-          gh api -H "Accept: application/vnd.github.raw+json" "repos/$GH_REPO/contents/downloads/AEGIS-Linux-atualizado.zip?ref=$TARGET" > AEGIS-Linux-atualizado.zip
+          gh api "repos/$GH_REPO/contents/downloads/AEGIS-Linux-atualizado.zip?ref=$TARGET" --jq .content | base64 --decode > AEGIS-Linux-atualizado.zip
           echo 'e485e39e299ab68b20b4932194d19c20795f17cc2926095304a8570bb05de32b  AEGIS-Linux-atualizado.zip' | sha256sum --check -
           unzip -p gtk.zip home-800.png > AEGIS-0.4.4-claro.png
           test -s AEGIS-0.4.4-claro.png
