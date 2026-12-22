@@ -2,7 +2,7 @@ name: AEGIS OS · Raspberry Pi 1 Model B+
 on:
   workflow_dispatch:
   push:
-    branches: [codex/aegis-os-0.4.3]
+    branches: [codex/aegis-os-0.4.4]
 permissions:
   contents: read
 concurrency:

@@ -10,14 +10,21 @@ O **AEGIS** é uma biblioteca médica para estudar sem depender de uma conexão 
 
 ## AEGIS Linux e AEGIS OS
 
+[Ver as telas da 0.4.4 e baixar a imagem](https://github.com/leoulson/AEGIS/releases/tag/v0.4.4) · [Verificação e limites dos testes](os/VALIDACAO-0.4.4.md)
+
+<details>
+<summary>Comparação das interfaces na versão 0.4.3</summary>
+
 [![Telas iniciais do AEGIS 0.4.3. À esquerda, o AEGIS Linux em tema escuro com cartões e diagnóstico. À direita, o painel do AEGIS OS com menu de especialidades e atalhos para favoritos, flashcards e calculadora.](docs/assets/aegis-comparativo-0.4.3.png)](docs/assets/aegis-comparativo-0.4.3.png?raw=true)
 
 [Abrir comparação em alta resolução (PNG, 2944 × 1488)](docs/assets/aegis-comparativo-0.4.3.png?raw=true)
 
+</details>
+
 - **[AEGIS Linux](aegis-linux/LEIA-ME.md)** é o aplicativo para quem já tem o Linux instalado. Em um PC compatível, a interface completa reúne filtros por especialidade, cartões de leitura e diagnóstico do dispositivo.
 - **[AEGIS OS](os/README.md)** é a imagem de sistema para gravar no microSD do **Raspberry Pi 1 Model B+**. A interface GTK 3 reúne especialidades, favoritos, flashcards, histórico e calculadora na tela inicial. A opção **7** do menu de recuperação abre a interface clássica.
 
-No B+ (ARMv6), o aplicativo seleciona a interface leve automaticamente, mesmo quando instalado pelo pacote Linux. As duas capturas foram feitas em um ambiente Linux virtual x86-64. O teste na placa física ainda está pendente.
+No B+ (ARMv6), o aplicativo seleciona a interface leve automaticamente, mesmo quando instalado pelo pacote Linux. As capturas da comparação foram feitas em ambiente Linux virtual x86-64. O teste na placa física ainda está pendente.
 
 ## Funcionamento offline
 
@@ -76,6 +83,13 @@ Veja [instalação e atualização](aegis-linux/LEIA-ME.md#atualização) para o
 ### Uso sem mouse na interface completa
 
 Pressione **Ctrl+K** para buscar, use as setas para percorrer os resultados e Enter para abrir. **Esc** volta à lista. **Alt+M** abre a calculadora e **Alt+U** leva às atualizações. O indicador de rede distingue a conexão local do resultado da última consulta ao GitHub. O painel mostra os 20 eventos mais recentes de instalação e atualização. O AEGIS solicita confirmação antes de reiniciar ou desligar o dispositivo.
+
+### Novidades da 0.4.4
+
+- A central nativa abre com **Alt+S**. Inclui rede, Bluetooth, tela, som, teclado, data e hora, armazenamento, sistema, energia e aparência. Para abrir diretamente a rede, use **Alt+W**. Os controles dependem dos dispositivos e permissões do Linux.
+- A biblioteca prioriza a leitura. Em vez de montar a lista inteira ao iniciar, o painel consulta somente os três títulos exibidos e os totais. O AEGIS Linux para PC também recebeu ajustes de tipografia, navegação e busca.
+- Testes de vídeo têm reversão temporizada. A instalação de atualizações pelo novo lançador recebe um prazo próprio após fechar o GTK. As opções **7** e **8** continuam disponíveis para recuperação.
+- A imagem é experimental. As alterações de vídeo, rede, áudio e energia requerem validação no aparelho. [Guia da central](os/README.md#configurações-nativas).
 
 ### Novidades da 0.4.3
 

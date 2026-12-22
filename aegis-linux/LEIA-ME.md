@@ -4,11 +4,11 @@ Execute os comandos na raiz do repositório ou do ZIP extraído, mantendo juntas
 
 ## GTK leve para ARMv6
 
-No Raspberry Pi 1 Model B+, o AEGIS OS 0.4.4 usa o GTK 3 nativo. O lançador atual do pacote Linux também seleciona essa interface automaticamente em ARMv6. Para testar em uma sessão gráfica Linux com python3-gi e gir1.2-gtk-3.0, execute `AEGIS_VIEW=native /usr/bin/python3 aegis-linux/aegis.py`. O campo de pesquisa usa Ctrl+K, F2 abre a calculadora e F10 fecha a janela. A idade na calculadora leve é sempre informada em meses. A opção 9 da imagem permite gerenciar redes. A central completa abaixo exige a interface web. Formas de inicialização, recuperação e acesso aos registros constam no [guia da imagem](https://github.com/leoulson/AEGIS/blob/main/os/README.md).
+No Raspberry Pi 1 Model B+, o AEGIS OS 0.4.4 usa o GTK 3 nativo. O lançador atual do pacote Linux também seleciona essa interface automaticamente em ARMv6. Para testar em uma sessão gráfica Linux com python3-gi e gir1.2-gtk-3.0, execute `AEGIS_VIEW=native /usr/bin/python3 aegis-linux/aegis.py`. O campo de pesquisa usa Ctrl+K, F2 abre a calculadora e F10 fecha a janela. A idade na calculadora leve é sempre informada em meses. A opção 9 da imagem permite gerenciar redes. Abra a central nativa com **Alt+S** e a rede com **Alt+W**. A versão para PC mantém sua própria central na interface completa. Formas de inicialização, recuperação e acesso aos registros constam no [guia da imagem](https://github.com/leoulson/AEGIS/blob/main/os/README.md).
 
 No painel nativo, **F9** mostra o menu de especialidades. Use **Ctrl+K** para buscar no acervo inteiro, **Ctrl+T** para alternar entre tema claro e escuro e **Ctrl++ / Ctrl+−** para ajustar o texto da leitura. O histórico já existente é compartilhado com a edição completa. A preferência visual é local. O estado da rede indica somente o enlace local.
 
-Para abrir a lista clássica em uma sessão gráfica, execute `AEGIS_CLASSIC=1 AEGIS_VIEW=native /usr/bin/python3 aegis-linux/aegis.py`. Ao atualizar apenas o aplicativo na imagem 0.4.2, o modo seguro continua clássico. A opção **G** usa o painel novo com Openbox. A separação entre os modos **1** e **7** no B+ depende da imagem 0.4.4.
+Para abrir a lista clássica em uma sessão gráfica, execute `AEGIS_CLASSIC=1 AEGIS_VIEW=native /usr/bin/python3 aegis-linux/aegis.py`. Ao atualizar apenas o aplicativo na imagem 0.4.2, o modo seguro continua clássico. A opção **G** usa o painel novo com Openbox. A separação entre os modos **1** e **7** no B+ está disponível desde a imagem 0.4.3.
 
 ## Central de configurações da interface completa
 
