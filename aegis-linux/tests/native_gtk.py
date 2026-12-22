@@ -34,6 +34,8 @@ with tempfile.TemporaryDirectory() as tmp:
             assert win.get_mapped() and (1 <= len(win.rows) <= 3 if win.is_modern else len(win.rows) == 63)
             assert win.is_modern == (classic == "0")
             if win.is_modern:
+                assert win.cover.get_pixbuf() is not None
+                assert all(image.get_pixbuf() is not None for image in win.icons.values())
                 assert win.stack.get_visible_child_name() == "home"
                 assert len(win.specialties) == 12 and len(win.recent.get_children()) > 0
                 assert win.get_size()[0] <= win.get_screen().get_width()

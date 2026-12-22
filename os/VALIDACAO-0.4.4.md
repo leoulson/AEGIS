@@ -8,6 +8,8 @@ Em **Configurações** ou **Alt+S**, o painel nativo consulta as informações d
 
 A tela inicial deixa de preencher uma tabela com todos os documentos antes de o leitor pedir o catálogo. O acervo médico, o banco existente e as regras de cálculo permanecem intactos.
 
+Os ícones e os livros da tela inicial são preparados antes da distribuição e carregados sob demanda. Isso evita depender de um carregador de SVG no Raspberry. Os desenhos originais e o gerador estão em [render_icons.py](render_icons.py).
+
 ## Problemas tratados
 
 - O supervisor podia interpretar a instalação de um pacote como um travamento do GTK. O lançador 0.4.4 sinaliza a verificação enquanto a janela está fechada e exige uma nova abertura após a troca. A atualização que parte da 0.4.3 ainda é executada pelo lançador antigo.

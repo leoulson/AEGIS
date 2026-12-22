@@ -95,7 +95,7 @@ def payload():
     for name in ("__init__.py", "__main__.py", "library.py", "local.py", "cards.py", "lookup.py", "updates.py", "device.py",
                  "study.py", "recovery.py", "integrity.py", "wifi.py", "readiness.py", "control.py", "desktop.py",
                  "native.py", "medication.py", "startup.py", "reader.py", "panel.py", "dashboard.py", "visual.py",
-                 "settings.py", "network_page.py", "hardware_page.py", "hardware.py"):
+                 "settings.py", "network_page.py", "hardware_page.py", "hardware.py", "artwork.py"):
         files["aegis/" + name] = BASE / "aegis" / name
     files["content/demo.json"] = library.DEMO
     for source in library.BUNDLED:

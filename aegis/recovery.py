@@ -52,7 +52,7 @@ def verified_copy(source, destination):
     if version >= (0, 4, 3):
         required.update({"aegis/dashboard.py", "aegis/panel.py", "aegis/visual.py"})
     if version >= (0, 4, 4):
-        required.update({"aegis/settings.py", "aegis/network_page.py", "aegis/hardware_page.py", "aegis/hardware.py"})
+        required.update({"aegis/settings.py", "aegis/network_page.py", "aegis/hardware_page.py", "aegis/hardware.py", "aegis/artwork.py"})
     if not required <= files.keys():
         raise ValueError("Aplicativo incompleto.")
     for name, expected in files.items():
