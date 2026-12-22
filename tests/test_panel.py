@@ -33,6 +33,24 @@ class PanelTests(unittest.TestCase):
         for category, count in data["categories"]:
             self.assertEqual(count, len(lookup.find(db, "", 500, category=category)))
 
+    def test_landing_only_reads_three_entries(self):
+        library.prepare(self.db, bundled=library.BUNDLED)
+        first = panel.summary(self.db, home=True)
+        self.assertEqual(len(first["entries"]), 3)
+        self.assertEqual(first["total"], 63)
+        self.assertTrue(all(set(x) == {"id", "title", "category"} for x in first["entries"]))
+        study.change(self.db, dict(action="open", id="pediatria.bronquiolite"))
+        second = panel.summary(self.db, home=True)
+        self.assertEqual([x["id"] for x in second["entries"]], ["pediatria.bronquiolite"])
+
+    def test_extended_appearance_roundtrip(self):
+        with patch.dict(os.environ, XDG_CONFIG_HOME=str(self.root)):
+            opts = dict(theme="dark", font=18, contrast=True, scale=110)
+            self.assertTrue(panel.save_settings(**opts))
+            self.assertFalse(panel.save_settings("dark", 18, scale=97))
+            self.assertFalse(panel.save_settings("dark", 18, contrast=1))
+            self.assertEqual(panel.load_settings(), opts)
+
     def test_bare_catalog(self):
         db = sqlite3.connect(self.db)
         with db:

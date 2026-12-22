@@ -21,11 +21,15 @@ with tempfile.TemporaryDirectory() as tmp:
         if not stage.exists():
             return True
         for window in Gtk.Window.list_toplevels():
-            if window.get_mapped() and hasattr(window, "rows") and len(window.rows) == 63:
+            if window.get_mapped() and hasattr(window, "rows") and window.rows:
                 if stage.read_text() == "PAINT" and not signals:
                     assert window.is_modern and not pulse.exists()
                     window.confirm_button.clicked()
                     assert stage.read_text() == "READY" and window.confirm_button is None
+                    assert len(window.rows) <= 3 and not window.center
+                    window.open_settings()
+                    assert window.center.section == "appearance"
+                    window.close_settings()
                     window.show_catalog()
                     assert len(window.rows) == 63
                     window.show_home()
@@ -43,4 +47,4 @@ with tempfile.TemporaryDirectory() as tmp:
     except SystemExit as result:
         assert result.code == 0
     assert len(signals) == 2
-    print("ARMv6 · nova interface, início, catálogo, 63 documentos, PAINT, confirmação, READY, pulso GTK e saída OK")
+    print("ARMv6 · configurações, início, catálogo, 63 documentos, PAINT, confirmação, READY, pulso GTK e saída OK")

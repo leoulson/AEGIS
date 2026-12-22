@@ -2,12 +2,12 @@ name: AEGIS OS · Raspberry Pi 1 Model B+
 on:
   workflow_dispatch:
   push:
-    branches: [codex/aegis-os-0.4.3]
+    branches: [codex/aegis-os-0.4.4]
 permissions:
   contents: read
 concurrency:
   group: image-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   image:
     runs-on: ubuntu-24.04
@@ -19,13 +19,15 @@ jobs:
       - name: Testar recuperação e tela nativa
         run: |
           python3 os/test_startup.py
-          sudo apt-get update
-          sudo apt-get install -y xvfb python3-gi gir1.2-gtk-3.0
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 install -y xvfb python3-gi gir1.2-gtk-3.0
           xvfb-run -a /usr/bin/python3 aegis-linux/tests/native_gtk.py
-      - name: Preparar base 0.4.0 verificada
-        run: |
-          bash os/dependencies.sh
-          bash os/from-release.sh
+      - name: Instalar ferramentas de montagem
+        timeout-minutes: 7
+        run: bash os/dependencies.sh
+      - name: Baixar e verificar a base 0.4.0
+        timeout-minutes: 12
+        run: bash os/from-release.sh
       - name: Gerar imagem e executar GTK em ARM1176 e Cortex-A7
         run: |
           Xvfb :15 -ac -nolisten tcp -screen 0 800x480x24 &
@@ -33,7 +35,7 @@ jobs:
           AEGIS_ARM_TEST=1 bash os/build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: AEGIS-OS-0.4.3-Pi1Bplus-armhf
+          name: AEGIS-OS-0.4.4-Pi1Bplus-armhf
           path: dist/
           if-no-files-found: error
           compression-level: 0

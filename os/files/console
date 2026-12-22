@@ -15,7 +15,7 @@ reader() {
     /usr/bin/python3 -m aegis.reader
     cd "$HOME" || exit 1
 }
-printf '\033[2J\033[H\n   A E G I S   O S     /     0.4.3\n\n'
+printf '\033[2J\033[H\n   A E G I S   O S     /     0.4.4\n\n'
 tr -d '\000' < /proc/device-tree/model
 printf '\n   Biblioteca médica offline · %s\n\n' "$(uname -m)"
 if ! read -rst 6 -n 1 -p '   Espaço para recuperação · abertura em 6 segundos…'; then
