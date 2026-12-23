@@ -7,22 +7,35 @@ umask 077
 cd "$HOME" || exit 1
 run_session() {
     /usr/bin/python3 /usr/local/lib/aegis/watch.py "$1"
+    local result=$?
     stty sane
+    printf '\033[0m\033[?25h\n'
+    if (( result != 0 )); then rescue; fi
 }
 reader() {
     cd /opt/aegis || return
-    /usr/bin/python3 /usr/local/lib/aegis/watch.py text
+    /usr/bin/python3 /usr/local/lib/aegis/watch.py "${1:-text}"
     /usr/bin/python3 -m aegis.reader
     cd "$HOME" || exit 1
 }
-printf '\033[2J\033[H\n   A E G I S   O S     /     0.4.4\n\n'
+rescue() {
+    # Never restart X, run the installer or restore a database automatically.
+    printf '\nSem sessão gráfica. O leitor de texto abre em 8 s. Use /sair para voltar.\n'
+    local key result
+    read -rst 8 -n 1 -p 'Pressione qualquer tecla para ficar no menu. ' key
+    result=$?
+    printf '\n'
+    if (( result > 128 )); then reader rescue; fi
+}
+printf '\033[2J\033[H\n   A E G I S   O S     /     0.4.5\n\n'
 tr -d '\000' < /proc/device-tree/model
 printf '\n   Biblioteca médica offline · %s\n\n' "$(uname -m)"
 if ! read -rst 6 -n 1 -p '   Espaço para recuperação · abertura em 6 segundos…'; then
     if [[ -f /boot/firmware/AEGIS-TEXT.TXT ]]; then reader
-    elif [[ -f /boot/firmware/AEGIS-SAFE.TXT ]]; then run_session safe
     elif [[ -e "$HOME/.local/state/aegis/video-pending" ]]; then
-        echo "Sessão anterior interrompida. D mostra o registro, 7 abre a interface clássica e 8 permite ler sem X11."
+        echo "Sessão anterior interrompida. D mostra o registro. Use 7 ou 1 para tentar o vídeo de novo."
+        rescue
+    elif [[ -f /boot/firmware/AEGIS-SAFE.TXT ]]; then run_session safe
     else run_session auto; fi
 fi
 while true; do
@@ -38,7 +51,9 @@ while true; do
         g|G) run_session native ;;
         8) reader ;;
         9) if command -v nmtui >/dev/null; then nmtui; else echo 'nmtui indisponível'; fi ;;
-        d|D) echo 'Inicialização anterior'
+        d|D) /usr/bin/python3 /usr/local/lib/aegis/watch.py summary
+             read -r -p 'Enter para ver o registro anterior '
+             echo 'Inicialização anterior'
              tail -n 12 /var/lib/aegis-log/ANTERIOR.TXT 2>/dev/null || echo 'Sem registro anterior.'
              read -r -p 'Enter para ver a inicialização atual '
              echo 'Inicialização atual'

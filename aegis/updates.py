@@ -10,11 +10,12 @@ import ssl
 from urllib.error import HTTPError
 from pathlib import Path, PurePosixPath
 import re
+from shutil import copyfileobj, disk_usage
 from stat import S_IFMT, S_IFREG
 from threading import Lock, Thread
 from time import monotonic
 from urllib.request import HTTPRedirectHandler, build_opener
-from zipfile import BadZipFile, ZipFile
+from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED, ZIP_STORED
 from zlib import error as CompressionError
 
 from . import __version__
@@ -28,6 +29,9 @@ INTERVAL = 6 * 3600
 
 
 PUBLIC_KEY = Path("/etc/aegis/update.pem")
+CHUNK = 64 * 1024
+# RFC 8410, sections 3 and 4: canonical DER SubjectPublicKeyInfo for Ed25519.
+ED25519_PREFIX = bytes.fromhex("302a300506032b6570032100")
 
 
 def requires_signature():
@@ -44,30 +48,62 @@ class SignatureError(ValueError):
     pass
 
 
-def verify_signature(raw, signature):
-    if not 0 < len(signature) <= 1024:
+def trusted_key():
+    """Snapshot the locally provisioned public key, never a key from the package."""
+    if not requires_signature():
+        return None
+    try:
+        attrs = PUBLIC_KEY.lstat()
+        if S_IFMT(attrs.st_mode) != S_IFREG or attrs.st_mode & 0o022:
+            raise SignatureError("Confira o arquivo e as permissões da chave de atualização.")
+        with PUBLIC_KEY.open("rb") as stream:
+            key = stream.read(4097)
+    except OSError:
+        raise SignatureError("Não foi possível ler a chave de atualização.") from None
+    if not 0 < len(key) <= 4096:
+        raise SignatureError("Chave pública de atualização inválida.")
+    return key
+
+
+def verify_signature(raw, signature, *, key=None):
+    if key is None:
+        key = trusted_key()
+    if key is None or len(signature) != 64 or not 0 < len(raw) <= 4096:
         raise SignatureError("Assinatura inválida.")
     with TemporaryDirectory() as folder:
         manifest = Path(folder) / "update.json"
         detached = Path(folder) / "update.sig"
+        public = Path(folder) / "public.der"
         manifest.write_bytes(raw)
         detached.write_bytes(signature)
         try:
+            der = subprocess.run(["/usr/bin/openssl", "pkey", "-pubin", "-outform", "DER"],
+                                 input=key, capture_output=True, check=True, timeout=10).stdout
+            if len(der) != len(ED25519_PREFIX) + 32 or not der.startswith(ED25519_PREFIX):
+                raise SignatureError("A chave de atualização precisa ser Ed25519.")
+            public.write_bytes(der)
             subprocess.run(["/usr/bin/openssl", "pkeyutl", "-verify", "-pubin", "-rawin",
-                            "-inkey", str(PUBLIC_KEY), "-in", str(manifest), "-sigfile", str(detached)],
+                            "-keyform", "DER", "-inkey", str(public), "-in", str(manifest),
+                            "-sigfile", str(detached)],
                            capture_output=True, check=True, timeout=10, stdin=subprocess.DEVNULL)
         except (OSError, subprocess.SubprocessError):
             raise SignatureError("A assinatura da atualização não pôde ser confirmada.") from None
 
 
-def checked_manifest(download):
+def _manifest(download, key):
     raw = download("update.json", 4096)
-    if requires_signature():
+    if key is not None:
         try:
-            verify_signature(raw, download("update.sig", 1024))
+            verify_signature(raw, download("update.sig", 64), key=key)
         except (OSError, HTTPException, ValueError) as exc:
             raise SignatureError("Assinatura ausente ou inválida. Atualização bloqueada.") from exc
+    if trusted_key() != key:
+        raise SignatureError("A chave mudou durante a consulta. Consulte novamente.")
     return available(raw)
+
+
+def checked_manifest(download):
+    return _manifest(download, trusted_key())
 
 
 def offline_update(folder):
@@ -77,13 +113,16 @@ def offline_update(folder):
             raise ValueError("Arquivo ausente ou inválido — " + name)
         with path.open("rb") as stream:
             return stream.read(limit + 1)
-    if not requires_signature():
+    key = trusted_key()
+    if key is None:
         raise ValueError("Atualização por mídia requer chave pública configurada em /etc/aegis/update.pem.")
-    info = checked_manifest(read)
+    info = _manifest(read, key)
     if not info:
         raise ValueError("A versão precisa ser mais recente que a instalada.")
     data = read(PACKAGE, info["size"])
     verify(data, info)
+    if trusted_key() != key:
+        raise SignatureError("A chave mudou durante a verificação. Tente novamente.")
     return info["version"], data
 
 
@@ -116,7 +155,14 @@ def version(value):
 
 
 def available(raw):
-    info = json.loads(raw)
+    def unique(pairs):
+        if len(dict(pairs)) != len(pairs):
+            raise ValueError("Campos repetidos no manifesto.")
+        return dict(pairs)
+
+    if not 0 < len(raw) <= 4096:
+        raise ValueError("Tamanho inválido do manifesto.")
+    info = json.loads(raw, object_pairs_hook=unique)
     if (not isinstance(info, dict) or set(info) != {"version", "size", "sha256"}
             or type(info["size"]) is not int or not 0 < info["size"] <= LIMIT
             or not isinstance(info["sha256"], str)
@@ -134,6 +180,7 @@ def members(archive):
         path = PurePosixPath(item.filename)
         if (not path.parts or path.is_absolute() or ".." in path.parts or "\\" in item.filename
                 or str(path) != item.orig_filename or path in seen or item.flag_bits & 1
+                or item.compress_type not in (ZIP_DEFLATED, ZIP_STORED)
                 or S_IFMT(item.external_attr >> 16) not in (0, S_IFREG)):
             raise ValueError("Entrada de pacote inválida.")
         seen.add(path)
@@ -146,16 +193,31 @@ def verify(data, info):
     if len(data) != info["size"] or sha256(data).hexdigest() != info["sha256"]:
         raise ValueError("Arquivo divergente.")
     with ZipFile(BytesIO(data)) as archive:
-        members(archive)
-        if archive.testzip():
-            raise ValueError("Falha na integridade do ZIP.")
+        entries = members(archive)
+        # Check version before the launcher's isolated smoke test executes any package code.
+        init = archive.getinfo("aegis/__init__.py")
+        if init.file_size > CHUNK:
+            raise ValueError("Declaração de versão excessiva.")
+        declared = re.findall(rb"""^__version__\s*=\s*['"]([0-9.]+)['"]\s*$""", archive.read(init), re.M)
+        if declared != [info["version"].encode("ascii")]:
+            raise ValueError("A versão do pacote diverge do manifesto.")
+        # Reading to EOF validates each CRC without testzip's 1 MiB read buffer.
+        for entry in entries:
+            if entry != init:
+                with archive.open(entry) as stream:
+                    while stream.read(CHUNK):
+                        pass
 
 
 def unpack(data, folder):
     """Map only runtime files into a private staging directory."""
     files = {}
     with ZipFile(BytesIO(data)) as archive:
-        for entry in members(archive):
+        entries = members(archive)
+        # The incoming copy and the staged installation coexist until the swap.
+        if disk_usage(folder.parent).free < 2 * sum(entry.file_size for entry in entries):
+            raise ValueError("Espaço insuficiente para preparar a atualização.")
+        for entry in entries:
             path = PurePosixPath(entry.filename)
             if path.parts[0] == "aegis-linux":
                 path = path.relative_to("aegis-linux")
@@ -166,8 +228,8 @@ def unpack(data, folder):
                 continue
             destination = folder / path
             destination.parent.mkdir(parents=True, exist_ok=True)
-            with destination.open("xb") as stream:
-                stream.write(archive.read(entry))
+            with archive.open(entry) as source, destination.open("xb") as stream:
+                copyfileobj(source, stream, length=CHUNK)
             files[str(path)] = destination
     return files
 
@@ -215,6 +277,8 @@ class Updater:
         self.stopping = False
         self.github = "unknown"
         self.pending = None
+        self.pending_key = None
+        self.signed = requires_signature()
         self.reopen = False
         self.retry = False
         self.next_check = 0
@@ -226,7 +290,7 @@ class Updater:
             self.next_check = monotonic() + INTERVAL
 
     def can_install_local(self):
-        return (not self.installed and not self.blocked and not requires_signature()
+        return (not self.installed and not self.blocked and not self.signed and not requires_signature()
                 and (not self.target_version or version(self.target_version) < version(__version__)))
 
     def request(self, action):
@@ -271,6 +335,7 @@ class Updater:
                     self.message = "Instalação cancelada." if self.pending else "Nova tentativa cancelada."
                     self.retry = False
                     self.pending = None
+                    self.pending_key = None
                     self.transfer = None
                     self.next_check = monotonic() + INTERVAL
                 if action in ("apply", "install-local"):
@@ -304,6 +369,14 @@ class Updater:
         with self.lock:
             self.generation += 1
             self.stopping = True
+            if self.pending:
+                try:
+                    if trusted_key() != self.pending_key:
+                        raise SignatureError("A chave de atualização mudou.")
+                except SignatureError:
+                    record(self.state, "Chave alterada ou inválida · instalação cancelada", self.pending[0])
+                    self.pending = self.pending_key = None
+                    return None, False
             if self.reopen or (self.installed and self.pending):
                 return self.pending, self.reopen
             return None, False
@@ -312,10 +385,14 @@ class Updater:
         pending = None
         github = "unavailable"
         info = None
+        key = None
         message = "Falha na verificação. A versão atual foi mantida."
         retry = False
         try:
-            info = checked_manifest(self.download)
+            key = trusted_key()
+            if self.signed and key is None:
+                raise SignatureError("Chave pública ausente. Atualização bloqueada.")
+            info = _manifest(self.download, key)
             github = "connected"
             if info is None:
                 message = f"Nenhuma versão mais recente no GitHub para a v{__version__}."
@@ -343,6 +420,8 @@ class Updater:
                     data = self.download(PACKAGE, info["size"])
                 progress(len(data))
                 verify(data, info)
+                if trusted_key() != key:
+                    raise SignatureError("A chave mudou durante a transferência. Consulte novamente.")
                 pending = (info["version"], data)
                 message = "Versão " + info["version"] + " verificada. " + (
                     "Será instalada ao fechar normalmente. Você também pode instalar e reabrir agora."
@@ -379,5 +458,7 @@ class Updater:
                     self.busy = False
                     self.message = message
                     self.pending = pending
+                    self.pending_key = key if pending else None
+                    self.signed = self.signed or key is not None
                     self.retry = retry
                     self.next_check = monotonic() + (RETRY if retry else INTERVAL)

@@ -13,11 +13,73 @@ EVENTS = {
     "PAINT": "Quadro GTK pronto, aguardando Enter", "READY": "Aplicativo pronto",
     "EXIT": "Sessao encerrada", "FAIL": "Abertura interrompida",
     "TIMEOUT": "Tempo de abertura esgotado", "UNSEEN": "Sem confirmacao visual",
-    "STALL": "GTK deixou de responder", "TEXT": "Leitor sem X11"
+    "STALL": "GTK deixou de responder", "TEXT": "Leitor sem X11",
+    "RESCUE": "Leitor automatico apos falha ou interrupcao",
+    "NOACK": "Encerramento sem pulso de confirmacao GTK",
+    "STARTERR": "Falha ao iniciar a supervisao ou o X11"
 }
 RUN = Path("/run/aegis-log")
 STATE = Path("/var/lib/aegis-log")
 BOOT = Path("/boot/firmware")
+
+
+OPENINGS = {"SAFE", "CLASSIC", "AUTO", "NATIVE"}
+ADVICE = {
+    "UNSEEN": "Não houve confirmação visual. Confira HDMI e experimente 7 ou 8.",
+    "NOACK": "O GTK não confirmou a sessão. Tente 7 ou leia com 8.",
+    "STALL": "O GTK parou de responder. Use 8 e verifique a memória com 2.",
+    "FAIL": "Verifique o aplicativo com 2 e os detalhes do vídeo em D.",
+    "TIMEOUT": "O prazo de abertura expirou. Verifique o acervo com 2.",
+    "STARTERR": "Confira espaço disponível e detalhes do vídeo antes de tentar de novo.",
+    "EXIT": "A sessão foi encerrada normalmente.",
+}
+
+
+def summary(path):
+    """Summarize only allowlisted event codes and numbers, never raw X output."""
+    try:
+        with path.open("rb") as stream:
+            lines = stream.read(8192).splitlines()
+    except OSError:
+        return "Registro indisponível."
+    start, last, outcome, lowest, text = None, None, None, None, ""
+    for line in lines:
+        fields = line.decode("ascii", "replace").split()
+        if len(fields) < 5 or not fields[0].endswith("s") or fields[1] not in EVENTS:
+            continue
+        try:
+            seconds, mb = float(fields[0][:-1]), int(fields[-3])
+        except ValueError:
+            continue
+        if not 0 <= seconds < 1e10 or not -1 <= mb < 1e9:
+            continue
+        stage = fields[1]
+        if stage in OPENINGS:
+            start, profile = seconds, stage
+            lowest, outcome, text = None, None, ""
+        if stage in ("RESCUE", "TEXT"):
+            text = EVENTS[stage]
+            continue
+        if start is None or outcome or seconds < start:
+            continue
+        if mb >= 0:
+            lowest = min(lowest, mb) if lowest is not None else mb
+        if stage in ADVICE:
+            outcome = stage
+        else:
+            last, elapsed = stage, seconds - start
+    if start is None:
+        return text or "Sem tentativa gráfica registrada."
+    result = [f"{profile} · última etapa {last} (+{elapsed:.1f} s)"]
+    if lowest is not None:
+        result.append(f"Menor memória disponível nas etapas registradas: {lowest} MiB")
+    if outcome:
+        result.append(f"{outcome} · {ADVICE[outcome]}")
+    else:
+        result.append("Sem registro de encerramento. Verifique a última etapa.")
+    if text:
+        result.append(text)
+    return "\n".join(result)
 
 
 def memory():
@@ -62,8 +124,9 @@ def events(pipe, run=RUN, state=STATE, boot=BOOT):
             current.replace(state/"ANTERIOR.TXT")
     except OSError as exc:
         print("Falha ao preservar registro anterior", exc, flush=True)
-    header = "AEGIS OS 0.4.4 | " + platform.machine() + " | segundos desde o boot"
+    header = "AEGIS OS 0.4.5 | " + platform.machine() + " | segundos desde o boot"
     lines = deque(maxlen=32)
+    data = (header + "\r\n").encode("ascii")
     event = "BOOT"
     while event:
         try:

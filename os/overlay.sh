@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 # Called from build.sh in a private mount namespace on a disposable Linux builder.
-[[ $EUID == 0 && -f "$1" && "$1" == "$PWD"/tmp.*/AEGIS-OS-0.4.4-Pi1Bplus-armhf.img ]]
+[[ $EUID == 0 && -f "$1" && "$1" == "$PWD"/tmp.*/AEGIS-OS-0.4.5-Pi1Bplus-armhf.img ]]
 root=$(mktemp -d)
 loop=$(losetup --find --show --partscan "$1")
 cleanup() {
@@ -66,7 +66,7 @@ install -Dm644 os/files/openbox.xml "$root/etc/aegis/openbox.xml"
 install -Dm644 os/files/issue "$root/etc/issue"
 install -Dm755 os/files/console "$root/usr/local/lib/aegis/console"
 install -Dm755 os/files/session "$root/usr/local/lib/aegis/session"
-echo 0.4.4 > "$root/etc/aegis/image-version"
+echo 0.4.5 > "$root/etc/aegis/image-version"
 mkdir -p "$root/opt/aegis"
 # Include only project runtime data from the checked ZIP, never the checkout or .git.
 unzip -q downloads/AEGIS-Linux-atualizado.zip 'aegis/*' 'aegis-linux/*' 'content/*' -d "$root/opt/aegis"

@@ -31,6 +31,8 @@ def sources():
 def build(sign_key=None, public_key=None):
     if public_key and not sign_key:
         raise ValueError("Informe também --sign-key.")
+    if sign_key and Path(sign_key).resolve().is_relative_to(ROOT.resolve()):
+        raise ValueError("Guarde a chave privada fora da árvore do projeto.")
     output = ROOT / "downloads"
     output.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=output) as temp:
@@ -51,17 +53,20 @@ def build(sign_key=None, public_key=None):
         signature = Path(temp) / "update.sig"
         if sign_key:
             subprocess.run(["/usr/bin/openssl", "pkeyutl", "-sign", "-rawin", "-inkey", str(sign_key),
-                            "-in", str(meta), "-out", str(signature)], check=True)
+                            "-in", str(meta), "-out", str(signature)], check=True, timeout=60)
             if public_key:
-                subprocess.run(["/usr/bin/openssl", "pkeyutl", "-verify", "-pubin", "-rawin",
-                                "-inkey", str(public_key), "-in", str(meta), "-sigfile", str(signature)],
-                               check=True, timeout=10)
+                key = Path(public_key).read_bytes()
+            else:
+                key = subprocess.run(["/usr/bin/openssl", "pkey", "-in", str(sign_key), "-pubout"],
+                                     stdout=subprocess.PIPE, check=True, timeout=60).stdout
+            # Use the same algorithm and exact bytes that the client verifies.
+            updates.verify_signature(meta.read_bytes(), signature.read_bytes(), key=key)
         if not sign_key and (output / "update.sig").exists():
             raise ValueError("Já há uma assinatura. Assine novamente ou retire a assinatura anterior.")
         bundle.replace(output / bundle.name)
-        meta.replace(output / meta.name)
         if sign_key:
             signature.replace(output / signature.name)
+        meta.replace(output / meta.name)
         print(meta.name, info)
 
 

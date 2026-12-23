@@ -11,6 +11,8 @@ from . import library, cards, lookup, study
 
 ASSETS = {
     "index.html": "text/html",
+    "brand.png": "image/png",
+    "brand-light.png": "image/png",
     "library.js": "text/javascript",
     "control.js": "text/javascript",
     "control.css": "text/css",
@@ -53,7 +55,7 @@ def session(app, database, diagnostics, updater=None, power=None, wifi=None, con
             if mime == "application/json":
                 data = json.dumps(data, ensure_ascii=False).encode()
             self.send_response(status)
-            self.send_header("Content-Type", mime + "; charset=utf-8")
+            self.send_header("Content-Type", mime if mime.startswith("image/") else mime + "; charset=utf-8")
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("Referrer-Policy", "no-referrer")
