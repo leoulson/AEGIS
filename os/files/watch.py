@@ -89,7 +89,7 @@ def collect(stream, tail, wait):
             return
 
 
-def monitor(task, marker, native, timeout, confirmation, stall, tail):
+def monitor(task, marker, native, timeout, confirmation, stall, tail, ask=False):
     deadline = time.monotonic() + timeout
     last, pulse = "", None
     while True:
@@ -128,6 +128,12 @@ def monitor(task, marker, native, timeout, confirmation, stall, tail):
             return 1
         collect(task.stdout, tail, .2)
     ok = task.returncode == 0 and last == "READY"
+    # The native view creates its first pulse in accept(), after the user
+    # confirms the rendered window. READY alone can also come from the updater.
+    if ok and ask and not marker.with_name("pulse").is_file():
+        record("NOACK")
+        print("A confirmação da janela não foi registrada.")
+        return 1
     record("EXIT" if ok else "FAIL")
     if not ok:
         print("Abertura interrompida em", last or "STARTX", "· código", task.returncode)
@@ -141,9 +147,14 @@ def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
     folder = Path.home()/".local/state/aegis"
     folder.mkdir(parents=True, exist_ok=True)
     pending = folder/"video-pending"
-    # A classic session or a 0.4.2 marker cannot vouch for the new interface.
+    # A classic session or an older marker cannot vouch for the new interface.
     profile = "classic" if classic else "safe" if safe else mode
-    confirmed = folder/f"{profile}-044-ok"
+    confirmed = folder/f"{profile}-045-ok"
+    if pending.exists():
+        # Interrupted power can bypass the failure cleanup. A later successful
+        # classic trial must not silently re-enable the interrupted panel.
+        for name in ("safe", "native"):
+            (folder/f"{name}-045-ok").unlink(missing_ok=True)
     ask = native and (classic or pending.exists() or not confirmed.exists())
     pending.touch()
     label = "interface clássica" if classic else "interface nova" if native else mode
@@ -159,9 +170,14 @@ def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
                    AEGIS_STAGE=str(marker), AEGIS_WATCH=str(int(native)), AEGIS_CONFIRM=str(int(ask)),
                    AEGIS_SECONDS=str(confirmation), AEGIS_CLASSIC=str(int(classic)))
         tail = bytearray()
-        task = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
+        try:
+            task = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
+        except OSError:
+            record("STARTERR")
+            print("Não foi possível abrir o X11. Consulte D para o diagnóstico.")
+            return 1
         with task.stdout:
-            result = monitor(task, marker, native, timeout, confirmation, stall, tail)
+            result = monitor(task, marker, native, timeout, confirmation, stall, tail, ask)
             collect(task.stdout, tail, .02)
         if runtime != Path("/dev/shm"):
             try:
@@ -173,12 +189,30 @@ def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
             confirmed.touch()
         pending.unlink(missing_ok=True)
     else:
+        confirmed.unlink(missing_ok=True)
         print("D mostra o diagnóstico · E exporta · 7 abre a interface clássica · 8 abre o leitor em texto.")
     return result
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "text":
-        record("TEXT")
+    mode = sys.argv[1]
+    if mode in ("text", "rescue"):
+        record(mode.upper())
         sys.exit(0)
-    sys.exit(export() if sys.argv[1] == "export" else supervise(sys.argv[1]))
+    if mode == "summary":
+        import bootlog
+        print("Inicialização anterior")
+        print(bootlog.summary(bootlog.STATE/"ANTERIOR.TXT"))
+        print("\nInicialização atual")
+        print(bootlog.summary(RUNTIME/"AEGIS.TXT"))
+        sys.exit(0)
+    if mode == "export":
+        sys.exit(export())
+    if mode not in ("auto", "safe", "native"):
+        sys.exit(2)
+    try:
+        sys.exit(supervise(mode))
+    except OSError:
+        record("STARTERR")
+        print("Não foi possível supervisionar a abertura. Confira o armazenamento.")
+        sys.exit(1)

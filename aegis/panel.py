@@ -99,13 +99,21 @@ def system_status(database):
 
 
 def summary(database, *, home=False):
-    """Read all counters and recent titles in one SQLite snapshot, without loading bodies."""
+    """Skip unused counts on the home screen. Keep all displayed data in one snapshot."""
     with closing(library.connect(database)) as db:
         db.execute("BEGIN")
         categories = [(row[0], row[1]) for row in db.execute(
             "SELECT category, count(*) FROM documents GROUP BY category ORDER BY category COLLATE NOCASE")]
-        result = dict(categories=categories, total=sum(count for _, count in categories),
-                      favorites=0, cards=0, recent=[])
+        result = dict(categories=categories, total=sum(count for _, count in categories), recent=[])
+        if lookup.exists(db, "recent_reads"):
+            result["recent"] = [dict(row) for row in db.execute("""SELECT d.id,d.title,d.category
+                FROM recent_reads r JOIN documents d ON d.id=r.doc ORDER BY r.seq DESC LIMIT 3""")]
+        if home:
+            result["entries"] = result["recent"] or [dict(row) for row in db.execute(
+                """SELECT id,title,category FROM documents WHERE category NOT IN
+                   ('Tecnologia','Governança','Sobre o projeto') ORDER BY title,id LIMIT 3""")]
+            return result
+        result.update(favorites=0, cards=0)
         if lookup.exists(db, "favorites"):
             result["favorites"] = db.execute(
                 "SELECT count(*) FROM favorites f JOIN documents d ON d.id=f.id").fetchone()[0]
@@ -115,11 +123,25 @@ def summary(database, *, home=False):
                 JOIN documents d ON d.id=c.id
                 JOIN sections q ON q.card=c.id AND q.id='caso'
                 JOIN sections a ON a.card=c.id AND a.id='resposta'""").fetchone()[0]
-        if lookup.exists(db, "recent_reads"):
-            result["recent"] = [dict(row) for row in db.execute("""SELECT d.id,d.title,d.category
-                FROM recent_reads r JOIN documents d ON d.id=r.doc ORDER BY r.seq DESC LIMIT 3""")]
-        if home:
-            result["entries"] = result["recent"] or [dict(row) for row in db.execute(
-                """SELECT id,title,category FROM documents WHERE category NOT IN
-                   ('Tecnologia','Governança','Sobre o projeto') ORDER BY title,id LIMIT 3""")]
         return result
+
+
+def flashcards(database):
+    """Only the GTK list needs this projection. Never retain every answer in memory."""
+    with closing(library.connect(database)) as db:
+        return [dict(row) for row in db.execute("""SELECT c.id, d.title, d.category,
+            c.digest, f.id IS NOT NULL AS saved
+            FROM cards c JOIN documents d ON d.id=c.id
+            JOIN sections q ON q.card=c.id AND q.id='caso'
+            JOIN sections a ON a.card=c.id AND a.id='resposta'
+            LEFT JOIN favorites f ON f.id=c.id
+            ORDER BY d.category, d.title""")]
+
+
+def card_text(database, card):
+    """Only reveal content belonging to the version that was selected."""
+    with closing(library.connect(database)) as db:
+        return db.execute("""SELECT q.body AS question, a.body AS answer
+            FROM cards c JOIN sections q ON q.card=c.id AND q.id='caso'
+            JOIN sections a ON a.card=c.id AND a.id='resposta'
+            WHERE c.id=? AND c.digest=?""", (card["id"], card["digest"])).fetchone()

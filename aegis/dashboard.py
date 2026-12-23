@@ -142,16 +142,18 @@ class Dashboard(Window):
 
     def poll(self):
         network, space = panel.system_status(self.database)
-        self.link.set_text(network)
-        self.free.set_text(space)
-        self.clock.set_text(time.strftime("%H:%M"))
+        for widget, value in ((self.link, network), (self.free, space), (self.clock, time.strftime("%H:%M"))):
+            if widget.get_text() != value:
+                widget.set_text(value)
         return True
 
     def sidebar(self, summary):
         side = Gtk.Box(orientation=VERT, name="sidebar")
-        logo = pack(side, Gtk.Box(spacing=9, margin_start=16, margin_top=12, margin_bottom=12))
-        pack(logo, visual.icon("shield", size=29))
-        pack(logo, Gtk.Label(label="AEGIS", name="brand"))
+        self.logo = pack(side, visual.brand(132))
+        self.logo.set_halign(Gtk.Align.START)
+        self.logo.set_margin_start(17)
+        self.logo.set_margin_top(10)
+        self.logo.set_margin_bottom(10)
         items = Gtk.Box(orientation=VERT, spacing=3, margin_start=8, margin_end=8, margin_bottom=10)
         pack(side, scroller(items), True)
 
@@ -201,7 +203,7 @@ class Dashboard(Window):
             self.icons[name] = Gtk.Image()
             return self.icons[name]
 
-        self.small_logo = pack(self.tools, visual.icon("shield", size=22))
+        self.small_logo = pack(self.tools, visual.brand(88))
         self.small_logo.set_margin_start(10)
         self.small_logo.set_no_show_all(True)
         self.burger = tool("Menu de navegação · F9", self.toggle_side, symbol("menu"))
@@ -222,6 +224,8 @@ class Dashboard(Window):
 
     def refresh_icons(self):
         dark = self.theme["theme"] == "dark"
+        if isinstance(self.small_logo, Gtk.Image):
+            self.small_logo.set_from_pixbuf(visual.brand_pixbuf(88, not dark))
         for name, image in self.icons.items():
             symbol = ("sun" if dark else "moon") if name == "theme" else name
             image.set_from_pixbuf(visual.pixbuf(symbol, "#d1e4e9" if dark else "#345664", 18))
@@ -289,7 +293,7 @@ class Dashboard(Window):
             _, narrow, tiny = self.layout
             visible = self.side.get_visible()
             self.cover.set_visible(not tiny and not (narrow and visible))
-            self.small_logo.set_visible(not visible and not tiny)
+            self.small_logo.set_visible(not visible)
             self.gear.set_visible(not visible)
             self.smaller.set_visible(not tiny and not (narrow and visible))
             self.bigger.set_visible(not tiny and not (narrow and visible))

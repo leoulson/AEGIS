@@ -27,9 +27,6 @@ PATHS = {
     "next": "M9 5l7 7-7 7",
     "read": "M12 6Q6 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15",
 }
-SHIELD = ('<path fill="#eaa56c" d="M12 1 22 5v6c0 6-5 10-10 12C7 21 2 17 2 11V5Z"/>'
-          '<path fill="#173833" d="M10.3 6h3.4v3.6h3.6V13h-3.6v3.6h-3.4V13H6.7V9.6h3.6Z"/>')
-
 # An ink drawing of three bound volumes, shared by both themes.
 BOOK = """
 <g stroke="#356058" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">
@@ -62,7 +59,7 @@ def pixbuf(name, color, size):
         body, view, width = BOOK, "0 0 300 150", 2 * size
     else:
         view, width = "0 0 24 24", size
-        body = SHIELD if name == "shield" else (
+        body = (
             f'<path d="{PATHS[name]}" stroke="{color}" stroke-width="1.8" '
             'stroke-linejoin="round" stroke-linecap="round" fill="none"/>')
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{size}" viewBox="{view}">{body}</svg>'
@@ -77,8 +74,6 @@ def pixbuf(name, color, size):
 def artwork():
     for size in (102, 144):
         yield "cover", "", size
-    for size in (22, 29):
-        yield "shield", "#bcd1d9", size
     for name in ("home", "books", "saved", "cards", "clock", "calc"):
         yield name, "#bcd1d9", 18
     yield "settings", "#dae8e1", 18

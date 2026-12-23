@@ -39,11 +39,18 @@ html,body{margin:0;min-height:100%}
 #aegis-library input{width:100%;min-width:0;border:0;background:transparent}
 #aegis-library input::placeholder{color:var(--soft);opacity:1}
 #aegis-library header{
- display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:14px 24px;
+ display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:9px 24px;
  border-bottom:1px solid var(--line);background:var(--panel)
 }
-#aegis-library .brand{display:flex;align-items:center;gap:9px;font-weight:750;letter-spacing:.15em;color:var(--accent);font-size:19px}
-#aegis-library .brand svg{width:25px;height:27px}
+#aegis-library .brand{display:block;width:132px;flex:none}
+#aegis-library .brand img{display:block;width:100%;height:auto}
+#aegis-library .brand .on-dark{display:none}
+@media(prefers-color-scheme:dark){
+ #aegis-library:not([data-theme=light]) .brand .on-dark{display:block}
+ #aegis-library:not([data-theme=light]) .brand .on-light{display:none}
+}
+#aegis-library[data-theme=dark] .brand .on-dark,#aegis-library[data-contrast=true] .brand .on-dark{display:block}
+#aegis-library[data-theme=dark] .brand .on-light,#aegis-library[data-contrast=true] .brand .on-light{display:none}
 #aegis-library .offline{display:flex;align-items:center;gap:8px;font-size:12px;margin-left:auto;color:var(--soft)}
 #aegis-library .shell{display:grid;grid-template-columns:190px minmax(0,1fr);flex:1}
 #aegis-library .navigation{background:var(--rail);border-right:1px solid var(--line);padding:24px 12px}
@@ -167,9 +174,9 @@ html,body{margin:0;min-height:100%}
 </style>
 <div id="aegis-library" lang="pt-BR" aria-label="Biblioteca médica AEGIS">
  <header>
-  <div class="brand">
-   <svg aria-hidden="true" viewBox="0 0 26 29"><path fill="currentColor" d="M13 1 24 5v8c0 7-5 11-11 15C7 24 2 20 2 13V5Z"/>
-    <path fill="var(--panel)" d="M11 7h4v5h5v4h-5v5h-4v-5H6v-4h5z"/></svg>AEGIS
+  <div class="brand" role="img" aria-label="AEGIS">
+   <img class="on-dark" src="brand.png" alt="" width="280" height="95">
+   <img class="on-light" src="brand-light.png" alt="" width="280" height="95">
   </div>
   <span class="offline" id="network" role="status">Acervo local</span><time id="os-time" hidden></time></header>
  <div class="shell">

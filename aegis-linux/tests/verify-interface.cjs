@@ -24,6 +24,14 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
       return route.abort();
     });
     await page.goto(localURL);
+    for (const [scheme,asset] of [["light","brand-light.png"],["dark","brand.png"]]) {
+      await page.emulateMedia({colorScheme:scheme});
+      const mark = page.locator('.brand img:visible');
+      assert.equal(await mark.getAttribute('src'),asset);
+      assert.equal(await mark.evaluate(el=>el.naturalWidth),280);
+      const box = await mark.boundingBox();
+      assert.ok(box.x <= 25 && box.y <= 15 && box.width >= 100);
+    }
     await page.locator('.book').nth(29).waitFor();
     assert.equal(await page.locator('.book').count(),30);
     if (process.env.AEGIS_QA) {

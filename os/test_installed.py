@@ -24,6 +24,7 @@ with tempfile.TemporaryDirectory() as tmp:
             if window.get_mapped() and hasattr(window, "rows") and window.rows:
                 if stage.read_text() == "PAINT" and not signals:
                     assert window.is_modern and not pulse.exists()
+                    assert window.logo.get_pixbuf().get_width() == 132 and window.logo.get_mapped()
                     window.confirm_button.clicked()
                     assert stage.read_text() == "READY" and window.confirm_button is None
                     assert len(window.rows) <= 3 and not window.center

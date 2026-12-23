@@ -69,6 +69,11 @@ class Settings(Gtk.Box):
         self.buttons = {}
         self.side = pack(self, Gtk.Box(orientation=VERT, name="sidebar"))
         self.side.set_size_request(172, -1)
+        from .visual import brand
+        logo = pack(self.side, brand(110))
+        logo.set_halign(Gtk.Align.START)
+        logo.set_margin_start(16)
+        logo.set_margin_top(9)
         back = pack(self.side, self.button("‹  Voltar", window.close_settings))
         back.set_margin_top(8)
         back.set_margin_bottom(6)

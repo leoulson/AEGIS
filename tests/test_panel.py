@@ -43,6 +43,17 @@ class PanelTests(unittest.TestCase):
         second = panel.summary(self.db, home=True)
         self.assertEqual([x["id"] for x in second["entries"]], ["pediatria.bronquiolite"])
 
+    def test_flashcard_list_defers_text_and_respects_digest(self):
+        library.prepare(self.db, bundled=library.BUNDLED)
+        library.favorite(self.db, "pediatria.bronquiolite", True)
+        rows = panel.flashcards(self.db)
+        self.assertEqual(len(rows), 60)
+        for item, full in zip(rows, study.read(self.db, "cards")):
+            self.assertEqual(item, {k:full[k] for k in ("id", "category", "title", "saved", "digest")})
+            self.assertEqual(dict(panel.card_text(self.db, item)),
+                             {k:full[k] for k in ("question", "answer")})
+        self.assertIsNone(panel.card_text(self.db, dict(rows[0], digest="changed")))
+
     def test_extended_appearance_roundtrip(self):
         with patch.dict(os.environ, XDG_CONFIG_HOME=str(self.root)):
             opts = dict(theme="dark", font=18, contrast=True, scale=110)

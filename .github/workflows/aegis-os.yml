@@ -2,9 +2,12 @@ name: AEGIS OS · Raspberry Pi 1 Model B+
 on:
   workflow_dispatch:
   push:
-    branches: [codex/aegis-os-0.4.4]
+    branches: [codex/aegis-os-0.4.5]
 permissions:
   contents: read
+  id-token: write
+  attestations: write
+  artifact-metadata: write
 concurrency:
   group: image-${{ github.ref }}
   cancel-in-progress: true
@@ -33,9 +36,17 @@ jobs:
           Xvfb :15 -ac -nolisten tcp -screen 0 800x480x24 &
           trap 'kill "$!" || true' EXIT
           AEGIS_ARM_TEST=1 bash os/build.sh
+      - name: Atestar imagem, aplicativo e manifesto do mesmo código
+        if: github.repository == 'leoulson/AEGIS' && github.event_name == 'push'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: |
+            dist/AEGIS-OS-0.4.5-Pi1Bplus-armhf.img.xz
+            downloads/AEGIS-Linux-atualizado.zip
+            downloads/update.json
       - uses: actions/upload-artifact@v4
         with:
-          name: AEGIS-OS-0.4.4-Pi1Bplus-armhf
+          name: AEGIS-OS-0.4.5-Pi1Bplus-armhf
           path: dist/
           if-no-files-found: error
           compression-level: 0

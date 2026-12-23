@@ -33,7 +33,12 @@ with tempfile.TemporaryDirectory() as tmp:
             win = next(w for w in Gtk.Window.list_toplevels() if isinstance(w, native.Window))
             assert win.get_mapped() and (1 <= len(win.rows) <= 3 if win.is_modern else len(win.rows) == 63)
             assert win.is_modern == (classic == "0")
+            assert win.logo.get_pixbuf().get_width() == (132 if win.is_modern else 88)
             if win.is_modern:
+                mark = win.logo if win.side.get_visible() else win.small_logo
+                assert mark.get_mapped() and mark.get_pixbuf().get_width() >= 88
+                x, y = mark.translate_coordinates(win, 0, 0)
+                assert 0 <= x <= 24 and 0 <= y <= 20, (x,y)
                 assert win.cover.get_pixbuf() is not None
                 assert all(image.get_pixbuf() is not None for image in win.icons.values())
                 assert win.stack.get_visible_child_name() == "home"
@@ -91,7 +96,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 win.navigation[2].clicked()
             else:
                 win.filter.set_active(2)
-            assert len(win.rows) == 60
+            assert len(win.rows) == 60 and not any("answer" in item for item in win.rows)
             win.open_row(0)
             win.actions.get_children()[2].clicked()
             assert len(win.actions.get_children()) == 4

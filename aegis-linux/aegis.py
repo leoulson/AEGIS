@@ -171,8 +171,8 @@ def install(upgrade=False, database=None, pending=None):
             subprocess.run([sys.executable, "-I", "-B", str(staged / "aegis.py"),
                             "--db", str(database), "--check"], check=True, timeout=45, capture_output=True)
         if database.exists():
-            backup = database.with_name("backup-" + uuid4().hex + ".sqlite3")
-            library.snapshot(database, backup)
+            from aegis import study
+            backup = study.backup_before_update(database)
             print("Backup do acervo em", backup)
         if upgrade:
             previous = target.with_name(target.name + "-anterior-" + uuid4().hex)
@@ -520,7 +520,8 @@ def main():
         elif args.install or args.upgrade:
             if args.upgrade and updates.requires_signature():
                 raise RuntimeError("Use o lançador instalado com --update-from e o pacote assinado.")
-            install(args.upgrade, database)
+            with library.exclusive(database.with_suffix(".lock")):
+                install(args.upgrade, database)
         elif args.enable_autostart or args.disable_autostart:
             autostart(args.enable_autostart)
         elif args.enable_labwc or args.disable_labwc:

@@ -3,6 +3,7 @@ from io import BytesIO
 import os
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 from unittest.mock import call, patch
 sys.path.insert(0, str(Path(__file__).parent/"files"))
@@ -22,8 +23,11 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
         assert not list(fat.iterdir())
         previous = (state/"AEGIS.TXT").read_bytes()
         assert b"GTK" in (state/"ANTERIOR.TXT").read_bytes()
-        assert b"0.4.4" in previous and b"CLASSIC" in previous
+        assert b"0.4.5" in previous and b"CLASSIC" in previous
         assert b"UNSEEN" in previous and b"user query" not in previous
+        assert "UNSEEN" in bootlog.summary(state/"AEGIS.TXT")
+        assert "Sem registro de encerramento" in bootlog.summary(state/"ANTERIOR.TXT")
+        assert "indisponível" in bootlog.summary(state/"absent")
         with patch.object(Path, "is_mount", return_value=True):
             bootlog.events(BytesIO(b"SAFE\nREADY\nSTALL\nEXPORT\n"), run, state, fat)
         assert (fat/"ANTERIOR.TXT").read_bytes() == previous
@@ -35,6 +39,18 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
         assert (run/"result").read_bytes().startswith(b"ERROR ")
         assert (fat/"AEGIS.TXT").read_bytes() == old
         assert b"TEXT" in (state/"AEGIS.TXT").read_bytes()
+        bootlog.events(BytesIO(b"AUTO\nREADY\nEXIT\nSAFE\nX11\nPAINT\nUNSEEN\nRESCUE\n"), run, state, fat)
+        report = bootlog.summary(run/"AEGIS.TXT")
+        assert "SAFE" in report and "UNSEEN" in report and "PAINT" in report
+        assert "automatico" in report and "EXIT" not in report
+        assert (fat/"AEGIS.TXT").read_bytes() == old
+        (run/"malformed").write_bytes(b"1.0s SAFE X 230 MiB disponiveis\n"
+                                      b"junk X11 skip 2 MiB disponiveis\n"
+                                      b"nan X11 skip 2 MiB disponiveis\n"
+                                      b"3.5s GTK X 210 MiB disponiveis\n"
+                                      b"3.8s FAIL X 220 MiB disponiveis\n")
+        report = bootlog.summary(run/"malformed")
+        assert "GTK (+2.5 s)" in report and "210 MiB" in report and "skip" not in report
         bootlog.events(BytesIO(b"X11\n" * 100), run, state, fat)
         assert len((state/"AEGIS.TXT").read_bytes().splitlines()) == 33
     print("Registro limitado, última etapa antes de PAINT, exportação e bootfs ausente OK")
@@ -45,8 +61,15 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
 
         pending = root/".local/state/aegis/video-pending"
         pending.parent.mkdir(parents=True)
-        (pending.parent/"safe-ok").touch()
-        classic = 'test "$AEGIS_SAFE:$AEGIS_CLASSIC:$AEGIS_CONFIRM" = 1:1:1; echo READY > "$AEGIS_STAGE"'
+        (pending.parent/"safe-044-ok").touch()
+        confirmed = pending.parent/"safe-045-ok"
+        ack = 'touch "$(dirname "$AEGIS_STAGE")/pulse"; echo READY > "$AEGIS_STAGE"'
+        assert launch('test "$AEGIS_CONFIRM" = 1; echo READY > "$AEGIS_STAGE"') == 1
+        record.assert_called_with("NOACK")
+        assert not confirmed.exists() and pending.exists()
+        assert watch.supervise("safe", [str(root/"absent-startx")]) == 1
+        record.assert_called_with("STARTERR")
+        classic = 'test "$AEGIS_SAFE:$AEGIS_CLASSIC:$AEGIS_CONFIRM" = 1:1:1; ' + ack
         assert launch(classic, "safe") == 0
         assert call("CLASSIC") in record.call_args_list
         assert not pending.exists()
@@ -70,7 +93,7 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
             sleep .3
             echo READY > "$AEGIS_STAGE"'''):
             record.reset_mock()
-            assert launch(install + followup) == 0
+            assert launch(ack + '; ' + install + followup) == 0
             record.assert_has_calls([call("READY"), call("VERIFY")])
             record.assert_called_with("EXIT")
             assert not pending.exists()
@@ -86,9 +109,13 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
         assert not pending.exists()
         assert launch('test "$AEGIS_CONFIRM" = 0; echo READY > "$AEGIS_STAGE"; sleep .5') == 0
         assert launch(classic, "safe") == 0
-        assert launch('test "$AEGIS_CONFIRM:$AEGIS_CLASSIC:$AEGIS_SAFE" = 1:0:0; echo READY > "$AEGIS_STAGE"', "native") == 0
+        assert launch('test "$AEGIS_CONFIRM:$AEGIS_CLASSIC:$AEGIS_SAFE" = 1:0:0; ' + ack, "native") == 0
         pending.touch()
-        assert launch('test "$AEGIS_CONFIRM" = 1; echo READY > "$AEGIS_STAGE"') == 0
+        assert confirmed.exists()
+        assert launch(classic, "safe") == 0
+        assert not confirmed.exists()
+        assert launch('test "$AEGIS_CONFIRM" = 1; ' + ack) == 0
+        assert confirmed.exists()
         assert launch('head -c 131072 /dev/zero; echo fim >&2; echo READY > "$AEGIS_STAGE"') == 0
         tail = (root/"aegis-x11.log").read_bytes()
         assert len(tail) == watch.TAIL_LIMIT and tail.endswith(b"fim\n")
@@ -96,3 +123,42 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
             assert launch('test "$AEGIS_WATCH:$AEGIS_CLASSIC:$AEGIS_SAFE" = 0:0:0; echo READY > "$AEGIS_STAGE"; sleep .9') == 0
         record.assert_called_with("EXIT")
     print("B+ · tempo, confirmação, congelamento, falha, inatividade e retorno OK")
+
+    # Execute the real console dispatch without launching X or reading the host card.
+    script = Path(__file__).with_name("files").joinpath("console").read_text()
+    script = (script.replace("/usr/bin/python3", "mock_client")
+              .replace("/boot/firmware/", "$HOME/boot/")
+              .replace("/opt/aegis", "$HOME")
+              .replace("/proc/device-tree/model", "/dev/null"))
+    setup = """
+stty() { :; }
+read() {
+    if [[ $1 != -rst ]]; then exit 0; fi
+    if [[ $2 = 8 && $cancel = yes ]]; then return 0; fi
+    return 142
+}
+mock_client() {
+    echo "CLIENT $2"
+    if [[ $2 = auto || $2 = safe ]]; then return "$xresult"; fi
+    return 0
+}
+"""
+
+    def boot(fail=True, cancel=False):
+        proc = subprocess.run(["bash", "-c", setup + script], capture_output=True, text=True,
+                              env=dict(os.environ, xresult=str(int(fail)), cancel="yes" if cancel else "no"),
+                              check=True, timeout=3)
+        assert proc.stdout.count("Recuperação offline") == 1
+        return [line.removeprefix("CLIENT ") for line in proc.stdout.splitlines() if line.startswith("CLIENT ")]
+
+    assert boot(fail=False) == ["auto"]
+    assert boot() == ["auto", "rescue", "aegis.reader"]
+    assert boot(cancel=True) == ["auto"]
+    (fat/"AEGIS-SAFE.TXT").touch()
+    assert boot() == ["safe", "rescue", "aegis.reader"]
+    pending.touch()
+    assert boot() == ["rescue", "aegis.reader"]
+    assert boot(cancel=True) == []
+    (fat/"AEGIS-TEXT.TXT").touch()
+    assert boot() == ["text", "aegis.reader"]
+    print("Console · resgate automático em texto, cancelamento, prioridade e retorno sem repetição OK")

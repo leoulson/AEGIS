@@ -3,7 +3,7 @@ from contextlib import closing
 import os
 import sqlite3
 import time
-from . import startup
+from . import startup, panel
 
 import gi
 gi.require_version("Gtk", "3.0")
@@ -185,7 +185,11 @@ class Window(Gtk.Window):
         self.add(outer)
         header = Gtk.Box(spacing=5, name="bar")
         outer.pack_start(header, False, False, 0)
-        header.pack_start(Gtk.Label(label="AEGIS", name="brand", margin=9), False, False, 0)
+        from .visual import brand
+        self.logo = brand(88)
+        self.logo.set_margin_start(9)
+        self.logo.set_margin_end(5)
+        header.pack_start(self.logo, False, False, 0)
         for title, action in (("_Acervo", self.home), ("_Cálculo", self.calculate),
                               ("At_ualizar", self.update), ("_Sair", self.close)):
             header.pack_start(button(title, action), False, False, 0)
@@ -266,7 +270,10 @@ class Window(Gtk.Window):
         try:
             if mode in (2, 3):
                 words = lookup.fold(term).split()
-                for item in study.read(self.database, "cards" if mode == 2 else "history"):
+                rows = panel.flashcards(self.database) if mode == 2 else study.read(self.database, "history")
+                if not words:
+                    self.rows = rows
+                for item in rows if words else ():
                     title = lookup.fold(item["title"] + " " + item["category"])
                     if all(word in title for word in words):
                         self.rows.append(item)
@@ -299,6 +306,13 @@ class Window(Gtk.Window):
         doc = library.read(self.database, item["id"])
         if not doc:
             return self.home()
+        if self.current_mode() == 2:
+            content = panel.card_text(self.database, item)
+            if content is None:
+                self.home()
+                self.status.set_text("A ficha mudou. Selecione novamente o cartão.")
+                return
+            item = dict(item, **dict(content))
         study.change(self.database, dict(action="open", id=item["id"]))
         for child in self.actions.get_children():
             child.destroy()

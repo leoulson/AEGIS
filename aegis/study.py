@@ -1,6 +1,11 @@
 """Local reading history, home preferences and case-based flashcards."""
 from contextlib import closing
+from hashlib import sha256
 import json
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import warnings
 from uuid import uuid4
 
 from . import library
@@ -58,6 +63,38 @@ def read(path, page):
         else:
             raise ValueError("Página desconhecida.")
         return [dict(r) for r in rows]
+
+
+def backup_before_update(path):
+    """Keep three exact, verified automatic copies per database. Caller serializes updates."""
+    if not path.exists():
+        return None
+    key = sha256(os.fsencode(path.name)).hexdigest()[:12]
+    copies = []
+    for item in path.parent.glob(f"backup-auto-{key}-*.sqlite3"):
+        match = library.AUTO_BACKUP.fullmatch(item.name)
+        if match and not item.is_symlink() and item.is_file() and item != path:
+            copies.append((int(match[2]), item, match[3]))
+    copies.sort(reverse=True)
+    number = copies[0][0] + 1 if copies else 1
+    with TemporaryDirectory(dir=path.parent) as folder:
+        staged = Path(folder) / "backup.db"
+        library.snapshot(path, staged)
+        target = path.with_name(f"backup-auto-{key}-{number}-{library.file_digest(staged)}.sqlite3")
+        library.publish_copy(staged, target)
+    # Never delete manual, legacy or altered copies. No clock or network is needed.
+    if len(copies) >= 3:
+        verified = 1
+        for _, item, digest in copies:
+            try:
+                if item.is_symlink() or library.has_journal(item) or library.file_digest(item) != digest:
+                    continue
+                verified += 1
+                if verified > 3:
+                    item.unlink()
+            except OSError as error:
+                warnings.warn(f"Cópia anterior mantida: {error}", RuntimeWarning)
+    return target
 
 
 def change(path, body):

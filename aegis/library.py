@@ -1,11 +1,14 @@
 """Shared SQLite catalog for the CLI and the local launcher."""
 from contextlib import closing, contextmanager
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sqlite3
 import tempfile
+from time import monotonic
 import warnings
 from uuid import uuid4
 from . import cards, lookup, integrity
@@ -174,28 +177,102 @@ def favorite(path, identifier, saved):
             db.execute("DELETE FROM favorites WHERE id=?", (identifier,))
 
 
+AUTO_BACKUP = re.compile(r"backup-auto-([0-9a-f]{12})-([0-9]{1,16})-([0-9a-f]{64})\.sqlite3")
+
+
+def file_digest(path):
+    digest = sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def has_journal(path):
+    return any(os.path.lexists(str(path) + suffix) for suffix in ("-wal", "-shm", "-journal"))
+
+
+def _sync_folder(folder):
+    fd = os.open(folder, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def publish_copy(staged, target):
+    """Install a private, durable backup on the same filesystem as its staging area."""
+    staged.chmod(0o600)
+    with staged.open("rb") as stream:
+        os.fsync(stream.fileno())
+    if os.path.lexists(target) or has_journal(target):
+        raise FileExistsError("Escolha um novo arquivo de backup.")
+    os.replace(staged, target)
+    _sync_folder(target.parent)
+
+
 def snapshot(source, destination, *, structural_only=False):
     """Publish a verified SQLite snapshot, including committed WAL pages."""
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent) as folder:
         temporary = Path(folder) / "snapshot.db"
         with closing(connect(source)) as original, closing(connect(temporary, "rwc")) as copy:
-            original.backup(copy)
+            # Connection.timeout does not bound backup() retries on a locked source.
+            deadline = monotonic() + 10
+
+            def progress(status, remaining, total):
+                # SQLITE_BUSY and SQLITE_LOCKED on Python 3.9+ (named from 3.11).
+                if status in (5, 6) and monotonic() >= deadline:
+                    raise RuntimeError("Banco ocupado. Feche os outros clientes e tente novamente.")
+
+            original.backup(copy, pages=64, progress=progress)
             copy.execute("PRAGMA journal_mode=DELETE")
+            if copy.execute("PRAGMA integrity_check(1)").fetchone()[0] != "ok":
+                raise ValueError("Falha de integridade da cópia do banco.")
+            # Older catalogues may lack these tables. Existing tables must remain readable.
+            for table, columns in (("study_settings", "id,data"), ("recent_reads", "seq,doc,opened"),
+                                   ("study_progress", "doc,digest,grade")):
+                if lookup.exists(copy, table):
+                    copy.execute(f"SELECT {columns} FROM {table} LIMIT 0")
         inspect_db(temporary, structural_only=structural_only)
-        temporary.chmod(0o600)
-        os.replace(temporary, destination)
+        publish_copy(temporary, destination)
+
+
+def _restore_target(database):
+    if database.is_symlink() or (database.exists() and not database.is_file()):
+        raise ValueError("O destino precisa ser um arquivo local regular.")
+    if has_journal(database):
+        raise RuntimeError("Banco com diário ativo. Feche os clientes e verifique o diário antes de restaurar.")
+    if database.exists():
+        info = database.stat()
+        return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
 
 
 def restore(database, source):
-    if source.resolve() == database.resolve():
+    if source.is_symlink() or not source.is_file():
+        raise ValueError("Selecione um arquivo de backup regular.")
+    original = _restore_target(database)
+    if source.resolve() == database.resolve() or (original and source.samefile(database)):
         raise ValueError("Selecione outro arquivo como backup.")
-    if any(Path(str(database) + suffix).exists() for suffix in ("-wal", "-shm", "-journal")):
-        raise RuntimeError("Banco com diário ativo. Feche os clientes e verifique o diário antes de restaurar.")
-    inspect_db(source)
+    automatic = AUTO_BACKUP.fullmatch(source.name)
+    if automatic and (has_journal(source) or file_digest(source) != automatic[3]):
+        raise ValueError("Cópia automática modificada. Selecione outro backup.")
+    database.parent.mkdir(parents=True, exist_ok=True)
     previous = None
-    if database.exists():
-        previous = database.with_name(database.name + ".anterior-" + uuid4().hex)
-        shutil.copy2(database, previous)
-    snapshot(source, database)
+    with tempfile.TemporaryDirectory(dir=database.parent) as folder:
+        staged = Path(folder) / "restore.db"
+        # Validate the exact copy to install before retaining or replacing any live data.
+        snapshot(source, staged)
+        if original:
+            previous = database.with_name(database.name + ".anterior-" + uuid4().hex)
+            preserved = Path(folder) / "previous.db"
+            # Raw copy deliberately preserves even an unreadable SQLite database.
+            shutil.copyfile(database, preserved)
+            if file_digest(preserved) != file_digest(database):
+                raise RuntimeError("Falha ao verificar a cópia do banco anterior.")
+            publish_copy(preserved, previous)
+        if _restore_target(database) != original:
+            raise RuntimeError("Banco alterado durante a restauração. Tente novamente.")
+        os.replace(staged, database)
+        _sync_folder(database.parent)
     return previous

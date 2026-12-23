@@ -22,6 +22,30 @@ def pixbuf(name, color, size):
         return None
 
 
+@lru_cache(maxsize=6)
+def brand_pixbuf(width, light=False):
+    """Same offline artwork in the installed and extracted layouts."""
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    app = root / "app"
+    if not app.is_dir():
+        app = root / "aegis-linux" / "app"
+    path = app / ("brand-light.png" if light else "brand.png")
+    try:
+        return GdkPixbuf.Pixbuf.new_from_file_at_scale(str(path), width, -1, True)
+    except GLib.Error:
+        return None
+
+
+def brand(width, light=False):
+    pix = brand_pixbuf(width, light)
+    if pix is None:
+        return Gtk.Label(label="AEGIS", name="brand")
+    mark = Gtk.Image.new_from_pixbuf(pix)
+    mark.get_accessible().set_name("AEGIS")
+    return mark
+
+
 def icon(name, color="#bcd1d9", size=18):
     data = pixbuf(name, color, size)
     if data:
