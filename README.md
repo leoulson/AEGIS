@@ -14,20 +14,11 @@ O **AEGIS** é uma biblioteca médica para estudar sem depender de uma conexão 
 
 Na 0.4.6, você pode salvar uma ficha em uma pasta, marcar **Revisar depois** e retomar a leitura sem conexão. Experimente pesquisar “pressão alta” ou “pedra nos rins”. O catálogo reconhece expressões comuns e siglas sem alterar o texto das fichas.
 
-**Telas da edição anterior, 0.4.5**
+**Telas da versão 0.4.6**
 
-| AEGIS Linux para PC | AEGIS OS para o B+ |
-| --- | --- |
-| [![AEGIS Linux](https://github.com/leoulson/AEGIS/releases/download/v0.4.5/AEGIS-0.4.5-linux.png)](https://github.com/leoulson/AEGIS/releases/download/v0.4.5/AEGIS-0.4.5-linux.png) | [![AEGIS OS](https://github.com/leoulson/AEGIS/releases/download/v0.4.5/AEGIS-0.4.5-claro.png)](https://github.com/leoulson/AEGIS/releases/download/v0.4.5/AEGIS-0.4.5-claro.png) |
+[![AEGIS 0.4.6. À esquerda, o AEGIS Linux em tema escuro com a seção Meu estudo. À direita, o AEGIS OS em tema claro com a opção Revisar depois e atalhos de teclado.](docs/assets/aegis-comparativo-0.4.6.png)](docs/assets/aegis-comparativo-0.4.6.png?raw=true)
 
-<details>
-<summary>Comparação da 0.4.4 em alta resolução</summary>
-
-[![AEGIS 0.4.4. À esquerda, o AEGIS Linux em tema escuro com filtros, lista de referências e diagnóstico. À direita, o AEGIS OS em tema claro com especialidades no menu lateral e sugestões de leitura.](docs/assets/aegis-comparativo-0.4.4.png)](docs/assets/aegis-comparativo-0.4.4.png?raw=true)
-
-[Abrir comparação em alta resolução (PNG, 2944 × 1488)](docs/assets/aegis-comparativo-0.4.4.png?raw=true)
-
-</details>
+[Abrir o comparativo em alta resolução (PNG, 2944 × 1488)](docs/assets/aegis-comparativo-0.4.6.png?raw=true)
 
 - **[AEGIS Linux](aegis-linux/LEIA-ME.md)** é o aplicativo para quem já tem o Linux instalado. Em um PC compatível, a interface completa reúne filtros por especialidade, lista de referências e diagnóstico do dispositivo.
 - **[AEGIS OS](os/README.md)** é a imagem de sistema para gravar no microSD do **Raspberry Pi 1 Model B+**. A interface GTK 3 reúne especialidades, favoritos, flashcards, histórico e calculadora na tela inicial. A opção **7** do menu de recuperação abre a interface clássica.
