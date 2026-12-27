@@ -10,7 +10,8 @@
     const note = byId('study-note');
     const names = {
       cards:'Flashcards', history:'Leituras', saved:'Salvos', search:'Busca',
-      calculator:'Calculadora', updates:'Atualizações', wifi:'Wi-Fi', settings:'Preferências', backup:'Recuperação'
+      calculator:'Calculadora', updates:'Atualizações', wifi:'Wi-Fi', settings:'Preferências', backup:'Recuperação',
+      organizer:'Meu estudo', organize:'Organizar referência'
     };
     const read = page => request('study?page=' + page);
     const change = (action, fields = {}) => request('study', {action, ...fields});
@@ -70,7 +71,7 @@
       const high = element('label','','remember-reading');
       high.append(contrast, document.createTextNode('Alto contraste'));
       const history = element('label', '', 'remember-reading');
-      history.append(remember, document.createTextNode('Guardar as últimas 20 leituras'));
+      history.append(remember, document.createTextNode('Guardar as últimas 20 leituras e a posição no texto'));
       const examples = element('p', 'Prévia do tamanho de leitura', 'study-text');
       font.onchange = () => { root.dataset.font = font.value; };
       const picks = prefs.shortcuts.map((key, i) => {
@@ -91,6 +92,7 @@
         save.disabled = true;
         try {
           await change('settings', {value});
+          if (!value.remember) leave(false);
           apply(value);
           note.textContent = 'Preferências salvas neste dispositivo.';
         } catch {
@@ -119,6 +121,8 @@
         const controls = element('div', '', 'study-actions');
         controls.append(cancel, button('Confirmar limpeza', async () => {
           try {
+            leave(false);
+            await lastOpen;
             await change('clear');
             body.replaceChildren(element('p', 'Histórico apagado. Os favoritos foram mantidos.'));
           } catch { note.textContent = 'Falha ao limpar o histórico.'; }
@@ -127,6 +131,70 @@
         cancel.focus();
       });
       body.append(clear);
+    }
+
+    function organizer({items, folders, suggestions}) {
+      const choices = [['review','Para revisar'], ['saved','Todos os favoritos'],
+        ['unsorted','Favoritos sem pasta'], ...folders.map(name => ['folder:' + name, name])];
+      const marked = items.filter(row => row.review);
+      const picker = select('Lista ou pasta', choices, marked.length ? 'review' : 'saved');
+      const list = element('div', '', 'study-list');
+      const label = element('label', 'Lista ou pasta', 'folder-label');
+      label.append(picker);
+      body.append(label, list);
+      function rowButton(row) {
+        const item = button(row.title, () => fullCard(row));
+        item.className = 'recent-read';
+        item.append(element('small', [row.category, row.folder, row.review && 'Para revisar']
+          .filter(Boolean).join(' · ')));
+        return item;
+      }
+      function draw() {
+        const rows = picker.value === 'review' ? marked : items.filter(row => row.saved &&
+          (picker.value === 'saved' || (picker.value === 'unsorted' ? !row.folder : 'folder:' + row.folder === picker.value)));
+        list.replaceChildren(...rows.map(rowButton));
+        if (!rows.length) list.append(element('p', 'Lista vazia. Abra uma referência e escolha Organizar para criar uma pasta ou marcar uma revisão.'));
+      }
+      picker.onchange = draw;
+      draw();
+      if (suggestions.length && prefs.remember) {
+        body.append(element('h3', 'Sugestões pelas suas leituras'), ...suggestions.map(rowButton));
+      }
+    }
+
+    function editor({items, folders}, {book, updated}) {
+      const entry = items.find(item => item.id === book.id);
+      const label = element('label', 'Pasta de favoritos', 'folder-label');
+      const folder = element('input', '');
+      folder.type = 'text';
+      folder.maxLength = 48;
+      folder.placeholder = 'Escolher ou criar uma pasta';
+      folder.value = entry?.folder || '';
+      const options = element('datalist', '');
+      options.id = 'study-folders';
+      folders.forEach(name => options.append(new Option(name, name)));
+      folder.setAttribute('list', options.id);
+      label.append(folder);
+      const review = element('input', '');
+      review.type = 'checkbox';
+      review.checked = Boolean(entry?.review);
+      const later = element('label', '', 'remember-reading');
+      later.append(review, document.createTextNode('Revisar depois'));
+      const save = button('Salvar organização', async () => {
+        const data = {id:book.id, folder:folder.value.trim(), review:review.checked};
+        save.disabled = true;
+        try {
+          await change('organize', data);
+          updated(data);
+          if (save.isConnected) dialog.close();
+        } catch {
+          if (save.isConnected) note.textContent = 'Não foi possível salvar. Confira o nome da pasta e tente novamente.';
+        } finally { save.disabled = false; }
+      });
+      body.append(element('h3', book.title), label, options,
+        element('small', 'Uma pasta salva a referência nos favoritos. Apague o nome para retirá-la da pasta.'),
+        later, save);
+      folder.focus();
     }
 
     function cards(rows) {
@@ -217,22 +285,54 @@
     }
 
     function backup() {
+      const listing = element('section', '');
+      const current = revision;
+      let sequence = 0;
+      async function refreshCopies() {
+        const seq = ++sequence;
+        try {
+          const copies = await read('backups');
+          if (seq !== sequence || current !== revision) return;
+          listing.replaceChildren(element('h3', 'Cópias nesta pasta (' + copies.length + ')'));
+          for (const file of copies.slice(0, 10)) {
+            const row = element('div', '', 'study-case');
+            const kind = file.automatic ? 'Automática' : 'Manual';
+            const size = (file.size / 1048576).toLocaleString('pt-BR', {maximumFractionDigits: 1});
+            const status = element('small', file.name);
+            const verify = button('Verificar', async () => {
+              verify.disabled = true;
+              try {
+                status.textContent = (await change('verify-backup', {name:file.name})).message;
+              } catch { status.textContent = 'Cópia indisponível ou inválida. Verifique o arquivo antes de restaurar.'; }
+              finally { verify.disabled = false; }
+            });
+            row.append(element('p', kind + ' · ' + file.date + ' · ' + size + ' MB'), verify, status);
+            listing.append(row);
+          }
+          if (copies.length > 10) listing.append(element('p', 'Exibindo as 10 mais recentes. Confira as demais pela opção 4 no terminal.'));
+        } catch { listing.textContent = 'Não foi possível listar as cópias locais.'; }
+      }
+      refreshCopies();
       const save = button('Criar backup verificado', async () => {
         save.disabled = true;
         try {
+          flush();
+          await lastOpen;
           const result = await change('backup');
+          if (current !== revision) return;
           note.textContent = 'Backup verificado em ' + result.file;
+          refreshCopies();
         } catch { note.textContent = 'Confira o espaço livre e a integridade do acervo.'; }
         finally { save.disabled = false; }
       });
       body.append(element('p', 'O backup inclui o acervo, favoritos, histórico, preferências e progresso dos flashcards.'),
-        save, element('h3','Restaurar sem internet'),
+        save, listing, element('h3','Restaurar sem internet'),
         element('p', 'Feche o AEGIS. Na pasta extraída do pacote, execute no terminal como usuário comum.'),
         element('code','python3 aegis-linux/aegis.py --recovery'),
         element('p','Escolha um backup, uma versão anterior ou a opção 3 para reparar fichas da mesma edição. Confira os caminhos antes de confirmar. Se utiliza um banco personalizado, passe também --db com o caminho dele.'));
     }
 
-    async function show(action) {
+    async function show(action, context) {
       const current = ++revision;
       heading.textContent = names[action];
       body.replaceChildren();
@@ -241,13 +341,22 @@
       heading.focus();
       try {
         if (action === 'history') await history();
+        if (action === 'organizer' || action === 'organize') {
+          await lastOpen;
+          const data = await read('organizer');
+          if (current !== revision || !dialog.open) return;
+          if (action === 'organizer') organizer(data);
+          else editor(data, context);
+        }
         if (action === 'settings') settings();
         if (action === 'backup') backup();
         if (action === 'cards') {
           const rows = await read('cards');
           if (current === revision && dialog.open) cards(rows);
         }
-      } catch { note.textContent = 'Seção indisponível. Confira o diagnóstico do acervo.'; }
+      } catch {
+        if (current === revision && dialog.open) note.textContent = 'Seção indisponível. Confira o diagnóstico do acervo.';
+      }
     }
 
     dialog.onclose = () => {
@@ -270,11 +379,52 @@
         launch(prefs.shortcuts[n]);
       }
     });
-    read('settings').then(apply).catch(() => apply(prefs));
-    return id => {
-      if (prefs.remember) lastOpen = lastOpen.then(() => change('open', {id})).catch(() => {
+    // Serialize history and progress writes so a quick reopen sees the latest position.
+    const configured = read('settings').then(apply).catch(() => apply(prefs));
+    let active;
+    function flush() {
+      if (!active) return;
+      clearTimeout(active.timer);
+      const {id, position} = active;
+      if (!prefs.remember || position == null) return;
+      active.position = null;
+      lastOpen = lastOpen.then(() => change('position', {id, position})).catch(() => {
+        byId('study-error').textContent = 'Não foi possível salvar a posição no texto.';
+      });
+    }
+    function leave(save = true) {
+      if (!active) return;
+      if (save) flush();
+      clearTimeout(active.timer);
+      active.pane.onscroll = null;
+      active = null;
+    }
+    function track(id, pane) {
+      const current = {id, pane};
+      active = current;
+      pane.onscroll = () => {
+        const range = pane.scrollHeight - pane.clientHeight;
+        if (!prefs.remember || range <= 0 || pane.scrollTop === current.restored) return;
+        current.restored = null;
+        current.moved = true;
+        current.position = Math.max(0, Math.min(1, pane.scrollTop / range));
+        clearTimeout(current.timer);
+        current.timer = setTimeout(flush, 800);
+      };
+      lastOpen = lastOpen.then(async () => {
+        await configured;
+        if (!prefs.remember) return;
+        const {position} = await change('open', {id});
+        if (active === current && !current.moved && position > 0) {
+          pane.scrollTop = (pane.scrollHeight - pane.clientHeight) * position;
+          current.restored = pane.scrollTop;
+        }
+      }).catch(() => {
         byId('study-error').textContent = 'Não foi possível registrar a leitura.';
       });
-    };
+    }
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+    return {track, leave, edit: (book, updated) => show('organize', {book, updated})};
   };
 })();

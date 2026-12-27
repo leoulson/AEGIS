@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
         assert not list(fat.iterdir())
         previous = (state/"AEGIS.TXT").read_bytes()
         assert b"GTK" in (state/"ANTERIOR.TXT").read_bytes()
-        assert b"0.4.5" in previous and b"CLASSIC" in previous
+        assert b"0.4.6" in previous and b"CLASSIC" in previous
         assert b"UNSEEN" in previous and b"user query" not in previous
         assert "UNSEEN" in bootlog.summary(state/"AEGIS.TXT")
         assert "Sem registro de encerramento" in bootlog.summary(state/"ANTERIOR.TXT")
@@ -51,6 +51,25 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
                                       b"3.8s FAIL X 220 MiB disponiveis\n")
         report = bootlog.summary(run/"malformed")
         assert "GTK (+2.5 s)" in report and "210 MiB" in report and "skip" not in report
+        trace = run/"timings"
+        trace.write_text("8.0s SAFE X 300 MiB disponiveis\n"
+                         "10.5s PAINT X 206 MiB disponiveis\n"
+                         "16.0s READY X 201 MiB disponiveis\n"
+                         "88.1s VERIFY X 198 MiB disponiveis\n"
+                         "93.4s READY X 204 MiB disponiveis\n"
+                         "95.4s EXIT X 240 MiB disponiveis\n")
+        report = bootlog.summary(trace)
+        assert "(PAINT) em 2.5 s" in report and "(READY) em 8.0 s" in report
+        assert "confirmação: 5.5 s" in report and "198 MiB" in report
+        with trace.open("a") as out:
+            out.write("100.0s SAFE X 290 MiB disponiveis\n"
+                      "101.5s READY X 201 MiB disponiveis\n"
+                      "103.0s STALL X 196 MiB disponiveis\n"
+                      "104.0s RESCUE X 250 MiB disponiveis\n"
+                      "106.0s TEXTERR X 255 MiB disponiveis\n")
+        report = bootlog.summary(trace)
+        assert "(READY) em 1.5 s" in report and "Sem registro separado" in report
+        assert "Falha ao abrir o leitor" in report and "confirmação:" not in report
         bootlog.events(BytesIO(b"X11\n" * 100), run, state, fat)
         assert len((state/"AEGIS.TXT").read_bytes().splitlines()) == 33
     print("Registro limitado, última etapa antes de PAINT, exportação e bootfs ausente OK")
@@ -61,8 +80,8 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
 
         pending = root/".local/state/aegis/video-pending"
         pending.parent.mkdir(parents=True)
-        (pending.parent/"safe-044-ok").touch()
-        confirmed = pending.parent/"safe-045-ok"
+        (pending.parent/"safe-045-ok").touch()
+        confirmed = pending.parent/"safe-046-ok"
         ack = 'touch "$(dirname "$AEGIS_STAGE")/pulse"; echo READY > "$AEGIS_STAGE"'
         assert launch('test "$AEGIS_CONFIRM" = 1; echo READY > "$AEGIS_STAGE"') == 1
         record.assert_called_with("NOACK")
@@ -133,32 +152,40 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
     setup = """
 stty() { :; }
 read() {
-    if [[ $1 != -rst ]]; then exit 0; fi
+    if [[ $1 != -rst ]]; then
+        if [[ $retry = yes ]]; then retry=no; option=1; return 0; fi
+        exit 0
+    fi
     if [[ $2 = 8 && $cancel = yes ]]; then return 0; fi
     return 142
 }
 mock_client() {
     echo "CLIENT $2"
     if [[ $2 = auto || $2 = safe ]]; then return "$xresult"; fi
+    if [[ $2 = aegis.reader ]]; then return "$reader_result"; fi
     return 0
 }
 """
 
-    def boot(fail=True, cancel=False):
+    def boot(fail=True, cancel=False, retry=False, reader_result=0):
         proc = subprocess.run(["bash", "-c", setup + script], capture_output=True, text=True,
-                              env=dict(os.environ, xresult=str(int(fail)), cancel="yes" if cancel else "no"),
+                              env=dict(os.environ, xresult=str(int(fail)), cancel="yes" if cancel else "no",
+                                       retry="yes" if retry else "no", reader_result=str(reader_result)),
                               check=True, timeout=3)
-        assert proc.stdout.count("Recuperação offline") == 1
+        assert proc.stdout.count("Recuperação offline") == 1 + int(retry)
         return [line.removeprefix("CLIENT ") for line in proc.stdout.splitlines() if line.startswith("CLIENT ")]
 
     assert boot(fail=False) == ["auto"]
     assert boot() == ["auto", "rescue", "aegis.reader"]
-    assert boot(cancel=True) == ["auto"]
+    assert boot(cancel=True) == ["auto", "cancel"]
+    assert boot(retry=True) == ["auto", "rescue", "aegis.reader", "auto"]
+    assert boot(cancel=True, retry=True) == ["auto", "cancel", "auto"]
+    assert boot(reader_result=1) == ["auto", "rescue", "aegis.reader", "texterr"]
     (fat/"AEGIS-SAFE.TXT").touch()
     assert boot() == ["safe", "rescue", "aegis.reader"]
     pending.touch()
     assert boot() == ["rescue", "aegis.reader"]
-    assert boot(cancel=True) == []
+    assert boot(cancel=True) == ["cancel"]
     (fat/"AEGIS-TEXT.TXT").touch()
     assert boot() == ["text", "aegis.reader"]
     print("Console · resgate automático em texto, cancelamento, prioridade e retorno sem repetição OK")

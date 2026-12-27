@@ -15,6 +15,8 @@ EVENTS = {
     "TIMEOUT": "Tempo de abertura esgotado", "UNSEEN": "Sem confirmacao visual",
     "STALL": "GTK deixou de responder", "TEXT": "Leitor sem X11",
     "RESCUE": "Leitor automatico apos falha ou interrupcao",
+    "TEXTERR": "Falha ao abrir o leitor. Confira o acervo com 2.",
+    "CANCEL": "Leitor automatico cancelado. Use 8 para abrir.",
     "NOACK": "Encerramento sem pulso de confirmacao GTK",
     "STARTERR": "Falha ao iniciar a supervisao ou o X11"
 }
@@ -57,7 +59,8 @@ def summary(path):
         if stage in OPENINGS:
             start, profile = seconds, stage
             lowest, outcome, text = None, None, ""
-        if stage in ("RESCUE", "TEXT"):
+            paint = ready = None
+        if stage in ("RESCUE", "TEXT", "TEXTERR", "CANCEL"):
             text = EVENTS[stage]
             continue
         if start is None or outcome or seconds < start:
@@ -68,9 +71,26 @@ def summary(path):
             outcome = stage
         else:
             last, elapsed = stage, seconds - start
+            # Subsequent READY signals may come from an application update.
+            # Keep the first timings in this attempt, independent of wall time.
+            if stage == "PAINT" and paint is None and ready is None:
+                paint = elapsed
+            if stage == "READY" and ready is None:
+                ready = elapsed
     if start is None:
         return text or "Sem tentativa gráfica registrada."
     result = [f"{profile} · última etapa {last} (+{elapsed:.1f} s)"]
+    if profile != "AUTO":
+        if paint is not None:
+            result.append(f"Primeiro quadro GTK (PAINT) em {paint:.1f} s")
+        else:
+            result.append("Sem registro separado de primeiro quadro (PAINT).")
+    if ready is not None:
+        result.append(f"Aplicativo pronto (READY) em {ready:.1f} s desde a tentativa")
+        if paint is not None and ready >= paint:
+            result.append(f"Intervalo entre PAINT e READY, incluindo confirmação: {ready-paint:.1f} s")
+    else:
+        result.append("Sem registro de aplicativo pronto (READY).")
     if lowest is not None:
         result.append(f"Menor memória disponível nas etapas registradas: {lowest} MiB")
     if outcome:
@@ -124,7 +144,7 @@ def events(pipe, run=RUN, state=STATE, boot=BOOT):
             current.replace(state/"ANTERIOR.TXT")
     except OSError as exc:
         print("Falha ao preservar registro anterior", exc, flush=True)
-    header = "AEGIS OS 0.4.5 | " + platform.machine() + " | segundos desde o boot"
+    header = "AEGIS OS 0.4.6 | " + platform.machine() + " | segundos desde o boot"
     lines = deque(maxlen=32)
     data = (header + "\r\n").encode("ascii")
     event = "BOOT"

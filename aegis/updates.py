@@ -5,6 +5,7 @@ from hashlib import sha256
 from http.client import HTTPException
 from io import BytesIO
 import json
+import os
 import subprocess
 import ssl
 from urllib.error import HTTPError
@@ -53,11 +54,16 @@ def trusted_key():
     if not requires_signature():
         return None
     try:
-        attrs = PUBLIC_KEY.lstat()
-        if S_IFMT(attrs.st_mode) != S_IFREG or attrs.st_mode & 0o022:
-            raise SignatureError("Confira o arquivo e as permissões da chave de atualização.")
-        with PUBLIC_KEY.open("rb") as stream:
+        # Inspect the opened file, even if provisioning replaced the path after lstat.
+        fd = os.open(PUBLIC_KEY, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, "rb") as stream:
+            attrs = os.fstat(fd)
+            if S_IFMT(attrs.st_mode) != S_IFREG or attrs.st_mode & 0o022:
+                raise SignatureError("Confira o arquivo e as permissões da chave de atualização.")
             key = stream.read(4097)
+            current = PUBLIC_KEY.lstat()
+            if (not os.path.samestat(attrs, current) or attrs.st_ctime_ns != current.st_ctime_ns):
+                raise SignatureError("Chave alterada durante a leitura. Tente novamente.")
     except OSError:
         raise SignatureError("Não foi possível ler a chave de atualização.") from None
     if not 0 < len(key) <= 4096:
@@ -154,15 +160,17 @@ def version(value):
     return tuple(map(int, value.split(".")))
 
 
-def available(raw):
-    def unique(pairs):
-        if len(dict(pairs)) != len(pairs):
-            raise ValueError("Campos repetidos no manifesto.")
-        return dict(pairs)
+def unique_fields(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("Campos repetidos no manifesto.")
+    return fields
 
+
+def available(raw):
     if not 0 < len(raw) <= 4096:
         raise ValueError("Tamanho inválido do manifesto.")
-    info = json.loads(raw, object_pairs_hook=unique)
+    info = json.loads(raw, object_pairs_hook=unique_fields)
     if (not isinstance(info, dict) or set(info) != {"version", "size", "sha256"}
             or type(info["size"]) is not int or not 0 < info["size"] <= LIMIT
             or not isinstance(info["sha256"], str)
@@ -189,6 +197,12 @@ def members(archive):
     return entries
 
 
+def check_version(raw, release):
+    declared = re.findall(rb"""^__version__\s*=\s*['"]([0-9.]+)['"]\s*$""", raw, re.M)
+    if declared != [release.encode("ascii")]:
+        raise ValueError("A versão do aplicativo diverge do manifesto.")
+
+
 def verify(data, info):
     if len(data) != info["size"] or sha256(data).hexdigest() != info["sha256"]:
         raise ValueError("Arquivo divergente.")
@@ -198,9 +212,7 @@ def verify(data, info):
         init = archive.getinfo("aegis/__init__.py")
         if init.file_size > CHUNK:
             raise ValueError("Declaração de versão excessiva.")
-        declared = re.findall(rb"""^__version__\s*=\s*['"]([0-9.]+)['"]\s*$""", archive.read(init), re.M)
-        if declared != [info["version"].encode("ascii")]:
-            raise ValueError("A versão do pacote diverge do manifesto.")
+        check_version(archive.read(init), info["version"])
         # Reading to EOF validates each CRC without testzip's 1 MiB read buffer.
         for entry in entries:
             if entry != init:

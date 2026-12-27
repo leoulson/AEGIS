@@ -26,6 +26,17 @@ class LauncherTests(unittest.TestCase):
             mocked.start()
             self.addCleanup(mocked.stop)
 
+    def test_recovery_rejects_symlink_before_resolving_database(self):
+        db = self.base / "actual.db"
+        db.write_bytes(b"keep")
+        link = self.base / "alias.db"
+        link.symlink_to(db)
+        for action in (["--recovery"], ["--restore", "backup.db"]):
+            with patch("sys.argv", ["aegis", "--db", str(link), *action]):
+                with self.assertRaisesRegex(ValueError, "caminho real"):
+                    aegis.main()
+        self.assertEqual(db.read_bytes(), b"keep")
+
     def test_install_creates_app_but_not_autostart(self):
         aegis.install()
         self.assertTrue((self.target / "app/index.html").is_file())

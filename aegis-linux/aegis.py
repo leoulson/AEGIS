@@ -95,7 +95,7 @@ def payload():
     for name in ("__init__.py", "__main__.py", "library.py", "local.py", "cards.py", "lookup.py", "updates.py", "device.py",
                  "study.py", "recovery.py", "integrity.py", "wifi.py", "readiness.py", "control.py", "desktop.py",
                  "native.py", "medication.py", "startup.py", "reader.py", "panel.py", "dashboard.py", "visual.py",
-                 "settings.py", "network_page.py", "hardware_page.py", "hardware.py", "artwork.py"):
+                 "settings.py", "network_page.py", "hardware_page.py", "hardware.py", "artwork.py", "reading_tools.py"):
         files["aegis/" + name] = BASE / "aegis" / name
     files["content/demo.json"] = library.DEMO
     for source in library.BUNDLED:
@@ -282,7 +282,7 @@ def temperature():
         return None
 
 
-def diagnostics(database, validated=None):
+def diagnostics(database, validated=None, step=None):
     errors = []
     browser = browser_path()
     graphical = bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
@@ -296,7 +296,12 @@ def diagnostics(database, validated=None):
     packages = {}
     audit = {}
     try:
-        packages = integrity.load_all(library.BUNDLED)
+        if step:
+            total = len(library.BUNDLED)
+            packages = integrity.load_all(library.BUNDLED, lambda n: step(
+                n / (total + 4), f"Pacotes verificados · {n} de {total}"))
+        else:
+            packages = integrity.load_all(library.BUNDLED)
         if validated is not None:
             validated.update(packages)
     except ValueError as error:
@@ -313,6 +318,8 @@ def diagnostics(database, validated=None):
                 errors.append("Reinstale o pacote AEGIS — " + name)
     except (OSError, KeyError, ValueError, TypeError, AttributeError):
         errors.append("Falha ao verificar o manifesto da instalação")
+    if step and not errors:
+        step((total + 1) / (total + 4), "Conferindo o banco de estudos…")
     count = None
     state = "Inicialização pendente"
     if database.exists():
@@ -398,9 +405,11 @@ def launch(kiosk, database, trial=None):
         from aegis import native
         step = native.splash()
     validated = {}
-    report = diagnostics(database, validated)
+    report = diagnostics(database, validated, step)
     if report["erros"]:
         raise RuntimeError(" | ".join(report["erros"]))
+    if step:
+        step(1 - 2 / (len(library.BUNDLED) + 4), "Preparando a pesquisa local…")
     # Use the packages and integrity check from this same launch, then release them.
     count = library.prepare(database, bundled=library.BUNDLED, validated=validated or None)
     if not report.setdefault("pacotes", {}) or report["pacotes"]["pending"]:
@@ -431,7 +440,7 @@ def launch(kiosk, database, trial=None):
         from aegis import native
 
         if step:
-            step(0.85, "3/3   Abrindo a biblioteca…")
+            step(1 - 1 / (len(library.BUNDLED) + 4), "Abrindo a biblioteca…")
             step(1, "")
 
         def ready():
@@ -484,6 +493,8 @@ def main():
     group.add_argument("--restore", type=Path, help="Recupera o banco e preserva o anterior")
     group.add_argument("--recovery", action="store_true", help="Menu de recuperação offline no terminal")
     args = parser.parse_args()
+    if (args.restore or args.recovery) and args.db.is_symlink():
+        raise ValueError("Use o caminho real do banco para recuperar os dados.")
     database = args.db.resolve()
     if args.device_report:
         report = diagnostics(database)

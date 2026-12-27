@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unicodedata import normalize
 import warnings
 from uuid import uuid4
 
@@ -20,6 +21,12 @@ def migrate(db):
         seq INTEGER PRIMARY KEY, doc TEXT UNIQUE NOT NULL, opened TEXT NOT NULL)""")
     db.execute("""CREATE TABLE IF NOT EXISTS study_progress (
         doc TEXT PRIMARY KEY, digest TEXT NOT NULL, grade TEXT NOT NULL)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS study_organizer (
+        doc TEXT PRIMARY KEY REFERENCES documents(id) ON DELETE CASCADE,
+        folder TEXT NOT NULL DEFAULT '', review INTEGER NOT NULL CHECK(review IN (0,1)))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS reading_positions (
+        seq INTEGER PRIMARY KEY, doc TEXT UNIQUE NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
+        revision TEXT NOT NULL, position REAL NOT NULL CHECK(position > 0 AND position <= 1))""")
 
 
 def valid(p):
@@ -43,8 +50,52 @@ def settings(db):
     return DEFAULTS
 
 
+def _resume(db, identifier):
+    row = db.execute("""SELECT p.position FROM reading_positions p
+        JOIN documents d ON d.id=p.doc LEFT JOIN cards c ON c.id=d.id
+        WHERE p.doc=? AND p.revision=coalesce(c.digest,d.reviewed)""", (identifier,)).fetchone()
+    return row[0] if row else 0.0
+
+
+def reading_position(path, identifier):
+    """A single document lookup for the native reader. Skip obsolete editions."""
+    with closing(library.connect(path)) as db:
+        db.execute("BEGIN")
+        return _resume(db, identifier) if settings(db)["remember"] else 0.0
+
+
+def _organizer(db):
+    db.execute("BEGIN")
+    remember = settings(db)["remember"]
+    rows = db.execute("""SELECT d.id,d.title,d.category,f.id IS NOT NULL AS saved,
+        CASE WHEN f.id IS NULL THEN '' ELSE coalesce(o.folder,'') END AS folder,
+        coalesce(o.review,0) AS review,coalesce(p.position,0.0) AS position
+        FROM documents d LEFT JOIN favorites f ON f.id=d.id
+        LEFT JOIN study_organizer o ON o.doc=d.id
+        LEFT JOIN cards c ON c.id=d.id
+        LEFT JOIN reading_positions p ON ? AND p.doc=d.id AND p.revision=coalesce(c.digest,d.reviewed)
+        WHERE f.id IS NOT NULL OR o.review=1 OR p.doc IS NOT NULL
+        ORDER BY d.title COLLATE NOCASE,d.id""", (remember,))
+    items = [dict(r, saved=bool(r["saved"]), review=bool(r["review"])) for r in rows]
+    folders = sorted({r["folder"] for r in items if r["folder"]}, key=str.casefold)
+    suggestions = []
+    if remember:
+        # Personalize from at most 20 local reads. Never load the full card text.
+        suggestions = [dict(row) for row in db.execute("""WITH interests AS (
+            SELECT d.category, count(*) AS visits, max(r.seq) AS latest
+            FROM recent_reads r JOIN documents d ON d.id=r.doc GROUP BY d.category)
+            SELECT d.id,d.title,d.category,f.id IS NOT NULL AS saved
+            FROM interests i JOIN documents d ON d.category=i.category
+            JOIN cards c ON c.id=d.id LEFT JOIN favorites f ON f.id=d.id
+            WHERE d.id NOT IN (SELECT doc FROM recent_reads)
+            ORDER BY i.visits DESC,i.latest DESC,d.title COLLATE NOCASE,d.id LIMIT 3""")]
+    return dict(items=items, folders=folders, suggestions=suggestions)
+
+
 def read(path, page):
     with closing(library.connect(path)) as db:
+        if page == "organizer":
+            return _organizer(db)
         if page == "settings":
             return settings(db)
         if page == "history":
@@ -97,6 +148,44 @@ def backup_before_update(path):
     return target
 
 
+def _organize(db, identifier, folder, review):
+    if not isinstance(folder, str) or type(review) is not bool:
+        raise ValueError("Pasta ou marcação inválida.")
+    folder = normalize("NFC", folder.strip())
+    if len(folder) > 48 or not folder.isprintable():
+        raise ValueError("Use até 48 caracteres visíveis no nome da pasta.")
+    if not db.execute("SELECT 1 FROM documents WHERE id=?", (identifier,)).fetchone():
+        raise ValueError("Documento ausente.")
+    if folder:
+        db.execute("INSERT OR IGNORE INTO favorites VALUES (?)", (identifier,))
+    if folder or review:
+        db.execute("INSERT OR REPLACE INTO study_organizer(doc,folder,review) VALUES (?,?,?)",
+                   (identifier, folder, review))
+    else:
+        db.execute("DELETE FROM study_organizer WHERE doc=?", (identifier,))
+
+
+def _position(db, identifier, position):
+    if type(position) not in (float, int) or not 0 <= position <= 1:
+        raise ValueError("Posição inválida.")
+    if not settings(db)["remember"]:
+        return
+    row = db.execute("""SELECT coalesce(c.digest,d.reviewed) AS revision,p.position FROM documents d
+        LEFT JOIN cards c ON c.id=d.id LEFT JOIN reading_positions p
+        ON p.doc=d.id AND p.revision=coalesce(c.digest,d.reviewed) WHERE d.id=?""", (identifier,)).fetchone()
+    if not row:
+        raise ValueError("Documento ausente.")
+    if not position:
+        db.execute("DELETE FROM reading_positions WHERE doc=?", (identifier,))
+        return
+    if row["position"] == position:
+        return
+    db.execute("""INSERT OR REPLACE INTO reading_positions(doc,revision,position)
+        VALUES (?,?,?)""", (identifier, row["revision"], position))
+    db.execute("""DELETE FROM reading_positions WHERE seq NOT IN
+        (SELECT seq FROM reading_positions ORDER BY seq DESC LIMIT 20)""")
+
+
 def change(path, body):
     action = body.get("action")
     if action == "backup" and len(body) == 1:
@@ -110,12 +199,21 @@ def change(path, body):
             db.execute("INSERT OR REPLACE INTO study_settings VALUES (1,?)", (json.dumps(body["value"]),))
         elif action == "clear" and len(body) == 1:
             db.execute("DELETE FROM recent_reads")
+            db.execute("DELETE FROM reading_positions")
+        elif (action == "organize" and set(body) == {"action", "id", "folder", "review"}
+              and isinstance(body["id"], str)):
+            _organize(db, body["id"], body["folder"], body["review"])
+        elif (action == "position" and set(body) == {"action", "id", "position"}
+              and isinstance(body["id"], str)):
+            _position(db, body["id"], body["position"])
         elif action == "open" and set(body) == {"action", "id"} and isinstance(body["id"], str):
             if settings(db)["remember"]:
                 db.execute("""INSERT OR REPLACE INTO recent_reads(doc,opened)
                     SELECT id,strftime('%Y-%m-%dT%H:%M:%fZ','now') FROM documents WHERE id=?""",
                            (body["id"],))
                 db.execute("DELETE FROM recent_reads WHERE seq NOT IN (SELECT seq FROM recent_reads ORDER BY seq DESC LIMIT 20)")
+                return {"ok": True, "position": _resume(db, body["id"])}
+            return {"ok": True, "position": 0.0}
         elif (action == "grade" and set(body) == {"action", "id", "digest", "grade"}
               and body["grade"] in ("again", "known")
               and isinstance(body["id"], str) and isinstance(body["digest"], str)):

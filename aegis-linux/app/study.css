@@ -52,3 +52,24 @@
 #aegis-library[data-contrast="true"]{color-scheme:dark;--ink:#fff;--soft:#f3f6ff;--paper:#000;
   --panel:#101010;--wash:#152934;--accent:#95ffdd;--blue:#aaddff;--blue-wash:#102239;--line:#eaf3ff}
 #aegis-library[data-contrast="true"] :focus-visible{outline:3px solid #ffdb61;outline-offset:3px}
+
+/* Collections and reader share the library's paper, contrast and type scales. */
+#aegis-library #study-dialog .folder-label{display:grid;gap:6px;font-weight:600;
+  grid-template-columns:minmax(0,1fr);margin:14px 0 6px}
+#aegis-library #study-dialog .folder-label input,
+#aegis-library #study-dialog .folder-label select{padding:11px 12px;font-weight:400;
+  background:var(--paper);border:1px solid var(--line);border-radius:5px;color:var(--ink)}
+#aegis-library #study-dialog .study-list{margin:16px 0;border-bottom:1px solid var(--line);padding-bottom:10px}
+#aegis-library #study-dialog .recent-read:hover{background:var(--wash)}
+#aegis-library .reading-tools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+#aegis-library .detail .reading-tools button{margin:0;color:var(--accent);background:var(--wash);
+  font-weight:600;font-size:var(--ui-size);padding:7px 10px;min-width:0}
+#aegis-library .detail .reading-tools button:last-child{background:transparent;color:var(--soft)}
+#aegis-library .detail .reading-tools button:hover{background:var(--active)}
+#aegis-library .reading-pane{overflow-y:auto;max-height:64vh;padding:5px 10px 8px 5px;
+  scrollbar-gutter:stable;scroll-padding:8px 0;margin-top:8px}
+#aegis-library .reading-pane .reader summary{line-height:1.45}
+@media(max-width:650px){
+  #aegis-library .detail .reading-tools button{padding:6px 8px;font-size:14px}
+  #aegis-library .reading-pane{max-height:60vh;padding-right:6px}
+}

@@ -115,6 +115,10 @@ def style(dark, font, large, scale=100, contrast=False):
 #desk #recent button.row:hover {{background:{hover};}}
 #desk button.link {{background:transparent;color:{accent};border:0;padding:4px 2px;}}
 #desk button.link:hover {{text-decoration:underline;}}
+#desk #quick {{border-bottom:1px solid {line};padding:3px 0;}}
+#desk #quick button {{padding:4px 3px;}}
+#desk #quick button:hover {{background:{hover};text-decoration:none;}}
+#desk #quick .hint {{font-size:{size-2}px;}}
 #desk .group-title {{font-weight:bold;color:{accent};}}
 #desk .setting-row {{padding:7px 4px;border-bottom:1px solid {line};}}
 #desk .setting-row label {{color:{ink};}}

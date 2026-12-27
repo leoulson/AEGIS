@@ -55,6 +55,21 @@ class BackupTests(unittest.TestCase):
             library.restore(self.db, link)
         self.assertEqual(self.db.read_bytes(), before)
 
+    def test_changed_source_during_restore_is_rejected(self):
+        source = study.backup_before_update(self.db)
+        original = self.db.read_bytes()
+        take = library.snapshot
+
+        def change_while_copying(path, target):
+            library.favorite(path, "welcome", True)
+            take(path, target)
+
+        with patch.object(library, "snapshot", side_effect=change_while_copying):
+            with self.assertRaisesRegex(ValueError, "durante a leitura"):
+                library.restore(self.db, source)
+        self.assertEqual(self.db.read_bytes(), original)
+        self.assertFalse(list(self.root.glob("*.anterior-*")))
+
     def test_backup_failure_keeps_all_prior_copies(self):
         generated = {study.backup_before_update(self.db) for _ in range(3)}
         with patch.object(library.os, "fsync", side_effect=OSError("cartão cheio")):

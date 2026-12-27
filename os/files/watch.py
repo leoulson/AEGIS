@@ -149,12 +149,12 @@ def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
     pending = folder/"video-pending"
     # A classic session or an older marker cannot vouch for the new interface.
     profile = "classic" if classic else "safe" if safe else mode
-    confirmed = folder/f"{profile}-045-ok"
+    confirmed = folder/f"{profile}-046-ok"
     if pending.exists():
         # Interrupted power can bypass the failure cleanup. A later successful
         # classic trial must not silently re-enable the interrupted panel.
         for name in ("safe", "native"):
-            (folder/f"{name}-045-ok").unlink(missing_ok=True)
+            (folder/f"{name}-046-ok").unlink(missing_ok=True)
     ask = native and (classic or pending.exists() or not confirmed.exists())
     pending.touch()
     label = "interface clássica" if classic else "interface nova" if native else mode
@@ -196,7 +196,7 @@ def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
 
 if __name__ == "__main__":
     mode = sys.argv[1]
-    if mode in ("text", "rescue"):
+    if mode in ("text", "rescue", "texterr", "cancel"):
         record(mode.upper())
         sys.exit(0)
     if mode == "summary":

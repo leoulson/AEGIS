@@ -6,11 +6,15 @@
 
 O **AEGIS** é uma biblioteca médica para estudar sem depender de uma conexão com a internet. Você pode pesquisar por tema, consultar fichas e suas fontes, salvar referências e revisar casos com flashcards. O acervo e o progresso de estudo ficam no dispositivo.
 
-**Versão 0.4.5 · Protótipo educacional sem validação clínica.**
+**Versão 0.4.6 · Protótipo educacional sem validação clínica.**
 
 ## AEGIS Linux e AEGIS OS
 
-[Ver as telas da 0.4.5 e baixar a imagem](https://github.com/leoulson/AEGIS/releases/tag/v0.4.5) · [Verificação e limites dos testes](os/VALIDACAO-0.4.5.md)
+[Novidades e testes da 0.4.6](os/VALIDACAO-0.4.6.md) · [Versões publicadas](https://github.com/leoulson/AEGIS/releases)
+
+Na 0.4.6, você pode salvar uma ficha em uma pasta, marcar **Revisar depois** e retomar a leitura sem conexão. Experimente pesquisar “pressão alta” ou “pedra nos rins”. O catálogo reconhece expressões comuns e siglas sem alterar o texto das fichas.
+
+**Telas da edição anterior, 0.4.5**
 
 | AEGIS Linux para PC | AEGIS OS para o B+ |
 | --- | --- |
@@ -47,9 +51,9 @@ O [modelo B+](https://www.raspberrypi.com/products/raspberry-pi-1-model-b-plus/)
 ### Arquitetura técnica
 ![Fluxo de dados local](docs/assets/aegis-architecture.svg)
 
-## AEGIS OS 0.4.5 · edição experimental
+## AEGIS OS 0.4.6 · edição experimental
 
-[Imagem para Raspberry Pi 1 Model B+](https://github.com/leoulson/AEGIS/releases/tag/v0.4.5) · [Guia de instalação e recuperação](os/README.md)
+[Imagens publicadas para o Raspberry Pi 1 Model B+](https://github.com/leoulson/AEGIS/releases) · [Guia de instalação e recuperação](os/README.md)
 
 Em ARMv6, o AEGIS abre a interface nativa GTK 3 com 63 documentos no banco local. Use **Ctrl+K** para buscar, **F2** para abrir a calculadora e **F10** para voltar ao menu. A opção **9** do menu configura a rede. O primeiro boot no hardware real ainda precisa ser validado.
 
@@ -59,7 +63,7 @@ Pressione Espaço no aviso inicial para entrar na recuperação. **7** abre a in
 
 Use um segundo microSD para testar. A gravação apaga o cartão escolhido. O pacote de atualização do aplicativo preserva o Linux e não inclui os novos recursos de inicialização.
 
-## AEGIS Linux 0.4.5
+## AEGIS Linux 0.4.6
 
 [Baixar pacote Linux](downloads/AEGIS-Linux-atualizado.zip) · [Instalação, atualização e recuperação](aegis-linux/LEIA-ME.md)
 
@@ -78,15 +82,22 @@ O início após login aceita XDG ou labwc. A tela mostra diagnóstico, busca por
 
 No B+, use **Alt+U** na janela GTK. As instruções abaixo sobre instalação pela pasta extraída e atalhos da interface completa se aplicam à edição web.
 
-Na v0.4.5, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
+Na v0.4.6, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
 
-**Se o botão antigo estiver desativado**, feche o AEGIS, extraia o ZIP completo da v0.4.5 e execute `python3 aegis-linux/aegis.py` na raiz extraída. Pressione **Alt+U**, escolha **Instalar v0.4.5 no Linux** e confirme. Se a janela continuar aberta, feche com **Alt+F4**. A cópia instalada reabre com o mesmo banco. Depois, use o menu do Linux para abrir o aplicativo e, se desejar, habilitar as atualizações automáticas.
+**Se o botão antigo estiver desativado**, feche o AEGIS, extraia o ZIP completo da v0.4.6 e execute `python3 aegis-linux/aegis.py` na raiz extraída. Pressione **Alt+U**, escolha **Instalar v0.4.6 no Linux** e confirme. Se a janela continuar aberta, feche com **Alt+F4**. A cópia instalada reabre com o mesmo banco. Depois, use o menu do Linux para abrir o aplicativo e, se desejar, habilitar as atualizações automáticas.
 
 Veja [instalação e atualização](aegis-linux/LEIA-ME.md#atualização) para os detalhes de verificação, assinatura e recuperação.
 
 ### Uso sem mouse na interface completa
 
 Pressione **Ctrl+K** para buscar, use as setas para percorrer os resultados e Enter para abrir. **Esc** volta à lista. **Alt+M** abre a calculadora e **Alt+U** leva às atualizações. O indicador de rede distingue a conexão local do resultado da última consulta ao GitHub. O painel mostra os 20 eventos mais recentes de instalação e atualização. O AEGIS solicita confirmação antes de reiniciar ou desligar o dispositivo.
+
+### Novidades da 0.4.6
+
+- Abra uma referência e selecione **Organizar**. Escolha uma pasta ou marque a leitura para revisar depois. No Linux para PC, abra **Meu estudo**. No painel do OS, use **Favoritos → Pastas** ou **Revisar depois**.
+- Edite os três atalhos na tela inicial do OS. O histórico local permite retomar a posição aproximada no texto e receber sugestões da mesma especialidade.
+- Confira os backups antes de restaurar. No OS, use **Configurações → Armazenamento**. No Linux para PC, use **Recuperação**.
+- A abertura do OS mostra os pacotes conferidos. A consulta automática de atualizações aguarda a confirmação de vídeo quando ela é exigida. O diagnóstico **D** separa a abertura da espera pela confirmação.
 
 ### Novidades da 0.4.5
 
