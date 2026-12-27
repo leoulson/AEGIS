@@ -51,6 +51,10 @@ def machine():
         info.append(("Temperatura", f"{int(temp)/1000:.1f} °C".replace(".", ",")))
     if "MemTotal" in memory and "MemAvailable" in memory:
         info.append(("Memória disponível", f'{memory["MemAvailable"]} de {memory["MemTotal"]} MiB'))
+    process = readiness.process_memory()
+    for key, title in (("rss_mib", "RAM do aplicativo"), ("pico_mib", "Pico nesta sessão")):
+        if key in process:
+            info.append((title, f"{process[key]} MiB".replace(".", ",")))
     return info
 
 
@@ -303,9 +307,10 @@ class Settings(Gtk.Box):
         self.run(read, render)
 
     def build_storage(self):
+        from . import recovery
         def read():
             disk = shutil.disk_usage(self.db.parent)
-            return disk, self.db.stat().st_size, len(list(self.db.parent.glob("backup-*.sqlite3")))
+            return disk, self.db.stat().st_size, recovery.backups(self.db)
         def render(info):
             disk, size, copies = info
             self.heading("Volume do acervo")
@@ -314,7 +319,7 @@ class Settings(Gtk.Box):
             pack(self.box, bar)
             self.row("Disponível", label(disk_label(disk.free)), disk_label(disk.total) + " no total")
             self.row("Banco de estudos", label(disk_label(size)))
-            self.row("Cópias locais", label(str(copies)))
+            self.row("Cópias locais", label(str(len(copies))))
             def backup():
                 self.run(lambda: study.change(self.db, {"action": "backup"}), saved)
             def saved(result):
@@ -322,7 +327,22 @@ class Settings(Gtk.Box):
                 self.feedback("Cópia salva em " + result["file"])
             self.row("Backup", self.button("Criar cópia", lambda: self.confirm(
                 "Criar uma cópia do banco de estudos neste dispositivo?", backup)))
-            self.note("Guarde outra cópia fora do cartão. Para restaurar, use a opção 3 no menu de recuperação.")
+            self.note("Guarde uma cópia fora do cartão. Para restaurar no OS, saia com F10 e escolha 3, depois 1. No Linux, use --recovery.")
+            if copies:
+                self.heading("Cópias nesta pasta")
+            def verify(name):
+                def checked(result):
+                    self.feedback(result["message"])
+                self.run(lambda: recovery.inspect_backup(self.db, name), checked)
+            for entry in copies[:10]:
+                name = entry["name"]
+                kind = "Automática" if entry["automatic"] else "Manual"
+                row = self.row(kind + " · " + entry["date"],
+                               self.button("Verificar", lambda n=name: verify(n)),
+                               disk_label(entry["size"]) + " · " + name[:24] + "…")
+                row.set_tooltip_text(name)
+            if len(copies) > 10:
+                self.note("Exibindo as 10 mais recentes. Use a opção 4 em --recovery para verificar as demais.")
         self.run(read, render)
 
     def build_system(self):

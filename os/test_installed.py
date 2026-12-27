@@ -16,6 +16,18 @@ with tempfile.TemporaryDirectory() as tmp:
                       AEGIS_CONFIRM="1", GDK_RENDERING="image", GDK_GL="disable")
     sys.argv = [str(app), "--kiosk", "--db", str(Path(tmp)/"smoke.db")]
     signals = []
+    # Observe the installed updater from launch, including the period before PAINT.
+    sys.path.insert(0, str(app.parent))
+    from aegis.updates import Updater
+    request = Updater.request
+    ticks = []
+
+    def observe(self, action):
+        if action == "tick":
+            ticks.append(pulse.exists())
+        return request(self, action)
+
+    Updater.request = observe
 
     def check():
         if not stage.exists():
@@ -25,7 +37,9 @@ with tempfile.TemporaryDirectory() as tmp:
                 if stage.read_text() == "PAINT" and not signals:
                     assert window.is_modern and not pulse.exists()
                     assert window.logo.get_pixbuf().get_width() == 132 and window.logo.get_mapped()
+                    assert not ticks
                     window.confirm_button.clicked()
+                    assert ticks == [True]
                     assert stage.read_text() == "READY" and window.confirm_button is None
                     assert len(window.rows) <= 3 and not window.center
                     window.open_settings()
@@ -47,5 +61,7 @@ with tempfile.TemporaryDirectory() as tmp:
         runpy.run_path(str(app), run_name="__main__")
     except SystemExit as result:
         assert result.code == 0
+    finally:
+        Updater.request = request
     assert len(signals) == 2
     print("ARMv6 · configurações, início, catálogo, 63 documentos, PAINT, confirmação, READY, pulso GTK e saída OK")

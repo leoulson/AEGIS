@@ -60,6 +60,7 @@
       body: JSON.stringify(changes)
     } : {};
     if (signal) options.signal = signal;
+    if (changes?.action === 'position') options.keepalive = true;
     const response = await fetch(url, options);
     if (!response.ok) throw Error('Falha na consulta local.');
     return response.json();
@@ -413,16 +414,20 @@
     };
   }
 
-  let recordRead;
+  let study;
   let previousBook;
   function closeBook() {
     revision++;
+    study?.leave();
     detail.hidden = true;
     detail.replaceChildren();
+    // Opening a suggestion can interrupt the lookup that restores the catalog.
+    if (list.hasAttribute('aria-busy')) render();
     (previousBook?.isConnected ? previousBook : search).focus();
   }
 
   async function openBook(book) {
+    study?.leave();
     previousBook = document.activeElement;
     const current = ++revision;
     detail.hidden = false;
@@ -433,6 +438,7 @@
       if (typeof doc.saved === 'boolean') book.saved = doc.saved;
       const label = () => book.saved ? 'Remover dos salvos' : 'Salvar referência';
       const message = element('p', '', 'meta');
+      message.setAttribute('role', 'status');
       const save = button(label(), async () => {
         save.disabled = true;
         try {
@@ -451,10 +457,23 @@
       heading.tabIndex = -1;
       const contents = doc.card ? [reader(doc)] : [element('p', doc.body, 'document-body'),
         element('p', doc.source + ' · Revisão em ' + doc.reviewed, 'meta')];
-      detail.replaceChildren(heading, ...contents, save, message,
-        button('Fechar referência', closeBook));
+      const pane = element('div', '', 'reading-pane');
+      pane.tabIndex = 0;
+      pane.setAttribute('role', 'region');
+      pane.setAttribute('aria-label', 'Texto da referência');
+      pane.append(...contents);
+      const actions = element('div', '', 'reading-tools');
+      actions.append(save);
+      if (study) actions.append(button('Organizar', () => study.edit(book, updated => {
+        if (updated.folder) book.saved = true;
+        save.textContent = label();
+        message.textContent = [updated.folder && 'Pasta: ' + updated.folder,
+          updated.review && 'Para revisar'].filter(Boolean).join(' · ') || 'Organização atualizada.';
+      })));
+      actions.append(button('Fechar referência', closeBook));
+      detail.replaceChildren(heading, actions, message, pane);
       heading.focus();
-      if (recordRead) recordRead(doc.id);
+      study?.track(doc.id, pane);
     } catch {
       if (current === revision) detail.textContent = 'Falha ao abrir a referência. Atualize a busca.';
     }
@@ -487,6 +506,7 @@
     clearTimeout(timer);
     const current = ++revision;
     if (!list.hasAttribute('aria-busy')) loadingResults();
+    study?.leave();
     detail.hidden = true;
     detail.replaceChildren();
     nav.querySelectorAll('[data-nav]').forEach(node =>
@@ -541,6 +561,9 @@
       if (info.preparo_ms != null) values.push(['Preparo do acervo e diagnóstico', metric(info.preparo_ms,'ms')]);
       if (info.dispositivo) {
         const device = info.dispositivo;
+        if (device.processo?.rss_mib != null) {
+          values.push(['RAM do serviço Python', metric(device.processo.rss_mib, 'MiB')]);
+        }
         values.push(['Modelo',device.modelo], ['Python',device.bits_python + ' bits'],
           ['Wi-Fi',device.interfaces_wifi + ' interface(s)'],
           ['Assinatura',device.assinatura_obrigatoria ? 'Obrigatória' : 'Sem chave configurada']);
@@ -642,7 +665,7 @@
       element('code','python3 aegis-linux/aegis.py'));
   } else {
     window.setupWifi({root, request, element, button});
-    recordRead = window.setupStudy({root, request, element, button, openBook});
+    study = window.setupStudy({root, request, element, button, openBook});
     setupImport();
     setupUpdates();
     setupPower();

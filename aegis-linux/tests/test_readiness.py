@@ -14,6 +14,12 @@ from aegis import readiness, updates, wifi
 
 
 class ReadinessTests(unittest.TestCase):
+    def test_process_memory_is_optional(self):
+        with patch.object(readiness, "read", return_value="VmHWM:  3072 kB\nVmRSS:\t2048 kB"):
+            self.assertEqual(readiness.process_memory(), {"rss_mib": 2.0, "pico_mib": 3.0})
+        with patch.object(readiness, "read", return_value=""):
+            self.assertEqual(readiness.process_memory(), {})
+
     def test_identify_reference_board(self):
         for model, expected in [
             ("Raspberry Pi Model B Plus Rev 1.2", True),
@@ -64,6 +70,7 @@ class ReadinessTests(unittest.TestCase):
             def generate():
                 run("genpkey","-algorithm","ED25519","-out",key)
                 run("pkey","-in",key,"-pubout","-out",public)
+                public.chmod(0o644)
             with patch.object(updates,"PUBLIC_KEY",public):
                 with self.assertRaises(ValueError):
                     updates.offline_update(root)

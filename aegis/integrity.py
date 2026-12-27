@@ -7,7 +7,7 @@ from uuid import uuid4
 from . import cards, lookup
 
 
-def load_all(paths):
+def load_all(paths, progress=None):
     # In installed layouts the reference files are covered by the local manifest.
     packages = {}
     manifests = {}
@@ -24,6 +24,8 @@ def load_all(paths):
             packages[path] = cards.load(path, expected)
         except (OSError, KeyError, ValueError, TypeError, RecursionError) as error:
             raise ValueError(f"Reinstale o pacote AEGIS — {path.name} ({error})") from error
+        if progress:
+            progress(len(packages))
     return packages
 
 

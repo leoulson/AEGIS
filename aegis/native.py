@@ -9,7 +9,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 from gi.repository import Gdk, GLib, Gtk, Pango
-from . import __version__, library, lookup, study, medication as med
+from . import __version__, library, lookup, study, reading_tools, medication as med
 
 CSS = b"""
 window, dialog, textview text {background:#f1f6f4; color:#142f32;}
@@ -177,6 +177,7 @@ class Window(Gtk.Window):
         self.set_default_size(min(800, screen.get_width()), min(480, screen.get_height()))
         self.connect("key-press-event", self.keys)
         self.category = ""
+        self.folder = None
         self.build()
 
     def build(self):
@@ -201,13 +202,16 @@ class Window(Gtk.Window):
         self.stack.add_named(catalog, "catalog")
         row = Gtk.Box(spacing=6)
         catalog.pack_start(row, False, False, 0)
-        self.filter = combo(["Todo o acervo", "Favoritos", "Flashcards", "Histórico"])
+        self.filter = combo(["Todo o acervo", "Favoritos", "Flashcards", "Histórico", "Revisar depois", "Sugestões"])
         self.filter.connect("changed", lambda *_: self.search())
         row.pack_start(self.filter, False, False, 0)
         self.query = Gtk.Entry(placeholder_text="Buscar no acervo · Ctrl+K", max_length=512)
         self.query.connect("activate", lambda *_: self.search(True))
         row.pack_start(self.query, True, True, 0)
         row.pack_end(button("_Buscar", lambda: self.search(True)), False, False, 0)
+        self.folder_button = button("_Pastas", self.choose_folder)
+        self.folder_button.set_no_show_all(True)
+        row.pack_start(self.folder_button, False, False, 0)
         self.build_pages(catalog)
         self.search()
 
@@ -232,6 +236,15 @@ class Window(Gtk.Window):
         reader.pack_start(self.actions, False, False, 0)
         self.scroll, self.text = text_area()
         reader.pack_start(self.scroll, True, True, 0)
+        self.bookmark = reading_tools.Bookmark(self)
+
+    def choose_folder(self):
+        try:
+            self.folder = reading_tools.choose_folder(self, self.folder)
+        except (ValueError, sqlite3.Error):
+            self.status.set_text("Não foi possível listar as pastas.")
+            return
+        self.search(True)
 
     def keys(self, window, event):
         key = Gdk.keyval_name(event.keyval)
@@ -265,10 +278,24 @@ class Window(Gtk.Window):
     def search(self, focus=False):
         mode = self.current_mode()
         term = self.query.get_text().strip()
+        self.folder_button.set_visible(mode == 1)
         self.store.clear()
         self.rows = []
         try:
-            if mode in (2, 3):
+            if mode in (4, 5) or (mode == 1 and self.folder is not None):
+                data = study.read(self.database, "organizer")
+                if mode == 1:
+                    rows = [r for r in data["items"] if r["saved"] and r["folder"] == self.folder]
+                elif mode == 4:
+                    rows = [r for r in data["items"] if r["review"]]
+                else:
+                    rows = data["suggestions"]
+                if term:
+                    with closing(library.connect(self.database)) as db:
+                        matches = {r["id"] for r in lookup.find(db, term, 500)}
+                    rows = [r for r in rows if r["id"] in matches]
+                self.rows = rows
+            elif mode in (2, 3):
                 words = lookup.fold(term).split()
                 rows = panel.flashcards(self.database) if mode == 2 else study.read(self.database, "history")
                 if not words:
@@ -303,7 +330,7 @@ class Window(Gtk.Window):
 
     def open_row(self, index):
         item = self.rows[index]
-        doc = library.read(self.database, item["id"])
+        doc = library.read(self.database, item["id"], view="text")
         if not doc:
             return self.home()
         if self.current_mode() == 2:
@@ -313,7 +340,8 @@ class Window(Gtk.Window):
                 self.status.set_text("A ficha mudou. Selecione novamente o cartão.")
                 return
             item = dict(item, **dict(content))
-        study.change(self.database, dict(action="open", id=item["id"]))
+        self.bookmark.finish()
+        opened = study.change(self.database, dict(action="open", id=item["id"]))
         for child in self.actions.get_children():
             child.destroy()
         self.actions.pack_start(button("_Voltar · Esc", self.home), False, False, 0)
@@ -329,6 +357,18 @@ class Window(Gtk.Window):
             library.favorite(self.database, doc["id"], not doc["saved"])
             doc["saved"] = not doc["saved"]
             star.set_label("Remover favorito" if doc["saved"] else "Favoritar")
+
+        def organize():
+            try:
+                folder = reading_tools.organize(self, doc["id"])
+            except (ValueError, sqlite3.Error) as exc:
+                message(self, str(exc))
+                return
+            if folder:
+                doc["saved"] = True
+                star.set_label("Remover favorito")
+            if folder is not None:
+                self.status.set_text("Organização salva   ·   Esc para voltar")
 
         def grade(value):
             study.change(self.database, dict(action="grade", id=item["id"], digest=item["digest"], grade=value))
@@ -346,10 +386,14 @@ class Window(Gtk.Window):
         if "question" in item:
             answer = button("_Resposta", reveal)
             self.actions.add(answer)
+        else:
+            self.actions.add(button("_Organizar", organize))
         self.stack.set_visible_child_name("reader")
         self.status.set_text("Uso educacional · revisão clínica pendente · Esc para voltar")
         self.actions.show_all()
         display(item.get("question", doc["body"]))
+        if "question" not in item:
+            self.bookmark.begin(doc["id"], opened.get("position", 0.0))
 
     def calculate(self):
         dialog = Calculator(self)
@@ -401,11 +445,22 @@ def splash():
     window.set_position(Gtk.WindowPosition.CENTER_ALWAYS)
     box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=15, margin=30)
     window.add(box)
-    box.add(Gtk.Label(label="AEGIS   ·   Biblioteca offline"))
+    from .visual import brand
+    palette = Gtk.CssProvider()
+    palette.load_from_data(b"""
+        window {background:#16332e;}
+        label {color:#fff8ed; font:14px Sans;}
+        progressbar trough {min-height:5px;background:#35514b;border:0;}
+        progressbar progress {min-height:5px;background:#f58b44;border:0;}
+    """)
+    box.add(brand(166))
     label = Gtk.Label()
     box.add(label)
     bar = Gtk.ProgressBar()
+    bar.set_size_request(302, -1)
     box.add(bar)
+    for widget in (window, label, bar):
+        widget.get_style_context().add_provider(palette, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
     window.show_all()
 
     def step(value, title):
@@ -416,7 +471,7 @@ def splash():
             bar.set_fraction(value)
         while Gtk.events_pending():
             Gtk.main_iteration_do(False)
-    step(0.35, "2/3   Verificando o acervo…")
+    step(0, "Verificando os pacotes locais…")
     return step
 
 
@@ -466,6 +521,10 @@ def main(database, updater, ready, kiosk):
         if watched:
             startup.pulse()
             sources.append(GLib.timeout_add_seconds(3, startup.pulse))
+        # Never start an automatic download before the first visible frame
+        # or while waiting for the operator to confirm the display.
+        updater.request("tick")
+        sources.append(GLib.timeout_add_seconds(30, lambda: bool(updater.request("tick"))))
         ready()
 
     if ask:
@@ -514,10 +573,8 @@ def main(database, updater, ready, kiosk):
     (window.confirm_button or initial).grab_focus()
     if safe:
         window.get_window().focus(Gdk.CURRENT_TIME)
-    updater.request("tick")
-    repeating = GLib.timeout_add_seconds(30, lambda: bool(updater.request("tick")))
     Gtk.main()
-    for source in sources + [repeating]:
+    for source in sources:
         GLib.source_remove(source)
     if not painted:
         clock.disconnect(paint_id)

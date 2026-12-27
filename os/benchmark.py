@@ -1,4 +1,4 @@
-"""python3 -B os/benchmark.py CAMINHO_044 CAMINHO_045. Isolated warmed reads on temporary fixtures only."""
+"""python3 -B os/benchmark.py CAMINHO_045 CAMINHO_046. Isolated warmed reads on temporary fixtures only."""
 from contextlib import closing
 from hashlib import sha256
 import json
@@ -29,8 +29,12 @@ def worker(directory):
         def search():
             with closing(library.connect(p)) as db:
                 assert lookup.find(db,"bronquiolite apneia",500)[0]["id"]=="pediatria.bronquiolite"
+        import inspect
+        options = {"view": "text"} if "view" in inspect.signature(library.read).parameters else {}
         def read():
-            assert "Bronquiolite" in library.read(p,"pediatria.bronquiolite")["title"]
+            doc = library.read(p, "pediatria.bronquiolite", **options)
+            assert "Bronquiolite" in doc["title"] and doc["body"]
+            return doc
         def home_data():
             if __version__ == "0.4.3":
                 summary()
@@ -48,6 +52,13 @@ def worker(directory):
         retained = tracemalloc.get_traced_memory()[0]
         tracemalloc.stop()
         del rows
+        # Prime import and SQLite caches before tracing one live Python result.
+        read()
+        tracemalloc.start()
+        doc = read()
+        reading, peak = tracemalloc.get_traced_memory()
+        tracemalloc.stop()
+        del doc
         names = (summary,catalog,home_data,search,read,flashcards)
         results={f.__name__:[] for f in names}
         for i in range(EACH+4):
@@ -57,7 +68,7 @@ def worker(directory):
                 elapsed=perf_counter_ns()-start
                 if i>=4: results[f.__name__].append(elapsed/10**6)
         assert before==sha256(p.read_bytes()).hexdigest()
-        print(json.dumps(dict(version=__version__,retained=retained,size=p.stat().st_size,ms=results)))
+        print(json.dumps(dict(version=__version__,retained=retained,reading=reading,peak=peak,size=p.stat().st_size,ms=results)))
 
 def compare(args):
     roots = [Path(a).resolve() for a in args]
@@ -67,7 +78,10 @@ def compare(args):
     for n in range(ROUNDS):
         for path in roots[::1 if n%2==0 else -1]:
             result=json.loads(subprocess.check_output([sys.executable,"-B","-I",__file__,"--worker",str(path)],text=True))
-            if n==0: print(path.name,result["version"],result["size"],"bytes, retained Python flashcard list",result["retained"],"bytes")
+            if n == 0:
+                print(path.name, result["version"], result["size"], "bytes, retained Python flashcard list",
+                      result["retained"], "bytes, single GTK read retained / peak (Python bytes)",
+                      result["reading"], "/", result["peak"])
             for key,values in result["ms"].items(): acc[path].setdefault(key,[]).extend(values)
     print("ms median / p95",*[p.name for p in roots])
     for key in acc[roots[0]]:
@@ -76,4 +90,4 @@ def compare(args):
 if __name__=="__main__":
     if sys.argv[1:2]==["--worker"]: worker(Path(sys.argv[2]))
     elif len(sys.argv) == 3: compare(sys.argv[1:])
-    else: sys.exit("Uso: python3 os/benchmark.py CAMINHO_044 CAMINHO_045")
+    else: sys.exit("Uso: python3 os/benchmark.py CAMINHO_045 CAMINHO_046")

@@ -15,12 +15,57 @@ def candidates(parent, pattern, directories):
     return sorted(items, key=lambda p: p.stat().st_mtime, reverse=True)
 
 
+def backups(database):
+    """Only show real copies from the local recovery directory, never the live DB."""
+    result = []
+    for path in candidates(database.parent, "backup-*.sqlite3", False):
+        try:
+            if database.exists() and path.samefile(database):
+                continue
+            info = path.stat()
+            stamp = datetime.fromtimestamp(info.st_mtime).strftime("%d/%m/%Y %H:%M")
+        except (OSError, ValueError, OverflowError):
+            continue
+        result.append(dict(name=path.name, date=stamp, size=info.st_size,
+                           automatic=bool(library.AUTO_BACKUP.fullmatch(path.name))))
+    return result
+
+
+def inspect_backup(database, name):
+    """Read only a listed local backup. Do not replace data or expose its contents."""
+    from contextlib import closing
+    from . import lookup
+    if not isinstance(name, str) or not any(row["name"] == name for row in backups(database)):
+        raise ValueError("Cópia indisponível. Atualize a lista.")
+    path = database.parent / name
+    before = library._restore_target(path)
+    if not before:
+        raise ValueError("A cópia foi removida.")
+    auto = library.AUTO_BACKUP.fullmatch(name)
+    if auto and library.file_digest(path) != auto[3]:
+        raise ValueError("Cópia automática modificada.")
+    count = library.inspect_db(path)
+    with closing(library.connect(path)) as db:
+        def total(table):
+            if not lookup.exists(db, table):
+                return 0
+            return db.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+        def quantity(number, one, many):
+            return f"{number} {one if number == 1 else many}"
+        detail = " · ".join((quantity(count, "documento", "documentos"),
+                             quantity(total("favorites"), "favorito", "favoritos"),
+                             quantity(total("study_progress"), "cartão avaliado", "cartões avaliados")))
+    if library._restore_target(path) != before:
+        raise ValueError("Cópia alterada durante a leitura.")
+    return {"message": "Cópia verificada · " + detail}
+
+
 def verified_copy(source, destination):
     manifest = source / "manifest.json"
-    if manifest.is_symlink():
+    if manifest.is_symlink() or not manifest.is_file() or manifest.stat().st_size > updates.CHUNK:
         raise ValueError("Manifesto inválido.")
     raw = manifest.read_bytes()
-    data = json.loads(raw)
+    data = json.loads(raw, object_pairs_hook=updates.unique_fields)
     if not isinstance(data, dict) or not isinstance(data.get("files"), dict):
         raise ValueError("Manifesto incompleto.")
     version = updates.version(data.get("version"))
@@ -54,21 +99,37 @@ def verified_copy(source, destination):
     if version >= (0, 4, 4):
         required.update({"aegis/settings.py", "aegis/network_page.py", "aegis/hardware_page.py", "aegis/hardware.py", "aegis/artwork.py"})
     if version >= (0, 4, 5):
-        required.update({"app/brand.png", "app/brand-light.png"})
+        required.update({"app/brand.png", "app/brand-light.png", "aegis/__main__.py",
+                         "app/vendor/LICENSE-lucide", "LEIA-ME.md", "origem.json"})
+    if version >= (0, 4, 6):
+        required.add("aegis/reading_tools.py")
     if not required <= files.keys():
         raise ValueError("Aplicativo incompleto.")
+    remaining = updates.EXPANDED
+    root = source.resolve()
     for name, expected in files.items():
         rel = Path(name)
-        if (rel.is_absolute() or ".." in rel.parts or not rel.parts
-                or (source / rel).resolve() != source.resolve() / rel):
+        origin = source / rel
+        if (rel.is_absolute() or ".." in rel.parts or not rel.parts or rel.as_posix() != name
+                or name == "manifest.json" or not origin.is_file() or origin.resolve() != root / rel):
             raise ValueError("Caminho inválido no manifesto.")
-        contents = (source / rel).read_bytes()
-        if sha256(contents).hexdigest() != expected:
-            raise ValueError("Arquivo danificado. Confira " + name)
         path = destination / rel
         path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("xb") as stream:
-            stream.write(contents)
+        digest = sha256()
+        with origin.open("rb") as src, path.open("xb") as stream:
+            while chunk := src.read(updates.CHUNK):
+                remaining -= len(chunk)
+                if remaining < 0:
+                    raise ValueError("Cópia excede o limite de instalação.")
+                digest.update(chunk)
+                stream.write(chunk)
+        if digest.hexdigest() != expected:
+            raise ValueError("Arquivo danificado. Confira " + name)
+    if version >= (0, 4, 5):
+        init = destination / "aegis/__init__.py"
+        if init.stat().st_size > updates.CHUNK:
+            raise ValueError("Declaração de versão excessiva.")
+        updates.check_version(init.read_bytes(), data["version"])
     (destination / "manifest.json").write_bytes(raw)
     return data["version"]
 
@@ -144,6 +205,7 @@ def menu(target, database):
     print("1  Restaurar o banco de um backup local")
     print("2  Voltar a uma instalação anterior e pausar atualizações automáticas")
     print("3  Verificar e reparar fichas dos pacotes incluídos")
+    print("4  Verificar um backup sem restaurar")
     print("0  Sair")
     action = input("Escolha uma opção > ").strip()
     if action == "3":
@@ -158,10 +220,10 @@ def menu(target, database):
         else:
             print("Nenhuma ficha alterada.")
         return
-    if action not in ("1", "2"):
+    if action not in ("1", "2", "4"):
         return
-    db = action == "1"
-    options = (candidates(database.parent, "backup-*.sqlite3", False) if db
+    db = action in ("1", "4")
+    options = ([database.parent / item["name"] for item in backups(database)] if db
                else candidates(target.parent, target.name + "-anterior-*", True))
     if not options:
         print("Nenhuma cópia encontrada. Para um backup externo, use --restore CAMINHO.")
@@ -173,6 +235,10 @@ def menu(target, database):
     if choice not in {str(i) for i in range(1, len(options) + 1)}:
         return
     source = options[int(choice) - 1]
+    if db:
+        print(inspect_backup(database, source.name)["message"])
+        if action == "4":
+            return
     print("Origem", source)
     print("Destino", database if db else target)
     if input("Digite RESTAURAR para confirmar > ").strip() != "RESTAURAR":

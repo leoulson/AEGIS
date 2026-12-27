@@ -16,7 +16,7 @@ def benchmark(path=library.DB_DEFAULT):
     found = time.monotonic()
     if not rows:
         raise ValueError("Verifique a ficha de bronquiolite.")
-    library.read(path, rows[0]["id"])
+    library.read(path, rows[0]["id"], view="text")
     end = time.monotonic()
     print(f"SQLite · busca {(found-start)*1000:.0f} ms · leitura {(end-found)*1000:.0f} ms (sem tela)")
 
@@ -42,7 +42,7 @@ def main(path=library.DB_DEFAULT):
                 if key == "q":
                     break
                 if key.isdecimal() and len(key) <= 4 and 1 <= int(key) <= len(rows):
-                    doc = library.read(path, rows[int(key)-1]["id"])
+                    doc = library.read(path, rows[int(key)-1]["id"], view="text")
                     lines = []
                     for part in (doc["title"] + "\n" + doc["body"]).splitlines():
                         lines.extend(textwrap.wrap("".join(c for c in part if c.isprintable()), max(20,width-2)) or [""])

@@ -162,6 +162,9 @@ def exercise(root, mocks):
             wait_for(lambda: replies and not center.busy)
             saved = list(root.glob("backup-*.sqlite3"))
             assert len(saved) == 1 and library.inspect_db(saved[0]) == 63
+            find(center.body, Gtk.Button, "Verificar").clicked()
+            wait_for(lambda: not center.busy)
+            assert "Cópia verificada · 63 documentos" in center.notice.get_text()
         print(f"GTK {width}x{height} · {key} OK", flush=True)
 
     # An operation must not block GTK, allow overlapping changes, or echo

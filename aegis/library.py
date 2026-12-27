@@ -149,19 +149,28 @@ def search(database, query):
         return lookup.find(db, query, 50)
 
 
-def read(database, document_id):
+def read(database, document_id, *, view="full"):
+    """Read one consistent snapshot. Plain documents always include their body."""
+    if view not in ("full", "text", "sections"):
+        raise ValueError("Formato de leitura desconhecido.")
     with closing(connect(database)) as db:
         db.execute("BEGIN")
-        row = db.execute("SELECT * FROM documents WHERE id=?", (document_id,)).fetchone()
+        # The browser renders sections. Avoid materializing another copy of
+        # all their text in Python just to discard it before serialization.
+        columns = "id,title,category,source,reviewed" if view == "sections" else "*"
+        row = db.execute(f"SELECT {columns} FROM documents WHERE id=?", (document_id,)).fetchone()
         if not row:
             return None
         result = dict(row)
         if lookup.exists(db, "favorites"):
             result["saved"] = bool(db.execute("SELECT 1 FROM favorites WHERE id=?", (document_id,)).fetchone())
-        if lookup.exists(db, "cards"):
+        # GTK and the rescue reader use the complete pre-rendered body.
+        if view != "text" and lookup.exists(db, "cards"):
             card = cards.details(db, document_id)
             if card:
                 result["card"] = card
+        if view == "sections" and "card" not in result:
+            result["body"] = db.execute("SELECT body FROM documents WHERE id=?", (document_id,)).fetchone()[0]
         return result
 
 
@@ -175,6 +184,9 @@ def favorite(path, identifier, saved):
             db.execute("INSERT OR IGNORE INTO favorites VALUES (?)", (identifier,))
         else:
             db.execute("DELETE FROM favorites WHERE id=?", (identifier,))
+            if lookup.exists(db, "study_organizer"):
+                db.execute("DELETE FROM study_organizer WHERE doc=? AND review=0", (identifier,))
+                db.execute("UPDATE study_organizer SET folder='' WHERE doc=?", (identifier,))
 
 
 AUTO_BACKUP = re.compile(r"backup-auto-([0-9a-f]{12})-([0-9]{1,16})-([0-9a-f]{64})\.sqlite3")
@@ -231,7 +243,9 @@ def snapshot(source, destination, *, structural_only=False):
                 raise ValueError("Falha de integridade da cópia do banco.")
             # Older catalogues may lack these tables. Existing tables must remain readable.
             for table, columns in (("study_settings", "id,data"), ("recent_reads", "seq,doc,opened"),
-                                   ("study_progress", "doc,digest,grade")):
+                                   ("study_progress", "doc,digest,grade"),
+                                   ("study_organizer", "doc,folder,review"),
+                                   ("reading_positions", "seq,doc,revision,position")):
                 if lookup.exists(copy, table):
                     copy.execute(f"SELECT {columns} FROM {table} LIMIT 0")
         inspect_db(temporary, structural_only=structural_only)
@@ -263,6 +277,8 @@ def restore(database, source):
         staged = Path(folder) / "restore.db"
         # Validate the exact copy to install before retaining or replacing any live data.
         snapshot(source, staged)
+        if automatic and (source.is_symlink() or has_journal(source) or file_digest(source) != automatic[3]):
+            raise ValueError("Cópia automática modificada durante a leitura.")
         if original:
             previous = database.with_name(database.name + ".anterior-" + uuid4().hex)
             preserved = Path(folder) / "previous.db"

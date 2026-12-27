@@ -100,6 +100,9 @@ def session(app, database, diagnostics, updater=None, power=None, wifi=None, con
                         return self.reply({}, 403)
                     return self.reply(wifi.request(body))
                 if endpoint == "study":
+                    if body.get("action") == "verify-backup" and set(body) == {"action", "name"}:
+                        from .recovery import inspect_backup
+                        return self.reply(inspect_backup(database, body["name"]))
                     return self.reply(study.change(database, body))
                 if endpoint == "power":
                     if power is None:
@@ -114,14 +117,15 @@ def session(app, database, diagnostics, updater=None, power=None, wifi=None, con
             if endpoint in ASSETS:
                 return self.reply((app / endpoint).read_bytes(), mime=ASSETS[endpoint])
             if endpoint == "study":
+                if args.get("page") == "backups":
+                    from .recovery import backups
+                    return self.reply(backups(database))
                 return self.reply(study.read(database, args.get("page")))
             if endpoint == "books":
                 return self.reply(catalog(database, args))
             if endpoint == "read":
-                document = library.read(database, args.get("id"))
-                if document and "card" in document and args.get("structured") == "1":
-                    # The reader uses sections. Avoid retransmitting flattened search text.
-                    document.pop("body", None)
+                view = "sections" if args.get("structured") == "1" else "full"
+                document = library.read(database, args.get("id"), view=view)
                 return self.reply(document, 200 if document else 404)
             if endpoint == "status":
                 return self.reply(diagnostics())

@@ -49,6 +49,7 @@ jobs:
         run: |
           for screen in 800x480 1280x720 640x480; do
             xvfb-run -a -s "-screen 0 ${screen}x24" dbus-run-session -- /usr/bin/python3 aegis-linux/tests/native_gtk.py
+            xvfb-run -a -s "-screen 0 ${screen}x24" dbus-run-session -- /usr/bin/python3 aegis-linux/tests/study_gtk.py
             xvfb-run -a -s "-screen 0 ${screen}x24" dbus-run-session -- /usr/bin/python3 aegis-linux/tests/settings_gtk.py
           done
       - uses: actions/upload-artifact@v4

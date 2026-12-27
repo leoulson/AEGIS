@@ -1,11 +1,12 @@
 """AEGIS home, navigation and keyboard shortcuts for the native GTK client."""
 import time
+import sqlite3
 from gi.repository import Gtk, GLib, Gdk, Pango
-from . import __version__, panel, visual
+from . import __version__, panel, visual, reading_tools, study
 from .native import Window
 
 VERT = Gtk.Orientation.VERTICAL
-MODES = ("Acervo", "Favoritos", "Flashcards", "Histórico")
+MODES = ("Acervo", "Favoritos", "Flashcards", "Histórico", "Revisar depois", "Sugestões")
 OTHER = {"Tecnologia", "Governança", "Sobre o projeto"}
 
 
@@ -83,6 +84,8 @@ class Dashboard(Window):
         self.stack.add_named(catalog, "catalog")
         heading = pack(catalog, Gtk.Box(spacing=6))
         self.title = pack(heading, label("", "heading", True), True)
+        self.folder_button = pack(heading, action("Pastas", self.choose_folder))
+        self.folder_button.set_no_show_all(True)
         pack(heading, styled(action("Início", self.show_home), "link"))
         self.empty = pack(catalog, label("", "hint", True))
         self.empty.set_no_show_all(True)
@@ -172,6 +175,7 @@ class Dashboard(Window):
         add("home", "Início", "home", self.show_home)
         for i, symbol in enumerate(("books", "saved", "cards", "clock")):
             add(i, MODES[i], symbol, lambda m=i: self.show_catalog(m))
+        add(4, MODES[4], "clock", lambda: self.show_catalog(4))
         add("calc", "Calculadora", "calc", self.calculate)
         pack(items, Gtk.Separator(name="divider", margin=6))
         heading = pack(items, label("Especialidades", "sideheading"))
@@ -258,11 +262,58 @@ class Dashboard(Window):
         self.explore.set_margin_top(8)
         self.cover = pack(self.banner, Gtk.Image(valign=Gtk.Align.CENTER))
         self.cover.set_no_show_all(True)
-        self.section = pack(self.landing, Gtk.Box())
+        self.quick = pack(self.landing, Gtk.Box(spacing=8, name="quick"))
+        self.set_shortcuts(study.read(self.database, "settings"))
+        self.section = pack(self.landing, Gtk.Box(spacing=8))
         self.recent_heading = pack(self.section, label("", "heading", True), True)
+        self.suggest = pack(self.section, styled(action("Sugestões", lambda: self.show_catalog(5)), "link"))
+        self.suggest.set_no_show_all(True)
+        self.suggest.set_tooltip_text("Outras leituras das especialidades que você consultou")
         pack(self.section, styled(action("Ver histórico", lambda: self.show_catalog(3)), "link"))
         self.recent = pack(self.landing, Gtk.Box(orientation=VERT))
         self.recent.set_name("recent")
+
+    def set_shortcuts(self, prefs):
+        self.shortcuts = prefs["shortcuts"]
+        for child in self.quick.get_children():
+            child.destroy()
+        for index, key in enumerate(self.shortcuts):
+            title = reading_tools.SHORTCUTS[key]
+            hint = f"Alt+{index + 1}"
+            content = Gtk.Box(spacing=6)
+            pack(content, label(hint, "hint"))
+            pack(content, label(title, trim=True), True)
+            button = action(title, lambda i=index: self.launch_shortcut(i), content)
+            button.set_tooltip_text(title + " · " + hint)
+            pack(self.quick, styled(button, "link"), True)
+        self.edit_button = pack(self.quick, styled(action("Editar", self.edit_shortcuts), "link"))
+        self.edit_button.set_tooltip_text("Editar atalhos e histórico")
+        self.quick.show_all()
+
+    def edit_shortcuts(self):
+        try:
+            prefs = reading_tools.edit_shortcuts(self)
+        except (ValueError, sqlite3.Error):
+            self.status.set_text("Não foi possível salvar os atalhos.")
+            return
+        if prefs:
+            self.set_shortcuts(prefs)
+            self.show_home()
+            self.edit_button.grab_focus()
+
+    def launch_shortcut(self, index):
+        key = self.shortcuts[index]
+        if key == "search":
+            self.show_home()
+            self.query.grab_focus()
+        elif key == "wifi":
+            self.open_settings("network")
+        elif key == "calculator":
+            self.calculate()
+        elif key == "updates":
+            self.update()
+        else:
+            self.show_catalog({"cards": 2, "history": 3, "saved": 1}[key])
 
     def resize_layout(self, _window, area):
         large = area.width >= 1000 and area.height >= 620
@@ -281,8 +332,8 @@ class Dashboard(Window):
         self.landing.set_margin_end(38 if large else 20)
         self.landing.set_margin_top(16 if large else 6)
         self.landing.set_margin_bottom(12)
-        self.intro.set_margin_top(34 if large else 14)
-        self.intro.set_margin_bottom(36 if large else 18)
+        self.intro.set_margin_top(26 if large else 8)
+        self.intro.set_margin_bottom(27 if large else 11)
         self.cover.set_from_pixbuf(visual.pixbuf("cover", "", 144 if large else 102))
         self.fit_header()
         self.free.set_visible(not tiny)
@@ -329,6 +380,7 @@ class Dashboard(Window):
         self.status.set_text("AEGIS " + __version__ + "    ·    Uso educacional")
         for child in self.recent.get_children():
             child.destroy()
+        self.suggest.set_visible(bool(data["recent"]))
         self.recent_heading.set_text("Leituras recentes" if data["recent"] else "Sugestões de leitura")
         for index, item in enumerate(self.rows):
             row = Gtk.Box(spacing=13)
@@ -347,6 +399,7 @@ class Dashboard(Window):
     def show_catalog(self, mode=0, category=""):
         self.query.set_text("")
         self.mode, self.category = mode, category
+        self.folder = None
         self.search(True)
 
     def current_mode(self):
@@ -357,10 +410,20 @@ class Dashboard(Window):
         self.stack.set_visible_child_name("catalog")
         self.highlight(self.category or self.mode)
         super().search(focus)
-        self.title.set_text(f"{self.category or MODES[self.mode]}  ·  {len(self.rows)}")
+        title = self.category or MODES[self.mode]
+        if self.mode == 1 and self.folder is not None:
+            title += "  /  " + (self.folder or "Sem pasta")
+        self.title.set_text(f"{title}  ·  {len(self.rows)}")
+        self.title.set_tooltip_text(title)
         self.empty.set_visible(not self.rows)
         if not self.rows:
-            self.empty.set_text("Nenhum resultado. Altere a busca ou selecione Acervo.")
+            message = "Nenhum resultado. Altere a busca ou selecione Acervo."
+            if not self.query.get_text():
+                message = {1: "Use Favoritar ou Organizar durante a leitura.",
+                           4: "Na leitura, escolha Organizar e marque Revisar depois.",
+                           5: "Abra fichas com o histórico ativado para receber sugestões."}.get(self.mode, message)
+            self.empty.set_text(message)
+            self.empty.set_tooltip_text(message)
             self.query.grab_focus()
 
     def result_status(self):
@@ -391,7 +454,9 @@ class Dashboard(Window):
                     self.close()
                 return True
             return False
-        if alt and key in ("s", "S", "w", "W"):
+        if alt and key in ("1", "2", "3"):
+            self.launch_shortcut(int(key) - 1)
+        elif alt and key in ("s", "S", "w", "W"):
             self.open_settings("network" if key.lower() == "w" else "appearance")
         elif key == "Escape" and self.stack.get_visible_child_name() != "reader":
             self.show_home()
