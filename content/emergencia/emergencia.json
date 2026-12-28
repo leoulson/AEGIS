@@ -1,0 +1,997 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.emergencia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "emergencia.anafilaxia",
+      "title": "Anafilaxia · reconhecer mesmo sem urticária",
+      "version": 1,
+      "category": "Medicina de Emergência",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Comprometimento agudo",
+          "body": "Rouquidão progressiva, falta de ar ou colapso após contato com alérgeno podem indicar anafilaxia. A pele pode parecer normal. Acione a emergência imediatamente.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Via aérea e circulação",
+          "body": "O edema de laringe estreita a via aérea superior. O broncoespasmo dificulta a expiração e a dilatação vascular pode contribuir para a queda da pressão.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Reconstruir a exposição",
+          "body": "Pergunte sobre alimentos, medicamentos e picadas de insetos. Registre quando houve a exposição e em que ordem surgiram os sintomas, sem atrasar o atendimento.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Diagnóstico clínico",
+          "body": "Após exposição a um alérgeno conhecido ou muito provável para a pessoa, hipotensão, broncoespasmo ou envolvimento laríngeo agudo podem sustentar o diagnóstico mesmo sem lesão cutânea.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Urticária isolada",
+          "body": "Placas pruriginosas isoladas são insuficientes para caracterizar anafilaxia. A evolução rápida com alteração de voz, dificuldade respiratória ou sinais circulatórios muda a prioridade.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Primeira linha",
+          "body": "A adrenalina intramuscular na face anterolateral da coxa é o tratamento prioritário da anafilaxia. Anti-histamínicos podem aliviar sintomas cutâneos, mas não corrigem a obstrução respiratória nem o choque.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Reavaliação",
+          "body": "A melhora da pele não comprova recuperação da via aérea. A equipe reavalia respiração e circulação e mantém observação conforme a gravidade e a resposta, pois os sintomas podem reaparecer.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Após a estabilização",
+          "body": "Documentar o provável agente e orientar avaliação em alergologia. Um plano de ação individual deve incluir o reconhecimento de recorrências e a forma de pedir ajuda.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Após picada de abelha, um adulto com alergia conhecida ao veneno desenvolve alteração da voz e respiração ruidosa. Não há placas na pele. É seguro aguardar o aparecimento de urticária?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. O início rápido de sinais laríngeos após contato com o alérgeno conhecido já indica suspeita de anafilaxia. Atendimento emergencial e adrenalina intramuscular são prioritários mesmo sem urticária.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Cardona V et al. World Allergy Organization anaphylaxis guidance 2020. World Allergy Organ J. 2020. PMID 33204386.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33204386/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "g",
+          "citation": "Resuscitation Council UK · Emergency treatment of anaphylaxis, 2021",
+          "url": "https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021_0.pdf",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "emergencia.sepse",
+      "title": "Sepse · infecção e disfunção de órgãos",
+      "version": 1,
+      "category": "Medicina de Emergência",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Mudança do estado geral",
+          "body": "Na suspeita de infecção, confusão recente, dificuldade respiratória, pressão baixa ou redução importante da diurese exigem avaliação emergencial. A ausência de febre não afasta sepse.",
+          "sources": [
+            "p",
+            "e",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Resposta desregulada",
+          "body": "A sepse envolve disfunção orgânica potencialmente fatal causada por uma resposta desregulada do organismo à infecção. A deterioração pode incluir alterações cerebrais, circulatórias e renais.",
+          "sources": [
+            "p",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Comparar com o habitual",
+          "body": "Investigue o foco provável e pergunte sobre o estado mental, a respiração e o volume de urina antes da doença. Uma mudança aguda pode revelar comprometimento de órgãos.",
+          "sources": [
+            "p",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação integrada",
+          "body": "Avaliar órgãos afetados e gravidade. A equipe pode medir lactato e colher hemoculturas precocemente, de preferência antes do antimicrobiano, sem atrasar tratamento urgente. Nenhum teste isolado exclui sepse.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Infecção localizada ou sepse",
+          "body": "Uma infecção acompanhada de febre, por si só, não demonstra disfunção orgânica. A equipe também deve procurar causas alternativas para a deterioração clínica.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Prioridades hospitalares",
+          "body": "Na sepse provável ou definida e na suspeita de choque séptico, a equipe inicia antimicrobianos imediatamente. Reavalia a perfusão, individualiza o suporte circulatório e procura focos que exijam intervenção.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Limites do qSOFA",
+          "body": "O qSOFA considera alterações de consciência, frequência respiratória e pressão arterial. Usá-lo sozinho na triagem hospitalar pode deixar casos de sepse sem reconhecimento precoce.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Reavaliar a evolução",
+          "body": "A equipe acompanha resposta ao suporte circulatório, diurese e função dos órgãos. Resultados microbiológicos e evolução do quadro ajudam a revisar a escolha dos antimicrobianos.",
+          "sources": [
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um adulto com suspeita de infecção urinária evolui com confusão e redução da diurese. A temperatura está normal no momento. Qual mudança torna o quadro urgente?",
+          "sources": [
+            "p",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A mudança neurológica e a possível disfunção renal durante uma infecção levantam suspeita de sepse. A temperatura normal não reduz a urgência da avaliação hospitalar.",
+          "sources": [
+            "p",
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Singer M et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA. 2016. PMID 26903338.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26903338/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "g",
+          "citation": "SCCM · Surviving Sepsis Campaign. International Guidelines for Management of Sepsis and Septic Shock, 2026",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "e",
+          "citation": "Organização Mundial da Saúde · Sepsis",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/sepsis",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "emergencia.insolacao",
+      "title": "Golpe de calor · insolação e alteração neurológica",
+      "version": 1,
+      "category": "Medicina de Emergência",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Calor e confusão",
+          "body": "Confusão, fala arrastada, convulsões ou perda de consciência após exposição intensa ao calor sugerem golpe de calor. Acione a emergência e inicie resfriamento imediato em local seguro.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Acúmulo de calor",
+          "body": "Quando a produção e a absorção de calor superam a dissipação, a temperatura corporal sobe. O calor intenso e prolongado lesa células e pode comprometer vários órgãos.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Contexto da exposição",
+          "body": "A forma clássica pode surgir durante ondas de calor. A forma associada ao esforço ocorre em atividades intensas, como corrida ou trabalho físico, inclusive em adultos jovens.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Sinais centrais",
+          "body": "Hipertermia associada a alteração do estado mental é uma combinação de alto risco. Pode haver pele seca ou suor abundante. Não se deve esperar que a transpiração cesse para agir.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Exaustão pelo calor",
+          "body": "Fraqueza, náusea, sede e sudorese podem ocorrer na exaustão. A presença de confusão ou convulsões exige considerar golpe de calor e iniciar atendimento emergencial.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Resfriamento imediato",
+          "body": "Enquanto o socorro se desloca, levar a pessoa para área fresca, retirar o excesso de roupa e molhar a pele com água fria, favorecendo a circulação do ar. Um acompanhante deve permanecer com ela.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Complicações",
+          "body": "A duração da hipertermia influencia a lesão dos tecidos. Após esforço intenso, dor muscular e urina escura também podem sinalizar rabdomiólise, com risco de lesão renal.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Transição para o hospital",
+          "body": "Mesmo após melhora com resfriamento, é necessária avaliação médica urgente. Informe à equipe o tempo de exposição, os sinais neurológicos e as medidas já iniciadas.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um corredor termina a prova desorientado, com pele muito quente e suor abundante. O suor permite classificar o quadro como exaustão simples?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. A alteração da consciência durante esforço no calor sugere golpe de calor mesmo com transpiração. A prioridade é acionar a emergência e resfriar sem demora.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Heatstroke. Handbook of Clinical Neurology. 2018. PMID 30459024.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30459024/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "g",
+          "citation": "CDC/NIOSH · Heat-related Illnesses",
+          "url": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "emergencia.monoxido-carbono",
+      "title": "Intoxicação por monóxido de carbono · exposição coletiva",
+      "version": 1,
+      "category": "Medicina de Emergência",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Sintomas no mesmo ambiente",
+          "body": "Cefaleia, tontura e náusea em várias pessoas no mesmo recinto sugerem exposição ao monóxido de carbono (CO). Sair para o ar livre e pedir socorro imediatamente, sem entrar em área contaminada.",
+          "sources": [
+            "g",
+            "e",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Oxigenação dos tecidos",
+          "body": "O CO forma carboxiemoglobina ao se ligar à hemoglobina. Também interfere no uso celular do oxigênio. Cérebro e coração são particularmente vulneráveis.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Procurar uma fonte comum",
+          "body": "Pergunte sobre geradores, motores, aquecedores e carvão em locais com ventilação insuficiente. O gás é incolor e inodoro, portanto a ausência de cheiro não tranquiliza.",
+          "sources": [
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Limites da oximetria",
+          "body": "O oxímetro convencional pode exibir saturação aparentemente normal. A equipe solicita dosagem de carboxiemoglobina por co-oximetria sanguínea e considera o tempo desde a saída do local.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Pistas ambientais",
+          "body": "Quadros infecciosos e outras intoxicações também podem causar mal-estar coletivo. Sintomas sem febre, iniciados no mesmo ambiente e associados a uma fonte de combustão aumentam a suspeita de CO.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Tratamento hospitalar",
+          "body": "A equipe administra oxigênio em alta concentração e acompanha o estado neurológico e cardiovascular. A indicação de oxigenoterapia hiperbárica depende da avaliação clínica e das circunstâncias da exposição.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Estimar a gravidade",
+          "body": "Perda de consciência, dor torácica e alterações neurológicas preocupam. A concentração de carboxiemoglobina pode cair após a saída do local e não traduz sozinha a gravidade.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Efeitos tardios",
+          "body": "Podem surgir alterações de memória, humor e outras manifestações neurológicas depois da recuperação inicial. A alta deve incluir orientação sobre sinais de alerta e reavaliação médica.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Após o uso de um gerador em garagem fechada, duas pessoas apresentam cefaleia e tontura. O oxímetro convencional de uma delas mostra saturação normal. O resultado afasta intoxicação?",
+          "sources": [
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. O aparelho convencional não distingue adequadamente a carboxiemoglobina. A exposição comum e os sintomas justificam sair para local seguro, acionar a emergência e realizar avaliação médica imediata.",
+          "sources": [
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Rose JJ et al. Carbon Monoxide Poisoning. Am J Respir Crit Care Med. 2017. PMID 27753502.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27753502/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "g",
+          "citation": "CDC · Clinical Guidance for Carbon Monoxide Poisoning Following Disasters and Severe Weather",
+          "url": "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "e",
+          "citation": "CDC/NIOSH · Carbon Monoxide Hazards at Work",
+          "url": "https://www.cdc.gov/niosh/carbon-monoxide/about/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "emergencia.sincope",
+      "title": "Síncope · circunstâncias e risco cardíaco",
+      "version": 1,
+      "category": "Medicina de Emergência",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Perda transitória de consciência",
+          "body": "Na síncope, a pessoa perde a consciência e o tônus postural e se recupera espontaneamente em pouco tempo. Episódio durante esforço, dor torácica ou falta de ar exige avaliação urgente.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Perfusão cerebral",
+          "body": "A queda transitória do fluxo sanguíneo cerebral pode decorrer de redução do débito cardíaco, vasodilatação ou ambas. As causas se agrupam em reflexas, ortostáticas e cardíacas.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Antes e depois da queda",
+          "body": "Pergunte à pessoa e às testemunhas sobre posição, atividade, palpitações e recuperação. Calor, náusea e sudorese após dor ou longo período em pé favorecem um mecanismo reflexo.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação inicial",
+          "body": "História, exame físico, pressão arterial em diferentes posições quando for seguro e eletrocardiograma orientam a avaliação. Os achados determinam quais exames adicionais serão úteis.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Síncope ou crise epiléptica",
+          "body": "Abalos breves também podem ocorrer durante a síncope. A sequência dos movimentos e a presença de confusão prolongada após o evento ajudam a distinguir uma crise epiléptica.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Decidir o local de cuidado",
+          "body": "Suspeita de causa cardíaca ou sinais de doença grave podem justificar monitorização e investigação hospitalar. Uma causa reflexa de baixo risco pode permitir seguimento ambulatorial após avaliação.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Alertas cardíacos",
+          "body": "Síncope durante exercício ou em repouso deitado, eletrocardiograma alterado e história de morte súbita em familiar jovem elevam a preocupação com causa cardíaca.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Investigar de forma dirigida",
+          "body": "Na suspeita de arritmia intermitente, o eletrocardiograma inicial pode ser insuficiente. A escolha da monitorização depende da frequência dos episódios e do risco identificado.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um homem perde a consciência enquanto corre e desperta orientado em poucos segundos. O pai teve morte súbita aos 38 anos. A recuperação rápida permite descartar risco cardíaco?",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. Recuperação rápida é compatível com síncope de diferentes causas. O evento em pleno esforço e a história familiar justificam investigação cardiovascular urgente.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Bayard M, Gerayli F, Holt J. Syncope. Am Fam Physician. 2023. PMID 37983697.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37983697/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "g",
+          "citation": "American Academy of Family Physicians · Syncope. Evaluation and Differential Diagnosis, versão corrigida",
+          "url": "https://www.aafp.org/afp/2023/1100/syncope",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    }
+  ]
+}

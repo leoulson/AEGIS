@@ -16,7 +16,7 @@ from aegis import __version__, library, local, updates
 def sources():
     paths = set(library.BUNDLED)
     paths.update(ROOT / "aegis-linux/app" / name for name in local.ASSETS)
-    for name in ("README.md", ".github/workflows/aegis-linux.yml", "content/demo.json",
+    for name in ("README.md", "aegis-linux/NOVIDADES.txt", ".github/workflows/aegis-linux.yml", "content/demo.json",
                  "content/exemplo-fichas.json", "aegis-linux/app/vendor/LICENSE-lucide",
                  "aegis-linux/aegis.py", "aegis-linux/package.py", "aegis-linux/LEIA-ME.md",
                  "aegis-linux/VALIDACAO.md", "aegis-linux/origem.json", "aegis-linux/perfil-pi1-b-plus.json",

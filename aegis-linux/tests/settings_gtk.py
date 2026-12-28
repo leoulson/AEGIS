@@ -106,7 +106,7 @@ def wireless(body):
 
 def exercise(root, mocks):
     database = root / "test.db"
-    assert library.prepare(database, bundled=library.BUNDLED) == 63
+    assert library.prepare(database, bundled=library.BUNDLED) == 83
     updater = updates.Updater(root / "updates", True)
     controls = control.Controls(database, folder=root / "prefs", run=simulated, image=root / "image")
     wireless_api = Mock(request=Mock(side_effect=wireless))
@@ -161,10 +161,10 @@ def exercise(root, mocks):
             find(center.body, Gtk.Button, "Criar cópia").clicked()
             wait_for(lambda: replies and not center.busy)
             saved = list(root.glob("backup-*.sqlite3"))
-            assert len(saved) == 1 and library.inspect_db(saved[0]) == 63
+            assert len(saved) == 1 and library.inspect_db(saved[0]) == 83
             find(center.body, Gtk.Button, "Verificar").clicked()
             wait_for(lambda: not center.busy)
-            assert "Cópia verificada · 63 documentos" in center.notice.get_text()
+            assert "Cópia verificada · 83 documentos" in center.notice.get_text()
         print(f"GTK {width}x{height} · {key} OK", flush=True)
 
     # An operation must not block GTK, allow overlapping changes, or echo

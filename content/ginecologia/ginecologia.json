@@ -1,0 +1,1001 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.ginecologia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "ginecologia.ectopica",
+      "title": "Gestação ectópica · dor e localização gestacional",
+      "version": 1,
+      "category": "Ginecologia e Obstetrícia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Dor ou sangramento no início da gravidez",
+          "body": "Dor pélvica ou sangramento vaginal no início da gravidez exige avaliação rápida, sobretudo quando a localização da gestação ainda é desconhecida. Desmaio ou dor intensa indicam emergência.",
+          "sources": [
+            "p",
+            "i",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Implantação fora da cavidade uterina",
+          "body": "A maioria das gestações ectópicas se implanta na tuba uterina. À medida que a gestação cresce, a tuba pode se romper e provocar hemorragia interna.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "História reprodutiva",
+          "body": "Pergunte sobre atraso menstrual, dor de um lado do abdome, sangramento e antecedentes de gravidez ectópica, cirurgia tubária ou infecção pélvica. O quadro também ocorre sem fatores de risco conhecidos.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Localização pela imagem",
+          "body": "A ultrassonografia transvaginal procura sinais da gestação no útero e nos anexos. A equipe interpreta medições seriadas de beta-hCG em conjunto com os sintomas e a imagem.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Localização desconhecida",
+          "body": "Teste positivo sem gestação visível na ultrassonografia pode corresponder a uma gestação intrauterina muito inicial, uma perda gestacional ou uma gravidez ectópica.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Estabilidade materna",
+          "body": "Suspeita de ruptura exige avaliação cirúrgica emergencial. Em pacientes estáveis, a equipe avalia sintomas, imagem, beta-hCG e possibilidade de retorno antes de optar por vigilância, medicamento ou cirurgia.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Sangramento interno",
+          "body": "Dor abdominal que se intensifica, dor na ponta do ombro ou colapso circulatório exigem atendimento imediato. Pode haver grande perda interna com pouco sangramento vaginal.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Reavaliação programada",
+          "body": "Quando a localização continua incerta, o seguimento pode envolver novas dosagens e ultrassonografia. A piora dos sintomas exige reavaliação imediata, mesmo antes da próxima consulta.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher de 28 anos tem teste positivo e discreto sangramento. A primeira ultrassonografia transvaginal não identifica gestação dentro nem fora do útero. Já se pode concluir que houve aborto?",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Ainda não. Trata-se de gestação de localização desconhecida. A equipe avalia a estabilidade, acompanha a evolução clínica e repete exames conforme necessário. A hipótese de gravidez ectópica permanece até esclarecer o desfecho.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Ectopic Pregnancy: Diagnosis and Management. PMID 32412215.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32412215/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "i",
+          "citation": "Royal College of Obstetricians and Gynaecologists. Ectopic pregnancy.",
+          "url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/ectopic-pregnancy/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "ginecologia.preeclampsia",
+      "title": "Pré-eclâmpsia · hipertensão e lesão de órgãos",
+      "version": 1,
+      "category": "Ginecologia e Obstetrícia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Quando suspeitar",
+          "body": "Hipertensão de início após 20 semanas de gravidez requer investigação de pré-eclâmpsia. Cefaleia intensa persistente, alterações visuais ou dor forte abaixo das costelas exigem avaliação obstétrica imediata.",
+          "sources": [
+            "p",
+            "i",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Placenta e circulação",
+          "body": "Alterações na função da placenta podem comprometer o crescimento fetal. Na gestante, o quadro pode afetar rins, fígado, cérebro e coagulação.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Doença silenciosa",
+          "body": "Em consultas de pré-natal, a aferição da pressão arterial e a pesquisa de proteína na urina podem levantar a suspeita antes que surjam sintomas.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação materna e fetal",
+          "body": "A equipe confirma a pressão arterial, pesquisa proteinúria e avalia plaquetas, função renal e hepática. Também verifica o bem-estar e o crescimento do feto.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Hipertensão gestacional",
+          "body": "Na hipertensão gestacional isolada, faltam os demais sinais de pré-eclâmpsia. A ausência de proteinúria não descarta pré-eclâmpsia se houver disfunção orgânica compatível.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Prioridades no hospital",
+          "body": "A equipe estabiliza a gestante, controla a pressão e avalia o risco de convulsões. O momento do parto depende da gravidade, da idade gestacional e das condições do feto.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Eclâmpsia",
+          "body": "Convulsão na gravidez ou no puerpério é uma emergência. A equipe deve considerar eclâmpsia e avaliar outras causas de convulsão.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Depois do parto",
+          "body": "A pressão e os sintomas ainda precisam de acompanhamento após o parto. A história de pré-eclâmpsia também sinaliza maior risco cardiovascular futuro.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Gestante de 33 semanas apresenta hipertensão recente, cefaleia intensa e visão turva. A pesquisa inicial de proteína na urina foi negativa. É seguro aguardar a próxima consulta de rotina?",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. Os sintomas neurológicos com hipertensão exigem avaliação obstétrica imediata. Investigar comprometimento de órgãos e avaliar o feto tem prioridade mesmo sem proteinúria documentada.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Hypertensive Disorders in Pregnancy. PMID 40769662.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40769662/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "i",
+          "citation": "Royal College of Obstetricians and Gynaecologists. Pre-eclampsia.",
+          "url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/pre-eclampsia/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "ginecologia.endometriose",
+      "title": "Endometriose · dor pélvica e ciclo menstrual",
+      "version": 1,
+      "category": "Ginecologia e Obstetrícia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Dor que interrompe atividades",
+          "body": "Cólicas menstruais incapacitantes, dor pélvica persistente ou dor profunda na relação sexual podem indicar endometriose. Dificuldade para engravidar também pode motivar a investigação.",
+          "sources": [
+            "p",
+            "i",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Focos de inflamação",
+          "body": "Tecido semelhante ao endométrio se desenvolve fora da cavidade uterina. A inflamação local pode levar a fibrose e aderências.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "O que perguntar",
+          "body": "Explore a relação da dor com o ciclo, evacuação, micção e relações sexuais. Pergunte quantos dias de estudo ou trabalho foram perdidos e quais medidas já trouxeram alívio.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Exames de imagem",
+          "body": "A ultrassonografia pode detectar endometriomas ovarianos e formas profundas da doença. Lesões peritoneais superficiais podem passar despercebidas mesmo em exame bem executado.",
+          "sources": [
+            "p",
+            "x"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Interpretação dos sintomas",
+          "body": "Sintomas intestinais e urinários podem predominar. Registre sua periodicidade e considere também doenças digestivas ou urinárias durante a investigação.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Decisão compartilhada",
+          "body": "A escolha entre controle da dor, tratamento hormonal e cirurgia leva em conta a repercussão dos sintomas, efeitos adversos e planos de gravidez. A equipe pode iniciar tratamento clínico sem confirmação cirúrgica em casos selecionados.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Fertilidade",
+          "body": "O objetivo de aliviar a dor pode exigir uma estratégia diferente do objetivo de engravidar agora. A supressão hormonal isolada não é tratamento para aumentar a chance de gestação espontânea.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Reavaliar a resposta",
+          "body": "Acompanhe a evolução da dor e a capacidade de retomar atividades. Sintomas persistentes justificam reavaliar hipóteses e discutir a necessidade de avaliação especializada e exames adicionais.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher de 31 anos falta ao trabalho todo mês por cólicas intensas e dor ao evacuar durante a menstruação. A ultrassonografia foi normal. Isso exclui endometriose?",
+          "sources": [
+            "p",
+            "x"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. A ultrassonografia pode deixar de mostrar focos superficiais. O padrão cíclico e o impacto funcional justificam prosseguir com a avaliação ginecológica e investigar outras causas de dor pélvica.",
+          "sources": [
+            "p",
+            "x"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "ESHRE guideline: endometriosis. PMID 35350465.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35350465/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "i",
+          "citation": "Organização Mundial da Saúde. Endometriosis.",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/endometriosis",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "x",
+          "citation": "ESHRE. Guideline on endometriosis, 2022. Texto integral, seção sobre diagnóstico por imagem.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8951218/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "ginecologia.miomas",
+      "title": "Miomas uterinos · sintomas e achados incidentais",
+      "version": 1,
+      "category": "Ginecologia e Obstetrícia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Quando o achado é relevante",
+          "body": "Miomas podem aparecer por acaso em uma ultrassonografia. Entre as manifestações possíveis estão fluxo menstrual intenso, pressão pélvica e aumento da frequência urinária.",
+          "sources": [
+            "p",
+            "i",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Origem no miométrio",
+          "body": "Os leiomiomas são tumores benignos da musculatura uterina. Podem crescer em direção à cavidade, na própria parede ou em direção à superfície externa do útero.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Impacto cotidiano",
+          "body": "Pergunte sobre a duração do sangramento, limitação das atividades, dor, constipação e queixas urinárias. Registre também se há desejo de gestação futura.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Mapa dos miomas",
+          "body": "A ultrassonografia pélvica permite estimar o número, tamanho e localização dos nódulos. Esses dados ajudam a avaliar se um mioma deforma a cavidade uterina.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Causa ou coincidência",
+          "body": "Um mioma identificado em exame de rotina pode ser assintomático. A investigação de sangramento anormal precisa considerar o conjunto dos achados e outras causas possíveis.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Escolha terapêutica",
+          "body": "Quando não há sintomas, a observação pode bastar. Nos quadros sintomáticos, a equipe discute controle do sangramento, procedimentos ou cirurgia conforme localização e objetivos reprodutivos.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Perdas repetidas",
+          "body": "Sangramentos menstruais volumosos e persistentes podem resultar em anemia por deficiência de ferro. A repercussão do sangramento pesa na escolha do tratamento.",
+          "sources": [
+            "p",
+            "x"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Preservação uterina",
+          "body": "Compare o que cada intervenção altera. A miomectomia remove nódulos e preserva o útero. A histerectomia remove o útero e impede uma futura gestação uterina.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher sem queixas descobre um pequeno mioma durante exame de rotina. Ela deseja engravidar no futuro. A presença do nódulo por si só justifica cirurgia?",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. Avaliam-se sintomas, posição do mioma, relação com a cavidade uterina e objetivos reprodutivos. A observação pode ser adequada, e as consequências de cada opção para a fertilidade precisam ser discutidas.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Uterine Fibroids: Diagnosis and Treatment. PMID 28084714.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28084714/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "i",
+          "citation": "NHS. Fibroids.",
+          "url": "https://www.nhs.uk/conditions/fibroids/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "x",
+          "citation": "Mayo Clinic. Exploring Treatment Options for Women with Fibroids.",
+          "url": "https://newsnetwork.mayoclinic.org/discussion/exploring-treatment-options-for-women-with-fibroids/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "ginecologia.sop",
+      "title": "Síndrome dos ovários policísticos · ciclos e androgênios",
+      "version": 1,
+      "category": "Ginecologia e Obstetrícia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Alterações menstruais",
+          "body": "Na mulher adulta, ciclos muito espaçados e crescimento excessivo de pelos em áreas como face e tórax levantam a hipótese de síndrome dos ovários policísticos (SOP).",
+          "sources": [
+            "p",
+            "i",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Função ovariana",
+          "body": "Alterações da regulação hormonal podem elevar a atividade androgênica e prejudicar a ovulação. A resistência à insulina é frequente e pode contribuir para o quadro metabólico.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "História dirigida",
+          "body": "Caracterize o padrão dos ciclos, a presença de acne, hirsutismo ou queda de cabelo e a história familiar de SOP ou diabetes tipo 2. Pergunte o que mais incomoda a paciente.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Critérios em adultas",
+          "body": "Após excluir outras causas, buscam-se pelo menos dois de três componentes. São eles disfunção ovulatória, hiperandrogenismo clínico ou bioquímico e morfologia ovariana policística.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outras causas",
+          "body": "A equipe considera diagnósticos alternativos, como disfunção tireoidiana e hiperprolactinemia, antes de atribuir a irregularidade menstrual à SOP.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Metas individuais",
+          "body": "O cuidado pode envolver regularização do ciclo, redução do hirsutismo ou tratamento da infertilidade. Alimentação adequada e atividade física ajudam a cuidar da saúde metabólica.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Risco além do ciclo",
+          "body": "A SOP se associa a maior risco de diabetes tipo 2. A ausência prolongada de menstruações também exige atenção ao risco de hiperplasia endometrial.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Acompanhamento longitudinal",
+          "body": "Avalie glicemia, pressão e perfil lipídico conforme o risco. Pergunte sobre ansiedade, humor e imagem corporal, sem reduzir o acompanhamento ao peso.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma adulta apresenta ovulação irregular e hiperandrogenismo confirmado. Outras causas foram excluídas. A ultrassonografia mostra ovários sem morfologia policística. A SOP ainda é possível?",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Sim. Disfunção ovulatória e hiperandrogenismo já satisfazem dois critérios na adulta após excluir causas alternativas. O aspecto ultrassonográfico característico não é obrigatório nesse cenário.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Recommendations from the 2023 international evidence-based guideline for the assessment and management of polycystic ovary syndrome. PMID 37580861.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37580861/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "i",
+          "citation": "Organização Mundial da Saúde. Polycystic ovary syndrome.",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/polycystic-ovary-syndrome",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    }
+  ]
+}

@@ -15,6 +15,19 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
     state, run, fat = root/"state", root/"run", root/"boot"
     for folder in state, run, fat:
         folder.mkdir()
+    assert bootlog.video(root) == "HDMI sem dados DRM"
+    hdmi = root/"drm/card0-HDMI-A-1"
+    hdmi.mkdir(parents=True)
+    (hdmi/"status").write_text("connected\n")
+    (hdmi/"modes").write_text("1280x720\n640x480\n")
+    fb = root/"graphics/fb0"
+    fb.mkdir(parents=True)
+    (fb/"virtual_size").write_text("800,480\n")
+    assert bootlog.video(root) == "HDMI 1 conectado, primeiro modo anunciado 1280x720 | fb0 virtual 800x480"
+    (hdmi/"status").write_text("disconnected\n")
+    assert "desconectado" in bootlog.video(root) and "1280" not in bootlog.video(root)
+    (hdmi/"status").write_text("invalid-value")
+    assert "invalid-value" not in bootlog.video(root)
     with patch.object(bootlog.time, "sleep"):
         bootlog.events(BytesIO(b"SAFE\nX11\nAPP\nVERIFY\nGTK\n"), run, state, fat)
         assert b"GTK" in (state/"AEGIS.TXT").read_bytes()
@@ -23,7 +36,7 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
         assert not list(fat.iterdir())
         previous = (state/"AEGIS.TXT").read_bytes()
         assert b"GTK" in (state/"ANTERIOR.TXT").read_bytes()
-        assert b"0.4.6" in previous and b"CLASSIC" in previous
+        assert b"0.4.7" in previous and b"CLASSIC" in previous
         assert b"UNSEEN" in previous and b"user query" not in previous
         assert "UNSEEN" in bootlog.summary(state/"AEGIS.TXT")
         assert "Sem registro de encerramento" in bootlog.summary(state/"ANTERIOR.TXT")
@@ -80,17 +93,22 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
 
         pending = root/".local/state/aegis/video-pending"
         pending.parent.mkdir(parents=True)
-        (pending.parent/"safe-045-ok").touch()
-        confirmed = pending.parent/"safe-046-ok"
+        (pending.parent/"safe-046-ok").touch()
+        confirmed = pending.parent/"safe-047-ok"
         ack = 'touch "$(dirname "$AEGIS_STAGE")/pulse"; echo READY > "$AEGIS_STAGE"'
         assert launch('test "$AEGIS_CONFIRM" = 1; echo READY > "$AEGIS_STAGE"') == 1
         record.assert_called_with("NOACK")
         assert not confirmed.exists() and pending.exists()
+        assert pending.read_text().strip() == "1"
         assert watch.supervise("safe", [str(root/"absent-startx")]) == 1
         record.assert_called_with("STARTERR")
+        assert pending.read_text().strip() == "2"
         classic = 'test "$AEGIS_SAFE:$AEGIS_CLASSIC:$AEGIS_CONFIRM" = 1:1:1; ' + ack
         assert launch(classic, "safe") == 0
         assert call("CLASSIC") in record.call_args_list
+        assert not pending.exists()
+        assert launch('test "$AEGIS_LEAN:$AEGIS_CLASSIC:$AEGIS_CONFIRM:$AEGIS_SAFE" = 1:0:1:1; ' + ack, "lean") == 0
+        assert call("LEAN") in record.call_args_list
         assert not pending.exists()
         assert launch('test "$AEGIS_CONFIRM:$AEGIS_CLASSIC" = 1:0; echo X11 > "$AEGIS_STAGE"; exec sleep 30', timeout=.5) == 1
         record.assert_called_with("TIMEOUT")
@@ -156,6 +174,10 @@ read() {
         if [[ $retry = yes ]]; then retry=no; option=1; return 0; fi
         exit 0
     fi
+    if [[ $2 = 8 && $4 = 1 && $5 = choice ]]; then
+        if [[ $safe = yes ]]; then choice=7; return 0; fi
+        return 142
+    fi
     if [[ $2 = 8 && $cancel = yes ]]; then return 0; fi
     return 142
 }
@@ -167,10 +189,11 @@ mock_client() {
 }
 """
 
-    def boot(fail=True, cancel=False, retry=False, reader_result=0):
+    def boot(fail=True, cancel=False, retry=False, reader_result=0, safe=False):
         proc = subprocess.run(["bash", "-c", setup + script], capture_output=True, text=True,
                               env=dict(os.environ, xresult=str(int(fail)), cancel="yes" if cancel else "no",
-                                       retry="yes" if retry else "no", reader_result=str(reader_result)),
+                                       retry="yes" if retry else "no", reader_result=str(reader_result),
+                                       safe="yes" if safe else "no"),
                               check=True, timeout=3)
         assert proc.stdout.count("Recuperação offline") == 1 + int(retry)
         return [line.removeprefix("CLIENT ") for line in proc.stdout.splitlines() if line.startswith("CLIENT ")]
@@ -181,11 +204,17 @@ mock_client() {
     assert boot(retry=True) == ["auto", "rescue", "aegis.reader", "auto"]
     assert boot(cancel=True, retry=True) == ["auto", "cancel", "auto"]
     assert boot(reader_result=1) == ["auto", "rescue", "aegis.reader", "texterr"]
+    (fat/"AEGIS-LEAN.TXT").touch()
+    assert boot() == ["lean"]
     (fat/"AEGIS-SAFE.TXT").touch()
     assert boot() == ["safe", "rescue", "aegis.reader"]
     pending.touch()
     assert boot() == ["rescue", "aegis.reader"]
     assert boot(cancel=True) == ["cancel"]
+    pending.write_text("2\n")
+    assert boot() == ["rescue", "aegis.reader"]
+    assert boot(safe=True) == ["safe", "rescue", "aegis.reader"]
+    assert boot(fail=False, safe=True) == ["safe"]
     (fat/"AEGIS-TEXT.TXT").touch()
     assert boot() == ["text", "aegis.reader"]
     print("Console · resgate automático em texto, cancelamento, prioridade e retorno sem repetição OK")

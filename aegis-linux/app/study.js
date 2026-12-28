@@ -24,6 +24,7 @@
     };
     let prefs = {font:100, shortcuts:['cards','history','calculator'], remember:true};
     let lastOpen = Promise.resolve();
+    let lastGrade = Promise.resolve();
     let revision = 0;
 
     function launch(action) {
@@ -91,6 +92,8 @@
         if (contrast.checked) value.contrast = true;
         save.disabled = true;
         try {
+          flush();
+          await lastOpen;
           await change('settings', {value});
           if (!value.remember) leave(false);
           apply(value);
@@ -104,15 +107,19 @@
     }
 
     async function history() {
+      flush();
       await lastOpen;
-      const rows = await read('history');
+      const [rows, {items}] = await Promise.all([read('history'),read('organizer')]);
+      const positions = new Map(items.map(row => [row.id, row.position]));
       if (!dialog.open || heading.textContent !== names.history) return;
       body.replaceChildren();
       if (!rows.length) return body.append(element('p','Nenhuma leitura registrada.'));
+      body.append(element('h3','Continuar estudando'));
       for (const row of rows) {
         const item = button(row.title, () => fullCard(row));
         item.className = 'recent-read';
-        item.append(element('small', row.category + ' · ' + new Date(row.opened).toLocaleString('pt-BR')));
+        item.append(element('small', row.category + ' · ' + new Date(row.opened).toLocaleString('pt-BR') +
+          readingPercent(positions.get(row.id))));
         body.append(item);
       }
       const clear = button('Limpar histórico', () => {
@@ -133,7 +140,11 @@
       body.append(clear);
     }
 
-    function organizer({items, folders, suggestions}) {
+    function readingPercent(fraction) {
+      return fraction ? ' · cerca de ' + Math.round(fraction * 100) + '% do texto' : '';
+    }
+
+    function organizer({items, folders, suggestions}, recent) {
       const choices = [['review','Para revisar'], ['saved','Todos os favoritos'],
         ['unsorted','Favoritos sem pasta'], ...folders.map(name => ['folder:' + name, name])];
       const marked = items.filter(row => row.review);
@@ -141,12 +152,16 @@
       const list = element('div', '', 'study-list');
       const label = element('label', 'Lista ou pasta', 'folder-label');
       label.append(picker);
+      if (recent.length && prefs.remember) {
+        body.append(element('h3', 'Continuar estudando'),
+          ...recent.slice(0, 3).map(entry => rowButton(items.find(row => row.id === entry.id) || entry)));
+      }
       body.append(label, list);
       function rowButton(row) {
         const item = button(row.title, () => fullCard(row));
         item.className = 'recent-read';
         item.append(element('small', [row.category, row.folder, row.review && 'Para revisar']
-          .filter(Boolean).join(' · ')));
+          .filter(Boolean).join(' · ') + readingPercent(row.position)));
         return item;
       }
       function draw() {
@@ -197,21 +212,60 @@
       folder.focus();
     }
 
-    function cards(rows) {
+    function cards(rows, reviews) {
+      const byID = new Map(rows.map(row => [row.id,row]));
       const categories = [...new Set(rows.map(row => row.category))];
       const area = select('Especialidade dos flashcards',
         [['','Todas as especialidades'], ...categories.map(x => [x,x])], '');
+      const grades = [['again','Errei'],['hard','Difícil'],['known','Bom'],['easy','Fácil']];
       const filter = select('Fila de estudo',
-        [['all','Todos os cartões'],['new','Ainda não avaliados'],['again','Rever'],['known','Já sei']], 'all');
+        [['all','Todos os cartões'],['smart','Pendentes e novos'],['due','Revisões pendentes'],['new','Ainda não avaliados'],
+         ['again','Rever'],['hard','Difícil'],['known','Bom'],['easy','Fácil']], 'all');
       const controls = element('div', '', 'study-actions');
+      const quick = element('div', '', 'study-actions quick-review');
+      quick.append(element('strong','Sessão rápida'));
+      const sizes = [5,10,20];
+      const limits = sizes.map(n => {
+        const pick = button(String(n), () => {
+          filter.value = 'smart';
+          start(n);
+        });
+        pick.setAttribute('aria-label','Até ' + n + ' cartões');
+        return pick;
+      });
+      quick.append(...limits);
       controls.append(area, filter);
+      const activity = element('div', '', 'study-activity');
+      const details = element('details', '', 'study-insights');
       const card = element('article', '', 'study-case');
       card.setAttribute('aria-live', 'polite');
       const progress = element('div', '', 'study-progress');
-      progress.setAttribute('aria-live','polite');
+      const result = element('div', '', 'study-result');
+      result.setAttribute('role','status');
+      function insights() {
+        const {streak,today,due,difficult,categories} = reviews;
+        activity.textContent = due + ' a revisar · ' + today + (today === 1 ? ' resposta hoje · ' : ' respostas hoje · ') +
+          streak + (streak === 1 ? ' dia de estudo' : ' dias seguidos');
+        details.replaceChildren(element('summary','Desempenho por especialidade'));
+        const list = element('ul','');
+        for (const group of categories.filter(item => item.attempts)) {
+          list.append(element('li',group.category + ' · ' + group.correct + '/' +
+            group.attempts + ' acertos (' + group.accuracy + '%) · ' + group.due + ' a revisar'));
+        }
+        details.append(list.childElementCount ? list : element('p','Avalie um cartão para acompanhar seus acertos.'));
+        if (difficult.length) {
+          details.append(element('h3','Temas com mais erros'));
+          for (const row of difficult) {
+            const item = button(row.title, () => fullCard(row));
+            item.className = 'recent-read';
+            item.append(element('small',row.category + ' · ' + row.errors + (row.errors === 1 ? ' erro' : ' erros')));
+            details.append(item);
+          }
+        }
+      }
       function summarize() {
-        const selected = rows.filter(r => !area.value || area.value === r.category);
-        const known = selected.filter(r => r.grade === 'known').length;
+        const selected = rows.filter(matches);
+        const known = selected.filter(r => r.grade && r.grade !== 'again').length;
         const again = selected.filter(r => r.grade === 'again').length;
         const meter = element('progress', '');
         meter.max = selected.length || 1;
@@ -219,16 +273,26 @@
         meter.setAttribute('aria-label','Cartões avaliados na especialidade');
         progress.replaceChildren(
           element('strong', (known + again) + ' / ' + selected.length + ' avaliados'), meter,
-          element('span', known + ' já sei · ' + again + ' para rever · ' +
+          element('span', known + ' acertos · ' + again + ' para rever · ' +
             (selected.length - known - again) + ' sem avaliação'));
       }
-      body.replaceChildren(controls, progress, card);
-      let queue, index, round = 0;
-      function start() {
-        round++;
+      body.replaceChildren(activity, details, controls, quick,
+        element('small','As sessões rápidas priorizam revisões pendentes e completam a fila com cartões novos da área escolhida.'),
+        progress, result, card);
+      let queue, index, limit;
+      const matches = row => !area.value || area.value === row.category;
+      function start(max = 0) {
+        limit = max;
+        limits.forEach((node,i) => node.setAttribute('aria-pressed',String(limit === sizes[i])));
         index = 0;
-        queue = rows.filter(r => (!area.value || area.value === r.category)
-          && (filter.value === 'all' || (r.grade || 'new') === filter.value));
+        result.textContent = '';
+        if (filter.value === 'smart' || filter.value === 'due') {
+          queue = reviews.queue.filter(r => matches(r) && (filter.value === 'smart' || r.due))
+            .map(r => byID.get(r.id)?.digest === r.digest ? byID.get(r.id) : null).filter(Boolean);
+          if (limit) queue = queue.slice(0,limit);
+        } else {
+          queue = rows.filter(r => matches(r) && (filter.value === 'all' || (r.grade || 'new') === filter.value));
+        }
         draw();
       }
       function draw() {
@@ -236,11 +300,12 @@
         summarize();
         card.replaceChildren();
         if (!row) {
-          card.append(element('h3', queue.length ? 'Rodada concluída' : 'Nenhum cartão nesta seleção'));
+          const empty = filter.value === 'smart' || filter.value === 'due' ? 'Revisões em dia' : 'Nenhum cartão nesta seleção';
+          card.append(element('h3', queue.length ? 'Rodada concluída' : empty));
           if (queue.length) {
             const again = queue.filter(r => r.grade === 'again').length;
-            card.append(element('p', (queue.length - again) + ' marcados como aprendidos · ' + again + ' para rever.'));
-            const restart = button('Nova rodada', start);
+            card.append(element('p', (queue.length - again) + ' acertos · ' + again + ' para rever.'));
+            const restart = button('Nova rodada', () => start(limit));
             card.append(restart);
             restart.focus();
           }
@@ -251,26 +316,33 @@
           'Estudo · revisão declarada pelo editor', 'meta');
         const reveal = button('Mostrar resposta', () => {
           const actions = element('div', '', 'study-actions');
-          const current = round;
+          const current = revision;
           async function grade(value) {
-            for (const button of actions.children) button.disabled = true;
+            if (area.disabled || !actions.isConnected) return;
+            const inputs = [area, filter, ...limits, ...actions.children];
+            for (const node of inputs) node.disabled = true;
             try {
-              await change('grade', {id:row.id, digest:row.digest, grade:value});
+              lastGrade = change('grade', {id:row.id, digest:row.digest, grade:value});
+              const {due_at} = await lastGrade;
+              if (current !== revision || !dialog.open) return;
               row.grade = value;
-              if (card.isConnected) summarize();
-              if (round === current && card.isConnected) {
-                index++;
-                draw();
-              }
+              result.textContent = 'Próxima revisão deste cartão em ' +
+                new Date(due_at * 1000).toLocaleString('pt-BR',{dateStyle:'short', timeStyle:'short'});
+              reviews = await read('reviews');
+              if (current !== revision || !dialog.open) return;
+              insights();
+              index++;
+              draw();
             } catch {
-              if (!card.isConnected || round !== current) return;
-              note.textContent = 'Não foi possível registrar a resposta. Reabra os flashcards.';
-              for (const button of actions.children) button.disabled = false;
+              if (current !== revision || !dialog.open) return;
+              // A lost response may still mean the grade was committed. Do not resubmit.
+              card.replaceChildren(element('p','Reabra os flashcards para conferir a última resposta.'));
+            } finally {
+              for (const node of inputs) node.disabled = false;
             }
           }
-          const retry = button('Rever', () => grade('again'));
-          actions.append(retry, button('Já sei', () => grade('known')),
-                         button('Abrir ficha e fontes', () => fullCard(row)));
+          for (const [value,label] of grades) actions.append(button(label, () => grade(value)));
+          actions.append(button('Abrir ficha e fontes', () => fullCard(row)));
           const answer = element('div', '', 'study-answer');
           answer.tabIndex = -1;
           answer.append(element('h3', row.title), element('p', row.answer, 'study-text'));
@@ -278,9 +350,14 @@
           answer.focus();
         });
         card.append(meta, element('p', row.question, 'study-text'), status, reveal);
-        if (index > 0) reveal.focus();
+        if (index > 0) {
+          reveal.focus({preventScroll:true});
+          card.scrollIntoView({block:'start'});
+        }
       }
-      area.onchange = filter.onchange = start;
+      area.onchange = () => start(limit);
+      filter.onchange = () => start();
+      insights();
       start();
     }
 
@@ -318,6 +395,7 @@
         try {
           flush();
           await lastOpen;
+          await lastGrade.catch(() => {});
           const result = await change('backup');
           if (current !== revision) return;
           note.textContent = 'Backup verificado em ' + result.file;
@@ -342,17 +420,19 @@
       try {
         if (action === 'history') await history();
         if (action === 'organizer' || action === 'organize') {
+          flush();
           await lastOpen;
-          const data = await read('organizer');
+          const [data, recent] = await Promise.all([read('organizer'),action === 'organizer' ? read('history') : []]);
           if (current !== revision || !dialog.open) return;
-          if (action === 'organizer') organizer(data);
+          if (action === 'organizer') organizer(data, recent);
           else editor(data, context);
         }
         if (action === 'settings') settings();
         if (action === 'backup') backup();
         if (action === 'cards') {
-          const rows = await read('cards');
-          if (current === revision && dialog.open) cards(rows);
+          await lastGrade.catch(() => {});
+          const [rows, reviews] = await Promise.all([read('cards'),read('reviews')]);
+          if (current === revision && dialog.open) cards(rows, reviews);
         }
       } catch {
         if (current === revision && dialog.open) note.textContent = 'Seção indisponível. Confira o diagnóstico do acervo.';
@@ -425,6 +505,6 @@
     }
     window.addEventListener('pagehide', flush);
     document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
-    return {track, leave, edit: (book, updated) => show('organize', {book, updated})};
+    return {track, leave, savePending: () => { flush(); return Promise.all([lastOpen, lastGrade.catch(() => {})]); }, edit: (book, updated) => show('organize', {book, updated})};
   };
 })();

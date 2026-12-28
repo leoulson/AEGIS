@@ -26,7 +26,8 @@ NEFRO = DEMO.parent / "nefrologia" / "nefrologia.json"
 HEMATO = DEMO.parent / "hematologia" / "hematologia.json"
 BUNDLED = (DENGUE, INFECTOLOGIA, CARDIOLOGIA, PNEUMOLOGIA, ENDOCRINOLOGIA, NEUROLOGIA, GASTRO, NEFRO, HEMATO) + tuple(
     DEMO.parent / area / (area + ".json")
-    for area in ("reumatologia", "dermatologia", "pediatria", "psiquiatria"))
+    for area in ("reumatologia", "dermatologia", "pediatria", "psiquiatria",
+                 "ginecologia", "ortopedia", "emergencia", "oftalmologia"))
 FIELDS = ("id", "title", "category", "source", "reviewed", "body")
 
 
@@ -244,6 +245,8 @@ def snapshot(source, destination, *, structural_only=False):
             # Older catalogues may lack these tables. Existing tables must remain readable.
             for table, columns in (("study_settings", "id,data"), ("recent_reads", "seq,doc,opened"),
                                    ("study_progress", "doc,digest,grade"),
+                                   ("review_schedule", "doc,digest,attempts,errors,interval,due_at"),
+                                   ("review_days", "day,answers"),
                                    ("study_organizer", "doc,folder,review"),
                                    ("reading_positions", "seq,doc,revision,position")):
                 if lookup.exists(copy, table):

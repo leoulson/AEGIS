@@ -1,4 +1,4 @@
-"""python3 -B os/benchmark.py CAMINHO_045 CAMINHO_046. Isolated warmed reads on temporary fixtures only."""
+"""python3 -B os/benchmark.py BASE ATUAL. Isolated warmed reads on temporary fixtures only."""
 from contextlib import closing
 from hashlib import sha256
 import json
@@ -15,17 +15,18 @@ def worker(directory):
     from aegis import library, lookup, panel, study, __version__
     with TemporaryDirectory() as tmp:
         p = Path(tmp)/"test.db"
-        assert library.prepare(p, bundled=library.BUNDLED) == 63
+        total = library.prepare(p, bundled=library.BUNDLED)
+        assert total in (63, 83)
         for key in ["offline", "welcome", "pediatria.bronquiolite"]:
             study.change(p, dict(action='open', id=key))
         library.favorite(p,"welcome",True)
         before = sha256(p.read_bytes()).hexdigest()
         def summary():
             data = panel.summary(p)
-            assert data['total']==63 and data['favorites']==1 and data['cards']==60 and len(data['recent'])==3
+            assert data['total']==total and data['favorites']==1 and data['cards']==total-3 and len(data['recent'])==3
         def catalog():
             with closing(library.connect(p)) as db:
-                assert len(lookup.find(db,"",500))==63
+                assert len(lookup.find(db,"",500))==total
         def search():
             with closing(library.connect(p)) as db:
                 assert lookup.find(db,"bronquiolite apneia",500)[0]["id"]=="pediatria.bronquiolite"
@@ -41,10 +42,10 @@ def worker(directory):
                 catalog()
             else:
                 data=panel.summary(p,home=True)
-                assert len(data["entries"])==3 and data["total"]==63
+                assert len(data["entries"])==3 and data["total"]==total
         def flashcards():
             rows = panel.flashcards(p) if hasattr(panel, "flashcards") else study.read(p, "cards")
-            assert len(rows)==60
+            assert len(rows)==total-3
             return rows
         import tracemalloc
         tracemalloc.start()
@@ -90,4 +91,4 @@ def compare(args):
 if __name__=="__main__":
     if sys.argv[1:2]==["--worker"]: worker(Path(sys.argv[2]))
     elif len(sys.argv) == 3: compare(sys.argv[1:])
-    else: sys.exit("Uso: python3 os/benchmark.py CAMINHO_045 CAMINHO_046")
+    else: sys.exit("Uso: python3 os/benchmark.py BASE ATUAL")

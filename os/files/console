@@ -5,6 +5,8 @@ factory=/opt/aegis/aegis-linux/aegis.py
 installed="$HOME/.local/share/aegis-prototipo/aegis.py"
 umask 077
 rescue_attempted=0
+offered_safe=0
+pending="$HOME/.local/state/aegis/video-pending"
 cd "$HOME" || exit 1
 run_session() {
     /usr/bin/python3 /usr/local/lib/aegis/watch.py "$1"
@@ -21,6 +23,16 @@ reader() {
     fi
 }
 rescue() {
+    # Never retry the video path unattended. Keep the text fallback accessible.
+    if (( ! offered_safe )) && [[ -f "$pending" && $(head -c 1 "$pending") == 2 ]]; then
+        offered_safe=1
+        printf '\nDuas ou mais sessões interrompidas. Pressione 7 em até 8 s para testar o modo seguro.\n'
+        local choice
+        if read -rst 8 -n 1 choice; then
+            if [[ "$choice" == 7 ]]; then run_session safe; fi
+            return
+        fi
+    fi
     # Only one automatic attempt per console, even after a second failed X trial.
     if (( rescue_attempted )); then
         echo "Recuperação automática já oferecida. Use 8 para ler em texto ou D para diagnosticar."
@@ -38,15 +50,16 @@ rescue() {
         /usr/bin/python3 /usr/local/lib/aegis/watch.py cancel
     fi
 }
-printf '\033[2J\033[H\n   A E G I S   O S     /     0.4.6\n\n'
+printf '\033[2J\033[H\n   A E G I S   O S     /     0.4.7\n\n'
 tr -d '\000' < /proc/device-tree/model
 printf '\n   Biblioteca médica offline · %s\n\n' "$(uname -m)"
 if ! read -rst 6 -n 1 -p '   Espaço para recuperação · abertura em 6 segundos…'; then
     if [[ -f /boot/firmware/AEGIS-TEXT.TXT ]]; then reader
-    elif [[ -e "$HOME/.local/state/aegis/video-pending" ]]; then
+    elif [[ -e "$pending" ]]; then
         echo "Sessão anterior interrompida. D mostra o registro. Use 7 ou 1 para tentar o vídeo de novo."
         rescue
     elif [[ -f /boot/firmware/AEGIS-SAFE.TXT ]]; then run_session safe
+    elif [[ -f /boot/firmware/AEGIS-LEAN.TXT ]]; then run_session lean
     else run_session auto; fi
 fi
 while true; do
@@ -54,12 +67,13 @@ while true; do
     printf '1  Abrir AEGIS (nova interface no B+)\n2  Verificar aplicativo e acervo\n3  Recuperar backup, reparar fichas ou voltar à versão anterior\n'
     printf '4  Reinstalar aplicativo da imagem preservando o banco\n5  Reiniciar\n6  Desligar\n'
     printf '7  Interface clássica · vídeo seguro com confirmação\n8  Ler o acervo em modo texto\n9  Configurar rede · NetworkManager\n'
-    printf 'G  GTK com Openbox    D  Diagnóstico de abertura    E  Exportar para Windows\n'
+    printf 'L  Modo leve    G  GTK com Openbox    D  Diagnóstico    E  Exportar para Windows\n'
     read -r -p 'Escolha uma opção > ' option || exit 1
     case "$option" in
         1) run_session auto ;;
         7) run_session safe ;;
         g|G) run_session native ;;
+        l|L) run_session lean ;;
         8) reader ;;
         9) if command -v nmtui >/dev/null; then nmtui; else echo 'nmtui indisponível'; fi ;;
         d|D) /usr/bin/python3 /usr/local/lib/aegis/watch.py summary
@@ -88,7 +102,10 @@ while true; do
            fi ;;
         5|6) read -r -p 'Confirmar operação de energia? [s/N] ' confirm
              if [ "$confirm" = s ]; then
-                 if [ "$option" = 5 ]; then systemctl reboot; else systemctl poweroff; fi
+                 echo 'Finalizando gravações. Aguarde o encerramento antes de retirar o cartão.'
+                 if ! sync; then
+                     echo 'Falha na sincronização. Confira o cartão e tente novamente.'
+                 elif [ "$option" = 5 ]; then systemctl reboot; else systemctl poweroff; fi
              fi ;;
     esac
 done

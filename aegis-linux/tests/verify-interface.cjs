@@ -44,7 +44,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await previous.waitFor();
     assert.equal(await page.locator('.book').count(),30);
     await next.click();
-    await page.waitForFunction(() => document.querySelectorAll('.book').length === 3);
+    await page.waitForFunction(() => document.querySelectorAll('.book').length === 23);
     assert.equal(await next.count(),0);
     await previous.click();
     await next.waitFor();
@@ -108,21 +108,46 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
       await page.locator('#study-close').click();
       await study.waitFor({state:'hidden'});
     };
-    await page.getByText('Pacotes verificados · 13').click();
+    await page.getByText('Pacotes verificados · 17').click();
     await page.getByText('Verificado · aegis.neurologia', {exact:true}).waitFor();
     await tools('cards');
-    await study.getByText(/1 de 60$/).waitFor();
+    await study.getByText(/1 de 80$/).waitFor();
     await study.getByLabel('Especialidade dos flashcards').selectOption('Neurologia');
     await study.getByRole('button',{name:'Mostrar resposta'}).click();
     await study.locator('.study-answer').waitFor();
-    await study.getByRole('button',{name:'Rever',exact:true}).click();
+    await study.getByRole('button',{name:'Errei',exact:true}).click();
     await study.getByText(/2 de 5$/).waitFor();
     await study.getByText('1 / 5 avaliados').waitFor();
-    await study.getByText('0 já sei · 1 para rever · 4 sem avaliação').waitFor();
+    await study.getByText('0 acertos · 1 para rever · 4 sem avaliação').waitFor();
     await closeStudy();
     await tools('cards');
     await study.getByLabel('Fila de estudo').selectOption('again');
     await study.getByText(/Neurologia · 1 de 1$/).waitFor();
+    await study.getByText('1 resposta hoje · 1 dia de estudo',{exact:false}).waitFor();
+    await study.getByText('Desempenho por especialidade').click();
+    await study.getByText(/Neurologia · 0\/1 acertos/).waitFor();
+    await study.getByText('Temas com mais erros').waitFor();
+    await study.getByText('Desempenho por especialidade').click();
+    await study.getByLabel('Fila de estudo').selectOption('due');
+    await study.getByText('Revisões em dia').waitFor();
+    await page.setViewportSize({width:390,height:640});
+    for (const count of [20,10,5]) {
+      await study.getByRole('button',{name:'Até ' + count + ' cartões',exact:true}).click();
+      await study.getByText(new RegExp('1 de ' + count + '$')).waitFor();
+    }
+    for (const [index, grade] of ['Difícil','Bom','Fácil','Bom','Fácil'].entries()) {
+      const reveal = study.getByRole('button',{name:'Mostrar resposta'});
+      await reveal.focus();
+      await page.keyboard.press('Enter');
+      const response = study.getByRole('button',{name:grade, exact:true});
+      await response.waitFor();
+      assert.ok(await study.evaluate(d=>d.scrollWidth<=d.clientWidth));
+      await response.evaluate(b => { b.click(); b.click(); });
+      await study.getByText((index + 2) + ' respostas hoje',{exact:false}).waitFor();
+      await study.getByText(/Próxima revisão deste cartão/).waitFor();
+    }
+    await study.getByText('Rodada concluída').waitFor();
+    await page.setViewportSize({width:1440,height:810});
     await closeStudy();
     await tools('settings');
     await study.getByLabel('Tamanho do texto').selectOption('130');
@@ -145,15 +170,22 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await page.locator('#aegis-detail h2').getByText(/Bronquiolite/).waitFor();
+    await page.locator('#aegis-detail .reading-pane').evaluate(pane => {
+      pane.style.maxHeight = '160px';
+      pane.scrollTop = (pane.scrollHeight - pane.clientHeight) / 2;
+      pane.dispatchEvent(new Event('scroll'));
+    });
     await page.keyboard.press('Escape');
     await tools('history');
+    await study.getByText('Continuar estudando').waitFor();
     await study.locator('.recent-read').first().waitFor();
+    assert.match(await study.locator('.recent-read').first().innerText(), /cerca de (49|50|51)% do texto/);
     await closeStudy();
     await tools('backup');
     await study.getByRole('button',{name:'Criar backup verificado'}).click();
     await page.locator('#study-note').getByText(/Backup verificado em/).waitFor();
     await study.getByRole('button',{name:'Verificar',exact:true}).first().click();
-    await study.getByText(/Cópia verificada · 63 documentos/).waitFor();
+    await study.getByText(/Cópia verificada · 83 documentos/).waitFor();
     await closeStudy();
     await page.keyboard.press('Alt+m');
     await page.locator('#medication').waitFor();
@@ -206,7 +238,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     for (const [query, title, explanation] of [
 
       ["sinovite persistente punhos", "Artrite reumatoide", "Não. A distribuição e a persistência da sinovi"],
-      ["urticaria rouquidao", "Urticária", "Não. Há possível comprometimento da via aérea."],
+      ["urticaria rouquidao angioedema", "Urticária", "Não. Há possível comprometimento da via aérea."],
       ["bronquiolite apneia", "Bronquiolite", "Não. Apneia relatada exige encaminhamento emer"],
       ["rituais neutralizar", "Transtorno obsessivo-compulsivo", "Não. Atos mentais também podem funcionar como"],
       ["lesao hipoperfusao parenquima", "Lesão renal aguda", "A elevação de 0,4 mg/dL em menos de 48 h"],
@@ -275,6 +307,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     assert.equal(await page.locator('#aegis-library').getAttribute('data-contrast'),'true');
     await page.locator('.book').nth(29).waitFor();
     await tools('organizer');
+    await study.getByText('Continuar estudando').waitFor();
     const queue = study.locator('.study-list .recent-read');
     await queue.filter({hasText:/modo offline/}).waitFor();
     await study.getByLabel('Lista ou pasta').selectOption('folder:Minha pasta');

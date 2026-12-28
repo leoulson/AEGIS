@@ -182,6 +182,8 @@
             cancel.textContent = 'Fechar';
             text.textContent = 'Enviando solicitação…';
             try {
+              await study.savePending();
+              if (!dialog.open || current !== attempt) return;
               const answer = await request('power', {action, token: state.token});
               if (current === attempt) text.textContent = answer.error || 'Solicitação enviada ao Linux.';
             } catch {
@@ -288,7 +290,8 @@
       install.textContent = 'Instalar v' + state.version + ' no Linux';
       stop.hidden = !state.enabled || !(state.busy || state.pending || (state.retry && !state.auto));
       stop.textContent = state.busy ? 'Cancelar consulta' : state.pending ? (state.installed ? 'Cancelar instalação' : 'Descartar pacote') : 'Cancelar nova tentativa';
-      if (info.textContent !== state.message) info.textContent = state.message;
+      const message = state.message + (state.notes ? ' Novidades · ' + state.notes : '');
+      if (info.textContent !== message) info.textContent = message;
       if (state.enabled && !state.pending && (state.busy || state.auto || state.retry)) {
         timer = setTimeout(() => sync('tick'), state.busy ? 750 : 30000);
       }
@@ -343,7 +346,8 @@
       const location = current.installed ? 'A versão anterior será preservada.' :
         'O AEGIS será instalado no seu usuário Linux. A pasta extraída será preservada.';
       dialog.querySelector('p').textContent = 'Instalar a v' + release + ' e reabrir o AEGIS? ' +
-        location + ' O banco será copiado antes da troca. Dados não salvos da calculadora serão perdidos.';
+        location + ' O banco será copiado antes da troca. Dados não salvos da calculadora serão perdidos.' +
+        (current.notes ? ' Novidades · ' + current.notes : '');
       confirm.onclick = () => {
         dialog.close();
         sync(local ? 'install-local' : 'apply');

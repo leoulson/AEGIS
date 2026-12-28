@@ -9,7 +9,7 @@ from unicodedata import normalize
 import warnings
 from uuid import uuid4
 
-from . import library
+from . import library, reviews
 
 ACTIONS = ("cards", "history", "calculator", "saved", "search", "updates", "wifi")
 DEFAULTS = dict(font=100, shortcuts=["cards", "history", "calculator"], remember=True)
@@ -21,6 +21,7 @@ def migrate(db):
         seq INTEGER PRIMARY KEY, doc TEXT UNIQUE NOT NULL, opened TEXT NOT NULL)""")
     db.execute("""CREATE TABLE IF NOT EXISTS study_progress (
         doc TEXT PRIMARY KEY, digest TEXT NOT NULL, grade TEXT NOT NULL)""")
+    reviews.migrate(db)
     db.execute("""CREATE TABLE IF NOT EXISTS study_organizer (
         doc TEXT PRIMARY KEY REFERENCES documents(id) ON DELETE CASCADE,
         folder TEXT NOT NULL DEFAULT '', review INTEGER NOT NULL CHECK(review IN (0,1)))""")
@@ -94,6 +95,8 @@ def _organizer(db):
 
 def read(path, page):
     with closing(library.connect(path)) as db:
+        if page == "reviews":
+            return reviews.summary(db)
         if page == "organizer":
             return _organizer(db)
         if page == "settings":
@@ -215,13 +218,9 @@ def change(path, body):
                 return {"ok": True, "position": _resume(db, body["id"])}
             return {"ok": True, "position": 0.0}
         elif (action == "grade" and set(body) == {"action", "id", "digest", "grade"}
-              and body["grade"] in ("again", "known")
+              and isinstance(body["grade"], str) and body["grade"] in reviews.INITIAL
               and isinstance(body["id"], str) and isinstance(body["digest"], str)):
-            saved = db.execute("""INSERT OR REPLACE INTO study_progress(doc,digest,grade)
-                SELECT id,digest,? FROM cards WHERE id=? AND digest=?""",
-                               (body["grade"], body["id"], body["digest"]))
-            if not saved.rowcount:
-                raise ValueError("Ficha alterada. Reabra os flashcards.")
+            return reviews.record(db, body["id"], body["digest"], body["grade"])
         else:
             raise ValueError("Opção inválida.")
     return {"ok": True}

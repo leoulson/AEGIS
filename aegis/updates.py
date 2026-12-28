@@ -221,6 +221,52 @@ def verify(data, info):
                         pass
 
 
+def package_notes(data):
+    """Read a short, optional plain-text description from the verified ZIP."""
+    with ZipFile(BytesIO(data)) as archive:
+        try:
+            entry = archive.getinfo("aegis-linux/NOVIDADES.txt")
+        except KeyError:
+            return ""
+        if entry.file_size > 1024:
+            return ""
+        try:
+            text = " ".join(archive.read(entry).decode("utf-8").split())
+        except UnicodeError:
+            return ""
+        return text if text.isprintable() and len(text) <= 320 else ""
+
+
+class StorageError(ValueError):
+    """A local storage issue must not be reported as a network failure."""
+
+
+def staging_bytes(data):
+    with ZipFile(BytesIO(data)) as archive:
+        # Unpacked files and their staged copies coexist until installation.
+        return 2 * sum(entry.file_size for entry in members(archive))
+
+
+def require_space(parent, app_bytes, database=None):
+    """Budget one snapshot (including WAL) and app files by filesystem."""
+    try:
+        while not parent.exists() and parent != parent.parent:
+            parent = parent.parent
+        # Allow for directory entries, block rounding, metadata and logs.
+        needed = app_bytes + 2 * 1024 * 1024
+        if database is not None and database.is_file():
+            wal = database.with_name(database.name + "-wal")
+            backup = database.stat().st_size + (wal.stat().st_size if wal.is_file() else 0) + CHUNK
+            if database.parent.stat().st_dev == parent.stat().st_dev:
+                needed += backup
+            elif disk_usage(database.parent).free < backup:
+                raise StorageError("Espaço insuficiente para o backup do acervo.")
+        if disk_usage(parent).free < needed:
+            raise StorageError("Espaço insuficiente para o aplicativo e o backup. Libere espaço e tente novamente.")
+    except OSError as exc:
+        raise StorageError("Não foi possível conferir o espaço livre. Verifique o armazenamento.") from exc
+
+
 def unpack(data, folder):
     """Map only runtime files into a private staging directory."""
     files = {}
@@ -274,8 +320,9 @@ def record(state, event, release):
 
 class Updater:
     """Manual checks are allowed from the extracted package. Automation belongs to the installation."""
-    def __init__(self, state, installed, download=fetch):
+    def __init__(self, state, installed, download=fetch, *, database=None):
         self.state = Path(state)
+        self.database = database
         self.installed = installed
         self.target_version = __version__ if installed else None
         self.blocked = ""
@@ -289,6 +336,7 @@ class Updater:
         self.stopping = False
         self.github = "unknown"
         self.pending = None
+        self.notes = ""
         self.pending_key = None
         self.signed = requires_signature()
         self.reopen = False
@@ -374,6 +422,7 @@ class Updater:
                         local=self.can_install_local(), blocked=self.blocked, reopen=self.reopen,
                         transfer=self.transfer, auto=self.auto, busy=self.busy, history=history(self.state), github=self.github,
                         pending=bool(self.pending), release=self.pending[0] if self.pending else None,
+                        notes=self.notes if self.pending else "",
                         retry=self.retry, message=self.message, version=__version__)
 
     def finish(self):
@@ -395,6 +444,7 @@ class Updater:
 
     def _check(self, generation=None):
         pending = None
+        notes = ""
         github = "unavailable"
         info = None
         key = None
@@ -413,6 +463,9 @@ class Updater:
             elif self.blocked:
                 message = f"Versão {info['version']} disponível. Confira a instalação local."
             else:
+                # The compatible manifest only gives compressed bytes. Repeat
+                # with the actual expanded budget as soon as the ZIP is verified.
+                require_space(self.state.parent, 2 * info["size"], self.database)
                 with self.lock:
                     if generation is not None and generation != self.generation:
                         return
@@ -432,12 +485,17 @@ class Updater:
                     data = self.download(PACKAGE, info["size"])
                 progress(len(data))
                 verify(data, info)
+                require_space(self.state.parent, staging_bytes(data), self.database)
                 if trusted_key() != key:
                     raise SignatureError("A chave mudou durante a transferência. Consulte novamente.")
+                notes = package_notes(data)
                 pending = (info["version"], data)
                 message = "Versão " + info["version"] + " verificada. " + (
                     "Será instalada ao fechar normalmente. Você também pode instalar e reabrir agora."
                     if self.installed else "Confirme a instalação no Linux. A pasta extraída será preservada.")
+        except StorageError as error:
+            github = "storage"
+            message = str(error)
         except SignatureError as error:
             github = "rejected"
             message = str(error)
@@ -462,7 +520,8 @@ class Updater:
                         record(self.state, "Pacote verificado", pending[0])
                     else:
                         self.transfer = None
-                        events = {"invalid": "Pacote rejeitado", "rejected": "Assinatura rejeitada",
+                        events = {"storage": "Falha na verificação de espaço", "invalid": "Pacote rejeitado",
+                                  "rejected": "Assinatura rejeitada",
                                   "unavailable": message.split(".")[0]}
                         if github in events:
                             record(self.state, events[github], info["version"] if info else __version__)
@@ -470,6 +529,7 @@ class Updater:
                     self.busy = False
                     self.message = message
                     self.pending = pending
+                    self.notes = notes
                     self.pending_key = key if pending else None
                     self.signed = self.signed or key is not None
                     self.retry = retry

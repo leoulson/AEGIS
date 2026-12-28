@@ -8,7 +8,7 @@ from aegis import cards, library, local
 
 class AcervoTests(unittest.TestCase):
     def test_new_cards_and_sources(self):
-        for source in (library.PNEUMOLOGIA, library.ENDOCRINOLOGIA):
+        for source in (library.PNEUMOLOGIA, library.ENDOCRINOLOGIA, *library.BUNDLED[-4:]):
             package = cards.load(source)
             self.assertEqual(len(package["cards"]), 5)
             for c in package["cards"]:
@@ -29,7 +29,7 @@ class AcervoTests(unittest.TestCase):
             self.assertEqual(library.inspect_db(db), 13)
             library.favorite(db, "cardiologia.hipertensao", True)
             library.prepare(db, bundled=library.BUNDLED)
-            self.assertEqual(library.inspect_db(db), 63)
+            self.assertEqual(library.inspect_db(db), 83)
             for name in ("Pneumologia", "Endocrinologia", "Cardiologia", "Infectologia"):
                 self.assertEqual(len(local.catalog(db, {"category": name})["rows"]), 5)
             self.assertEqual(local.catalog(db, {"view": "saved"})["rows"][0]["id"], "cardiologia.hipertensao")

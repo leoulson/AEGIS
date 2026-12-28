@@ -4,11 +4,21 @@ Execute os comandos na raiz do repositório ou do ZIP extraído, mantendo juntas
 
 ## GTK leve para ARMv6
 
-No Raspberry Pi 1 Model B+, o AEGIS OS 0.4.6 usa o GTK 3 nativo. O lançador atual do pacote Linux também seleciona essa interface automaticamente em ARMv6. Para testar em uma sessão gráfica Linux com python3-gi e gir1.2-gtk-3.0, execute `AEGIS_VIEW=native /usr/bin/python3 aegis-linux/aegis.py`. O campo de pesquisa usa Ctrl+K, F2 abre a calculadora e F10 fecha a janela. A idade na calculadora leve é sempre informada em meses. A opção 9 da imagem permite gerenciar redes. Abra a central nativa com **Alt+S** e a rede com **Alt+W**. A versão para PC mantém sua própria central na interface completa. Formas de inicialização, recuperação e acesso aos registros constam no [guia da imagem](https://github.com/leoulson/AEGIS/blob/main/os/README.md).
+No Raspberry Pi 1 Model B+, o AEGIS OS 0.4.7 usa o GTK 3 nativo. O lançador atual do pacote Linux também seleciona essa interface automaticamente em ARMv6. Para testar em uma sessão gráfica Linux com python3-gi e gir1.2-gtk-3.0, execute `AEGIS_VIEW=native /usr/bin/python3 aegis-linux/aegis.py`. O campo de pesquisa usa Ctrl+K, F2 abre a calculadora e F10 fecha a janela. A idade na calculadora leve é sempre informada em meses. A opção 9 da imagem permite gerenciar redes. Abra a central nativa com **Alt+S** e a rede com **Alt+W**. A versão para PC mantém sua própria central na interface completa. Formas de inicialização, recuperação e acesso aos registros constam no [guia da imagem](https://github.com/leoulson/AEGIS/blob/main/os/README.md).
 
 No painel nativo, **F9** mostra o menu de especialidades. Use **Ctrl+K** para buscar no acervo inteiro, **Ctrl+T** para alternar entre tema claro e escuro e **Ctrl++ / Ctrl+−** para ajustar o texto da leitura. O histórico já existente é compartilhado com a edição completa. A preferência visual é local. O estado da rede indica somente o enlace local.
 
 Para abrir a lista clássica em uma sessão gráfica, execute `AEGIS_CLASSIC=1 AEGIS_VIEW=native /usr/bin/python3 aegis-linux/aegis.py`. Ao atualizar apenas o aplicativo na imagem 0.4.2, o modo seguro continua clássico. A opção **G** usa o painel novo com Openbox. A separação entre os modos **1** e **7** no B+ está disponível desde a imagem 0.4.3.
+
+### Revisão espaçada
+
+Em **Flashcards**, escolha uma área e uma sessão de até 5, 10 ou 20 cartões. A fila prioriza revisões vencidas e inclui cartões novos até atingir o limite. Para estudar apenas as revisões vencidas, escolha a opção de pendentes. O baralho completo continua disponível.
+
+Leia o caso e revele a resposta antes de avaliar. **Errei** agenda outra tentativa em 10 minutos. Na primeira avaliação, **Difícil** agenda 1 dia, **Bom** 3 dias e **Fácil** 7 dias. Os próximos intervalos aumentam com as avaliações, até 365 dias. Uma nova resposta **Errei** reinicia o intervalo. Confirme a data e a hora do dispositivo após desligá-lo. O agendamento depende do relógio local.
+
+O desempenho é uma autoavaliação. Cada resposta diferente de **Errei** conta como acerto. A migração da 0.4.6 inclui a última avaliação conhecida como uma tentativa pendente, sem atribuir uma data fictícia. O histórico de leituras é independente da sequência de revisões. A porcentagem de leitura representa a posição aproximada no texto.
+
+Para testar o painel leve no Linux com GTK 3, execute `AEGIS_LEAN=1 AEGIS_VIEW=native /usr/bin/python3 aegis-linux/aegis.py`.
 
 ## Central de configurações da interface completa
 
@@ -115,13 +125,13 @@ O aplicativo continua aceitando o canal público por HTTPS na ausência de chave
 
 ### Corrigir o botão desativado em versões anteriores
 
-Até a 0.3.7, iniciar pela pasta extraída desativava a atualização. Para instalar a correção pela primeira vez, feche o AEGIS, extraia o ZIP completo da 0.4.6 e execute na nova pasta, como usuário comum
+Até a 0.3.7, iniciar pela pasta extraída desativava a atualização. Para instalar a correção pela primeira vez, feche o AEGIS, extraia o ZIP completo da 0.4.7 e execute na nova pasta, como usuário comum
 
 ```bash
 python3 aegis-linux/aegis.py
 ```
 
-Pressione **Alt+U** e confirme que o painel mostra **Pasta extraída v0.4.6**. Use **Instalar v0.4.6 no Linux → Confirmar e reabrir**. A instalação da cópia local funciona sem internet e preserva a pasta de origem. Caso a janela não feche sozinha, use **Alt+F4**. Na reabertura, confira **Instalada v0.4.6**. Se o painel já identificar uma instalação igual ou mais recente, abra-a pelo menu do Linux. Em sistemas com chave pública provisionada, use uma atualização assinada.
+Pressione **Alt+U** e confirme que o painel mostra **Pasta extraída v0.4.7**. Use **Instalar v0.4.7 no Linux → Confirmar e reabrir**. A instalação da cópia local funciona sem internet e preserva a pasta de origem. Caso a janela não feche sozinha, use **Alt+F4**. Na reabertura, confira **Instalada v0.4.7**. Se o painel já identificar uma instalação igual ou mais recente, abra-a pelo menu do Linux. Em sistemas com chave pública provisionada, use uma atualização assinada.
 
 ### Ensaio da 0.3.9 na interface completa
 
@@ -134,6 +144,10 @@ A validação física está pendente. Use Raspberry Pi OS 32 bits, um usuário c
 5. Em uma cópia de teste, confira o backup local, a restauração manual e o estado dos dados. O aceite físico exige registrar o resultado de cada etapa.
 
 O lançador registra a cópia anterior ao trocar instalações. Se detectar uma exceção antes do primeiro pedido de diagnóstico da interface, com sessão gráfica e navegador disponíveis, tenta restaurar os arquivos conferidos, pausa a automação e reabre a versão anterior. O banco pessoal é mantido. Na migração da 0.3.8 sem marcador, o recurso exige o evento de instalação e uma das duas cópias 0.3.8 reconhecidas, sem política de assinatura ativa. Não há garantia de recuperação automática em falta de energia, falha antes de carregar o lançador, travamento sem erro, banco incompatível ou cópia anterior inválida. Nesses casos use `--recovery` a partir de uma cópia íntegra.
+
+### Atualizações a partir da 0.4.7
+
+O cliente 0.4.7 exibe o texto opcional de novidades contido no ZIP após conferir o pacote. O manifesto público mantém o formato anterior. A verificação de espaço considera os volumes de instalação e de backup. A troca de pastas de uma instalação existente requer suporte a `renameat2` com `RENAME_EXCHANGE`. Sem suporte a instalação ativa fica preservada. Para usar essa proteção já na migração, execute `--upgrade` a partir da pasta extraída da 0.4.7. O atualizador de uma instalação antiga ainda usa o procedimento da própria versão.
 
 ### Uso do atualizador
 
@@ -214,7 +228,7 @@ A verificação de conteúdo ocorre na inicialização, nos diagnósticos e na v
 
 Use **Recuperação → Criar backup verificado**. O arquivo `backup-*.sqlite3` fica ao lado do banco e inclui acervo, favoritos, leituras, preferências e avaliações. Guarde uma cópia em outro dispositivo para se proteger de falha no cartão SD. Os arquivos contêm dados locais de estudo e devem ser protegidos.
 
-Se a interface não abrir, feche as instâncias do AEGIS. Em um terminal, como o mesmo usuário Linux, abra a raiz de um pacote 0.4.6 íntegro e execute
+Se a interface não abrir, feche as instâncias do AEGIS. Em um terminal, como o mesmo usuário Linux, abra a raiz de um pacote 0.4.7 íntegro e execute
 
 ```bash
 python3 aegis-linux/aegis.py --recovery
