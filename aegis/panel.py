@@ -109,6 +109,15 @@ def summary(database, *, home=False):
             result["recent"] = [dict(row) for row in db.execute("""SELECT d.id,d.title,d.category
                 FROM recent_reads r JOIN documents d ON d.id=r.doc ORDER BY r.seq DESC LIMIT 3""")]
         if home:
+            result["progress"] = {}
+            if result["recent"] and lookup.exists(db, "reading_positions"):
+                from . import study
+                if study.settings(db)["remember"]:
+                    # Reuse the catalog snapshot and the reader's revision check.
+                    for item in result["recent"]:
+                        position = study._resume(db, item["id"])
+                        if position:
+                            result["progress"][item["id"]] = position
             result["entries"] = result["recent"] or [dict(row) for row in db.execute(
                 """SELECT id,title,category FROM documents WHERE category NOT IN
                    ('Tecnologia','Governança','Sobre o projeto') ORDER BY title,id LIMIT 3""")]

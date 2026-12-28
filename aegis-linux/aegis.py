@@ -95,7 +95,7 @@ def payload():
     for name in ("__init__.py", "__main__.py", "library.py", "local.py", "cards.py", "lookup.py", "updates.py", "device.py",
                  "study.py", "recovery.py", "integrity.py", "wifi.py", "readiness.py", "control.py", "desktop.py",
                  "native.py", "medication.py", "startup.py", "reader.py", "panel.py", "dashboard.py", "visual.py",
-                 "settings.py", "network_page.py", "hardware_page.py", "hardware.py", "artwork.py", "reading_tools.py"):
+                 "settings.py", "network_page.py", "hardware_page.py", "hardware.py", "artwork.py", "reading_tools.py", "reviews.py"):
         files["aegis/" + name] = BASE / "aegis" / name
     files["content/demo.json"] = library.DEMO
     for source in library.BUNDLED:
@@ -156,10 +156,13 @@ def install(upgrade=False, database=None, pending=None):
         raise RuntimeError("Instalação existente. Use --upgrade para atualizar.")
     target.parent.mkdir(parents=True, exist_ok=True)
     menu.parent.mkdir(parents=True, exist_ok=True)
+    database = database or library.DB_DEFAULT
+    size = (updates.staging_bytes(pending[1]) if pending is not None
+            else sum(source.stat().st_size for source in payload().values()))
+    updates.require_space(target.parent, size, database)
     with tempfile.TemporaryDirectory(dir=target.parent) as scratch:
         staged = Path(scratch) / "release"
         version = __version__
-        database = database or library.DB_DEFAULT
         if pending is None:
             stage(staged, target)
         else:
@@ -177,12 +180,7 @@ def install(upgrade=False, database=None, pending=None):
         if upgrade:
             previous = target.with_name(target.name + "-anterior-" + uuid4().hex)
             recovery.arm(staged, previous, target)
-            target.rename(previous)
-            try:
-                staged.rename(target)
-            except OSError:
-                previous.rename(target)
-                raise
+            recovery.exchange(staged, target, previous)
             print("Instalação anterior em", previous)
         else:
             with menu.open("x", encoding="utf-8", newline="\n") as stream:
@@ -349,9 +347,9 @@ def diagnostics(database, validated=None, step=None):
             "erros": errors}
 
 
-def prepare_updater(target, menu):
+def prepare_updater(target, menu, database=None):
     installed = ROOT == target.resolve()
-    updater = updates.Updater(target.parent / (APP_ID + "-updates"), installed)
+    updater = updates.Updater(target.parent / (APP_ID + "-updates"), installed, database=database)
     try:
         updater.target_version = managed_version(target, menu)
         if installed and updater.target_version != __version__:
@@ -434,7 +432,7 @@ def launch(kiosk, database, trial=None):
     target, menu, _ = locations()
     profile = target.parent / (APP_ID + "-perfil")
     profile.mkdir(parents=True, exist_ok=True)
-    updater = prepare_updater(target, menu)
+    updater = prepare_updater(target, menu, database)
     if report["navegador"] == "GTK3":
         startup.mark("GTK")
         from aegis import native

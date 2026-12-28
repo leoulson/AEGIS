@@ -216,6 +216,17 @@ class Window(Gtk.Window):
         self.search()
 
     def build_pages(self, catalog):
+        self.review_bar = Gtk.Box(spacing=7)
+        self.review_blurb = Gtk.Label(xalign=0, ellipsize=Pango.EllipsizeMode.END)
+        self.session_button = button("Sessão ráp_ida", self.start_session)
+        self.session_button.get_style_context().add_class("primary")
+        self.review_bar.add(self.session_button)
+        self.review_bar.pack_start(self.review_blurb, True, True, 0)
+        self.review_bar.add(button("_Desempenho", self.performance))
+        self.review_bar.show_all()
+        self.review_bar.hide()
+        self.review_bar.set_no_show_all(True)
+        catalog.pack_start(self.review_bar, False, False, 0)
         self.store = Gtk.ListStore(str, str)
         self.table = Gtk.TreeView(model=self.store, headers_visible=False)
         self.table.set_enable_search(False)
@@ -277,6 +288,7 @@ class Window(Gtk.Window):
 
     def search(self, focus=False):
         mode = self.current_mode()
+        self.review_bar.set_visible(mode == 2)
         term = self.query.get_text().strip()
         self.folder_button.set_visible(mode == 1)
         self.store.clear()
@@ -296,6 +308,10 @@ class Window(Gtk.Window):
                     rows = [r for r in rows if r["id"] in matches]
                 self.rows = rows
             elif mode in (2, 3):
+                if mode == 2:
+                    overview = reading_tools.review_summary(study.read(self.database, "reviews"))
+                    self.review_blurb.set_text(overview)
+                    self.review_blurb.set_tooltip_text(overview)
                 words = lookup.fold(term).split()
                 rows = panel.flashcards(self.database) if mode == 2 else study.read(self.database, "history")
                 if not words:
@@ -329,7 +345,23 @@ class Window(Gtk.Window):
             self.query.grab_focus()
 
     def open_row(self, index):
-        item = self.rows[index]
+        self.open_item(self.rows[index])
+
+    def performance(self):
+        try:
+            reading_tools.performance(self)
+        except (ValueError, sqlite3.Error):
+            self.status.set_text("Não foi possível consultar as avaliações.")
+
+    def start_session(self):
+        try:
+            queue = reading_tools.choose_session(self)
+            if queue:
+                self.open_item(queue[0], queue)
+        except (ValueError, sqlite3.Error):
+            self.status.set_text("Não foi possível iniciar a sessão.")
+
+    def open_item(self, item, queue=None, index=0):
         doc = library.read(self.database, item["id"], view="text")
         if not doc:
             return self.home()
@@ -341,7 +373,8 @@ class Window(Gtk.Window):
                 return
             item = dict(item, **dict(content))
         self.bookmark.finish()
-        opened = study.change(self.database, dict(action="open", id=item["id"]))
+        if "question" not in item:
+            opened = study.change(self.database, dict(action="open", id=item["id"]))
         for child in self.actions.get_children():
             child.destroy()
         self.actions.pack_start(button("_Voltar · Esc", self.home), False, False, 0)
@@ -371,14 +404,26 @@ class Window(Gtk.Window):
                 self.status.set_text("Organização salva   ·   Esc para voltar")
 
         def grade(value):
-            study.change(self.database, dict(action="grade", id=item["id"], digest=item["digest"], grade=value))
+            try:
+                result = study.change(self.database, dict(action="grade", id=item["id"],
+                                                           digest=item["digest"], grade=value))
+            except (ValueError, sqlite3.Error):
+                self.status.set_text("Avaliação não salva. Volte e abra o cartão novamente.")
+                return
+            if queue and index + 1 < len(queue):
+                self.open_item(queue[index + 1], queue, index + 1)
+                return
             self.home()
+            due = time.strftime("%d/%m às %H:%M", time.localtime(result["due_at"]))
+            notice = "Sessão concluída" if queue else "Avaliação salva"
+            self.status.set_text(f"{notice}   ·   Rever este cartão em {due}")
 
         def reveal():
             answer.destroy()
+            star.destroy()
             display(item["question"] + "\n\n" + item["answer"] + "\n\n" + doc["body"])
-            self.actions.add(button("Rever", lambda: grade("again")))
-            self.actions.add(button("Aprendi", lambda: grade("known")))
+            for title, value in (("_Errei", "again"), ("Di_fícil", "hard"), ("_Bom", "known"), ("Fáci_l", "easy")):
+                self.actions.add(button(title, lambda v=value: grade(v)))
             self.actions.show_all()
 
         star = button("Remover favorito" if doc["saved"] else "Favoritar", favorite)
@@ -389,7 +434,8 @@ class Window(Gtk.Window):
         else:
             self.actions.add(button("_Organizar", organize))
         self.stack.set_visible_child_name("reader")
-        self.status.set_text("Uso educacional · revisão clínica pendente · Esc para voltar")
+        progress = f"Cartão {index + 1}/{len(queue)}   ·   " if queue else ""
+        self.status.set_text(progress + "Uso educacional · revisão clínica pendente · Esc para voltar")
         self.actions.show_all()
         display(item.get("question", doc["body"]))
         if "question" not in item:
@@ -401,9 +447,18 @@ class Window(Gtk.Window):
         dialog.destroy()
 
     def update(self):
-        dialog = Gtk.Dialog(title="Atualizar aplicativo", transient_for=self, modal=True)
-        status = Gtk.Label(wrap=True, max_width_chars=48, margin=16)
-        dialog.get_content_area().add(status)
+        dialog = Gtk.Dialog(title="Atualizações do aplicativo", transient_for=self, modal=True)
+        status = Gtk.Label(wrap=True, max_width_chars=46, margin=10, xalign=0)
+        log = Gtk.Label(wrap=True, max_width_chars=46, margin=10, xalign=0)
+        details = Gtk.Expander(label="Histórico de atualizações", margin=8)
+        details.add(log)
+        panel = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        panel.pack_start(status, False, False, 0)
+        panel.pack_start(details, False, False, 0)
+        scroll = Gtk.ScrolledWindow(min_content_width=430, min_content_height=205)
+        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scroll.add(panel)
+        dialog.get_content_area().pack_start(scroll, True, True, 0)
         dialog.add_button("Fechar", Gtk.ResponseType.CLOSE)
         auto = Gtk.CheckButton(label="Verificar automaticamente ao abrir e a cada 6 h")
         auto.set_active(self.updater.auto)
@@ -416,7 +471,15 @@ class Window(Gtk.Window):
 
         def poll():
             data = self.updater.request("status")
-            status.set_text("AEGIS " + __version__ + " · apenas aplicativo\n" + data["message"])
+            text = "AEGIS " + __version__ + " · apenas aplicativo\n" + data["message"]
+            if data.get("notes"):
+                text += "\n\nNovidades · " + data["notes"]
+            if status.get_text() != text:
+                status.set_text(text)
+            rows = [f"{r['date'][:10]} · v{r['version']} · {r['event']}" for r in data.get("history", [])]
+            events = "\n".join(rows) or "Nenhuma atualização registrada."
+            if events != log.get_text():
+                log.set_text(events)
             check.set_sensitive(not data["busy"] and not data["pending"])
             apply.set_sensitive(data["pending"] and not data["blocked"])
             cancel.set_sensitive(data["pending"] or data["busy"])

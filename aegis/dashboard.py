@@ -1,4 +1,5 @@
 """AEGIS home, navigation and keyboard shortcuts for the native GTK client."""
+import os
 import time
 import sqlite3
 from gi.repository import Gtk, GLib, Gdk, Pango
@@ -51,6 +52,9 @@ class Dashboard(Window):
 
     def build(self):
         self.set_name("desk")
+        self.lean = os.getenv("AEGIS_LEAN") == "1"
+        if self.lean:
+            self.get_settings().set_property("gtk-enable-animations", False)
         self.mode = 0
         self.return_home = False
         self.theme = panel.load_settings()
@@ -104,7 +108,7 @@ class Dashboard(Window):
         self.clock = pack(bottom, styled(label(""), "heavy"))
         self.clock.set_margin_end(12)
         self.poll()
-        self.timer = GLib.timeout_add_seconds(15, self.poll)
+        self.timer = GLib.timeout_add_seconds(60 if self.lean else 15, self.poll)
         self.build_home()
         self.connect("size-allocate", self.resize_layout)
         self.show_home(summary)
@@ -161,12 +165,15 @@ class Dashboard(Window):
         pack(side, scroller(items), True)
 
         def add(key, text, symbol, call, count=None):
-            line = Gtk.Box(spacing=9)
-            if symbol:
-                pack(line, visual.icon(symbol))
-            pack(line, label(text, trim=True), True)
-            if count is not None:
-                pack(line, label(str(count), "counter"))
+            if self.lean:
+                line = label(text, trim=True)
+            else:
+                line = Gtk.Box(spacing=9)
+                if symbol:
+                    pack(line, visual.icon(symbol))
+                pack(line, label(text, trim=True), True)
+                if count is not None:
+                    pack(line, label(str(count), "counter"))
             widget = pack(items, action(text, call, line))
             widget.set_tooltip_text(text)
             self.navigation[key] = widget
@@ -185,7 +192,8 @@ class Dashboard(Window):
             if name not in OTHER:
                 self.specialties[name] = add(name, name, None, lambda c=name: self.show_catalog(0, c), count)
         footer = Gtk.Box(spacing=10)
-        pack(footer, visual.icon("settings", "#dae8e1"))
+        if not self.lean:
+            pack(footer, visual.icon("settings", "#dae8e1"))
         pack(footer, label("Configurações"))
         self.preferences = pack(side, action("Configurações", self.open_settings, footer))
         self.preferences.set_name("preferences")
@@ -232,9 +240,11 @@ class Dashboard(Window):
             self.small_logo.set_from_pixbuf(visual.brand_pixbuf(88, not dark))
         for name, image in self.icons.items():
             symbol = ("sun" if dark else "moon") if name == "theme" else name
-            image.set_from_pixbuf(visual.pixbuf(symbol, "#d1e4e9" if dark else "#345664", 18))
-            if image.get_pixbuf() is None:
+            pix = None if self.lean else visual.pixbuf(symbol, "#d1e4e9" if dark else "#345664", 18)
+            if pix is None:
                 image.set_from_icon_name(visual.FALLBACK[symbol] + "-symbolic", Gtk.IconSize.BUTTON)
+            else:
+                image.set_from_pixbuf(pix)
         self.smaller.set_sensitive(self.theme["font"] > 14)
         self.bigger.set_sensitive(self.theme["font"] < 22)
 
@@ -334,7 +344,8 @@ class Dashboard(Window):
         self.landing.set_margin_bottom(12)
         self.intro.set_margin_top(26 if large else 8)
         self.intro.set_margin_bottom(27 if large else 11)
-        self.cover.set_from_pixbuf(visual.pixbuf("cover", "", 144 if large else 102))
+        if not self.lean:
+            self.cover.set_from_pixbuf(visual.pixbuf("cover", "", 144 if large else 102))
         self.fit_header()
         self.free.set_visible(not tiny)
         self.table.get_column(0).set_visible(not tiny)
@@ -343,7 +354,7 @@ class Dashboard(Window):
         if self.layout:
             _, narrow, tiny = self.layout
             visible = self.side.get_visible()
-            self.cover.set_visible(not tiny and not (narrow and visible))
+            self.cover.set_visible(not self.lean and not tiny and not (narrow and visible))
             self.small_logo.set_visible(not visible)
             self.gear.set_visible(not visible)
             self.smaller.set_visible(not tiny and not (narrow and visible))
@@ -377,18 +388,25 @@ class Dashboard(Window):
         data = summary if summary is not None else panel.summary(self.database, home=True)
         self.rows = data["entries"]
         self.subtitle.set_text(f'{data["total"]} documentos   ·   {len(self.specialties)} especialidades')
-        self.status.set_text("AEGIS " + __version__ + "    ·    Uso educacional")
+        mode = " · Modo leve" if self.lean else ""
+        self.status.set_text("AEGIS " + __version__ + mode + "    ·    Uso educacional")
         for child in self.recent.get_children():
             child.destroy()
         self.suggest.set_visible(bool(data["recent"]))
-        self.recent_heading.set_text("Leituras recentes" if data["recent"] else "Sugestões de leitura")
+        heading = "Leituras recentes" if data["recent"] else "Sugestões de leitura"
+        self.recent_heading.set_text("Continuar estudando" if data["progress"] else heading)
         for index, item in enumerate(self.rows):
             row = Gtk.Box(spacing=13)
-            pack(row, visual.icon("read", "#72988c" if self.theme["theme"] == "dark" else "#4a786d", 20))
+            if not self.lean:
+                pack(row, visual.icon("read", "#72988c" if self.theme["theme"] == "dark" else "#4a786d", 20))
             content = pack(row, Gtk.Box(orientation=VERT, spacing=3), True)
             pack(content, label(item["title"], "heavy", True))
-            pack(content, label(item["category"], "hint", True))
-            pack(row, visual.icon("next", "#8a9691", 15))
+            detail = item["category"]
+            if item["id"] in data["progress"]:
+                detail = f'≈ {data["progress"][item["id"]]:.0%} lido   ·   {detail}'
+            pack(content, label(detail, "hint", True))
+            if not self.lean:
+                pack(row, visual.icon("next", "#8a9691", 15))
             entry = action(item["title"], lambda i=index: self.open_row(i), row)
             entry.set_tooltip_text(item["title"])
             pack(self.recent, styled(entry, "row"))

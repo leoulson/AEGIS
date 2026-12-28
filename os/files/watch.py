@@ -140,24 +140,37 @@ def monitor(task, marker, native, timeout, confirmation, stall, tail, ask=False)
     return 0 if ok else 1
 
 
+def start_attempt(pending):
+    """Count incomplete starts, including loss of power. Cap at two for recovery."""
+    count = 2 if pending.exists() else 1
+    temp = pending.with_suffix(".new")
+    temp.unlink(missing_ok=True)
+    with temp.open("x") as handle:
+        handle.write(str(count) + "\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+    temp.replace(pending)
+
+
 def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
     classic = mode == "safe"
-    safe = classic or (mode == "auto" and platform.machine().startswith("armv6"))
+    lean = mode == "lean"
+    safe = classic or lean or (mode == "auto" and platform.machine().startswith("armv6"))
     native = safe or mode == "native"
     folder = Path.home()/".local/state/aegis"
     folder.mkdir(parents=True, exist_ok=True)
     pending = folder/"video-pending"
     # A classic session or an older marker cannot vouch for the new interface.
-    profile = "classic" if classic else "safe" if safe else mode
-    confirmed = folder/f"{profile}-046-ok"
+    profile = "classic" if classic else "lean" if lean else "safe" if safe else mode
+    confirmed = folder/f"{profile}-047-ok"
     if pending.exists():
         # Interrupted power can bypass the failure cleanup. A later successful
         # classic trial must not silently re-enable the interrupted panel.
-        for name in ("safe", "native"):
-            (folder/f"{name}-046-ok").unlink(missing_ok=True)
+        for name in ("safe", "native", "lean"):
+            (folder/f"{name}-047-ok").unlink(missing_ok=True)
     ask = native and (classic or pending.exists() or not confirmed.exists())
-    pending.touch()
-    label = "interface clássica" if classic else "interface nova" if native else mode
+    start_attempt(pending)
+    label = "modo leve" if lean else "interface clássica" if classic else "interface nova" if native else mode
     print("\n[1/3] Iniciando vídeo ·", label, flush=True)
     if ask:
         print("Quando vir a biblioteca, confirme com Enter. Sem confirmação, o menu volta.", flush=True)
@@ -167,6 +180,7 @@ def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
     with TemporaryDirectory(dir=runtime) as tmp:
         marker = Path(tmp)/"stage"
         env = dict(os.environ, AEGIS_VIEW="native" if native else mode, AEGIS_SAFE=str(int(safe)),
+                   AEGIS_LEAN=str(int(lean)), PYTHONDONTWRITEBYTECODE="1",
                    AEGIS_STAGE=str(marker), AEGIS_WATCH=str(int(native)), AEGIS_CONFIRM=str(int(ask)),
                    AEGIS_SECONDS=str(confirmation), AEGIS_CLASSIC=str(int(classic)))
         tail = bytearray()
@@ -205,10 +219,12 @@ if __name__ == "__main__":
         print(bootlog.summary(bootlog.STATE/"ANTERIOR.TXT"))
         print("\nInicialização atual")
         print(bootlog.summary(RUNTIME/"AEGIS.TXT"))
+        print("Vídeo agora ·", bootlog.video())
+        print("A conexão HDMI informada pelo Linux não confirma uma imagem visível.")
         sys.exit(0)
     if mode == "export":
         sys.exit(export())
-    if mode not in ("auto", "safe", "native"):
+    if mode not in ("auto", "safe", "native", "lean"):
         sys.exit(2)
     try:
         sys.exit(supervise(mode))

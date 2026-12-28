@@ -73,3 +73,18 @@
   #aegis-library .detail .reading-tools button{padding:6px 8px;font-size:14px}
   #aegis-library .reading-pane{max-height:60vh;padding-right:6px}
 }
+
+#aegis-library .study-activity{font-weight:600;color:var(--accent);margin:4px 0}
+#aegis-library .study-insights summary{cursor:pointer;padding:8px 0;color:var(--blue)}
+#aegis-library .study-insights ul{padding-left:20px;line-height:1.8}
+#aegis-library .study-result{color:var(--accent);margin-bottom:8px}
+#aegis-library #study-dialog .quick-review button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+#aegis-library #study-dialog .quick-review{margin-bottom:6px;gap:8px}
+#aegis-library #study-dialog .study-actions select{flex:1 1 200px}
+#aegis-library #study-dialog .study-actions button{min-width:42px}
+#aegis-library #study-dialog .study-top{z-index:1}
+#aegis-library #study-dialog .study-case{scroll-margin-top:84px}
+@media(max-width:540px){
+  #aegis-library #study-dialog .quick-review strong{flex-basis:100%}
+  #aegis-library #study-dialog .study-case .study-actions button{flex:1 1 40%}
+}

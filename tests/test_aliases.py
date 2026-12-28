@@ -25,6 +25,8 @@ class SearchAliases(unittest.TestCase):
             ("artrose", "reumatologia.artrose"),
             ("migrânea", "neurologia.enxaqueca"),
             ("sarna", "dermatologia.escabiose"),
+            ("SOP", "ginecologia.sop"), ("LCA", "ortopedia.lca"),
+            ("DMRI", "oftalmologia.dmri"), ("gravidez ectópica", "ginecologia.ectopica"),
         ]:
             with self.subTest(query=query):
                 self.assertEqual(library.search(self.path, query)[0]["id"], expected)

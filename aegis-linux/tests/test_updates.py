@@ -62,6 +62,20 @@ class UpdateTests(unittest.TestCase):
         self.assertFalse(result["busy"])
         return result
 
+    def test_optional_release_notes_follow_only_verified_package(self):
+        self.assertEqual(updates.package_notes(self.data), "")
+        raw = BytesIO(self.data)
+        with ZipFile(raw, "a") as package:
+            package.writestr("aegis-linux/NOVIDADES.txt", "Teste\n  de revisão")
+        self.data = raw.getvalue()
+        self.assertEqual(self.settle("check")["notes"], "Teste de revisão")
+        self.assertEqual(self.settle("cancel")["notes"], "")
+        for text in ("x"*321, "x"*1025, b"\xff", "oculto\u202e"):
+            raw = BytesIO()
+            with ZipFile(raw, "w") as package:
+                package.writestr("aegis-linux/NOVIDADES.txt", text)
+            self.assertEqual(updates.package_notes(raw.getvalue()), "")
+
     def test_no_network_until_opt_in_and_no_downgrade(self):
         self.settle("tick")
         updates.Updater(self.state, False, self.download).request("tick")

@@ -35,6 +35,83 @@ def _choices(name, choices, active):
     return menu
 
 
+def review_summary(data):
+    days = "1 dia" if data["streak"] == 1 else f'{data["streak"]} dias'
+    return f'{data["due"]} a rever   ·   {data["today"]} hoje   ·   Sequência de {days}'
+
+
+def choose_session(window):
+    """Plan a short session from metadata only, independent of catalog search."""
+    data = study.read(window.database, "reviews")
+    dialog, box = _dialog(window, "Sessão rápida", "Começar")
+    box.add(Gtk.Label(label="Primeiro as revisões pendentes, depois os cartões novos.",
+                      xalign=0, wrap=True, max_width_chars=40))
+    area = _choices("Especialidade", [("", "Todas as especialidades")] +
+                    [(g["category"], g["category"]) for g in data["categories"]], "")
+    size = _choices("Tamanho da sessão", [("5", "Até 5 cartões"), ("10", "Até 10 cartões"),
+                   ("20", "Até 20 cartões"), ("due", "Só revisões pendentes")], "5")
+    box.add(area)
+    box.add(size)
+    for cell in area.get_cells():
+        cell.set_property("ellipsize", Pango.EllipsizeMode.END)
+        cell.set_property("max-width-chars", 32)
+    note = Gtk.Label(xalign=0)
+    box.add(note)
+    queue = []
+
+    def refresh(*_):
+        category, limit = area.get_active_id(), size.get_active_id()
+        queue[:] = [row for row in data["queue"] if
+                    (not category or row["category"] == category) and (limit != "due" or row["due"])]
+        if limit != "due":
+            del queue[int(limit):]
+        due = sum(row["due"] for row in queue)
+        note.set_text(f'Para rever agora · {due}      Novos · {len(queue) - due}' if queue
+                      else "Tudo em dia nesta seleção.")
+        dialog.set_response_sensitive(Gtk.ResponseType.ACCEPT, bool(queue))
+
+    area.connect("changed", refresh)
+    size.connect("changed", refresh)
+    refresh()
+    dialog.show_all()
+    try:
+        if dialog.run() == Gtk.ResponseType.ACCEPT:
+            return queue
+    finally:
+        dialog.destroy()
+
+
+def performance(window):
+    data = study.read(window.database, "reviews")
+    lines = ["Meu desempenho", review_summary(data), "",
+             "Acertos por especialidade", "Cada avaliação conta como uma tentativa. Só “Errei” registra erro.", ""]
+    for item in data["categories"]:
+        if item["attempts"]:
+            lines.append(f'{item["category"]}   ·   {item["correct"]}/{item["attempts"]}  ({item["accuracy"]}%)')
+    if not any(item["attempts"] for item in data["categories"]):
+        lines.append("Avalie um cartão para acompanhar seu progresso.")
+    if data["difficult"]:
+        lines.extend(["", "Mais erros"])
+        lines.extend(f'{item["errors"]}   ·   {item["title"]}' for item in data["difficult"])
+    lines.extend(["", "O agendamento usa o relógio local. Confira a data do aparelho."])
+    dialog = Gtk.Dialog(title="Meu desempenho", transient_for=window, modal=True, destroy_with_parent=True)
+    dialog.set_default_size(min(550, window.get_size()[0]-32), min(500, window.get_size()[1]-64))
+    scroll = Gtk.ScrolledWindow()
+    text = Gtk.TextView(editable=False, wrap_mode=Gtk.WrapMode.WORD_CHAR, left_margin=14,
+                        right_margin=14, top_margin=12, bottom_margin=12, pixels_below_lines=5)
+    text.get_buffer().set_text("\n".join(lines))
+    text.get_buffer().place_cursor(text.get_buffer().get_start_iter())
+    scroll.add(text)
+    dialog.get_content_area().pack_start(scroll, True, True, 0)
+    dialog.add_button("Fechar", Gtk.ResponseType.CLOSE)
+    dialog.show_all()
+    text.grab_focus()
+    try:
+        dialog.run()
+    finally:
+        dialog.destroy()
+
+
 def edit_shortcuts(window):
     prefs = study.read(window.database, "settings")
     dialog, box = _dialog(window, "Atalhos da tela inicial", "Salvar")

@@ -3,11 +3,13 @@ from collections import deque
 import os
 from pathlib import Path
 import platform
+import re
 import time
 
 EVENTS = {
     "BOOT": "Linux iniciado", "AUTO": "Inicio automatico", "NATIVE": "GTK manual",
     "SAFE": "Interface nova, video compativel", "CLASSIC": "Interface classica, video compativel",
+    "LEAN": "Painel leve, video compativel",
     "X11": "Servidor X aberto", "APP": "Lancador",
     "VERIFY": "Verificando acervo", "GTK": "Carregando GTK", "WEB": "Carregando WebKit",
     "PAINT": "Quadro GTK pronto, aguardando Enter", "READY": "Aplicativo pronto",
@@ -25,7 +27,7 @@ STATE = Path("/var/lib/aegis-log")
 BOOT = Path("/boot/firmware")
 
 
-OPENINGS = {"SAFE", "CLASSIC", "AUTO", "NATIVE"}
+OPENINGS = {"SAFE", "CLASSIC", "AUTO", "NATIVE", "LEAN"}
 ADVICE = {
     "UNSEEN": "Não houve confirmação visual. Confira HDMI e experimente 7 ou 8.",
     "NOACK": "O GTK não confirmou a sessão. Tente 7 ou leia com 8.",
@@ -35,6 +37,35 @@ ADVICE = {
     "STARTERR": "Confira espaço disponível e detalhes do vídeo antes de tentar de novo.",
     "EXIT": "A sessão foi encerrada normalmente.",
 }
+
+
+def video(sysfs=Path("/sys/class")):
+    """Snapshot kernel-reported connector state, without EDID or device IDs."""
+    def read(file):
+        try:
+            with file.open("rb") as source:
+                return source.readline(64).decode("ascii", "replace").strip()
+        except OSError:
+            return ""
+
+    parts = []
+    try:
+        ports = sorted((sysfs/"drm").glob("card*-HDMI-*"))[:4]
+    except OSError:
+        ports = []
+    for index, port in enumerate(ports, 1):
+        status = {"connected": "conectado", "disconnected": "desconectado"}
+        state = status.get(read(port/"status"), "indisponivel")
+        mode = read(port/"modes")
+        if state == "conectado" and re.fullmatch(r"[0-9]{2,5}x[0-9]{2,5}", mode):
+            state += ", primeiro modo anunciado " + mode
+        parts.append(f"HDMI {index} {state}")
+    if not parts:
+        parts.append("HDMI sem dados DRM")
+    size = read(sysfs/"graphics/fb0/virtual_size")
+    if re.fullmatch("[0-9]{2,5},[0-9]{2,5}", size):
+        parts.append("fb0 virtual " + size.replace(",", "x"))
+    return " | ".join(parts)
 
 
 def summary(path):
@@ -144,7 +175,7 @@ def events(pipe, run=RUN, state=STATE, boot=BOOT):
             current.replace(state/"ANTERIOR.TXT")
     except OSError as exc:
         print("Falha ao preservar registro anterior", exc, flush=True)
-    header = "AEGIS OS 0.4.6 | " + platform.machine() + " | segundos desde o boot"
+    header = "AEGIS OS 0.4.7 | " + platform.machine() + " | segundos desde o boot | " + video()
     lines = deque(maxlen=32)
     data = (header + "\r\n").encode("ascii")
     event = "BOOT"

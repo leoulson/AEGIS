@@ -1,0 +1,993 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.oftalmologia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "oftalmologia.catarata",
+      "title": "Catarata · perda visual gradual e ofuscamento",
+      "version": 1,
+      "category": "Oftalmologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Dificuldade crescente para enxergar",
+          "body": "A catarata costuma embaçar a visão aos poucos. Faróis podem ofuscar mais à noite, as cores parecem desbotadas e atividades como ler ficam difíceis.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "O papel do cristalino",
+          "body": "O cristalino normalmente transparente ajuda a focalizar a luz na retina. Com a idade, proteínas se agrupam e formam opacidades que prejudicam a passagem da luz.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Impacto na rotina",
+          "body": "Pergunte sobre a leitura de rótulos, a percepção de degraus e a condução noturna. Mudanças frequentes na graduação dos óculos também podem acompanhar a catarata.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Examinar o olho",
+          "body": "O exame oftalmológico com dilatação pupilar permite avaliar o cristalino e procurar outras doenças que possam explicar a limitação visual.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Atenção à velocidade da perda",
+          "body": "Uma perda visual súbita ou dor ocular intensa exige avaliação de emergência. A existência de catarata conhecida não basta para explicar uma mudança abrupta.",
+          "sources": [
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Da adaptação à cirurgia",
+          "body": "Iluminação mais intensa e revisão dos óculos podem ajudar no início. Quando a limitação afeta a vida diária, o oftalmologista pode propor a remoção do cristalino opaco e o implante de lente intraocular.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Fatores associados",
+          "body": "O risco aumenta com a idade. Diabetes, tabagismo, traumatismos oculares e uso prolongado de corticosteroides também se associam à formação de catarata.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Decisão compartilhada",
+          "body": "Na consulta, vale discutir quais tarefas ficaram comprometidas, o benefício visual esperado e os possíveis riscos da cirurgia. A evolução funcional orienta a reavaliação.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa com catarata leve e estável descreve perda importante da visão de um olho em poucos minutos. Pode aguardar o retorno de rotina?",
+          "sources": [
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. O início abrupto foge à evolução usual da catarata relacionada à idade. A perda súbita exige avaliação de emergência para identificar outras causas.",
+          "sources": [
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Cataracts. A Review. JAMA. 2025. PMID 40227658.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40227658/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "g",
+          "citation": "National Eye Institute · Cataracts",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/cataracts",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "e",
+          "citation": "NHS · Vision loss",
+          "url": "https://www.nhs.uk/conditions/vision-loss/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "oftalmologia.glaucoma",
+      "title": "Glaucoma · nervo óptico e campo visual",
+      "version": 1,
+      "category": "Oftalmologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Perda que pode passar despercebida",
+          "body": "O glaucoma crônico pode evoluir sem queixas até comprometer a visão periférica. Dor ocular intensa de início súbito, olho vermelho, visão embaçada e náusea exigem atendimento de emergência.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Da retina ao nervo óptico",
+          "body": "A lesão progressiva das células ganglionares e de suas fibras compromete o nervo óptico. O ângulo da câmara anterior influencia a drenagem do humor aquoso e ajuda a classificar a doença.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "História familiar",
+          "body": "Ter familiares com glaucoma aumenta o risco. A dificuldade para perceber objetos laterais pode surgir quando a leitura de letras no centro do campo ainda parece preservada.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Estrutura e função",
+          "body": "O exame do nervo óptico e a tomografia de coerência óptica avaliam a estrutura. A campimetria examina o campo visual. A tonometria mede a pressão e a gonioscopia avalia o ângulo.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Pressão e dano",
+          "body": "Pressão intraocular elevada pode ocorrer sem lesão glaucomatosa. Em sentido inverso, algumas pessoas desenvolvem glaucoma com medidas na faixa habitual. A tonometria isolada é insuficiente.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Preservar a visão",
+          "body": "Reduzir a pressão intraocular ajuda a retardar a progressão. O tratamento pode envolver colírios, laser ou cirurgia conforme o mecanismo e a gravidade.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Fechamento agudo do ângulo",
+          "body": "Dor intensa com náusea e redução visual de instalação rápida pode indicar fechamento agudo do ângulo. A demora no atendimento ameaça a visão.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Comparar exames ao longo do tempo",
+          "body": "O acompanhamento permite verificar se o campo visual ou a estrutura do nervo pioraram. É importante perguntar sobre barreiras ao uso regular dos colírios prescritos.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa com familiares afetados apresenta perda progressiva do campo periférico. Uma única medida da pressão intraocular foi normal. É possível excluir glaucoma?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. Há glaucoma com pressão na faixa habitual. A avaliação deve incluir nervo óptico e campo visual, com investigação da causa da alteração.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Glaucoma. Handbook of Clinical Neurology. 2026. PMID 42217975.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42217975/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "g",
+          "citation": "National Eye Institute · Glaucoma",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/glaucoma",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "oftalmologia.descolamento-retina",
+      "title": "Descolamento de retina · flashes e sombra no campo visual",
+      "version": 1,
+      "category": "Oftalmologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecer uma urgência ocular",
+          "body": "Aparecimento repentino de muitas moscas volantes, flashes de luz ou uma sombra semelhante a uma cortina no campo visual exige avaliação oftalmológica imediata. Se necessário, procurar pronto-socorro.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Ruptura e entrada de líquido",
+          "body": "No descolamento regmatogênico, uma ruptura permite que o líquido passe para baixo da retina e a separe do tecido de suporte. A área afetada perde função visual.",
+          "sources": [
+            "p",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Contexto de risco",
+          "body": "Pergunte sobre miopia elevada, cirurgia de catarata, trauma ocular e descolamento anterior. Registre a hora de início, o olho afetado e a progressão da sombra.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Localizar a lesão",
+          "body": "O oftalmologista examina a retina com a pupila dilatada. Ultrassonografia ocular ou tomografia de coerência óptica podem complementar a avaliação em situações selecionadas.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Vítreo e retina",
+          "body": "Ao se separar da retina, o vítreo pode tracioná-la e causar uma ruptura. Não é seguro atribuir flashes e novas moscas volantes a uma alteração benigna sem examinar a retina.",
+          "sources": [
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Ruptura isolada e retina descolada",
+          "body": "Laser ou crioterapia podem selar pequenas rupturas. Um descolamento estabelecido pode exigir cirurgia para reposicionar a retina. A indicação depende do tipo e da extensão da lesão.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Perda permanente",
+          "body": "O descolamento pode aumentar e comprometer uma área maior da visão. A capacidade de ler ainda preservada não justifica esperar o aparecimento de uma sombra central.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Comparar mecanismos",
+          "body": "Na forma tracional, tecido cicatricial puxa a retina, como pode acontecer na retinopatia diabética avançada. Na forma exsudativa, há acúmulo de líquido sem ruptura retiniana.",
+          "sources": [
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa com miopia elevada percebe flashes, vários pontos móveis novos e uma faixa escura lateral. Ainda consegue ler as mensagens no celular. Qual a prioridade?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Encaminhamento imediato à emergência oftalmológica. A combinação sugere ruptura ou descolamento retiniano, mesmo com visão central útil. O exame da retina determina a conduta.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Retinal Detachment Part 1. Epidemiology, Risk Factors, Clinical Characteristics, Diagnostic Approach. 2020. PMID 33207382.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33207382/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "g",
+          "citation": "National Eye Institute · Retinal Detachment",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/retinal-detachment",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "e",
+          "citation": "National Eye Institute · Types and Causes of Retinal Detachment",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/retinal-detachment/types-and-causes-retinal-detachment",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "oftalmologia.retinopatia-diabetica",
+      "title": "Retinopatia diabética · lesão vascular e rastreamento",
+      "version": 1,
+      "category": "Oftalmologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Risco mesmo com visão preservada",
+          "body": "O diabetes pode lesar a retina antes que apareçam sintomas. O exame periódico permite detectar alterações precoces. Manchas escuras móveis de início súbito ou perda visual exigem avaliação imediata.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Alterações microvasculares",
+          "body": "A hiperglicemia prolongada danifica pequenos vasos da retina. Podem ocorrer obstrução, vazamento e crescimento de vasos frágeis com tendência a sangrar.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Visão central embaçada",
+          "body": "Quando há extravasamento de líquido na mácula, pode ocorrer edema macular diabético. A perda de nitidez central atrapalha tarefas como ler e reconhecer detalhes.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Examinar sem esperar sintomas",
+          "body": "O exame do fundo do olho com dilatação da pupila permite procurar lesões vasculares. A equipe organiza o acompanhamento conforme os achados e a evolução do diabetes.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Sombra e manchas móveis",
+          "body": "Sangue no vítreo pode produzir pontos escuros ou linhas semelhantes a teias. Cicatrizes também podem tracionar a retina e provocar descolamento. O exame urgente ajuda a distinguir essas complicações.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Preservar a visão",
+          "body": "O controle da glicemia e da pressão arterial reduz o risco de progressão. Conforme o estágio e as complicações, o tratamento ocular pode incluir injeções intraoculares, laser ou cirurgia.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Sangramento recorrente",
+          "body": "As manchas podem diminuir espontaneamente depois de uma hemorragia vítrea. Ainda há risco de novo sangramento e formação de cicatrizes, o que torna importante a avaliação imediata.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Continuidade do cuidado",
+          "body": "Registre a data do último exame ocular e o prazo de retorno indicado. Integre o seguimento oftalmológico ao cuidado habitual do diabetes, mesmo quando não houver queixas visuais.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa com diabetes de longa duração lê bem e nunca fez exame de retina. A ausência de sintomas permite adiar o rastreamento até surgir visão embaçada?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. Lesões iniciais podem ser assintomáticas. É preciso organizar avaliação oftalmológica e seguimento periódico para identificar alterações antes de perda visual perceptível.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Diabetic retinopathy. Screening, prevention, and treatment. Cleveland Clinic Journal of Medicine. 2024. PMID 39089852.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39089852/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "g",
+          "citation": "National Eye Institute · Diabetic Retinopathy",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/diabetic-retinopathy",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "oftalmologia.dmri",
+      "title": "Degeneração macular relacionada à idade · distorção visual",
+      "version": 1,
+      "category": "Oftalmologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Linhas retas parecem onduladas",
+          "body": "Na degeneração macular relacionada à idade (DMRI), a visão central pode perder nitidez. Distorção nova de linhas retas, chamada metamorfopsia, é sinal de alerta e exige avaliação oftalmológica imediata.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Mácula e detalhes",
+          "body": "A mácula é a área da retina responsável pela visão central de detalhes. Sua lesão pode impedir o reconhecimento de rostos ou palavras, mesmo com a percepção lateral preservada.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Fatores de risco",
+          "body": "Idade avançada, tabagismo e história familiar aumentam o risco. A doença inicial pode passar despercebida, sobretudo quando o outro olho enxerga bem.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação da mácula",
+          "body": "O exame com dilatação da pupila permite observar a região macular. A tomografia de coerência óptica (OCT) produz imagens das camadas da retina e ajuda a avaliar a lesão.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Forma seca e forma neovascular",
+          "body": "A forma seca costuma progredir lentamente. Na forma neovascular, também chamada úmida, vasos anormais crescem sob a retina e podem provocar perda central mais rápida.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Tratamento conforme o estágio",
+          "body": "Na forma neovascular, o oftalmologista pode indicar injeções intraoculares de agentes anti-VEGF. Na fase inicial da forma seca, o acompanhamento permite detectar progressão.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Mudança do padrão de visão",
+          "body": "Uma pessoa com forma seca pode desenvolver a forma neovascular. Distorção recente de uma grade ou das linhas de um texto requer avaliação imediata, mesmo com retorno já marcado.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Apoio à leitura",
+          "body": "Interromper o tabagismo é uma medida de prevenção. Na perda central persistente, a reabilitação visual pode ajudar a adaptar a leitura e outras atividades do cotidiano.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa com DMRI seca percebe hoje que as linhas retas dos azulejos parecem onduladas. Consegue caminhar percebendo objetos laterais. Pode aguardar a próxima consulta de rotina?",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A nova metamorfopsia exige avaliação imediata para investigar progressão, inclusive para a forma neovascular. A visão lateral preservada não exclui comprometimento da mácula.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Age-Related Macular Degeneration. A Review. JAMA. 2024. PMID 38193957.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38193957/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "g",
+          "citation": "National Eye Institute · Age-Related Macular Degeneration",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/age-related-macular-degeneration",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    }
+  ]
+}

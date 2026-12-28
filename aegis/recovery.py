@@ -2,6 +2,7 @@
 from datetime import datetime
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
@@ -103,6 +104,10 @@ def verified_copy(source, destination):
                          "app/vendor/LICENSE-lucide", "LEIA-ME.md", "origem.json"})
     if version >= (0, 4, 6):
         required.add("aegis/reading_tools.py")
+    if version >= (0, 4, 7):
+        required.add("aegis/reviews.py")
+        for area in ("ginecologia", "ortopedia", "emergencia", "oftalmologia"):
+            required.add(f"content/{area}/{area}.json")
     if not required <= files.keys():
         raise ValueError("Aplicativo incompleto.")
     remaining = updates.EXPANDED
@@ -134,10 +139,55 @@ def verified_copy(source, destination):
     return data["version"]
 
 
+def exchange(staged, target, previous):
+    """Swap same-volume directories without ever unbinding the launcher path.
+
+    Move the staged directory *out* of the temporary workspace first. The
+    exchange then puts the old app in its permanent backup slot in one syscall.
+    A shutdown before that point leaves the original installed and runnable.
+    """
+    import ctypes
+    if (previous.parent != target.parent or os.path.lexists(previous)
+            or any(p.is_symlink() or not p.is_dir() for p in (staged, target))):
+        raise ValueError("Destino inválido para a troca de versões.")
+    try:
+        swap = ctypes.CDLL(None, use_errno=True).renameat2
+    except (AttributeError, ImportError) as exc:
+        raise RuntimeError("Linux sem troca atômica de pastas. Instalação mantida.") from exc
+    swap.argtypes = (ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint)
+    swap.restype = ctypes.c_int
+    for folder, _, files in os.walk(staged, topdown=False):
+        for name in files:
+            with (Path(folder) / name).open("rb") as stream:
+                os.fsync(stream.fileno())
+        library._sync_folder(Path(folder))
+    staged.rename(previous)
+    library._sync_folder(target.parent)
+    at_fdcwd, rename_exchange = -100, 2
+    if swap(at_fdcwd, os.fsencode(target), at_fdcwd, os.fsencode(previous), rename_exchange):
+        error = ctypes.get_errno()
+        previous.rename(staged)
+        raise OSError(error, "Troca atômica indisponível. Instalação mantida.")
+    library._sync_folder(target.parent)
+
+
+def _uncommitted(path):
+    """The staged copy names its own backup slot until the exchange occurs."""
+    marker = path / "first-start.json"
+    try:
+        if marker.is_symlink() or marker.stat().st_size > updates.CHUNK:
+            return True
+        return json.loads(marker.read_bytes()).get("previous") == path.name
+    except FileNotFoundError:
+        return False
+    except (AttributeError, ValueError, OSError, RecursionError):
+        return True
+
+
 def rollback(target, source):
     prefix = target.name + "-anterior-"
     if (source.parent != target.parent or not source.name.startswith(prefix)
-            or source.is_symlink() or target.is_symlink() or not source.is_dir()):
+            or source.is_symlink() or target.is_symlink() or not source.is_dir() or _uncommitted(source)):
         raise ValueError("Origem ou destino inválido.")
     if target.exists() and (not target.is_dir() or not (target / "manifest.json").is_file()
                             and not (target / "aegis.py").is_file()):
@@ -153,13 +203,9 @@ def rollback(target, source):
         if flag.is_file():
             flag.replace(state / ("auto-pausado-" + uuid4().hex))
         if target.exists():
-            target.rename(old)
-        try:
+            exchange(staged, target, old)
+        else:
             staged.rename(target)
-        except OSError:
-            if old.exists():
-                old.rename(target)
-            raise
     updates.record(state, "Versão recuperada", release)
     return release, old if old.exists() else None
 
@@ -224,7 +270,8 @@ def menu(target, database):
         return
     db = action in ("1", "4")
     options = ([database.parent / item["name"] for item in backups(database)] if db
-               else candidates(target.parent, target.name + "-anterior-*", True))
+               else [p for p in candidates(target.parent, target.name + "-anterior-*", True)
+                     if not _uncommitted(p)])
     if not options:
         print("Nenhuma cópia encontrada. Para um backup externo, use --restore CAMINHO.")
         return

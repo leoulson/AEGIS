@@ -52,6 +52,10 @@ def refresh(db):
 # Navigation shortcuts, restricted to exact query tokens and known title phrases.
 # Never substitute a lone "derrame", "pressão", "alta" or an ambiguous two-letter code.
 _ALIASES = {
+    "sop": "sindrome dos ovarios policisticos",
+    "lca": "lesao do ligamento cruzado anterior",
+    "dmri": "degeneracao macular relacionada a idade",
+    "gravidez ectopica": "gestacao ectopica",
     "derrame cerebral": "avc",
     "acidente vascular cerebral": "avc",
     "pressao alta": "hipertensao arterial sistemica",

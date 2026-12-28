@@ -1,0 +1,993 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.ortopedia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "ortopedia.quadril",
+      "title": "Fratura do quadril · dor após queda e fratura oculta",
+      "version": 1,
+      "category": "Ortopedia e Traumatologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Suspeita após queda",
+          "body": "Dor na virilha ou no quadril com dificuldade para apoiar o membro após queda em pessoa idosa requer avaliação de urgência. Algumas pessoas com fratura ainda conseguem dar passos dolorosos.",
+          "sources": [
+            "p",
+            "i",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Fragilidade óssea",
+          "body": "Na osteoporose, uma queda da própria altura pode fraturar o fêmur proximal. O colo do fêmur e a região entre os trocanteres são locais frequentes.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Apresentação variável",
+          "body": "Observe a posição do membro e pergunte como a pessoa se locomovia antes da queda. Encurtamento e rotação externa sugerem desvio. Uma fratura sem desvio pode não causar deformidade evidente.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Radiografia e ressonância",
+          "body": "A radiografia é o exame inicial habitual. Se a suspeita persistir apesar de radiografias negativas, a ressonância magnética pode demonstrar uma fratura oculta.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Limite da hipótese de contusão",
+          "body": "Uma contusão também provoca dor local. A persistência de dor inguinal intensa à mobilização e a incapacidade de apoiar o membro justificam investigar lesão óssea mesmo sem deformidade.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Tratamento hospitalar",
+          "body": "A maioria das fraturas exige cirurgia após avaliação e estabilização clínica. Localização, desvio e função prévia influenciam a escolha entre fixação da fratura e substituição articular.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Perfusão da cabeça femoral",
+          "body": "Uma fratura desviada do colo pode prejudicar os vasos que irrigam a cabeça do fêmur. A redução do fluxo sanguíneo aumenta o risco de osteonecrose.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Recuperação funcional",
+          "body": "A equipe planeja mobilização precoce conforme a estabilidade e a orientação ortopédica. Avaliar risco de novas quedas, medicações e saúde óssea ajuda a prevenir outra fratura.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher de 82 anos caiu em casa. A radiografia inicial não mostra fratura, mas ela continua com dor inguinal intensa e não consegue apoiar a perna. O exame encerra a investigação?",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. Uma fratura sem desvio pode passar despercebida. A discordância entre a limitação funcional e a radiografia justifica manter a suspeita e prosseguir com avaliação urgente, incluindo imagem adicional como ressonância.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Hip Fractures: Diagnosis and Management. PMID 36521464.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36521464/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "i",
+          "citation": "American Academy of Orthopaedic Surgeons. OrthoInfo. Hip Fractures.",
+          "url": "https://orthoinfo.aaos.org/en/diseases--conditions/hip-fractures/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "ortopedia.tornozelo",
+      "title": "Entorse lateral do tornozelo · estabilidade e retorno à atividade",
+      "version": 1,
+      "category": "Ortopedia e Traumatologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Trauma por inversão",
+          "body": "Dor e edema na face lateral do tornozelo após o pé virar para dentro sugerem entorse lateral. Dor óssea localizada ou incapacidade de apoiar o pé exige avaliação para possível fratura.",
+          "sources": [
+            "p",
+            "i",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Estabilizadores laterais",
+          "body": "A inversão pode lesar o ligamento talofibular anterior e o calcaneofibular. O dano varia de pequenas rupturas de fibras até a ruptura completa de um ligamento.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "História do trauma",
+          "body": "Pergunte como ocorreu a torção, se a pessoa conseguiu caminhar depois e se já havia sofrido outras entorses. Diferencie dor ao apoiar de sensação de falseio.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Exame clínico",
+          "body": "A equipe avalia os pontos dolorosos, o edema, a mobilidade e a estabilidade quando tolerado. A suspeita de lesão óssea orienta a necessidade de radiografia.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Lesões associadas",
+          "body": "A radiografia comum não mostra bem os ligamentos. Dor que persiste após a recuperação esperada pode justificar pesquisa de lesão tendínea, cartilaginosa ou da sindesmose.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Recuperação por etapas",
+          "body": "A proteção inicial e o retorno progressivo ao apoio dependem da gravidade. A reabilitação orientada trabalha amplitude de movimento, força e controle do equilíbrio.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Instabilidade crônica",
+          "body": "Uma parte das pessoas continua com episódios de falseio e novas torções. Entorses prévias e déficits persistentes de equilíbrio merecem atenção mesmo quando a dor diminui.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Retorno ao esporte",
+          "body": "A progressão de exercícios de equilíbrio para mudanças de direção permite observar o controle do tornozelo durante tarefas semelhantes às do esporte. Instabilidade residual exige reavaliação.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um jogador amador já caminha sem dor após entorse, mas o tornozelo ainda falha ao mudar de direção. Caminhar sem dor basta para retomar partidas?",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. A marcha em linha reta exige menos controle lateral que uma mudança brusca de direção. O falseio persistente indica a necessidade de avaliar estabilidade, força e equilíbrio antes de avançar na reabilitação.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Ankle Stability and Movement Coordination Impairments: Lateral Ankle Ligament Sprains Revision 2021. PMID 33789434.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33789434/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "i",
+          "citation": "American Academy of Orthopaedic Surgeons. OrthoInfo. Sprained Ankle.",
+          "url": "https://orthoinfo.aaos.org/en/diseases--conditions/sprained-ankle/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "ortopedia.lca",
+      "title": "Lesão do ligamento cruzado anterior · instabilidade do joelho",
+      "version": 1,
+      "category": "Ortopedia e Traumatologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Mudança brusca de direção",
+          "body": "Estalo no joelho, inchaço nas primeiras horas e sensação de falseio após um giro com o pé apoiado sugerem lesão do ligamento cruzado anterior (LCA). Pode ocorrer sem contato com outro atleta.",
+          "sources": [
+            "p",
+            "i",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Estabilidade anterior e rotacional",
+          "body": "O LCA limita o deslocamento anterior da tíbia em relação ao fêmur e contribui para controlar a rotação do joelho. A ruptura pode comprometer movimentos de pivô.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Perguntas úteis",
+          "body": "Investigue desaceleração súbita, aterrissagem de salto ou impacto direto. Pergunte quando surgiu o edema, se houve perda de movimento e quais atividades exigem mudanças rápidas de direção.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Exame e imagem",
+          "body": "O exame compara a estabilidade dos dois joelhos. A radiografia pesquisa lesões ósseas. A ressonância pode avaliar o LCA e identificar danos em outras estruturas.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "O que mais pode ter sido lesado",
+          "body": "Traumas rotacionais também podem comprometer meniscos, cartilagem e outros ligamentos. Encontrar uma ruptura do LCA não encerra a avaliação do restante do joelho.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Reabilitação e reconstrução",
+          "body": "A escolha entre reabilitação sem cirurgia e reconstrução considera instabilidade funcional, demandas físicas e lesões associadas. A fisioterapia é importante nos dois caminhos.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Falseio recorrente",
+          "body": "Episódios repetidos de instabilidade durante giros podem contribuir para lesões secundárias de menisco e cartilagem. A equipe reavalia a estratégia se o joelho continua a falhar.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Critérios de progressão",
+          "body": "Na reabilitação, a recuperação do movimento, da força e do controle funcional orienta a progressão. O número de semanas desde a lesão, isoladamente, não demonstra prontidão para o esporte.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma atleta sentiu um estalo ao frear sem contato e o joelho inchou no mesmo dia. A radiografia veio normal. Isso afasta uma lesão do LCA?",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. A radiografia mostra principalmente os ossos. O mecanismo e o edema precoce justificam investigar lesão ligamentar por exame clínico e, conforme os achados, ressonância para avaliar o LCA e estruturas associadas.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Nonoperative Anterior Cruciate Ligament Injury Treatment. PMID 38811114.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38811114/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "i",
+          "citation": "American Academy of Orthopaedic Surgeons. OrthoInfo. Anterior Cruciate Ligament (ACL) Injuries.",
+          "url": "https://orthoinfo.aaos.org/en/diseases--conditions/anterior-cruciate-ligament-acl-injuries/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "ortopedia.manguito",
+      "title": "Ruptura do manguito rotador · trauma e fraqueza no ombro",
+      "version": 1,
+      "category": "Ortopedia e Traumatologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Perda súbita de função",
+          "body": "Dor intensa e nova fraqueza para elevar o braço após queda pedem avaliação rápida. Nas rupturas degenerativas, dor noturna e dificuldade em tarefas acima da cabeça podem surgir aos poucos.",
+          "sources": [
+            "p",
+            "i",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Tendões do ombro",
+          "body": "Quatro músculos e seus tendões ajudam a manter a cabeça do úmero centrada durante o movimento. O tendão do supraespinal é frequentemente acometido nas rupturas do manguito.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Início dos sintomas",
+          "body": "Pergunte se a pessoa conseguia elevar o braço antes do trauma, se caiu sobre a mão estendida ou teve luxação. Compare a função atual com tarefas habituais, como pentear o cabelo.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação da força",
+          "body": "A equipe examina mobilidade e força do ombro em diferentes direções. A radiografia avalia os ossos. Ultrassonografia ou ressonância podem mostrar a extensão da lesão tendínea.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outras fontes de dor",
+          "body": "Artrose do ombro e alterações da coluna cervical também podem causar dor nessa região. O exame do pescoço e a distribuição da fraqueza ajudam a orientar a investigação.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Decisão individual",
+          "body": "Muitas lesões degenerativas melhoram com adaptação das atividades e fisioterapia. Ruptura traumática recente com perda importante de força merece avaliação ortopédica precoce para discutir reparo.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Interpretação da imagem",
+          "body": "Algumas rupturas permanecem sem dor. A presença de uma lesão na imagem precisa ser correlacionada com o início dos sintomas, a força e as limitações observadas no exame.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Metas funcionais",
+          "body": "O seguimento acompanha dor noturna, mobilidade, força e capacidade de executar tarefas do dia a dia. A persistência de perda funcional orienta a revisão do plano terapêutico.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Após cair sobre a mão estendida, uma mulher de 46 anos perdeu a força para elevar o braço. A radiografia não mostrou fratura. Que estrutura ainda merece avaliação?",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O manguito rotador. A radiografia sem fratura não exclui ruptura tendínea. A fraqueza súbita após trauma justifica avaliação ortopédica precoce, com exame dirigido e imagem dos tendões quando indicada.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Management of Acute Rotator Cuff Tears. PMID 34799024.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34799024/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "i",
+          "citation": "American Academy of Orthopaedic Surgeons. OrthoInfo. Rotator Cuff Tears.",
+          "url": "https://orthoinfo.aaos.org/en/diseases--conditions/rotator-cuff-tears/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "ortopedia.compartimental",
+      "title": "Síndrome compartimental aguda · dor desproporcional após trauma",
+      "version": 1,
+      "category": "Ortopedia e Traumatologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Emergência cirúrgica",
+          "body": "Dor que progride após trauma e parece desproporcional à lesão, sobretudo quando piora ao alongamento passivo, exige avaliação emergencial. A suspeita requer contato imediato com a equipe cirúrgica.",
+          "sources": [
+            "p",
+            "i",
+            "x",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver caso clínico"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Pressão e perfusão",
+          "body": "Sangramento ou edema aumenta a pressão em um espaço muscular limitado por fáscia pouco distensível. A queda da perfusão local pode lesar músculos e nervos.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Evolução clínica",
+          "body": "Fraturas, esmagamentos e imobilizações apertadas aumentam a suspeita. Compartimento tenso, dor crescente e formigamento podem surgir antes da perda de força.",
+          "sources": [
+            "i",
+            "x"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação urgente",
+          "body": "A equipe acompanha a evolução da dor, sensibilidade, motricidade e perfusão. A medida da pressão intracompartimental pode ajudar quando o exame é incerto ou a comunicação está prejudicada.",
+          "sources": [
+            "p",
+            "i",
+            "x"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Forma crônica de esforço",
+          "body": "Na forma crônica, os sintomas costumam aparecer com uma atividade repetitiva e melhorar com o repouso. Dor progressiva após trauma exige investigar imediatamente a forma aguda.",
+          "sources": [
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Descompressão",
+          "body": "A síndrome aguda estabelecida requer descompressão cirúrgica urgente por fasciotomia. O objetivo é reduzir a pressão antes que a lesão isquêmica se torne irreversível.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Pulso presente",
+          "body": "A circulação em uma grande artéria ainda pode gerar pulso palpável enquanto a perfusão muscular já está comprometida. Ausência de pulso e paralisia podem ser sinais tardios.",
+          "sources": [
+            "x"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Consequências e seguimento",
+          "body": "O atraso na descompressão pode levar a dano neurológico, contraturas e perda funcional. Após o tratamento, a equipe acompanha a ferida e a recuperação motora e sensitiva.",
+          "sources": [
+            "p",
+            "i"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Após uma fratura da perna, um homem apresenta dor crescente, compartimento tenso e dor intensa ao alongamento passivo. O pulso no pé está presente. É seguro aguardar o desaparecimento do pulso?",
+          "sources": [
+            "i",
+            "x"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Não. O pulso distal preservado não exclui isquemia muscular. A combinação de dor progressiva e tensão do compartimento exige avaliação cirúrgica imediata. Aguardar sinais tardios aumenta o risco de lesão permanente.",
+          "sources": [
+            "p",
+            "i",
+            "x"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Diagnosis and treatment of acute extremity compartment syndrome. PMID 26460664.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26460664/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "i",
+          "citation": "American Academy of Orthopaedic Surgeons. OrthoInfo. Compartment Syndrome.",
+          "url": "https://orthoinfo.aaos.org/en/diseases--conditions/compartment-syndrome/",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "x",
+          "citation": "StatPearls. Acute Compartment Syndrome. NCBI Bookshelf, NBK448124.",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448124/?report=reader",
+          "accessed": "2026-12-27"
+        },
+        {
+          "id": "ss",
+          "citation": "Ministério da Saúde. SAMU 192.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/",
+          "accessed": "2026-12-27"
+        }
+      ]
+    }
+  ]
+}

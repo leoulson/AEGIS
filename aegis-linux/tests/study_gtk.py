@@ -66,6 +66,21 @@ def folder(widgets):
     assert combo.get_active_text() == "Estudo"
 
 
+def quick_review(widgets):
+    area, size = [w for w in widgets if isinstance(w, Gtk.ComboBoxText)]
+    assert area.set_active_id("Pediatria")
+    assert size.set_active_id("due")
+    assert any(isinstance(w, Gtk.Label) and "Tudo em dia" in w.get_text() for w in widgets)
+    for count in ("20", "10", "5"):
+        assert size.set_active_id(count)
+        assert any(isinstance(w, Gtk.Label) and "Novos · 5" in w.get_text() for w in widgets)
+
+
+def performance(widgets):
+    report = next(w for w in widgets if isinstance(w, Gtk.TextView)).get_buffer().props.text
+    assert "Pediatria   ·   4/5  (80%)" in report and "Mais erros" in report
+
+
 def exercise(root):
     db = root / "study.db"
     library.prepare(db, bundled=library.BUNDLED)
@@ -73,6 +88,16 @@ def exercise(root):
     win.set_decorated(False)
     win.show_all()
     settle()
+    if os.getenv("AEGIS_LEAN") == "1":
+        assert win.lean and "Modo leve" in win.status.get_text()
+        assert not win.cover.get_visible() and win.cover.get_pixbuf() is None
+        assert "aegis.artwork" not in sys.modules
+        assert not win.get_settings().get_property("gtk-enable-animations")
+        mark = win.logo if win.side.get_visible() else win.small_logo
+        assert mark.get_mapped() and mark.get_pixbuf().get_width() >= 88
+        assert all(icon.get_storage_type() == Gtk.ImageType.ICON_NAME for icon in win.icons.values())
+        win.theme_btn.clicked()
+        win.theme_btn.clicked()
     win.show_catalog(0, "Pediatria")
     win.open_row(0)
     settle()
@@ -87,6 +112,8 @@ def exercise(root):
     win.show_home()
     settle()
     item = study.read(db, "organizer")["items"][0]
+    assert win.recent_heading.get_text() == "Continuar estudando"
+    assert any(isinstance(w, Gtk.Label) and "% lido" in w.get_text() for w in children(win.recent))
     assert item["review"] and item["folder"] == "Estudo" and item["saved"]
     assert abs(item["position"] - .5) < .05, item
     win.suggest.clicked()
@@ -109,6 +136,31 @@ def exercise(root):
     settle()
     ratio = adj.get_value() / (adj.get_upper() - adj.get_page_size())
     assert abs(ratio - .5) < .05, ratio
+    win.show_catalog(2)
+    settle()
+    assert win.review_bar.get_mapped()
+    answer(quick_review)
+    win.session_button.clicked()
+    settle()
+    for i, option in enumerate((1, 2, 3, 4, 3), 1):
+        assert win.stack.get_visible_child_name() == "reader" and f"{i}/5" in win.status.get_text()
+        win.actions.get_children()[2].clicked()
+        if i == 1:
+            settle()
+            assert win.get_size()[0] <= win.get_screen().get_width()
+        win.actions.get_children()[option].clicked()
+    settle()
+    assert win.stack.get_visible_child_name() == "catalog"
+    assert "Sessão concluída" in win.status.get_text()
+    assert "5 hoje" in win.review_blurb.get_text()
+    answer(performance)
+    win.performance()
+    settle()
+    assert len(study.read(db, "history")) == 1
+    win.show_catalog()
+    assert not win.review_bar.get_visible()
+    if win.lean:
+        assert "aegis.artwork" not in sys.modules
     assert win.get_size()[0] <= win.get_screen().get_width()
     win.destroy()
     settle()
@@ -122,8 +174,11 @@ if __name__ == "__main__":
 
     sys.excepthook = report
     signal.alarm(40)
-    with tempfile.TemporaryDirectory() as tmp:
-        os.environ["XDG_CONFIG_HOME"] = tmp
-        exercise(Path(tmp))
+    # Start lean first so any unexpected import of embedded artwork is visible.
+    for lean in ("1", "0"):
+        with tempfile.TemporaryDirectory() as tmp:
+            os.environ.update(XDG_CONFIG_HOME=tmp, AEGIS_LEAN=lean)
+            exercise(Path(tmp))
+            print("GTK · estudo em modo", "leve" if lean == "1" else "normal", "OK")
     signal.alarm(0)
-    print("GTK · pastas, revisão, posição de leitura, sugestões e atalhos OK")
+    print("GTK · pastas, revisão espaçada, desempenho, posição de leitura, sugestões e atalhos OK")
