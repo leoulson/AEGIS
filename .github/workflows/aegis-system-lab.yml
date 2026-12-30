@@ -17,7 +17,7 @@ jobs:
       - name: Preparar emulador
         run: |
           sudo apt-get update -qq
-          sudo apt-get install --no-install-recommends -y qemu-system-arm
+          sudo apt-get install --no-install-recommends -y qemu-system-arm device-tree-compiler
       - name: Conferir a versão publicada e iniciar o Linux ARMv6
         run: |
           curl --fail -L --retry 2 -o source.xz https://github.com/leoulson/AEGIS/releases/download/v0.4.7/AEGIS-OS-0.4.7-Pi1Bplus-armhf.img.xz

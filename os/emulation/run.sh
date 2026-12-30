@@ -30,19 +30,25 @@ os.truncate(path,1 << (os.stat(path).st_size-1).bit_length())
 PY
 sudo unshare --mount --propagation private bash os/emulation/prepare.sh "$out" "$version" "$count"
 cd "$out"
+# The emulated BCM2835 has no ASB power controller. Keep this change
+# confined to the external device tree, never the one on the microSD.
+pm=$(fdtget -l bplus.dtb /soc | grep '@7e100000$' | head -1)
+echo "Virtual machine only: disable /soc/$pm" >> "$reports/qemu.txt"
+fdtput -t s bplus.dtb "/soc/$pm" status disabled
 opts=()
 if [[ -s initramfs ]]; then opts=(-initrd initramfs); fi
 # The guest receives no host network, host disks, shared folders or credentials.
 timeout -k 5 360 qemu-system-arm -M "$machine" -accel tcg -m 512M \
     -kernel kernel.img -dtb bplus.dtb "${opts[@]}" \
-    -append 'earlycon=pl011,0x20201000 console=tty1 console=ttyAMA0,115200 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait rw loglevel=5 panic=1 systemd.show_status=yes systemd.mask=serial-getty@ttyAMA0.service' \
+    -append 'earlycon=pl011,0x20201000 console=tty1 console=ttyAMA0,115200 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait rw loglevel=7 panic=1 oops=panic systemd.show_status=yes systemd.mask=serial-getty@ttyAMA0.service' \
     -drive file=sd.img,if=sd,format=raw,snapshot=on -nic none -display none \
     -no-reboot -monitor none -serial stdio </dev/null > "$reports/serial.log" 2>&1 &
 pid=$!
 for i in $(seq 1 175); do
     kill -0 "$pid" 2>/dev/null || break
-    grep -aqF 'AEGIS-LAB FINISHED' "$reports/serial.log" && break
+    grep -aqE 'AEGIS-LAB FINISHED|AEGIS-PROBE FAIL|Kernel panic|Internal error:' "$reports/serial.log" && break
     if (( i % 15 == 0 )); then tail -c 900 "$reports/serial.log"; fi
+    if (( i == 45 )) && ! grep -aqE "systemd|AEGIS-LAB" "$reports/serial.log"; then break; fi
     sleep 2
 done
 kill "$pid" 2>/dev/null || true
