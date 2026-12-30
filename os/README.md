@@ -1,14 +1,22 @@
-# AEGIS OS 0.4.7 · Raspberry Pi 1 Model B+
+# AEGIS OS 0.4.8 · Raspberry Pi 1 Model B+
 
 Edição experimental de 32 bits para estudo offline. O sistema identifica a arquitetura que o Linux informa. Em ARMv6, abre o catálogo nativo em GTK 3 sem carregar WebKitGTK, Chromium ou servidor HTTP. A opção **g** abre diretamente o cliente leve. A revisão clínica do acervo e os testes na placa física continuam pendentes.
+
+## Testar sem a placa
+
+Consulte o [laboratório ARMv6](emulation/README.md) e o [roteiro de validação](VALIDACAO-0.4.8.md). Na edição de desenvolvimento, a imagem fica nos artefatos do GitHub Actions. Extraia o ZIP do artefato antes de conferir a imagem. Releases contém apenas versões já publicadas.
+
+Se houver apenas o framebuffer `/dev/fb0`, sem placa DRM, a sessão de vídeo compatível usa o driver fbdev. Com placa DRM, preserva o driver modesetting.
+
+Use **F6** para simulados e **F7** para cálculos. No modo automático em ARMv6, o supervisor escolhe o modo leve se o Linux informar menos de 220 MiB disponíveis na abertura. O limite é uma escolha para teste. Use **D** no console para ver a capacidade do cartão e a indicação de somente leitura. **E** inclui a leitura feita ao iniciar. Esses dados não medem desgaste nem comprovam que o cartão grava corretamente.
 
 ## Gravar no Windows 11
 
 1. Preserve o cartão anterior. Use um segundo microSD vazio, de preferência de 16 GB ou mais. **A gravação apaga o cartão escolhido.** O botão de atualização do aplicativo não instala as mudanças de inicialização da imagem.
-2. Em [Releases](https://github.com/leoulson/AEGIS/releases), baixe a imagem `.img.xz` identificada por `Pi1Bplus` e o arquivo correspondente `.img.xz.sha256`. Na pasta dos dois arquivos, abra o PowerShell e faça a verificação abaixo. Se falhar, descarte a imagem. A soma permite conferir a integridade e não substitui uma assinatura oficial.
+2. Para uma versão publicada, em [Releases](https://github.com/leoulson/AEGIS/releases), baixe a imagem `.img.xz` identificada por `Pi1Bplus` e o arquivo correspondente `.img.xz.sha256`. Na pasta dos dois arquivos, abra o PowerShell e faça a verificação abaixo. Se falhar, descarte a imagem. A soma permite conferir a integridade e não substitui uma assinatura oficial.
 
    ```powershell
-   $imagens = @(Get-ChildItem -File -Filter "AEGIS-OS-0.4.7-Pi1Bplus*.img.xz")
+   $imagens = @(Get-ChildItem -File -Filter "AEGIS-OS-0.4.8-Pi1Bplus*.img.xz")
    if ($imagens.Count -ne 1) { throw "Mantenha apenas a imagem que deseja verificar nesta pasta" }
    $img = $imagens[0].Name
    $esperado = ((Get-Content "$img.sha256" -Raw) -split '\s+')[0]
@@ -23,7 +31,7 @@ Edição experimental de 32 bits para estudo offline. O sistema identifica a arq
 
 Confira o modelo e a arquitetura no console. O Linux pode exibir `Raspberry Pi Model B Plus Rev 1.2` e `armv6l`. Aguarde a abertura automática ou pressione Espaço durante os seis segundos de recuperação e escolha **1**. O progresso indica o início do vídeo, a verificação do acervo e a abertura do catálogo. Na primeira abertura, **confirme com Enter apenas quando enxergar a biblioteca**. Saia com F10 para guardar o resultado de uma sessão bem-sucedida. Para pesquisar, pressione **Ctrl+K**, procure `bronquiolite apneia`, pressione Enter, depois Enter para ler e Esc para voltar. **F2** abre a calculadora. **F10** volta ao menu.
 
-A tela inicial da 0.4.7 mostra o acervo, as especialidades e as últimas leituras. Sem histórico, mostra sugestões de leitura. Use **F9** para abrir ou recolher o menu, **Tab** e **Shift+Tab** para percorrer os controles, **Enter** para abrir e **Esc** para voltar. A barra superior permanece acessível durante a leitura. A busca na especialidade respeita o filtro atual. **Ctrl+K** inicia uma busca geral.
+A tela inicial da 0.4.8 mostra o acervo, as especialidades e as últimas leituras. Sem histórico, mostra sugestões de leitura. Use **F9** para abrir ou recolher o menu, **Tab** e **Shift+Tab** para percorrer os controles, **Enter** para abrir e **Esc** para voltar. A barra superior permanece acessível durante a leitura. A busca na especialidade respeita o filtro atual. **Ctrl+K** inicia uma busca geral.
 
 Os botões **A− / A+** ajustam a fonte da leitura, de 14 a 22 px. **Ctrl+T** alterna o tema. A aparência fica em `$XDG_CONFIG_HOME/aegis/panel.json` ou `~/.config/aegis/panel.json`. O rodapé mostra a hora do sistema, o espaço no volume do acervo e o enlace de rede local. Um enlace ativo não garante acesso à internet. Em telas pequenas, abra o menu com **F9** ou use o botão ao lado da busca. Os botões e as linhas respondem a um clique ou toque. A compatibilidade física com telas táteis depende do Linux e do periférico.
 
@@ -64,13 +72,13 @@ A falta de um adaptador, de permissões ou de um serviço pode limitar as opçõ
 
 ### Teste comparativo com um único cartão novo
 
-Para testar a 0.4.7, pressione **Espaço** no início, selecione **7**, confirme apenas se a lista aparecer e pesquise um documento. Volte com **F10** e repita com **1**. As duas opções usam o mesmo Linux e o mesmo caminho gráfico no B+. Isso ajuda a separar falhas da interface de problemas comuns às duas janelas. A opção **7** não reproduz o sistema 0.4.2 inteiro.
+Para testar a 0.4.8, pressione **Espaço** no início, selecione **7**, confirme apenas se a lista aparecer e pesquise um documento. Volte com **F10** e repita com **1**. As duas opções usam o mesmo Linux e o mesmo caminho gráfico no B+. Isso ajuda a separar falhas da interface de problemas comuns às duas janelas. A opção **7** não reproduz o sistema 0.4.2 inteiro.
 
 ## Recuperação por teclado
 
 | Tecla | Função |
 | --- | --- |
-| 1 | Abre a tela inicial 0.4.7 sem aceleração e sem Openbox no B+ |
+| 1 | Abre a tela inicial 0.4.8 sem aceleração e sem Openbox no B+ |
 | 2 | Confere o banco e a instalação. A sessão gráfica ausente é esperada nesse menu |
 | 3 | Gerencia o backup, reparo e restauração do aplicativo |
 | 4 | Repõe o aplicativo de fábrica com confirmação e preserva o banco |

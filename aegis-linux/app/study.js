@@ -11,7 +11,7 @@
     const names = {
       cards:'Flashcards', history:'Leituras', saved:'Salvos', search:'Busca',
       calculator:'Calculadora', updates:'Atualizações', wifi:'Wi-Fi', settings:'Preferências', backup:'Recuperação',
-      organizer:'Meu estudo', organize:'Organizar referência'
+      organizer:'Meu estudo', organize:'Organizar referência', practice:'Simulados', clinical:'Cálculos clínicos'
     };
     const read = page => request('study?page=' + page);
     const change = (action, fields = {}) => request('study', {action, ...fields});
@@ -361,6 +361,214 @@
       start();
     }
 
+    function field(title, control) {
+      const label = element('label', title);
+      label.append(control);
+      return label;
+    }
+
+    function clinical(tools) {
+      const picker = select('Ferramenta', tools.map(t => [t.id,t.title]), tools[0].id);
+      const form = element('form', '', 'clinical-form');
+      form.autocomplete = 'off';
+      const info = element('section', '', 'study-case');
+      body.append(element('small','Somente para estudo. Use dados fictícios. Os valores não são salvos.'),
+        field('Ferramenta',picker), form, info);
+      picker.parentElement.className = 'folder-label';
+      function draw() {
+        const tool = tools.find(t => t.id === picker.value);
+        const grid = element('div', '', 'clinical-grid');
+        const inputs = tool.fields.map(f => {
+          const node = f.options ? select(f.label, [['','Selecione'], ...f.options], '') : element('input','');
+          if (!f.options) {
+            node.inputMode = 'decimal';
+            node.maxLength = 24;
+            node.spellcheck = false;
+          }
+          node.autocomplete = 'off';
+          node.required = true;
+          grid.append(field(f.label, node));
+          return node;
+        });
+        const actions = element('div', '', 'study-actions');
+        const run = element('button','Calcular');
+        run.type = 'submit';
+        actions.append(run, button('Limpar', () => { draw(); form.querySelector('input,select').focus(); }));
+        const result = element('div', '', 'study-answer');
+        result.tabIndex = -1;
+        result.setAttribute('role','status');
+        let requestId = 0;
+        form.oninput = form.onchange = () => {
+          requestId++;
+          run.disabled = false;
+          result.replaceChildren();
+        };
+        form.onsubmit = async event => {
+          event.preventDefault();
+          const id = ++requestId;
+          run.disabled = true;
+          const values = Object.fromEntries(tool.fields.map((f, i) => [f.id, inputs[i].value]));
+          try {
+            const data = await request('clinical', {id:tool.id, values});
+            if (id !== requestId || !result.isConnected) return;
+            result.append(element('p', data.error || data.result, 'study-text'));
+          } catch {
+            if (id !== requestId || !result.isConnected) return;
+            result.append(element('p', 'Cálculo indisponível. Confira o serviço local.'));
+          } finally { if (id === requestId) run.disabled = false; }
+          result.focus();
+        };
+        form.replaceChildren(element('p', tool.population), grid, actions, result);
+        info.replaceChildren(element('strong','Fórmula e limites'), element('p', tool.formula),
+          element('p', tool.limits), element('small',tool.source + ' · Consulta em ' +
+            tool.date.split('-').reverse().join('/')), element('small',tool.url));
+      }
+      picker.onchange = draw;
+      draw();
+    }
+
+    const duration = seconds => Math.floor(seconds / 60) + ' min ' + String(seconds % 60).padStart(2,'0') + ' s';
+    let examTimer;
+    function practice(data, current) {
+      const area = select('Especialidade do simulado', [['','Todas as áreas'],
+        ...data.areas.map(a => [a.category, a.category + ' (' + a.total + ')'])], '');
+      const limit = select('Limite de questões', [1,5,10,20,50].map(n => [n, 'Até ' + n]), 5);
+      const onlyErrors = element('input','');
+      onlyErrors.type = 'checkbox';
+      onlyErrors.disabled = data.errors.length === 0;
+      const label = element('label','','remember-reading');
+      label.append(onlyErrors, document.createTextNode('Somente meus erros (' + data.errors.length + ')'));
+      const grid = element('div','','study-grid');
+      grid.append(field('Especialidade',area), field('Limite de questões',limit));
+      const start = button('Iniciar simulado', async () => {
+        const params = {action:'start',category:area.value,limit:Number(limit.value),errors:onlyErrors.checked};
+        start.disabled = true;
+        note.textContent = '';
+        try {
+          const exam = await request('practice',params);
+          if (current !== revision || !dialog.open) return;
+          if (exam.error) note.textContent = exam.error;
+          else runExam(exam,current);
+        } catch {
+          if (current === revision) note.textContent = 'Não foi possível iniciar o simulado.';
+        } finally { start.disabled = false; }
+      });
+      const count = element('span','', 'study-kicker');
+      function updateCount() {
+        const available = onlyErrors.checked ? data.errors.filter(r => !area.value || r.category === area.value).length
+          : area.value ? data.areas.find(a => a.category === area.value).total : data.total;
+        const n = Math.min(available, Number(limit.value));
+        count.textContent = n === 0 ? 'Sem questões neste filtro' : n === 1 ? '1 questão' : n + ' questões';
+        start.disabled = !n;
+      }
+      const actions = element('div','','study-actions');
+      actions.append(start,count);
+      for (const control of [area,limit,onlyErrors]) control.onchange = updateCount;
+      updateCount();
+      body.append(element('small',data.total + ' questões para estudo · Revisão clínica pendente'), grid, label,
+        actions, element('p','Erros e questões em branco entram na revisão dos flashcards. Fechar antes de concluir descarta suas respostas.'));
+      if (data.errors.length) {
+        const mistakes = element('details','','study-insights');
+        mistakes.append(element('summary','Caderno de erros'),
+          ...data.errors.map(row => button(row.title + ' · ' + row.category, () => fullCard(row))));
+        body.append(mistakes);
+      }
+      body.append(element('h3','Últimos simulados'));
+      if (!data.history.length) body.append(element('p','Nenhum simulado concluído.'));
+      for (const row of data.history) {
+        const record = element('div','','study-case');
+        record.append(element('strong',row.score + '/' + row.total + ' · ' + row.category),
+          element('small',new Date(row.finished).toLocaleString('pt-BR') + ' · ' + duration(row.seconds)));
+        body.append(record);
+      }
+    }
+
+    function examScreen(...nodes) {
+      body.replaceChildren(...nodes);
+      dialog.scrollTop = 0;
+      heading.focus({preventScroll:true});
+    }
+
+    function runExam({questions,session}, current) {
+      const answers = questions.map(() => null);
+      const clock = element('span','','exam-clock');
+      const started = performance.now();
+      const elapsed = () => Math.floor((performance.now() - started) / 1000);
+      const tick = () => { clock.textContent = duration(elapsed()); };
+      tick();
+      examTimer = setInterval(tick,1000);
+      function draw(index) {
+        const row = questions[index];
+        const group = element('fieldset','','exam-options');
+        group.append(element('legend',row.question,'study-text'));
+        row.options.forEach((text,i) => {
+          const radio = element('input','');
+          radio.type = 'radio';
+          radio.name = 'answer';
+          radio.checked = answers[index] === i;
+          radio.onchange = () => { answers[index] = i; };
+          const label = element('label','');
+          label.append(radio, document.createTextNode(text));
+          group.append(label);
+        });
+        const actions = element('div','','study-actions');
+        if (index) actions.append(button('Anterior', () => draw(index - 1)));
+        actions.append(button('Limpar resposta', () => { answers[index] = null; draw(index); }));
+        if (index < questions.length - 1) actions.append(button('Próxima', () => draw(index + 1)));
+        else actions.append(button('Revisar e concluir', confirm));
+        const top = element('div','Questão ' + (index + 1) + ' de ' + questions.length, 'study-kicker');
+        top.append(clock);
+        examScreen(top,group,actions);
+      }
+      function confirm() {
+        const actions = element('div','','study-actions');
+        const back = button('Voltar às questões', () => draw(0));
+        const finish = button('Concluir simulado', async () => {
+          finish.disabled = back.disabled = true;
+          const seconds = elapsed();
+          clearInterval(examTimer);
+          try {
+            const result = await request('practice',{action:'finish',session,answers,seconds});
+            if (current !== revision || !dialog.open) return;
+            if (result.error) note.textContent = result.error;
+            else corrections(result,seconds);
+          } catch {
+            if (current === revision) note.textContent = 'Confira o histórico para verificar se o simulado foi registrado.';
+          }
+        });
+        actions.append(back,finish);
+        const skipped = answers.filter(x => x === null).length;
+        const total = element('strong',(questions.length - skipped) + ' de ' + questions.length + ' respondidas');
+        total.append(clock);
+        examScreen(total,element('p',skipped ? skipped + ' em branco. Serão registradas como erro.' : 'Todas as questões foram respondidas.'),actions);
+      }
+      draw(0);
+    }
+
+    function corrections({items,total,score},seconds) {
+      function draw(index) {
+        const row = items[index];
+        const status = row.selected === null ? 'Em branco' : row.selected === row.answer ? 'Acerto' : 'Erro';
+        const card = element('section','','exam-feedback');
+        card.append(element('h3',(index + 1) + ' de ' + total + ' · ' + status + ' · ' + row.title),
+          element('p',row.question,'study-text'));
+        row.options.forEach((text,i) => {
+          const item = element('div','',i === row.answer ? 'study-answer' : 'study-case');
+          const markers = [i === row.answer && 'Correta', i === row.selected && 'Sua resposta'].filter(Boolean);
+          item.append(element('strong',[...markers,text].join(' · ')),element('p',row.reasons[i]));
+          card.append(item);
+        });
+        card.append(element('p',row.explanation,'study-text'));
+        const actions = element('div','','study-actions');
+        if (index) actions.append(button('Anterior',() => draw(index - 1)));
+        if (index < total - 1) actions.append(button('Próxima correção',() => draw(index + 1)));
+        actions.append(button('Abrir ficha e fontes',() => fullCard(row)), button('Novo simulado',() => show('practice')));
+        examScreen(element('strong',score + '/' + total + ' acertos · ' + duration(seconds),'study-kicker'),
+          element('small','Material educacional · Revisão clínica pendente'),card,actions);
+      }
+      draw(0);
+    }
+
     function backup() {
       const listing = element('section', '');
       const current = revision;
@@ -403,7 +611,7 @@
         } catch { note.textContent = 'Confira o espaço livre e a integridade do acervo.'; }
         finally { save.disabled = false; }
       });
-      body.append(element('p', 'O backup inclui o acervo, favoritos, histórico, preferências e progresso dos flashcards.'),
+      body.append(element('p', 'O backup inclui o acervo, favoritos, histórico, preferências, simulados e progresso dos flashcards.'),
         save, listing, element('h3','Restaurar sem internet'),
         element('p', 'Feche o AEGIS. Na pasta extraída do pacote, execute no terminal como usuário comum.'),
         element('code','python3 aegis-linux/aegis.py --recovery'),
@@ -412,12 +620,20 @@
 
     async function show(action, context) {
       const current = ++revision;
+      clearInterval(examTimer);
+      dialog.scrollTop = 0;
       heading.textContent = names[action];
       body.replaceChildren();
       note.textContent = '';
       dialog.showModal();
       heading.focus();
       try {
+        if (action === 'practice' || action === 'clinical') {
+          const data = await request(action);
+          if (current !== revision || !dialog.open) return;
+          if (action === 'practice') practice(data, current);
+          else clinical(data);
+        }
         if (action === 'history') await history();
         if (action === 'organizer' || action === 'organize') {
           flush();
@@ -442,6 +658,7 @@
     dialog.onclose = () => {
       if (dialog.open) return;
       revision++;
+      clearInterval(examTimer);
       body.replaceChildren();
       root.dataset.contrast = String(Boolean(prefs.contrast));
       root.dataset.font = String(prefs.font);

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 # Called from build.sh in a private mount namespace on a disposable Linux builder.
-[[ $EUID == 0 && -f "$1" && "$1" == "$PWD"/tmp.*/AEGIS-OS-0.4.7-Pi1Bplus-armhf.img ]]
+[[ $EUID == 0 && -f "$1" && "$1" == "$PWD"/tmp.*/AEGIS-OS-0.4.8-Pi1Bplus-armhf.img ]]
 root=$(mktemp -d)
 loop=$(losetup --find --show --partscan "$1")
 cleanup() {
@@ -55,6 +55,8 @@ if [ -e /usr/sbin/policy-rc.d.aegis ]; then mv /usr/sbin/policy-rc.d.aegis /usr/
 CHROOT
 fi
 install -Dm644 os/files/aegis-safe.conf "$root/etc/X11/aegis-safe.conf"
+install -Dm644 os/files/aegis-fbdev.conf "$root/etc/X11/aegis-fbdev.conf"
+test -s "$root/usr/lib/xorg/modules/drivers/fbdev_drv.so"
 install -Dm644 os/files/aegis-log.service "$root/etc/systemd/system/aegis-log.service"
 for helper in watch.py bootlog.py; do
     install -Dm644 "os/files/$helper" "$root/usr/local/lib/aegis/$helper"
@@ -66,7 +68,7 @@ install -Dm644 os/files/openbox.xml "$root/etc/aegis/openbox.xml"
 install -Dm644 os/files/issue "$root/etc/issue"
 install -Dm755 os/files/console "$root/usr/local/lib/aegis/console"
 install -Dm755 os/files/session "$root/usr/local/lib/aegis/session"
-echo 0.4.7 > "$root/etc/aegis/image-version"
+echo 0.4.8 > "$root/etc/aegis/image-version"
 mkdir -p "$root/opt/aegis"
 # Include only project runtime data from the checked ZIP, never the checkout or .git.
 unzip -q downloads/AEGIS-Linux-atualizado.zip 'aegis/*' 'aegis-linux/*' 'content/*' -d "$root/opt/aegis"
@@ -83,8 +85,8 @@ runuser -u aegis -- env HOME=/home/aegis AEGIS_VIEW=native DISPLAY=:0 /usr/bin/p
 runuser -u aegis -- env HOME=/home/aegis /usr/bin/python3 - <<'PY'
 from aegis import library, study
 db = library.DB_DEFAULT
-assert library.prepare(db, bundled=library.BUNDLED) == 83
-assert len(study.read(db, "cards")) == 80
+assert library.prepare(db, bundled=library.BUNDLED) == 103
+assert len(study.read(db, "cards")) == 100
 assert library.search(db, "bronquiolite apneia")[0]["id"] == "pediatria.bronquiolite"
 print("ARM · SQLite OK")
 PY

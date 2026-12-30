@@ -27,7 +27,8 @@ HEMATO = DEMO.parent / "hematologia" / "hematologia.json"
 BUNDLED = (DENGUE, INFECTOLOGIA, CARDIOLOGIA, PNEUMOLOGIA, ENDOCRINOLOGIA, NEUROLOGIA, GASTRO, NEFRO, HEMATO) + tuple(
     DEMO.parent / area / (area + ".json")
     for area in ("reumatologia", "dermatologia", "pediatria", "psiquiatria",
-                 "ginecologia", "ortopedia", "emergencia", "oftalmologia"))
+                 "ginecologia", "ortopedia", "emergencia", "oftalmologia",
+                 "urologia", "otorrino", "geriatria", "mfc"))
 FIELDS = ("id", "title", "category", "source", "reviewed", "body")
 
 
@@ -247,6 +248,10 @@ def snapshot(source, destination, *, structural_only=False):
                                    ("study_progress", "doc,digest,grade"),
                                    ("review_schedule", "doc,digest,attempts,errors,interval,due_at"),
                                    ("review_days", "day,answers"),
+                                   ("exams", "seq,token,category,contents,score,total,seconds,finished"),
+                                   ("mistakes", "doc,digest"),
+                                   ("learning_notes", "doc,note,highlight"),
+                                   ("learning_goal", "id,goal"),
                                    ("study_organizer", "doc,folder,review"),
                                    ("reading_positions", "seq,doc,revision,position")):
                 if lookup.exists(copy, table):

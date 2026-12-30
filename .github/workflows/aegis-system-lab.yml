@@ -1,0 +1,30 @@
+name: AEGIS OS · laboratório ARMv6
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/armv6-lab-047]
+    paths: ['os/emulation/**', '.github/workflows/aegis-system-lab.yml']
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preparar emulador
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y qemu-system-arm device-tree-compiler
+      - name: Conferir a versão publicada e iniciar o Linux ARMv6
+        run: |
+          curl --fail -L --retry 2 -o source.xz https://github.com/leoulson/AEGIS/releases/download/v0.4.7/AEGIS-OS-0.4.7-Pi1Bplus-armhf.img.xz
+          bash os/emulation/run.sh source.xz 0.4.7 83
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AEGIS-OS-0.4.7-serial
+          path: reports/
+          retention-days: 14

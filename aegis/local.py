@@ -18,6 +18,7 @@ ASSETS = {
     "control.css": "text/css",
     "wifi.js": "text/javascript",
     "wifi.css": "text/css",
+    "notebook.js": "text/javascript",
     "study.js": "text/javascript",
     "study.css": "text/css",
     "medication-ui.js": "text/javascript",
@@ -73,7 +74,7 @@ def session(app, database, diagnostics, updater=None, power=None, wifi=None, con
             endpoint = parts.path[len(prefix):]
             args = {k: v[0] for k, v in parse_qs(parts.query).items()}
             if self.command == "POST":
-                if (endpoint not in ("favorite", "import", "update", "power", "study", "wifi", "control") or self.headers.get("Origin") != origin
+                if (endpoint not in ("favorite", "import", "update", "power", "study", "wifi", "control", "notebook", "practice", "clinical") or self.headers.get("Origin") != origin
                         or self.headers.get_content_type() != "application/json"):
                     return self.reply({}, 403)
                 length = int(self.headers.get("Content-Length", 0))
@@ -90,6 +91,26 @@ def session(app, database, diagnostics, updater=None, power=None, wifi=None, con
                     return self.reply({"changed": changed})
                 body = json.loads(raw)
                 if not isinstance(body, dict):
+                    return self.reply({}, 400)
+                if endpoint == "notebook":
+                    from . import notebook
+                    try:
+                        return self.reply(notebook.change(database, body))
+                    except ValueError as error:
+                        return self.reply({"error": str(error)})
+                if endpoint in ("practice", "clinical"):
+                    from . import practice, clinical
+                    try:
+                        if endpoint == "clinical" and set(body) == {"id", "values"}:
+                            return self.reply(dict(result=clinical.calculate(body["id"], body["values"])))
+                        if endpoint == "practice":
+                            if body.get("action") == "start" and set(body) <= {"action", "category", "limit", "errors"}:
+                                return self.reply(practice.start(database, body.get("category", ""),
+                                    body.get("limit", 5), body.get("errors", False)))
+                            if body.get("action") == "finish" and set(body) == {"action","session","answers","seconds"}:
+                                return self.reply(practice.finish(database, body["session"], body["answers"], body["seconds"]))
+                    except ValueError as error:
+                        return self.reply({"error": str(error)})
                     return self.reply({}, 400)
                 if endpoint == "control":
                     if controls is None:
@@ -114,6 +135,15 @@ def session(app, database, diagnostics, updater=None, power=None, wifi=None, con
                     return self.reply(updater.request(body["action"]))
                 library.favorite(database, body.get("id"), body.get("saved"))
                 return self.reply({"ok": True})
+            if endpoint == "notebook":
+                from . import notebook
+                return self.reply(notebook.read(database))
+            if endpoint == "practice":
+                from . import practice
+                return self.reply(practice.overview(database))
+            if endpoint == "clinical":
+                from . import clinical
+                return self.reply(clinical.tools())
             if endpoint in ASSETS:
                 return self.reply((app / endpoint).read_bytes(), mime=ASSETS[endpoint])
             if endpoint == "study":

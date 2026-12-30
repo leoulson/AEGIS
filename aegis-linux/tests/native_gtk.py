@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
     os.environ["XDG_CONFIG_HOME"] = str(root/"config")
     db = root/"test.db"
-    assert library.prepare(db, bundled=library.BUNDLED) == 83
+    assert library.prepare(db, bundled=library.BUNDLED) == 103
     updater = updates.Updater(root/"updates", True)
     assert "gi.repository.WebKit2" not in sys.modules
     print("GTK", platform.machine(), "auto", startup.view(), flush=True)
@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as tmp:
         def exercise():
             splash(1, "")
             win = next(w for w in Gtk.Window.list_toplevels() if isinstance(w, native.Window))
-            assert win.get_mapped() and (1 <= len(win.rows) <= 3 if win.is_modern else len(win.rows) == 83)
+            assert win.get_mapped() and (1 <= len(win.rows) <= 3 if win.is_modern else len(win.rows) == 103)
             assert win.is_modern == (classic == "0")
             assert win.logo.get_pixbuf().get_width() == (132 if win.is_modern else 88)
             if win.is_modern:
@@ -42,7 +42,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert win.cover.get_pixbuf() is not None
                 assert all(image.get_pixbuf() is not None for image in win.icons.values())
                 assert win.stack.get_visible_child_name() == "home"
-                assert len(win.specialties) == 16 and len(win.recent.get_children()) > 0
+                assert len(win.specialties) == 20 and len(win.recent.get_children()) > 0
                 assert win.get_size()[0] <= win.get_screen().get_width()
                 assert win.get_size()[1] <= win.get_screen().get_height()
                 if os.environ.get("AEGIS_SHOTS"):
@@ -96,7 +96,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 win.navigation[2].clicked()
             else:
                 win.filter.set_active(2)
-            assert len(win.rows) == 80 and not any("answer" in item for item in win.rows)
+            assert len(win.rows) == 100 and not any("answer" in item for item in win.rows)
             win.open_row(0)
             win.actions.get_children()[2].clicked()
             assert len(win.actions.get_children()) == 5
@@ -118,6 +118,79 @@ with tempfile.TemporaryDirectory() as tmp:
             f["age"].set_text("61")
             assert not calc.reviewed.get_active()
             calc.destroy()
+            if win.is_modern:
+                def key(symbol):
+                    assert win.keys(win, SimpleNamespace(keyval=symbol, state=0))
+
+                key(Gdk.KEY_F7)
+                work = win.areas.get_visible_child()
+                assert len(work.tools) == 8
+                for tool in work.tools:
+                    assert work.picker.set_active_id(tool["id"])
+                    for widget in work.fields.values():
+                        assert not (widget.get_text() if isinstance(widget, Gtk.Entry) else widget.get_active_id())
+                work.picker.set_active_id("imc")
+                for field, value in (("age", "30"), ("height", "180"), ("weight", "72")):
+                    work.fields[field].set_text(value)
+                work.fields["weight"].emit("activate")
+                assert "22,22 kg/m²" in work.result.get_text()
+                work.fields["weight"].set_text("70")
+                assert not work.result.get_text()
+                key(Gdk.KEY_Escape)
+                assert win.areas.get_visible_child_name() == "library"
+                key(Gdk.KEY_F6)
+                work = win.areas.get_visible_child()
+                if safe == "1":
+                    from aegis import notebook
+                    def edit_note():
+                        dlg = next(w for w in Gtk.Window.list_toplevels()
+                                   if isinstance(w, Gtk.Dialog) and w.get_title() == "Meu caderno")
+                        def widgets(item):
+                            yield item
+                            if isinstance(item, Gtk.Container):
+                                for child in item.get_children():
+                                    yield from widgets(child)
+                        try:
+                            fields = list(widgets(dlg))
+                            note = next(w for w in fields if isinstance(w, Gtk.TextView))
+                            note.get_buffer().set_text("Revisar a ficha")
+                            goal = next(w for w in fields if isinstance(w, Gtk.SpinButton))
+                            goal.set_value(8)
+                            highlight = next(w for w in fields if isinstance(w, Gtk.Entry)
+                                             and w.get_accessible().get_name() == "Destaque")
+                            highlight.set_text("Ponto principal")
+                            dlg.response(Gtk.ResponseType.ACCEPT)
+                            def export_note():
+                                dlg.response(1)
+                                GLib.idle_add(lambda: dlg.response(Gtk.ResponseType.CLOSE))
+                                return False
+                            GLib.idle_add(export_note)
+                        except Exception:
+                            dlg.response(Gtk.ResponseType.CLOSE)
+                            raise
+                        return False
+                    GLib.idle_add(edit_note)
+                    next(b for b in work.footer.get_children()
+                         if isinstance(b, Gtk.Button) and b.get_label() == "Meu caderno").clicked()
+                    saved = notebook.read(db)
+                    assert saved["goal"] == 8 and saved["items"][0]["note"] == "Revisar a ficha"
+                    assert saved["items"][0]["highlight"] == "Ponto principal" and len(saved["week"]) == 7
+                    assert "Revisar a ficha" in next(root.glob("caderno-*.txt")).read_text(encoding="utf-8")
+                work.begin.clicked()
+                assert len(work.questions) == 5
+                key(Gdk.KEY_b)
+                key(Gdk.KEY_Return)
+                assert work.index == 1
+                key(Gdk.KEY_Left)
+                assert work.index == 0 and work.answers[0] == 1
+                for _ in range(4):
+                    key(Gdk.KEY_Right)
+                work.next.clicked()
+                assert work.timer is None and work.grade["total"] == 5
+                assert work.grade["items"][0]["selected"] == 1
+                assert len(work.grade["items"][0]["reasons"]) == 3
+                key(Gdk.KEY_Escape)
+                assert win.areas.get_visible_child_name() == "library"
             done.append(True)
             win.destroy()
         limit = GLib.timeout_add_seconds(60, lambda: Gtk.main_quit() or False)

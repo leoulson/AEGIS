@@ -1,0 +1,937 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.geriatria",
+  "version": 1,
+  "cards": [
+    {
+      "id": "geriatria.delirium",
+      "title": "Delirium · mudança aguda da atenção",
+      "version": 1,
+      "category": "Geriatria",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "O que mudou desde ontem?",
+          "body": "O delirium altera a atenção e a percepção do ambiente em horas ou dias. A intensidade pode variar ao longo do dia. A família costuma perceber primeiro que algo mudou.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Vulnerabilidade e gatilhos"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Avaliação na enfermaria"
+            },
+            {
+              "target": "manejo",
+              "label": "Investigar a causa com urgência"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Vulnerabilidade e gatilhos",
+          "body": "Uma pessoa com comprometimento cognitivo prévio pode desenvolver delirium diante de um problema agudo. Infecção, desidratação, dor e medicamentos podem contribuir ao mesmo tempo.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Quando o silêncio chama atenção",
+          "body": "No delirium hipoativo, a pessoa responde devagar, move-se menos e perde o fio da conversa. A ausência de agitação pode atrasar o reconhecimento.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação na enfermaria",
+          "body": "Um profissional capacitado pode usar o 4AT para avaliar sinais de delirium na enfermaria comum. A conclusão diagnóstica requer avaliação clínica por profissional com experiência.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Delirium sobreposto à demência",
+          "body": "Uma demência conhecida não explica, por si só, desatenção súbita. Compare com o desempenho habitual. Se houver dúvida sobre a coexistência dos quadros, priorize a avaliação do delirium.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Investigar a causa com urgência",
+          "body": "Avalie a oxigenação, o estado de hidratação, a dor, sinais de infecção e mudanças no uso de medicamentos. A equipe deve identificar e tratar as causas encontradas.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Reduzir a desorientação",
+          "body": "Identifique-se, explique onde a pessoa está e mantenha relógio e calendário visíveis. Facilite o uso de óculos e aparelhos auditivos e a presença de pessoas conhecidas.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Se a alteração persistir",
+          "body": "Registre o episódio e comunique-o à equipe que seguirá o cuidado. Se os sintomas persistirem, reavalie as causas e programe investigação de possível demência.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher de 82 anos com demência leve conversava normalmente ontem. Hoje alterna sonolência e breves períodos de atenção, sem agitação. Qual hipótese merece investigação urgente?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Suspeite de delirium hipoativo sobreposto à demência. A mudança em um dia e a oscilação da atenção justificam avaliação imediata de possíveis causas agudas.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Oh et al. Delirium in Older Persons. Advances in Diagnosis and Treatment. JAMA. 2017. PMID 28973626.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28973626/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "NICE · Delirium. Prevention, diagnosis and management · CG103",
+          "url": "https://www.nice.org.uk/guidance/cg103/resources/delirium-prevention-diagnosis-and-management-in-hospital-and-longterm-care-pdf-35109327290821",
+          "accessed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "geriatria.quedas",
+      "title": "Quedas recorrentes · avaliação e prevenção",
+      "version": 1,
+      "category": "Geriatria",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconstruir o episódio",
+          "body": "Pergunte quantas vezes a pessoa caiu no último ano, o que fazia antes de cair, se perdeu a consciência, se sofreu lesões e como conseguiu levantar.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Como os fatores se somam"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Avaliação abrangente"
+            },
+            {
+              "target": "manejo",
+              "label": "Prevenção individualizada"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Como os fatores se somam",
+          "body": "A mesma passagem mal iluminada pode se tornar perigosa após uma mudança na visão, na força muscular ou no equilíbrio. Investigue tanto o ambiente quanto a condição da pessoa.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "O que mudou após a queda?",
+          "body": "Pergunte se o receio de cair levou a evitar caminhadas, banho ou saídas de casa. Identifique qual atividade a pessoa deseja retomar com segurança.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação abrangente",
+          "body": "Duas ou mais quedas em um ano justificam avaliação abrangente. Inclua marcha, equilíbrio, força, visão, medicamentos e pressão arterial deitada e em pé.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Queda ou síncope?",
+          "body": "A perda transitória de consciência requer investigação específica. Mesmo sem testemunhas, quedas recorrentes sem explicação podem indicar uma causa cardiovascular.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Prevenção individualizada",
+          "body": "Selecione medidas conforme os achados. Exercícios progressivos de força e equilíbrio, revisão profissional de medicamentos e correção de perigos no domicílio podem fazer parte do plano.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Risco de lesão",
+          "body": "Considere o risco de fratura por fragilidade. Uma queda sem fratura também permite identificar e reduzir fatores de risco para o próximo episódio.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Acompanhar a mobilidade",
+          "body": "Reveja novas quedas, confiança para caminhar e dificuldades com os exercícios. Ajuste o programa com a equipe à medida que a força e o equilíbrio mudarem.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um homem de 76 anos caiu duas vezes em casa nos últimos oito meses. Não houve trauma importante nem perda de consciência. Qual avaliação preventiva é indicada?",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "As duas quedas em menos de um ano justificam avaliação abrangente. A investigação deve reunir fatores clínicos, funcionais e ambientais, mesmo sem lesões graves.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Montero-Odasso et al. World guidelines for falls prevention and management for older adults. A global initiative. Age Ageing. 2022. PMID 36178003.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36178003/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "NICE · Falls. Assessment and prevention in older people and in people 50 and over at higher risk · NG249",
+          "url": "https://www.nice.org.uk/guidance/ng249/resources/falls-assessment-and-prevention-in-older-people-and-in-people-50-and-over-at-higher-risk-pdf-66143964997573",
+          "accessed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "geriatria.fragilidade",
+      "title": "Fragilidade · fenótipo de Fried e função",
+      "version": 1,
+      "category": "Geriatria",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reserva funcional reduzida",
+          "body": "Na fragilidade, um problema de saúde pode provocar grande perda de autonomia. O estado funcional anterior ajuda a dimensionar a mudança e a organizar o cuidado.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Cinco componentes de Fried"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Interpretar o fenótipo"
+            },
+            {
+              "target": "manejo",
+              "label": "Prioridades do cuidado"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Cinco componentes de Fried",
+          "body": "O fenótipo físico reúne perda de peso involuntária, exaustão, pouca atividade física, marcha lenta e baixa força de preensão manual.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Da queixa à medida",
+          "body": "Pergunte sobre peso, cansaço e atividade habitual. Para classificar a marcha e a força de preensão, use as medidas e os limites do protocolo adotado.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Interpretar o fenótipo",
+          "body": "Pelos critérios originais de Fried, três ou mais componentes indicam fragilidade. Um ou dois correspondem ao estado intermediário de pré-fragilidade. A ausência de componentes indica robustez nesse modelo.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Conceitos distintos",
+          "body": "Ter várias doenças crônicas, precisar de ajuda para tomar banho e apresentar fragilidade são condições que podem coexistir. Cada uma exige avaliação própria.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Prioridades do cuidado",
+          "body": "Discuta o impacto das doenças e dos tratamentos na rotina. Combine metas de autonomia, revise o que pode trazer dano e defina quem acompanhará o plano.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Momento da avaliação",
+          "body": "Durante uma doença aguda, evite usar testes de desempenho físico para classificar fragilidade. A redução transitória da mobilidade pode distorcer o resultado.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Evolução funcional",
+          "body": "Documente como a pessoa caminhava e realizava atividades antes de uma intercorrência. Na recuperação, reveja dificuldades, apoio necessário e objetivos individuais.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher estável de 74 anos preenche os critérios de Fried para exaustão, marcha lenta e baixa força de preensão. Mantém o peso e a atividade física. Como se classifica pelo fenótipo?",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Ela preenche três dos cinco critérios e apresenta fragilidade pelo fenótipo de Fried. A perda de peso é um dos componentes possíveis e pode estar ausente.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Fried et al. Frailty in older adults. Evidence for a phenotype. J Gerontol A Biol Sci Med Sci. 2001. PMID 11253156.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11253156/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "NICE · Multimorbidity. Clinical assessment and management · NG56",
+          "url": "https://www.nice.org.uk/guidance/ng56/resources/multimorbidity-clinical-assessment-and-management-pdf-1837516654789",
+          "accessed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "geriatria.sarcopenia",
+      "title": "Sarcopenia · força, massa muscular e desempenho",
+      "version": 1,
+      "category": "Geriatria",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Quando levantar fica difícil",
+          "body": "Dificuldade para se levantar da cadeira, subir escadas ou carregar compras pode sinalizar perda de força. Esses relatos orientam a investigação de sarcopenia.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Força e quantidade muscular"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Da suspeita à confirmação"
+            },
+            {
+              "target": "manejo",
+              "label": "Avaliação e intervenção"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Força e quantidade muscular",
+          "body": "O consenso europeu EWGSOP2 dá prioridade à baixa força. A quantidade de músculo e o desempenho físico respondem a perguntas diferentes na avaliação.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Busca de casos",
+          "body": "O questionário SARC-F explora força, ajuda para caminhar, levantar da cadeira, subir escadas e quedas. A suspeita clínica também pode motivar testes objetivos.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Da suspeita à confirmação",
+          "body": "Baixa força na dinamometria manual ou no teste de levantar da cadeira sugere sarcopenia provável. Para confirmar, o EWGSOP2 exige também baixa quantidade ou qualidade muscular.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outras causas de limitação",
+          "body": "Dor articular pode limitar o esforço na dinamometria. Alterações neurológicas e de equilíbrio também afetam a marcha. Interprete os resultados junto ao exame clínico.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Avaliação e intervenção",
+          "body": "A equipe pode estimar a quantidade muscular por densitometria de dupla energia ou bioimpedância. O cuidado inclui treino resistido adaptado e avaliação da alimentação.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Gravidade pelo EWGSOP2",
+          "body": "Quando a sarcopenia confirmada se acompanha de baixo desempenho físico, o consenso a classifica como grave. A velocidade da marcha é uma forma de avaliar o desempenho.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Retorno às atividades",
+          "body": "Reavalie a força com a mesma técnica e investigue se tarefas como levantar da cadeira ficaram mais fáceis. Reveja obstáculos para manter o programa de exercícios.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um homem de 79 anos tem força de preensão abaixo do limite de referência em teste válido. A marcha é lenta. A quantidade e a qualidade muscular ainda não foram avaliadas. Qual classificação o EWGSOP2 permite?",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Sarcopenia provável. A força reduzida sustenta essa classificação. Ainda falta demonstrar baixa quantidade ou qualidade muscular para confirmar o diagnóstico e então avaliar a gravidade.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Cruz-Jentoft et al. Sarcopenia. Revised European consensus on definition and diagnosis. Age Ageing. 2019. PMID 30312372.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30312372/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "Dent et al. International Clinical Practice Guidelines for Sarcopenia (ICFSR). Screening, Diagnosis and Management. J Nutr Health Aging. 2018. PMID 30498820.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30498820/",
+          "accessed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "geriatria.polifarmacia",
+      "title": "Polifarmácia · revisão e desprescrição segura",
+      "version": 1,
+      "category": "Geriatria",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Uma lista que muda",
+          "body": "Após uma internação, a receita de alta pode diferir da lista usada em casa. Pergunte o que a pessoa realmente toma e quais dificuldades encontra.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "A cascata de prescrição"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Verificar cada indicação"
+            },
+            {
+              "target": "manejo",
+              "label": "Desprescrição supervisionada"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "A cascata de prescrição",
+          "body": "Um efeito adverso pode ser interpretado como doença nova e levar a outra prescrição. Relacionar o início dos sintomas às mudanças de tratamento ajuda a reconhecer essa sequência.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Reconciliação dos medicamentos",
+          "body": "Reúna receitas, embalagens, produtos sem receita e suplementos. Compare o uso relatado com os registros e confirme divergências com os profissionais envolvidos.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Verificar cada indicação",
+          "body": "Para cada item, identifique motivo de uso, benefício esperado, possíveis danos e relação com os objetivos da pessoa. Procure duplicidades e interações.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Quantidade e adequação",
+          "body": "Vários medicamentos podem ter indicações válidas. A contagem ajuda a priorizar a revisão, mas a decisão sobre cada item depende do benefício e do risco individuais.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Desprescrição supervisionada",
+          "body": "A equipe e a pessoa podem decidir reduzir ou retirar um medicamento quando o risco supera o benefício. O prescritor define se a retirada deve ser gradual e o que monitorar.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Evitar interrupções por conta própria",
+          "body": "A interrupção abrupta de certos medicamentos pode gerar sintomas de retirada ou retorno do problema tratado. Dúvidas sobre a receita exigem esclarecimento com a equipe.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Uma lista compartilhada",
+          "body": "Registre o que mudou e por quê. Entregue a lista atualizada, combine sinais para novo contato e marque retorno para reavaliar sintomas e efeitos da mudança.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Após a alta, uma mulher de 81 anos traz duas listas de medicamentos diferentes e não sabe quais itens foram substituídos. Qual é o primeiro passo para revisar o tratamento?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Reconcilie as listas com o uso real e confirme as divergências com os prescritores. A avaliação de indicações e riscos depende de saber quais medicamentos estão em uso.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Thompson e McDonald. Polypharmacy and Deprescribing in Older Adults. Annu Rev Med. 2024. PMID 37729029.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37729029/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "NICE · Multimorbidity. Clinical assessment and management · NG56",
+          "url": "https://www.nice.org.uk/guidance/ng56/resources/multimorbidity-clinical-assessment-and-management-pdf-1837516654789",
+          "accessed": "2026-12-29"
+        }
+      ]
+    }
+  ]
+}

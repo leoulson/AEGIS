@@ -50,7 +50,7 @@ rescue() {
         /usr/bin/python3 /usr/local/lib/aegis/watch.py cancel
     fi
 }
-printf '\033[2J\033[H\n   A E G I S   O S     /     0.4.7\n\n'
+printf '\033[2J\033[H\n   A E G I S   O S     /     0.4.8\n\n'
 tr -d '\000' < /proc/device-tree/model
 printf '\n   Biblioteca médica offline · %s\n\n' "$(uname -m)"
 if ! read -rst 6 -n 1 -p '   Espaço para recuperação · abertura em 6 segundos…'; then

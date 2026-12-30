@@ -9,11 +9,14 @@ import sys
 from tempfile import TemporaryDirectory
 import time
 
+import bootlog
+
 STAGES = {"X11", "APP", "VERIFY", "GTK", "WEB", "PAINT", "READY"}
 X = ["startx", "/usr/local/lib/aegis/session", "--", ":0", "vt1", "-keeptty",
      "-nolisten", "tcp", "-s", "0", "-terminate"]
 RUNTIME = Path("/run/aegis-log")
 TAIL_LIMIT = 32 * 1024
+LEAN_THRESHOLD_MIB = 220
 
 
 def record(stage):
@@ -152,30 +155,40 @@ def start_attempt(pending):
     temp.replace(pending)
 
 
+def video_config(dev=Path("/dev")):
+    # With a firmware framebuffer alone, the modesetting driver has no DRM node.
+    if (dev/"fb0").exists() and not any((dev/"dri").glob("card[0-9]*")):
+        return "aegis-fbdev.conf"
+    return "aegis-safe.conf"
+
+
 def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
     classic = mode == "safe"
-    lean = mode == "lean"
-    safe = classic or lean or (mode == "auto" and platform.machine().startswith("armv6"))
+    auto_arm = mode == "auto" and platform.machine().startswith("armv6")
+    lean = mode == "lean" or (auto_arm and 0 <= bootlog.memory() < LEAN_THRESHOLD_MIB)
+    safe = classic or lean or auto_arm
     native = safe or mode == "native"
     folder = Path.home()/".local/state/aegis"
     folder.mkdir(parents=True, exist_ok=True)
     pending = folder/"video-pending"
     # A classic session or an older marker cannot vouch for the new interface.
     profile = "classic" if classic else "lean" if lean else "safe" if safe else mode
-    confirmed = folder/f"{profile}-047-ok"
+    confirmed = folder/f"{profile}-048-ok"
     if pending.exists():
         # Interrupted power can bypass the failure cleanup. A later successful
         # classic trial must not silently re-enable the interrupted panel.
         for name in ("safe", "native", "lean"):
-            (folder/f"{name}-047-ok").unlink(missing_ok=True)
+            (folder/f"{name}-048-ok").unlink(missing_ok=True)
     ask = native and (classic or pending.exists() or not confirmed.exists())
     start_attempt(pending)
     label = "modo leve" if lean else "interface clássica" if classic else "interface nova" if native else mode
+    if auto_arm and lean:
+        print(f"Modo leve automático · menos de {LEAN_THRESHOLD_MIB} MiB disponíveis.")
     print("\n[1/3] Iniciando vídeo ·", label, flush=True)
     if ask:
         print("Quando vir a biblioteca, confirme com Enter. Sem confirmação, o menu volta.", flush=True)
     record(profile.upper())
-    args = command + (["-config", "aegis-safe.conf", "-extension", "GLX"] if safe else [])
+    args = command + (["-config", video_config(), "-extension", "GLX"] if safe else [])
     runtime = Path(os.getenv("XDG_RUNTIME_DIR") or "/dev/shm")
     with TemporaryDirectory(dir=runtime) as tmp:
         marker = Path(tmp)/"stage"
@@ -214,13 +227,14 @@ if __name__ == "__main__":
         record(mode.upper())
         sys.exit(0)
     if mode == "summary":
-        import bootlog
         print("Inicialização anterior")
         print(bootlog.summary(bootlog.STATE/"ANTERIOR.TXT"))
         print("\nInicialização atual")
         print(bootlog.summary(RUNTIME/"AEGIS.TXT"))
         print("Vídeo agora ·", bootlog.video())
         print("A conexão HDMI informada pelo Linux não confirma uma imagem visível.")
+        print("Cartão agora ·", bootlog.micro_sd())
+        print("RO=1 indica bloco somente leitura. RO=0 não confirma que a gravação funciona.")
         sys.exit(0)
     if mode == "export":
         sys.exit(export())

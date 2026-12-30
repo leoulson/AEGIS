@@ -16,6 +16,26 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
     for folder in state, run, fat:
         folder.mkdir()
     assert bootlog.video(root) == "HDMI sem dados DRM"
+    assert "sem dados" in bootlog.micro_sd(root)
+    sd = root/"block/mmcblk0"
+    (sd/"device").mkdir(parents=True)
+    (sd/"device/type").write_text("SD\n")
+    (sd/"size").write_text("16777216\n")
+    (sd/"ro").write_text("1\n")
+    assert "8192 MiB, RO=1" in bootlog.micro_sd(root)
+    (sd/"ro").write_text("unknown")
+    assert "RO=?" in bootlog.micro_sd(root)
+    available = root/"meminfo"
+    assert bootlog.memory(available) == -1
+    available.write_text("MemAvailable:   225280 kB\n")
+    assert bootlog.memory(available) == 220
+    dev = root/"dev"
+    (dev/"dri").mkdir(parents=True)
+    assert watch.video_config(dev) == "aegis-safe.conf"
+    (dev/"fb0").touch()
+    assert watch.video_config(dev) == "aegis-fbdev.conf"
+    (dev/"dri/card1").touch()
+    assert watch.video_config(dev) == "aegis-safe.conf"
     hdmi = root/"drm/card0-HDMI-A-1"
     hdmi.mkdir(parents=True)
     (hdmi/"status").write_text("connected\n")
@@ -36,7 +56,7 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
         assert not list(fat.iterdir())
         previous = (state/"AEGIS.TXT").read_bytes()
         assert b"GTK" in (state/"ANTERIOR.TXT").read_bytes()
-        assert b"0.4.7" in previous and b"CLASSIC" in previous
+        assert b"0.4.8" in previous and b"CLASSIC" in previous
         assert b"UNSEEN" in previous and b"user query" not in previous
         assert "UNSEEN" in bootlog.summary(state/"AEGIS.TXT")
         assert "Sem registro de encerramento" in bootlog.summary(state/"ANTERIOR.TXT")
@@ -87,14 +107,15 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
         assert len((state/"AEGIS.TXT").read_bytes().splitlines()) == 33
     print("Registro limitado, última etapa antes de PAINT, exportação e bootfs ausente OK")
 
-    with patch.object(watch, "record") as record, patch.object(watch.platform, "machine", return_value="armv6l"):
+    with patch.object(watch, "record") as record, patch.object(watch.platform, "machine", return_value="armv6l"), \
+            patch.object(bootlog, "memory", return_value=220) as available:
         def launch(script, mode="auto", timeout=2):
             return watch.supervise(mode, ["sh", "-ec", script], timeout, confirmation=.6, stall=.7)
 
         pending = root/".local/state/aegis/video-pending"
         pending.parent.mkdir(parents=True)
-        (pending.parent/"safe-046-ok").touch()
-        confirmed = pending.parent/"safe-047-ok"
+        (pending.parent/"safe-047-ok").touch()
+        confirmed = pending.parent/"safe-048-ok"
         ack = 'touch "$(dirname "$AEGIS_STAGE")/pulse"; echo READY > "$AEGIS_STAGE"'
         assert launch('test "$AEGIS_CONFIRM" = 1; echo READY > "$AEGIS_STAGE"') == 1
         record.assert_called_with("NOACK")
@@ -109,6 +130,9 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
         assert not pending.exists()
         assert launch('test "$AEGIS_LEAN:$AEGIS_CLASSIC:$AEGIS_CONFIRM:$AEGIS_SAFE" = 1:0:1:1; ' + ack, "lean") == 0
         assert call("LEAN") in record.call_args_list
+        available.return_value = 219
+        assert launch('test "$AEGIS_LEAN:$AEGIS_SAFE" = 1:1; ' + ack) == 0
+        available.return_value = 220
         assert not pending.exists()
         assert launch('test "$AEGIS_CONFIRM:$AEGIS_CLASSIC" = 1:0; echo X11 > "$AEGIS_STAGE"; exec sleep 30', timeout=.5) == 1
         record.assert_called_with("TIMEOUT")

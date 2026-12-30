@@ -108,6 +108,10 @@ def verified_copy(source, destination):
         required.add("aegis/reviews.py")
         for area in ("ginecologia", "ortopedia", "emergencia", "oftalmologia"):
             required.add(f"content/{area}/{area}.json")
+    if version >= (0, 4, 8):
+        required.update({"aegis/notebook.py", "app/notebook.js", "aegis/practice.py", "aegis/questions.py", "aegis/clinical.py", "aegis/workbench.py"})
+        for area in ("urologia", "otorrino", "geriatria", "mfc"):
+            required.add(f"content/{area}/{area}.json")
     if not required <= files.keys():
         raise ValueError("Aplicativo incompleto.")
     remaining = updates.EXPANDED

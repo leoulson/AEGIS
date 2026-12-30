@@ -26,6 +26,22 @@ def process_memory():
     return result
 
 
+def micro_sd_at_boot(path=Path("/run/aegis-log/AEGIS.TXT")):
+    """Use only the OS logger's two numerical fields. Never forward raw logs."""
+    try:
+        with path.open("rb") as source:
+            header = source.readline(1024).strip().rsplit(b" | ", 1)[-1]
+    except OSError:
+        header = b""
+    found = re.fullmatch(rb"microSD mmcblk0, (?:([0-9]{1,12}) MiB|capacidade indisponivel), "
+                         rb"RO=([01?]) \(nao mede saude fisica\)", header)
+    if not found:
+        return {"estado": "Sem dados do microSD na inicialização"}
+    return {"estado": "SD detectado em mmcblk0. A saúde física não foi testada.",
+            "capacidade_mib": int(found[1]) if found[1] else None,
+            "bloco_somente_leitura": {b"0": False, b"1": True}.get(found[2])}
+
+
 def hardware():
     model = read("/proc/device-tree/model") or "Modelo indisponível"
     devices = list(Path("/sys/class/net").glob("*/wireless"))
@@ -66,6 +82,7 @@ def local_links(net=Path("/sys/class/net")):
 
 def survey():
     report = hardware()
+    report["microsd_no_boot"] = micro_sd_at_boot()
     report["rede_local"] = local_links()
     try:
         bus = wifi.Bus()

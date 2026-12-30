@@ -30,7 +30,7 @@ with tempfile.TemporaryDirectory() as tmp:
         recovery.exchange(new, active, old)
         assert (active/"manifest.json").read_text() == "after"
         assert (old/"manifest.json").read_text() == "before"
-        assert recovery.trial_source(active, "0.4.7") == old
+        assert recovery.trial_source(active, "0.4.8") == old
         print("ARMv6 · troca atômica de diretórios e vínculo com a versão anterior OK")
     request = Updater.request
     ticks = []
@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory() as tmp:
                     assert window.center.section == "appearance"
                     window.close_settings()
                     window.show_catalog()
-                    assert len(window.rows) == 83
+                    assert len(window.rows) == 103
                     window.show_home()
                     signals.append(pulse.stat().st_mtime_ns)
                 elif signals and pulse.stat().st_mtime_ns != signals[0]:
@@ -77,4 +77,4 @@ with tempfile.TemporaryDirectory() as tmp:
     finally:
         Updater.request = request
     assert len(signals) == 2
-    print("ARMv6 · configurações, início, catálogo, 83 documentos, PAINT, confirmação, READY, pulso GTK e saída OK")
+    print("ARMv6 · configurações, início, catálogo, 103 documentos, PAINT, confirmação, READY, pulso GTK e saída OK")

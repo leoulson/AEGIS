@@ -23,8 +23,8 @@ class PanelTests(unittest.TestCase):
         before = self.db.read_bytes()
         data = panel.summary(self.db)
         self.assertEqual(self.db.read_bytes(), before)
-        self.assertEqual((data["total"], data["cards"], data["favorites"]), (83, 80, 1))
-        self.assertEqual(len(data["categories"]), 19)
+        self.assertEqual((data["total"], data["cards"], data["favorites"]), (103, 100, 1))
+        self.assertEqual(len(data["categories"]), 23)
         self.assertIn(("Pediatria", 5), data["categories"])
         self.assertEqual([item["id"] for item in data["recent"]], ["offline", "curation", "pediatria.bronquiolite"])
         self.assertEqual(set(data["recent"][0]), {"id", "title", "category"})
@@ -37,7 +37,7 @@ class PanelTests(unittest.TestCase):
         library.prepare(self.db, bundled=library.BUNDLED)
         first = panel.summary(self.db, home=True)
         self.assertEqual(len(first["entries"]), 3)
-        self.assertEqual(first["total"], 83)
+        self.assertEqual(first["total"], 103)
         self.assertTrue(all(set(x) == {"id", "title", "category"} for x in first["entries"]))
         study.change(self.db, dict(action="open", id="pediatria.bronquiolite"))
         second = panel.summary(self.db, home=True)
@@ -52,7 +52,7 @@ class PanelTests(unittest.TestCase):
         library.prepare(self.db, bundled=library.BUNDLED)
         library.favorite(self.db, "pediatria.bronquiolite", True)
         rows = panel.flashcards(self.db)
-        self.assertEqual(len(rows), 80)
+        self.assertEqual(len(rows), 100)
         for item, full in zip(rows, study.read(self.db, "cards")):
             self.assertEqual(item, {k:full[k] for k in ("id", "category", "title", "saved", "digest")})
             self.assertEqual(dict(panel.card_text(self.db, item)),
