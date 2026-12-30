@@ -55,6 +55,8 @@ if [ -e /usr/sbin/policy-rc.d.aegis ]; then mv /usr/sbin/policy-rc.d.aegis /usr/
 CHROOT
 fi
 install -Dm644 os/files/aegis-safe.conf "$root/etc/X11/aegis-safe.conf"
+install -Dm644 os/files/aegis-fbdev.conf "$root/etc/X11/aegis-fbdev.conf"
+test -s "$root/usr/lib/xorg/modules/drivers/fbdev_drv.so"
 install -Dm644 os/files/aegis-log.service "$root/etc/systemd/system/aegis-log.service"
 for helper in watch.py bootlog.py; do
     install -Dm644 "os/files/$helper" "$root/usr/local/lib/aegis/$helper"

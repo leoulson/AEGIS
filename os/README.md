@@ -6,6 +6,8 @@ Edição experimental de 32 bits para estudo offline. O sistema identifica a arq
 
 Consulte o [laboratório ARMv6](emulation/README.md) e o [roteiro de validação](VALIDACAO-0.4.8.md). Na edição de desenvolvimento, a imagem fica nos artefatos do GitHub Actions. Extraia o ZIP do artefato antes de conferir a imagem. Releases contém apenas versões já publicadas.
 
+Se houver apenas o framebuffer `/dev/fb0`, sem placa DRM, a sessão de vídeo compatível usa o driver fbdev. Com placa DRM, preserva o driver modesetting.
+
 Use **F6** para simulados e **F7** para cálculos. No modo automático em ARMv6, o supervisor escolhe o modo leve se o Linux informar menos de 220 MiB disponíveis na abertura. O limite é uma escolha para teste. Use **D** no console para ver a capacidade do cartão e a indicação de somente leitura. **E** inclui a leitura feita ao iniciar. Esses dados não medem desgaste nem comprovam que o cartão grava corretamente.
 
 ## Gravar no Windows 11

@@ -29,6 +29,13 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
     assert bootlog.memory(available) == -1
     available.write_text("MemAvailable:   225280 kB\n")
     assert bootlog.memory(available) == 220
+    dev = root/"dev"
+    (dev/"dri").mkdir(parents=True)
+    assert watch.video_config(dev) == "aegis-safe.conf"
+    (dev/"fb0").touch()
+    assert watch.video_config(dev) == "aegis-fbdev.conf"
+    (dev/"dri/card1").touch()
+    assert watch.video_config(dev) == "aegis-safe.conf"
     hdmi = root/"drm/card0-HDMI-A-1"
     hdmi.mkdir(parents=True)
     (hdmi/"status").write_text("connected\n")

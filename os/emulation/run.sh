@@ -38,15 +38,28 @@ sudo fdtput -t s bplus.dtb "/soc/$pm" status disabled
 opts=()
 if [[ -s initramfs ]]; then opts=(-initrd initramfs); fi
 # The guest receives no host network, host disks, shared folders or credentials.
-timeout -k 5 360 qemu-system-arm -M "$machine" -accel tcg -m 512M \
+timeout -k 5 610 qemu-system-arm -M "$machine" -accel tcg -m 512M \
     -kernel kernel.img -dtb bplus.dtb "${opts[@]}" \
     -append 'earlycon=pl011,0x20201000 console=tty1 console=ttyAMA0,115200 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait rw loglevel=7 panic=1 oops=panic systemd.show_status=yes systemd.mask=serial-getty@ttyAMA0.service' \
     -drive file=sd.img,if=sd,format=raw,snapshot=on -nic none -display none \
-    -no-reboot -monitor none -serial stdio </dev/null > "$reports/serial.log" 2>&1 &
+    -no-reboot -monitor unix:monitor.sock,server=on,wait=off -serial stdio </dev/null > "$reports/serial.log" 2>&1 &
 pid=$!
-for i in $(seq 1 175); do
+for i in $(seq 1 300); do
     kill -0 "$pid" 2>/dev/null || break
     grep -aqE 'AEGIS-LAB FINISHED|AEGIS-PROBE FAIL|Kernel panic|Internal error:' "$reports/serial.log" && break
+    if [[ ! -e "$reports/panel.ppm" ]] && grep -aqF 'AEGIS-LAB FRAME' "$reports/serial.log"; then
+        # Take a screenshot without acknowledging an unseen panel.
+        python3 - <<'SCREEN'
+import socket, time
+with socket.socket(socket.AF_UNIX) as monitor:
+    monitor.settimeout(5)
+    monitor.connect("monitor.sock")
+    monitor.recv(4096)
+    monitor.sendall(b"screendump panel.ppm\n")
+    time.sleep(2)
+SCREEN
+        if [[ -s panel.ppm ]]; then mv panel.ppm "$reports/"; fi
+    fi
     if (( i % 15 == 0 )); then tail -c 900 "$reports/serial.log"; fi
     if (( i == 45 )) && ! grep -aqE "systemd|AEGIS-LAB" "$reports/serial.log"; then break; fi
     sleep 2
@@ -56,3 +69,17 @@ wait "$pid" || true
 tail -c 3800 "$reports/serial.log"
 grep -aF 'AEGIS-PROBE PASS' "$reports/serial.log"
 grep -aF 'AEGIS-LAB FINISHED' "$reports/serial.log"
+if [[ $version == 0.4.8 ]]; then
+    grep -aF ' PAINT ' "$reports/serial.log"
+    test -s "$reports/panel.ppm"
+    /usr/bin/python3 - "$reports" <<'SCREEN'
+from pathlib import Path
+from sys import argv
+from PIL import Image
+folder = Path(argv[1])
+with Image.open(folder / "panel.ppm") as screen:
+    if screen.width < 640 or screen.height < 400 or screen.getcolors(64) is not None:
+        raise SystemExit("Unexpected frame dimensions or blank panel")
+    screen.save(folder / "panel.png")
+SCREEN
+fi

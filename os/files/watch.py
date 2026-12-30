@@ -155,6 +155,13 @@ def start_attempt(pending):
     temp.replace(pending)
 
 
+def video_config(dev=Path("/dev")):
+    # With a firmware framebuffer alone, the modesetting driver has no DRM node.
+    if (dev/"fb0").exists() and not any((dev/"dri").glob("card[0-9]*")):
+        return "aegis-fbdev.conf"
+    return "aegis-safe.conf"
+
+
 def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
     classic = mode == "safe"
     auto_arm = mode == "auto" and platform.machine().startswith("armv6")
@@ -181,7 +188,7 @@ def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
     if ask:
         print("Quando vir a biblioteca, confirme com Enter. Sem confirmação, o menu volta.", flush=True)
     record(profile.upper())
-    args = command + (["-config", "aegis-safe.conf", "-extension", "GLX"] if safe else [])
+    args = command + (["-config", video_config(), "-extension", "GLX"] if safe else [])
     runtime = Path(os.getenv("XDG_RUNTIME_DIR") or "/dev/shm")
     with TemporaryDirectory(dir=runtime) as tmp:
         marker = Path(tmp)/"stage"

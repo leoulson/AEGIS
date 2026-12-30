@@ -53,7 +53,7 @@ jobs:
           retention-days: 14
       - name: Iniciar a cópia do AEGIS OS no laboratório ARMv6
         run: |
-          sudo apt-get install --no-install-recommends -y qemu-system-arm device-tree-compiler
+          sudo apt-get install --no-install-recommends -y qemu-system-arm device-tree-compiler python3-pil
           bash os/emulation/run.sh dist/AEGIS-OS-0.4.8-Pi1Bplus-armhf.img.xz 0.4.8 103
       - uses: actions/upload-artifact@v4
         if: always()
