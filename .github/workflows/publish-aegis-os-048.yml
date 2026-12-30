@@ -1,0 +1,128 @@
+name: Publicar AEGIS OS 0.4.8 para Raspberry Pi 1 Model B+
+on:
+  push:
+    branches: ['codex/publish-aegis-os-0.4.8']
+    paths: ['.github/workflows/publish-aegis-os-048.yml']
+permissions:
+  actions: read
+  contents: write
+concurrency: publish-aegis-os-048
+jobs:
+  release:
+    if: github.repository == 'leoulson/AEGIS'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GH_REPO: leoulson/AEGIS
+      TAG: v0.4.8
+      TARGET: '2123faea70fecba320e75a64583d597faec92dfa'
+      SOURCE: 'f0d444f458d4e44c149b85e7c7056887727ec8f2'
+      IMAGE: AEGIS-OS-0.4.8-Pi1Bplus-armhf.img.xz
+    steps:
+      - name: Conferir a origem e obter o artefato original
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tree=$(gh api "repos/$GH_REPO/commits/$TARGET" --jq .commit.tree.sha)
+          test "$tree" = "4543b50b15c75bf87a7e39c8f3181c164e23d4d6"
+          test "$tree" = "$(gh api "repos/$GH_REPO/commits/$SOURCE" --jq .commit.tree.sha)"
+          echo "Árvore comum ao build e à main $tree"
+          gh api "repos/$GH_REPO/actions/artifacts/18204783477/zip" > build.zip
+          echo '0738c02b365b863e2109121b6bcd71a523989d6d6e6dd0c8ef8bf6067ba42d2b  build.zip' | sha256sum --check -
+          gh api "repos/$GH_REPO/actions/artifacts/18204118824/zip" > gtk.zip
+          echo 'e0cf511626f213e21e9f4a1318e479eb2d0abe6ed3122f4ab74831731ffe27c0  gtk.zip' | sha256sum --check -
+          gh api "repos/$GH_REPO/actions/artifacts/18204013943/zip" > linux.zip
+          echo '0674cd6fe3eb5dfb2bc1994be167a0acfe572133bddd72602300a75ed83fc307  linux.zip' | sha256sum --check -
+          gh api "repos/$GH_REPO/actions/artifacts/18205766935/zip" > qemu.zip
+          echo 'ebac1e17a9db33201db21b9c06de75556140f9a565877c220e3a5a58e15b05c3  qemu.zip' | sha256sum --check -
+          unzip -p qemu.zip panel.png > AEGIS-0.4.8-qemu.png
+          test -s AEGIS-0.4.8-qemu.png
+          unzip -p qemu.zip serial.log > serial.log
+          grep -aF 'AEGIS-PROBE PASS' serial.log
+          grep -aF ' PAINT ' serial.log
+          unzip -p gtk.zip home-800.png > AEGIS-0.4.8-claro.png
+          test -s AEGIS-0.4.8-claro.png
+          unzip -p gtk.zip dark-800.png > AEGIS-0.4.8-escuro.png
+          test -s AEGIS-0.4.8-escuro.png
+          unzip -p gtk.zip settings-800.png > AEGIS-0.4.8-ajustes.png
+          test -s AEGIS-0.4.8-ajustes.png
+          unzip -p gtk.zip network-1280.png > AEGIS-0.4.8-rede.png
+          test -s AEGIS-0.4.8-rede.png
+          unzip -p linux.zip inicio.png > AEGIS-0.4.8-linux.png
+          test -s AEGIS-0.4.8-linux.png
+      - name: Validar a imagem antes de publicar
+        run: |
+          set -euo pipefail
+          unzip -p build.zip "$IMAGE" > "$IMAGE"
+          unzip -p build.zip "$IMAGE.sha256" > "$IMAGE.sha256"
+          echo "0324c98b5d3be645b21857c2cde4d39ad8ead4539251a802ddcc2610bf3af01d  $IMAGE" | sha256sum --check -
+          sha256sum "$IMAGE" | cmp - "$IMAGE.sha256"
+          sha256sum --check "$IMAGE.sha256"
+          xz --test "$IMAGE"
+          cat "$IMAGE.sha256"
+      - name: Publicar a pré-versão com a imagem e as capturas verificadas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          **AEGIS OS 0.4.8 para Raspberry Pi 1 Model B+** · Imagem experimental de 32 bits para microSD. A biblioteca offline reúne 100 fichas e 100 flashcards em 20 especialidades.
+
+          [Baixar a imagem para microSD](https://github.com/leoulson/AEGIS/releases/download/v0.4.8/AEGIS-OS-0.4.8-Pi1Bplus-armhf.img.xz) · [Arquivo SHA-256](https://github.com/leoulson/AEGIS/releases/download/v0.4.8/AEGIS-OS-0.4.8-Pi1Bplus-armhf.img.xz.sha256)
+
+          ![Biblioteca do AEGIS OS](https://github.com/leoulson/AEGIS/releases/download/v0.4.8/AEGIS-0.4.8-claro.png)
+
+          [Modo escuro](https://github.com/leoulson/AEGIS/releases/download/v0.4.8/AEGIS-0.4.8-escuro.png) · [Configurações](https://github.com/leoulson/AEGIS/releases/download/v0.4.8/AEGIS-0.4.8-ajustes.png) · [Rede simulada](https://github.com/leoulson/AEGIS/releases/download/v0.4.8/AEGIS-0.4.8-rede.png) · [Linux no PC](https://github.com/leoulson/AEGIS/releases/download/v0.4.8/AEGIS-0.4.8-linux.png)
+
+          As capturas acima usam telas virtuais e dados de teste. [Veja também o primeiro quadro do AEGIS OS emulado em ARMv6](https://github.com/leoulson/AEGIS/releases/download/v0.4.8/AEGIS-0.4.8-qemu.png).
+
+          ## Novidades
+
+          - **Simulados offline (F6)** — Pratique com 50 questões comentadas, cronômetro, histórico e filtro por especialidade. As respostas erradas e em branco entram na fila de revisão.
+          - **Meu caderno** — Salve anotações e destaques por ficha, defina uma meta diária, acompanhe os últimos sete dias e exporte os registros em TXT. Não inclua dados de pacientes.
+          - **Cálculos clínicos (F7)** — Oito ferramentas educacionais com fontes, fórmulas e limites. A calculadora de medicamentos continua separada, com as mesmas doses.
+          - **Acervo** — Urologia, Otorrinolaringologia, Geriatria e Medicina de Família e Comunidade receberam cinco fichas cada.
+          - **Vídeo e diagnóstico** — Quando o Linux oferece apenas o framebuffer sem uma placa DRM, a sessão compatível usa fbdev. O modo leve entra automaticamente em ARMv6 com menos de 220 MiB disponíveis. A opção **D** informa a capacidade e o estado de somente leitura do cartão.
+
+          ## Como instalar
+
+          1. Preserve o cartão antigo. Baixe a imagem `AEGIS-OS-0.4.8-Pi1Bplus-armhf.img.xz` e o arquivo `.sha256` em **Assets**. [Confira a soma no Windows 11](https://github.com/leoulson/AEGIS/blob/v0.4.8/os/README.md). A atualização pelo aplicativo não instala as mudanças de inicialização do OS.
+          2. Use outro microSD de preferência com 16 GB ou mais. A gravação apaga o destino. Selecione a imagem personalizada no Raspberry Pi Imager, pule a personalização e aguarde a verificação. Ligue com HDMI e teclado conectados.
+          3. Aguarde a abertura automática. **Confirme com Enter somente se a biblioteca estiver visível.** Para acessar o menu de recuperação, pressione **Espaço** no aviso inicial. Use **1** para abrir o painel, **F10** para voltar ao menu, **E** para exportar o diagnóstico e **6** para desligar com confirmação.
+
+          ## Verificações e limites
+
+          [Roteiro de validação](https://github.com/leoulson/AEGIS/blob/v0.4.8/os/VALIDACAO-0.4.8.md) · [Testes Linux e GTK](https://github.com/leoulson/AEGIS/actions/runs/52664825130) · [Construção e emulação ARM](https://github.com/leoulson/AEGIS/actions/runs/52664817378) · [Origem da imagem](https://github.com/leoulson/AEGIS/attestations/88700900)
+
+          O [laboratório QEMU](https://github.com/leoulson/AEGIS/blob/v0.4.8/os/emulation/README.md) iniciou o Linux ARMv6, exibiu o painel em 800 × 480 e verificou busca offline, progresso de estudo, simulado, cálculo de IMC, caderno e backup. O teste deixou expirar o prazo de confirmação do vídeo. A sessão interativa foi verificada separadamente em tela virtual.
+
+          A emulação usa o perfil raspi1ap com 512 MiB, carga direta do kernel e uma árvore de dispositivos adaptada. A inicialização no Raspberry Pi 1 Model B+ físico, HDMI, periféricos e desempenho real ainda precisam ser testados. O canal de atualização do aplicativo ainda não tem chave Ed25519 oficial.
+
+          **Uso educacional.** O acervo e as ferramentas de cálculo aguardam validação clínica.
+
+          [Pacote AEGIS Linux para quem já usa Linux](https://github.com/leoulson/AEGIS/raw/v0.4.8/downloads/AEGIS-Linux-atualizado.zip)
+          NOTES
+          printf '\n**SHA-256 da imagem comprimida**\n\n```text\n%s\n```\n' "$(cat "$IMAGE.sha256")" >> notes.md
+          if gh api "repos/$GH_REPO/git/ref/tags/$TAG" --silent 2>/dev/null || gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Tag ou release já existente. Publicação interrompida."
+            exit 1
+          fi
+          gh release create "$TAG" --target "$TARGET" --draft --prerelease \
+            --title 'AEGIS OS 0.4.8 · Raspberry Pi 1 Model B+ (experimental)' --notes-file notes.md \
+            "$IMAGE" "$IMAGE.sha256" AEGIS-0.4.8-claro.png AEGIS-0.4.8-escuro.png AEGIS-0.4.8-ajustes.png AEGIS-0.4.8-rede.png AEGIS-0.4.8-linux.png AEGIS-0.4.8-qemu.png
+          verify_assets() {
+            gh api "repos/$GH_REPO/releases" | jq --arg tag "$TAG" '[.[] | select(.tag_name == $tag)] | if length == 1 then .[0] else error("release ausente ou duplicada") end' > metadata.json
+            jq '{html_url,tag_name,draft,prerelease,assets:[.assets[]|{name,state,digest,size,browser_download_url}]}' metadata.json
+            jq -e --arg tag "$TAG" --argjson draft "$1" \
+              '.tag_name == $tag and .draft == $draft and .prerelease and (.assets | length == 8)' metadata.json
+            for file in "$IMAGE" "$IMAGE.sha256" AEGIS-0.4.8-claro.png AEGIS-0.4.8-escuro.png AEGIS-0.4.8-ajustes.png AEGIS-0.4.8-rede.png AEGIS-0.4.8-linux.png AEGIS-0.4.8-qemu.png; do
+              jq -e --arg name "$file" --argjson size "$(stat -c%s "$file")" \
+                --arg hash "sha256:$(sha256sum "$file" | cut -d' ' -f1)" \
+                '.assets[] | select(.name == $name) | .state == "uploaded" and .size == $size and .digest == $hash' metadata.json
+            done
+          }
+          verify_assets true
+          gh release edit "$TAG" --draft=false --prerelease
+          verify_assets false
+          test "$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)" = "$TARGET"
