@@ -1,0 +1,97 @@
+"""Headless acceptance test for the installed AEGIS inside a disposable VM."""
+import os
+from pathlib import Path
+import platform
+import pwd
+import sys
+from tempfile import TemporaryDirectory
+
+
+def report(message):
+    print("AEGIS-PROBE", message, flush=True)
+
+
+def check(condition, reason):
+    if not condition:
+        raise RuntimeError(reason)
+
+
+def guest(version):
+    uname = platform.uname()
+    report(f"kernel={uname.release} machine={uname.machine}")
+    # MemTotal excludes RAM reserved by the guest kernel and video hardware.
+    rows = Path("/proc/meminfo").read_text().splitlines()
+    kib = int(next(row for row in rows if row.startswith("MemTotal:")).split()[1])
+    report(f"guest_MemTotal_KiB={kib}")
+    model = Path("/proc/device-tree/model").read_bytes().rstrip(b"\0").decode("ascii", "replace")
+    report(f"guest_dt={model}")
+    check(uname.system == "Linux" and uname.machine == "armv6l", "expected Linux ARMv6")
+    check(256 * 1024 <= kib <= 512 * 1024, "unexpected guest memory")
+    check(pwd.getpwuid(os.geteuid()).pw_name == "aegis", "expected aegis user")
+    check(Path.home() == Path("/home/aegis"), "unexpected home directory")
+    image = Path("/etc/aegis/image-version").read_text().strip()
+    report(f"image={image}")
+    check(image == version, "image version mismatch")
+
+
+def installed(version):
+    root = Path.home() / ".local/share/aegis-prototipo"
+    check(root.resolve() == root and (root / "aegis.py").is_file(), "missing installation")
+    sys.path.insert(0, str(root))
+    import aegis
+    check(Path(aegis.__file__).resolve() == root / "aegis/__init__.py", "wrong import path")
+    check(aegis.__version__ == version, "application version mismatch")
+    from aegis import library, readiness, study
+    for source in (library.DEMO, *library.BUNDLED):
+        check(source.resolve().is_relative_to(root), "external content source")
+    report(f"app={version} path={root}")
+    return library, readiness, study
+
+
+def exercise(library, study, expected):
+    with TemporaryDirectory(prefix="aegis-probe-") as tmp:
+        db = Path(tmp) / "catalog.sqlite3"
+        count = library.prepare(db, bundled=library.BUNDLED)
+        report(f"documents={count}")
+        check(count == expected and library.inspect_db(db) == expected, "catalog mismatch")
+        key = "pediatria.bronquiolite"
+        matches = library.search(db, "bronquiolite apneia")
+        check(matches and matches[0]["id"] == key, "unexpected search result")
+        check(library.read(db, key, view="text")["body"], "empty document")
+        library.favorite(db, key, True)
+        deck = study.read(db, "cards")
+        check(len(deck) == expected - 3, "flashcard count mismatch")
+        card = next(row for row in deck if row["id"] == key)
+        check(card["question"] and card["answer"] and not card["grade"], "invalid flashcard")
+        report(f"flashcards={len(deck)} offline_search=OK")
+        result = study.change(db, dict(action="grade", id=key, digest=card["digest"], grade="known"))
+        check(result["ok"] and result["interval"] == 3 * 86400, "wrong review interval")
+        del deck
+        # All calls close their SQLite handles. Re-run startup on the same temporary file.
+        library.prepare(db, bundled=library.BUNDLED)
+        check(library.read(db, key, view="text")["saved"], "favorite lost")
+        restored = next(row for row in study.read(db, "cards") if row["id"] == key)
+        check(restored["grade"] == "known", "grade lost")
+        stats = study.read(db, "reviews")
+        check(sum(g["correct"] for g in stats["categories"]) == 1, "review count mismatch")
+        report("reopened=OK favorite=OK grade=OK")
+
+
+def main():
+    version, total = sys.argv[1:]
+    check((version, total) in {("0.4.7", "83"), ("0.4.8", "103")}, "unknown image profile")
+    guest(version)
+    library, readiness, study = installed(version)
+    hardware = readiness.hardware()
+    report(f"bits={hardware['bits_python']}")
+    check(hardware["pi1_b_plus"] and hardware["bits_python"] == 32, "unexpected DT or ABI")
+    exercise(library, study, int(total))
+    report("PASS")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as error:
+        report(f"FAIL {type(error).__name__} {error}")
+        raise

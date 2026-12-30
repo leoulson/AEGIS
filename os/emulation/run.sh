@@ -1,0 +1,52 @@
+#!/bin/bash
+# Ubuntu disposable runner. Accept only the pinned release or this job's build.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+image=${1:?missing compressed image}
+version=${2:?missing version}
+count=${3:?missing number of documents}
+case "$version:$count" in
+    0.4.7:83) expected=e6fcddca37c2c389eb6d51c978f3307fdc32e366e3168eb3b7002410a85c4201 ;;
+    0.4.8:103) expected=$(cut -d' ' -f1 "$image.sha256") ;;
+    *) exit 2 ;;
+esac
+test "$(sha256sum "$image" | cut -d' ' -f1)" = "$expected"
+out=$(mktemp -d -p "$PWD" lab-XXXXXX)
+reports="$PWD/reports"
+mkdir "$reports"
+trap 'rm -rf -- "$out"' EXIT
+echo "$version $expected" > "$reports/image.txt"
+qemu-system-arm --version | tee "$reports/qemu.txt"
+qemu-system-arm -machine help > "$reports/boards.txt"
+machine=raspi1ap
+grep -q '^raspi1ap ' "$reports/boards.txt" || machine=raspi0
+echo "Board $machine, DTB bcm2708-rpi-b-plus.dtb" >> "$reports/qemu.txt"
+xz -dc "$image" > "$out/sd.img"
+# QEMU's SD controller requires a power-of-two image size.
+python3 - "$out/sd.img" <<'PY'
+import os,sys
+path=sys.argv[1]
+os.truncate(path,1 << (os.stat(path).st_size-1).bit_length())
+PY
+sudo unshare --mount --propagation private bash os/emulation/prepare.sh "$out" "$version" "$count"
+cd "$out"
+opts=()
+if [[ -s initramfs ]]; then opts=(-initrd initramfs); fi
+# The guest receives no host network, host disks, shared folders or credentials.
+timeout -k 5 360 qemu-system-arm -M "$machine" -accel tcg -m 512M \
+    -kernel kernel.img -dtb bplus.dtb "${opts[@]}" \
+    -append 'earlycon=pl011,0x20201000 console=tty1 console=ttyAMA0,115200 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait rw loglevel=5 panic=1 systemd.show_status=yes systemd.mask=serial-getty@ttyAMA0.service' \
+    -drive file=sd.img,if=sd,format=raw,snapshot=on -nic none -display none \
+    -no-reboot -monitor none -serial stdio </dev/null > "$reports/serial.log" 2>&1 &
+pid=$!
+for i in $(seq 1 175); do
+    kill -0 "$pid" 2>/dev/null || break
+    grep -aqF 'AEGIS-LAB FINISHED' "$reports/serial.log" && break
+    if (( i % 15 == 0 )); then tail -c 900 "$reports/serial.log"; fi
+    sleep 2
+done
+kill "$pid" 2>/dev/null || true
+wait "$pid" || true
+tail -c 3800 "$reports/serial.log"
+grep -aF 'AEGIS-PROBE PASS' "$reports/serial.log"
+grep -aF 'AEGIS-LAB FINISHED' "$reports/serial.log"
