@@ -103,7 +103,7 @@ class OrganizerTests(unittest.TestCase):
             db.execute("DROP TABLE reading_positions")
             db.execute("DROP TABLE study_organizer")
         old = Path(self.change("backup")["file"])
-        self.assertEqual(library.prepare(self.path, bundled=library.BUNDLED), 83)
+        self.assertEqual(library.prepare(self.path, bundled=library.BUNDLED), 103)
         self.assertTrue(self.organizer()["items"][0]["saved"])
         self.change("organize", id=self.doc, folder="Leituras", review=True)
         self.change("position", id=self.doc, position=.37)

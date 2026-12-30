@@ -88,3 +88,21 @@
   #aegis-library #study-dialog .quick-review strong{flex-basis:100%}
   #aegis-library #study-dialog .study-case .study-actions button{flex:1 1 40%}
 }
+
+/* Offline practice and calculations */
+#aegis-library #study-dialog .clinical-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(172px,100%),1fr));gap:12px}
+#aegis-library #study-dialog .clinical-grid label{display:grid;align-content:end;gap:5px;min-width:0}
+#aegis-library #study-dialog .clinical-grid input{border:1px solid var(--line);border-radius:5px;
+  background:var(--paper);padding:10px;scroll-margin-top:90px}
+#aegis-library #study-dialog .clinical-form .study-answer:empty{display:none}
+#aegis-library #study-dialog .clinical-form .study-answer{margin:0 0 14px}
+#aegis-library #study-dialog .exam-options{margin:12px 0;min-width:0;padding:0;border:0}
+#aegis-library #study-dialog .exam-options legend{padding:0;max-width:100%;margin-bottom:8px}
+#aegis-library #study-dialog .exam-options label{display:flex;gap:10px;align-items:center;cursor:pointer;
+  background:var(--paper);border:1px solid var(--line);border-radius:6px;margin-top:6px;padding:10px}
+#aegis-library #study-dialog .exam-options label:has(:checked){background:var(--wash);border-color:var(--accent)}
+#aegis-library #study-dialog .exam-options input{flex:none;width:18px;height:18px;accent-color:var(--accent);scroll-margin-top:108px}
+#aegis-library #study-dialog .exam-clock{float:right;color:var(--soft);font-variant-numeric:tabular-nums}
+#aegis-library #study-dialog .exam-feedback .study-answer strong{color:var(--accent)}
+#aegis-library #study-dialog .study-insights button{margin:4px 0;width:100%}

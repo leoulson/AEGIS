@@ -1,0 +1,928 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.mfc",
+  "version": 1,
+  "cards": [
+    {
+      "id": "mfc.tabagismo",
+      "title": "Tabagismo · apoio para parar de fumar",
+      "version": 1,
+      "category": "Medicina de Família e Comunidade",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Uma conversa na consulta de rotina",
+          "body": "Pergunte sobre o uso de tabaco e escute a experiência da pessoa. Mesmo um aconselhamento médico breve pode aumentar a chance de parar de fumar.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "O que sustenta o hábito?"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Avaliar a dependência"
+            },
+            {
+              "target": "manejo",
+              "label": "Combinar um plano"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "O que sustenta o hábito?",
+          "body": "A dependência de nicotina e as situações associadas ao cigarro influenciam a vontade de fumar. Reconhecer esses momentos permite planejar outras formas de enfrentá-los.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Aprender com tentativas anteriores",
+          "body": "Pergunte quando a vontade de fumar foi mais intensa, quanto tempo a pessoa ficou sem fumar e o que ajudou nessa fase. Explore os motivos para uma nova tentativa.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliar a dependência",
+          "body": "A frequência do uso e o tempo entre acordar e fumar o primeiro cigarro ajudam a estimar a dependência. Investigue também sintomas de abstinência e condições de saúde associadas.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Disposição para mudar",
+          "body": "Avalie separadamente o desejo de parar e as dificuldades para fazê-lo. Quem deseja parar pode precisar de apoio para enfrentar a abstinência e reorganizar a rotina.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Combinar um plano",
+          "body": "Ofereça um conselho claro, respeitoso e pessoal. A equipe da atenção primária pode organizar apoio comportamental, discutir uma data de parada e avaliar a necessidade de tratamento medicamentoso.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Antecipar situações difíceis",
+          "body": "Se o café após o almoço despertar vontade de fumar, explore com a pessoa uma mudança nessa rotina. Escolham uma alternativa que ela consiga experimentar.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Retomar o cuidado",
+          "body": "Combine retorno para acompanhar a abstinência. Se a pessoa voltar a fumar, explore as circunstâncias sem julgamento e ajuste com ela o plano de apoio.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um homem de 45 anos voltou a fumar após algumas semanas sem cigarro. Quer tentar de novo e relata forte vontade de fumar após o almoço. Como conduzir a próxima consulta?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Reconheça o período em que conseguiu ficar sem fumar. Explore o que acontece após o almoço, combine uma estratégia para esse momento e programe acompanhamento.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Stead et al. Physician advice for smoking cessation. Cochrane Database Syst Rev. 2013. PMID 23728631.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23728631/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "Ministério da Saúde · Linha de cuidado do tabagismo · Planejamento terapêutico na atenção primária",
+          "url": "https://linhasdecuidado.saude.gov.br/portal/tabagismo/unidade-de-atencao-primaria/planejamento-terapeutico/",
+          "accessed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "mfc.atividade-fisica",
+      "title": "Atividade física · metas possíveis na rotina",
+      "version": 1,
+      "category": "Medicina de Família e Comunidade",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Movimento no cotidiano",
+          "body": "Caminhar para o trabalho, pedalar, fazer tarefas domésticas e praticar esportes podem contribuir para a atividade física semanal. Pergunte sobre duração e intensidade.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Benefícios de começar"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Referência para adultos"
+            },
+            {
+              "target": "manejo",
+              "label": "Construir a meta inicial"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Benefícios de começar",
+          "body": "Para quem está inativo, fazer alguma atividade já traz benefícios. A progressão pode partir de períodos curtos e aumentar em frequência, duração ou intensidade conforme a capacidade.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Mapear a semana",
+          "body": "Reconstrua um dia de trabalho e um de folga. Separe o tempo sentado dos momentos de atividade e identifique oportunidades realistas de incluir movimento.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Referência para adultos",
+          "body": "Dos 18 aos 64 anos, a OMS recomenda por semana 150 a 300 minutos de atividade aeróbica moderada ou 75 a 150 minutos de atividade vigorosa, ou uma combinação equivalente.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Atividade e tempo sentado",
+          "body": "Mesmo quem cumpre a meta aeróbica pode passar muitas horas sentado. Examine também as oportunidades de substituir parte desse tempo por movimento de qualquer intensidade.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Construir a meta inicial",
+          "body": "Escolha com a pessoa uma atividade viável e um horário. Períodos curtos também entram no total da semana. Adapte o plano à condição de saúde e à capacidade funcional.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Além da atividade aeróbica",
+          "body": "A orientação para adultos inclui fortalecimento dos principais grupos musculares em intensidade moderada ou maior em pelo menos dois dias da semana.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Reavaliar o plano",
+          "body": "No retorno, compare a meta com a rotina real. Se o horário escolhido foi inviável, procure outra oportunidade antes de aumentar a duração da atividade.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher de 38 anos faz caminhadas de intensidade moderada em dois períodos de oito minutos, cinco dias por semana. Como interpretar essas caminhadas em relação à meta aeróbica da OMS?",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Os períodos curtos contam. São 16 minutos por dia em cinco dias, totalizando 80 minutos semanais. Há benefício mesmo abaixo dos 150 minutos de atividade moderada recomendados como limite inferior.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Bull et al. World Health Organization 2020 guidelines on physical activity and sedentary behaviour. Br J Sports Med. 2020. PMID 33239350.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33239350/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "Organização Mundial da Saúde · Physical activity",
+          "url": "https://www.who.int/europe/news-room/fact-sheets/item/physical-activity/",
+          "accessed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "mfc.multimorbidade",
+      "title": "Multimorbidade · prioridades e carga de tratamento",
+      "version": 1,
+      "category": "Medicina de Família e Comunidade",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Condições que coexistem",
+          "body": "Multimorbidade é a presença de duas ou mais condições de longa duração. Problemas físicos e de saúde mental podem se combinar e interferir no cotidiano.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Carga do tratamento"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Definir prioridades"
+            },
+            {
+              "target": "manejo",
+              "label": "Integrar os planos"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Carga do tratamento",
+          "body": "Consultas, deslocamentos, monitoramento e uso de medicamentos ocupam tempo e exigem recursos. Quando os planos se acumulam, a pessoa pode ter dificuldade para executá-los.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Reconstruir um dia comum",
+          "body": "Peça à pessoa que descreva como organiza o cuidado entre trabalho, refeições e responsabilidades familiares. Descubra quais tarefas mais pesam e quais trazem benefício perceptível.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Definir prioridades",
+          "body": "Identifique o que a pessoa gostaria de conseguir fazer, qual sintoma mais limita sua vida e o que espera evitar. Considere também os riscos clínicos que exigem atenção imediata.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Distinguir barreiras de preferências",
+          "body": "Faltar a consultas pode refletir horários incompatíveis, custo de transporte ou dúvidas sobre o benefício do atendimento. Pergunte antes de concluir por que a pessoa faltou.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Integrar os planos",
+          "body": "Discuta benefícios, danos e esforço exigido por cada intervenção. Reúna condutas compatíveis, resolva orientações conflitantes e defina quem coordena o cuidado.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Limites da evidência",
+          "body": "Estudos sobre intervenções para multimorbidade têm resultados variados. Defina qual desfecho importa para aquela pessoa e verifique se o plano melhora esse aspecto.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Revisão combinada",
+          "body": "Registre as metas escolhidas, os responsáveis por cada ação e quando rever o plano. Explique como procurar a equipe se os sintomas ou as prioridades mudarem.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher com três condições crônicas estáveis falta a consultas porque cada serviço marca um retorno em dia diferente. Ela teme perder o emprego. Qual deve ser a prioridade na organização do cuidado?",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Mapeie a carga dos retornos e discuta quais são necessários. Com a paciente e os serviços envolvidos, procure coordenar horários, preservar o acompanhamento essencial e definir uma equipe de referência.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Smith et al. Interventions for improving outcomes in patients with multimorbidity in primary care and community settings. Cochrane Database Syst Rev. 2021. PMID 33448337.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33448337/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "NICE · Multimorbidity. Clinical assessment and management · NG56",
+          "url": "https://www.nice.org.uk/guidance/ng56/resources/multimorbidity-clinical-assessment-and-management-pdf-1837516654789",
+          "accessed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "mfc.decisao-compartilhada",
+      "title": "Decisão compartilhada · comunicar riscos absolutos",
+      "version": 1,
+      "category": "Medicina de Família e Comunidade",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Escolher entre opções",
+          "body": "Quando há alternativas razoáveis, apresente a decisão em discussão. Pergunte à pessoa como deseja participar e o que considera mais importante no resultado.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Evidência e preferências"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Comparar riscos"
+            },
+            {
+              "target": "manejo",
+              "label": "Conduzir a escolha"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Evidência e preferências",
+          "body": "Duas pessoas podem dar pesos diferentes ao mesmo benefício, efeito adverso ou esforço de tratamento. Recursos de apoio à decisão ajudam a comparar as opções e esclarecer valores pessoais.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Identificar o que importa",
+          "body": "Pergunte quais resultados a pessoa espera, quais teme e como cada opção afetaria a rotina. Inclua quem ela quiser convidar para a conversa.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Comparar riscos",
+          "body": "Use números absolutos, o mesmo número de pessoas e o mesmo intervalo de tempo para todas as opções. Explique a incerteza das estimativas e a quem elas se aplicam.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Risco absoluto e relativo",
+          "body": "Num exemplo fictício, passar de 4 para 3 eventos por 100 pessoas em um ano representa redução absoluta de 1 ponto percentual. A redução relativa é de 25% em relação ao risco inicial.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Conduzir a escolha",
+          "body": "Discuta benefícios e danos das alternativas, inclusive manter a conduta atual quando for uma opção adequada. Dê tempo para perguntas e verifique o entendimento com as palavras da pessoa.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Evitar distorções",
+          "body": "Exibir só a redução relativa pode dificultar a compreensão do tamanho do benefício. Mostre quantas pessoas teriam o evento e quantas ficariam livres dele em cada cenário.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Registrar e rever",
+          "body": "Documente a decisão e os motivos que pesaram na escolha. Combine quando voltar ao assunto se houver dúvidas, novas informações ou mudança de preferências.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Em um exemplo fictício, sem a intervenção 4 em cada 100 pessoas têm um evento em um ano. Com a intervenção são 3 em cada 100 no mesmo período. Qual é a redução absoluta do risco?",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A diferença entre 4% e 3% é de 1 ponto percentual. Isso equivale a um evento a menos por 100 pessoas em um ano. Os 25% expressam a redução relativa.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Stacey et al. Decision aids for people facing health treatment or screening decisions. Cochrane Database Syst Rev. 2024. PMID 38284415.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38284415/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "NICE · Shared decision making · NG197",
+          "url": "https://www.nice.org.uk/guidance/ng197/resources/shared-decision-making.pdf-66142087186885",
+          "accessed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "mfc.continuidade",
+      "title": "Continuidade do cuidado · vínculo e coordenação",
+      "version": 1,
+      "category": "Medicina de Família e Comunidade",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Uma referência ao longo do tempo",
+          "body": "Na atenção primária à saúde, a longitudinalidade envolve a relação contínua entre uma pessoa e sua equipe de referência. O vínculo pode atravessar diferentes episódios de doença.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Conhecer a trajetória"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Organizar a transição"
+            },
+            {
+              "target": "manejo",
+              "label": "Após o encaminhamento"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Conhecer a trajetória",
+          "body": "Acompanhar a pessoa ao longo do tempo permite entender mudanças em sua saúde, contexto familiar e resposta aos cuidados. Informações anteriores ajudam a interpretar novas demandas.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Detectar falhas de comunicação",
+          "body": "Ao receber alguém após uma internação, pergunte o que mudou e quais orientações recebeu. Identifique resultados pendentes e dúvidas sobre quem dará seguimento.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Organizar a transição",
+          "body": "Compare as informações de alta com o registro da unidade. Confirme com a pessoa o plano em vigor e procure o serviço de origem se houver dúvidas relevantes.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Vínculo e coordenação",
+          "body": "A longitudinalidade diz respeito à relação de cuidado no tempo. A coordenação conecta equipes, informações e condutas entre os diferentes pontos da rede.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Após o encaminhamento",
+          "body": "Documente o motivo do encaminhamento, acompanhe a resposta do serviço e integre as recomendações ao plano da equipe de atenção primária e da pessoa.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Ler a evidência com cautela",
+          "body": "Uma revisão encontrou associação entre maior continuidade com médicos e menor mortalidade em muitos estudos. O desenho observacional limita conclusões sobre causa e efeito.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Fechar pendências",
+          "body": "Defina com a pessoa quem verificará cada resultado, quando haverá novo contato e como procurar a equipe. Registre o combinado para que outros profissionais possam acompanhá-lo.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um homem retorna à unidade de saúde após alta hospitalar com um exame pendente. A consulta especializada será daqui a dois meses. Como a equipe de atenção primária pode coordenar o cuidado?",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Confirme com o hospital quem revisará o resultado e em que prazo. Combine como o paciente será informado, registre as responsabilidades e mantenha o acompanhamento na unidade.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Pereira Gray et al. Continuity of care with doctors. A matter of life and death? A systematic review of continuity of care and mortality. BMJ Open. 2018. PMID 29959146.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29959146/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "Ministério da Saúde · Política Nacional de Atenção Básica · Portaria nº 2.436 de 21 de setembro de 2017",
+          "url": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2017/prt2436_22_09_2017.html",
+          "accessed": "2026-12-29"
+        }
+      ]
+    }
+  ]
+}

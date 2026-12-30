@@ -183,7 +183,10 @@ class Dashboard(Window):
         for i, symbol in enumerate(("books", "saved", "cards", "clock")):
             add(i, MODES[i], symbol, lambda m=i: self.show_catalog(m))
         add(4, MODES[4], "clock", lambda: self.show_catalog(4))
+        add("exams", "Simulados", "cards", lambda: self.open_workbench("exams")).set_tooltip_text("Simulados · F6")
         add("calc", "Calculadora", "calc", self.calculate)
+        add("clinical", "Cálculos clínicos", "calc", lambda: self.open_workbench("clinical")).set_tooltip_text(
+            "Ferramentas clínicas · F7")
         pack(items, Gtk.Separator(name="divider", margin=6))
         heading = pack(items, label("Especialidades", "sideheading"))
         heading.set_margin_start(10)
@@ -457,12 +460,38 @@ class Dashboard(Window):
         else:
             super().home()
 
+    def open_workbench(self, section):
+        from .workbench import Workbench
+        self.last_focus = self.get_focus()
+        self.last_status = self.status.get_text()
+        work = Workbench(self, section)
+        self.areas.add_named(work, "workbench")
+        work.show_all()
+        self.areas.set_visible_child_name("workbench")
+        self.status.set_text("Uso educacional · revisão clínica pendente · Esc para voltar")
+        work.open()
+
+    def close_workbench(self):
+        work = self.areas.get_visible_child()
+        self.areas.set_visible_child_name("library")
+        work.destroy()
+        self.status.set_text(self.last_status)
+        if self.last_focus and self.last_focus.get_mapped():
+            self.last_focus.grab_focus()
+        else:
+            self.query.grab_focus()
+
     def keys(self, window, event):
         if self.confirm_button is not None:
             return super().keys(window, event)
         key = Gdk.keyval_name(event.keyval)
         ctrl = event.state & Gdk.ModifierType.CONTROL_MASK
         alt = event.state & Gdk.ModifierType.MOD1_MASK
+        if self.areas.get_visible_child_name() == "workbench":
+            if key == "F10":
+                self.close()
+                return True
+            return self.areas.get_visible_child().key(key)
         if self.areas.get_visible_child_name() == "settings":
             if key == "Escape" or (alt and key in ("s", "S")):
                 self.close_settings()
@@ -472,7 +501,9 @@ class Dashboard(Window):
                     self.close()
                 return True
             return False
-        if alt and key in ("1", "2", "3"):
+        if key in ("F6", "F7"):
+            self.open_workbench("exams" if key == "F6" else "clinical")
+        elif alt and key in ("1", "2", "3"):
             self.launch_shortcut(int(key) - 1)
         elif alt and key in ("s", "S", "w", "W"):
             self.open_settings("network" if key.lower() == "w" else "appearance")

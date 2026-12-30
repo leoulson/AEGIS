@@ -1,0 +1,1006 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.otorrino",
+  "version": 1,
+  "cards": [
+    {
+      "id": "otorrino.vppb",
+      "title": "Vertigem posicional paroxística benigna · VPPB",
+      "version": 1,
+      "category": "Otorrinolaringologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Giro ao mudar de posição",
+          "body": "Na VPPB, uma mudança na posição da cabeça desencadeia uma sensação breve de rotação. Virar na cama, deitar ou olhar para cima são gatilhos frequentes.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Cristais no labirinto",
+          "body": "Pequenos cristais de cálcio podem sair do utrículo e entrar em um canal semicircular. Quando a cabeça muda de posição, o movimento das partículas altera o sinal de rotação enviado ao cérebro.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Duração de cada crise",
+          "body": "Pergunte quanto tempo o giro persiste após a cabeça parar. Na apresentação típica, dura menos de um minuto e pode vir acompanhado de náusea. As crises podem se repetir.",
+          "sources": [
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Canal posterior",
+          "body": "Na manobra de Dix-Hallpike, a reprodução de vertigem com nistagmo torsional e componente vertical para cima aponta para VPPB do canal posterior. O examinador observa a direção dos movimentos oculares.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Quando ampliar a investigação",
+          "body": "Vertigem contínua ou sintomas neurológicos fogem do padrão habitual. Fraqueza súbita em um lado do corpo ou dificuldade repentina para falar exigem avaliação imediata por possível AVC.",
+          "sources": [
+            "p",
+            "e",
+            "s"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Reposicionar as partículas",
+          "body": "Na VPPB do canal posterior, um profissional treinado pode realizar uma manobra de reposicionamento, como a de Epley. A escolha da manobra depende do canal envolvido e das limitações físicas da pessoa.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Risco de quedas",
+          "body": "A avaliação deve considerar equilíbrio, mobilidade, quedas prévias e disponibilidade de ajuda em casa. Esses dados orientam as medidas de segurança e a necessidade de apoio.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Checar a resolução",
+          "body": "A diretriz recomenda reavaliar em até um mês após observação ou tratamento. Sintomas persistentes pedem nova avaliação do canal envolvido e de outras causas vestibulares ou centrais.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher sente o quarto girar por segundos ao virar na cama. O teste de Dix-Hallpike provoca vertigem e nistagmo torsional para cima. Qual medida trata o mecanismo mais provável?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O padrão sugere VPPB do canal posterior. A manobra de Epley conduz as partículas para fora do canal por uma sequência de posições da cabeça orientada pelo profissional.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Clinical Practice Guideline. Benign Paroxysmal Positional Vertigo (Update). Otolaryngol Head Neck Surg. 2017. PMID 28248609.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28248609/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "Johns Hopkins Medicine · Benign Paroxysmal Positional Vertigo (BPPV)",
+          "url": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/benign-%20paroxysmal-positional-vertigo-bppv",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "e",
+          "citation": "Johns Hopkins Medicine · Order Wisely. Vertigo",
+          "url": "https://www.hopkinsmedicine.org/imaging/provider-information/order-wisely/vertigo",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "s",
+          "citation": "Ministério da Saúde · Acidente vascular cerebral (AVC) no adulto",
+          "url": "https://linhasdecuidado.saude.gov.br/portal/acidente-vascular-cerebral-%28AVC%29-no-adulto/sou-paciente",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/",
+          "accessed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "otorrino.epistaxe",
+      "title": "Epistaxe · primeiros cuidados e sinais de alarme",
+      "version": 1,
+      "category": "Otorrinolaringologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Avaliar a gravidade",
+          "body": "Epistaxe é o sangramento que se origina no nariz. Antes de tentar localizar a fonte, é importante reconhecer perda abundante, dificuldade para respirar, fraqueza ou tontura.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Mucosa vulnerável",
+          "body": "Vasos da parte anterior do nariz podem sangrar após pequenos traumas na mucosa. Ressecamento, manipulação das narinas e assoar o nariz com força são gatilhos comuns.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "História do episódio",
+          "body": "Pergunte há quanto tempo o nariz sangra, se houve trauma, de qual lado começou e se o problema é recorrente. Registre anticoagulantes e histórico pessoal ou familiar de sangramento.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Procurar o ponto de origem",
+          "body": "Após os cuidados iniciais, a rinoscopia anterior ajuda a localizar o vaso. Episódios recorrentes do mesmo lado ou persistência após intervenções podem indicar endoscopia nasal.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Fatores locais e sistêmicos",
+          "body": "Além de lesões da mucosa, considere alterações da coagulação. Sangramentos repetidos dos dois lados e história familiar de epistaxe justificam avaliar telangiectasia hemorrágica hereditária.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Compressão inicial",
+          "body": "Em sangramento leve, a pessoa deve sentar, inclinar o corpo para a frente e comprimir a parte macia do nariz logo acima das narinas por 10 a 15 minutos seguidos, respirando pela boca.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Emergência",
+          "body": "Sangramento abundante, falta de ar, fraqueza, tontura ou trauma na cabeça exigem atendimento de emergência imediato. Se o sangramento persistir após 10 a 15 minutos de compressão, procure a emergência.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Após o controle",
+          "body": "Nas primeiras 24 horas, evite assoar ou manipular o nariz e fazer esforço físico intenso. Sangramentos frequentes merecem avaliação médica para identificar a causa e prevenir novos episódios.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um adulto estável, sem trauma, tem sangramento nasal leve há um minuto. Qual é a técnica inicial de compressão indicada?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Sentar e inclinar o corpo para a frente enquanto se comprime continuamente a parte macia do nariz por 10 a 15 minutos. A pressão atua sobre a região anterior, local frequente do sangramento.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Clinical Practice Guideline. Nosebleed (Epistaxis). Otolaryngol Head Neck Surg. 2020. PMID 31910111.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31910111/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "NHS · Nosebleed",
+          "url": "https://www.nhs.uk/conditions/nosebleed/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/",
+          "accessed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "otorrino.rinite",
+      "title": "Rinite alérgica · sintomas e exposições",
+      "version": 1,
+      "category": "Otorrinolaringologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Espirros, coceira e coriza",
+          "body": "Espirros em sequência, prurido nasal, coriza clara e obstrução sugerem rinite alérgica. Olhos que coçam e lacrimejam reforçam a suspeita de alergia.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Resposta ao alérgeno",
+          "body": "Em pessoas sensibilizadas, o contato com um alérgeno desencadeia inflamação nasal mediada por anticorpos IgE. Pólen, ácaros, fungos e partículas de animais estão entre os possíveis gatilhos.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Relacionar tempo e ambiente",
+          "body": "Pergunte se os sintomas aparecem em determinada estação, ao entrar em casa, perto de animais ou no trabalho. A repetição do padrão após uma exposição específica ajuda a selecionar o que investigar.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Quando testar",
+          "body": "A história e o exame orientam o diagnóstico. Teste cutâneo ou pesquisa de IgE específica pode ajudar quando há dúvida, resposta insuficiente ao tratamento inicial ou necessidade de identificar o alérgeno.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Quadros semelhantes",
+          "body": "Resfriados também causam coriza e obstrução. Variações de temperatura e umidade podem provocar rinite não alérgica. A coceira nasal e ocular que reaparece após uma exposição favorece alergia.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Escolher conforme o sintoma",
+          "body": "Reduzir a exposição a gatilhos relevantes pode ajudar. Corticoides intranasais são uma opção quando os sintomas afetam a qualidade de vida. Anti-histamínicos de segunda geração podem aliviar coceira e espirros.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Condições associadas",
+          "body": "Vale investigar asma, conjuntivite e alterações do sono. Piora da asma junto com sintomas nasais requer avaliação médica e revisão do controle das duas condições.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Reavaliar o controle",
+          "body": "Na revisão, pergunte se houve melhora do sono e das atividades diárias. Se o controle seguir insuficiente, reavalie o diagnóstico e discuta investigação alérgica e eventual imunoterapia com o especialista.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma estudante espirra e sente coceira nasal e ocular minutos após visitar uma casa com gatos. A coriza é clara e o quadro se repete a cada visita. Qual hipótese melhor explica esse padrão?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A repetição logo após a exposição, com prurido nasal e ocular, favorece rinite alérgica. Confirmar qual alérgeno é responsável exige correlacionar a história com testes quando indicados.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Clinical practice guideline. Allergic rhinitis. Otolaryngol Head Neck Surg. 2015. PMID 25644617.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25644617/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "NHS · Allergic rhinitis",
+          "url": "https://www.nhs.uk/conditions/allergic-rhinitis/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/",
+          "accessed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "otorrino.otite-externa",
+      "title": "Otite externa aguda · dor ao tocar a orelha",
+      "version": 1,
+      "category": "Otorrinolaringologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Inflamação no canal auditivo",
+          "body": "A otite externa aguda costuma provocar dor, coceira e sensação de ouvido cheio. Pressionar o trago, a pequena saliência diante da entrada do canal, ou tracionar a orelha pode intensificar a dor.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Barreira de proteção",
+          "body": "O cerume protege a pele do canal auditivo. Umidade persistente e pequenos traumas ao limpar o ouvido podem prejudicar essa barreira e favorecer infecção, frequentemente bacteriana.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Da piscina à consulta",
+          "body": "Pergunte sobre natação, uso de hastes flexíveis, secreção e queda de audição. Também importa saber se há diabetes, imunossupressão, tubo de ventilação ou perfuração timpânica conhecida.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Examinar o canal e o tímpano",
+          "body": "Na otoscopia, procure edema, vermelhidão e secreção no canal externo. Verificar a integridade da membrana timpânica é importante para orientar a escolha segura do tratamento tópico.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Localizar a inflamação",
+          "body": "A otite média envolve estruturas atrás do tímpano. Dor à mobilização da orelha com edema do canal favorece otite externa. Dermatite também pode causar coceira e descamação do canal.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Tratamento da forma simples",
+          "body": "O manejo da forma difusa não complicada combina controle da dor e terapia tópica. Se houver perfuração timpânica conhecida ou suspeita, a equipe deve escolher uma preparação sem potencial ototóxico.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Extensão e vulnerabilidade",
+          "body": "Inflamação além do canal, diabetes ou imunossupressão podem mudar a conduta. Dor persistente intensa e tecido de granulação em pessoa com diabetes levantam suspeita de otite externa necrosante e exigem avaliação urgente.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Retorno e prevenção",
+          "body": "Sem melhora em 48 a 72 horas, reavalie o diagnóstico e a chegada do medicamento ao canal. Para reduzir recorrências, evite introduzir objetos no ouvido e mantenha o canal seco durante a recuperação.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Após nadar, um adulto saudável apresenta dor ao pressionar o trago e edema restrito ao canal auditivo. O tímpano está íntegro. Qual é a abordagem inicial da otite externa difusa não complicada?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A equipe deve orientar tratamento tópico e controle da dor. Antibióticos sistêmicos ficam reservados para situações como extensão além do canal ou fatores específicos de risco.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Clinical practice guideline. Acute otitis externa. Otolaryngol Head Neck Surg. 2014. PMID 24491310.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24491310/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "American Family Physician · Acute Otitis Externa. Rapid Evidence Review",
+          "url": "https://www.aafp.org/pubs/afp/issues/2023/0200/acute-otitis-externa.html",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/",
+          "accessed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "otorrino.surdez-subita",
+      "title": "Surdez súbita · perda auditiva neurossensorial",
+      "version": 1,
+      "category": "Otorrinolaringologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Ouvido tampado de repente",
+          "body": "Uma queda auditiva súbita, em geral de um lado, pode ser percebida ao acordar ou ao usar o telefone. A perda pode vir com zumbido, sensação de ouvido tampado ou tontura e requer avaliação médica imediata.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Onde está a alteração?",
+          "body": "Na perda neurossensorial, a alteração envolve a orelha interna ou a via neural auditiva. Na perda condutiva, há dificuldade na transmissão do som pela orelha externa ou média.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Perguntas que mudam a avaliação",
+          "body": "Determine quando a pessoa ouviu normalmente pela última vez, se a perda envolve um ou ambos os ouvidos, se houve episódios anteriores e se há sintomas neurológicos associados.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Confirmar por audiometria",
+          "body": "O exame inicial procura causas condutivas. Solicita-se audiometria o quanto antes para caracterizar o tipo e a intensidade da perda. A audiometria tonal mede os sons mais fracos percebidos em diferentes frequências.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Cuidado com explicações comuns",
+          "body": "Cerume ou líquido atrás do tímpano podem reduzir a audição. A sensação de pressão também pode ocorrer na perda neurossensorial súbita. Uma otoscopia normal não exclui alteração da orelha interna.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Tempo para discutir tratamento",
+          "body": "Na perda neurossensorial súbita idiopática, a equipe pode oferecer corticosteroides precocemente após discutir benefícios, riscos e incertezas. A avaliação especializada é urgente mesmo quando a causa ainda é desconhecida.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Sinais adicionais",
+          "body": "Perda bilateral, recorrência e sinais neurológicos focais mudam a investigação. Alteração súbita da fala ou fraqueza de um lado do corpo exige atendimento de emergência por possível AVC.",
+          "sources": [
+            "p",
+            "s"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Acompanhar a recuperação",
+          "body": "A equipe repete a audiometria ao final do tratamento e novamente em até seis meses. Se persistirem perda auditiva ou zumbido, discute reabilitação e estratégias para melhorar a comunicação.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um adulto acorda com grande redução da audição de um lado e zumbido recente. A otoscopia não mostra cerume nem líquido atrás do tímpano. Qual é a prioridade?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "É preciso avaliação médica imediata e audiometria o quanto antes por possível perda neurossensorial súbita. A aparência normal do canal e do tímpano não permite descartar essa emergência.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Clinical Practice Guideline. Sudden Hearing Loss (Update). Otolaryngol Head Neck Surg. 2019. PMID 31369359.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31369359/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "NIDCD · Sudden Deafness",
+          "url": "https://www.nidcd.nih.gov/health/sudden-deafness",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "s",
+          "citation": "Ministério da Saúde · Acidente vascular cerebral (AVC) no adulto",
+          "url": "https://linhasdecuidado.saude.gov.br/portal/acidente-vascular-cerebral-%28AVC%29-no-adulto/sou-paciente",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/",
+          "accessed": "2026-12-29"
+        }
+      ]
+    }
+  ]
+}

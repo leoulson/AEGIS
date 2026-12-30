@@ -1,0 +1,1019 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.urologia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "urologia.hpb",
+      "title": "Hiperplasia prostática benigna · sintomas urinários",
+      "version": 1,
+      "category": "Urologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Quando a micção muda",
+          "body": "A hiperplasia prostática benigna (HPB) pode dificultar o início da micção e enfraquecer o jato. Alguns homens percebem sobretudo urgência e necessidade de levantar à noite para urinar.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Próstata e uretra",
+          "body": "A uretra atravessa a próstata logo abaixo da bexiga. O crescimento do tecido prostático pode estreitar essa passagem e aumentar o esforço necessário para esvaziar a bexiga.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Quanto os sintomas incomodam?",
+          "body": "Perguntar sobre interrupções do sono, esforço para urinar e sensação de esvaziamento incompleto ajuda a estimar o impacto. O volume da próstata por si só prevê mal a intensidade das queixas.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação inicial",
+          "body": "História clínica, revisão dos medicamentos, exame físico e análise de urina orientam a investigação. O questionário IPSS registra a intensidade dos sintomas e ajuda a acompanhar sua evolução.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outras causas de jato fraco",
+          "body": "Infecção, prostatite e câncer de próstata podem produzir queixas semelhantes. A presença de sangue na urina merece investigação mesmo quando a próstata já está aumentada.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Escolha compartilhada",
+          "body": "Se o incômodo for pequeno e não houver complicações, a equipe pode propor observação e ajustes na rotina, como reduzir a cafeína. Maior impacto pode justificar medicamentos ou procedimentos.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Quando procurar ajuda imediata",
+          "body": "A incapacidade de urinar, dor intensa no baixo ventre ou sintomas urinários com febre e calafrios exigem atendimento imediato.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Rever a evolução",
+          "body": "No acompanhamento, compare sintomas e qualidade de vida com a avaliação inicial. Infecções recorrentes ou retenção urinária mudam a avaliação das complicações.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um homem de 67 anos tem discreto aumento prostático ao ultrassom e relata jato fraco que o incomoda muito. Qual informação deve orientar a avaliação da gravidade dos sintomas?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A intensidade das queixas e seu impacto na rotina, registrados com uma escala como o IPSS, ajudam a estimar a gravidade. Mesmo um aumento discreto pode causar sintomas relevantes.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Benign Prostatic Hyperplasia. Rapid Evidence Review. Am Fam Physician. 2023. PMID 37327163.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37327163/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "NIDDK · Enlarged Prostate (Benign Prostatic Hyperplasia)",
+          "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/prostate-problems/enlarged-prostate-benign-prostatic-hyperplasia",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/",
+          "accessed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "urologia.retencao",
+      "title": "Retenção urinária · esvaziamento da bexiga",
+      "version": 1,
+      "category": "Urologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Bexiga que não esvazia",
+          "body": "A retenção urinária pode surgir de repente, com incapacidade de urinar e dor intensa, ou evoluir gradualmente, com pouca percepção de que sobrou urina após a micção.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Duas vias para a retenção",
+          "body": "A saída da urina pode estar obstruída ou o músculo da bexiga pode contrair com força insuficiente. Os dois mecanismos podem coexistir.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Pistas na história",
+          "body": "Pergunte sobre o último jato habitual, pequenas micções repetidas e perdas involuntárias. Cirurgia recente, constipação, doenças neurológicas e novos medicamentos ajudam a explicar o quadro.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Confirmar a distensão",
+          "body": "O exame abdominal e a avaliação neurológica orientam a investigação. Quando a pessoa consegue urinar, medir o resíduo pós-miccional por ultrassom ajuda a avaliar o esvaziamento.",
+          "sources": [
+            "p",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Localizar o problema",
+          "body": "Aumento prostático e estreitamento uretral dificultam a saída. Neuropatia diabética pode comprometer a contração da bexiga. A história e o exame ajudam a separar essas causas.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Prioridade na forma aguda",
+          "body": "A retenção aguda requer atendimento de emergência. A equipe avalia a segurança da via de acesso e providencia a drenagem imediata da bexiga por profissional habilitado.",
+          "sources": [
+            "p",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Quando ainda sai urina",
+          "body": "Na forma crônica, a pessoa pode eliminar pequenas quantidades ou ter perdas por transbordamento. A persistência de urina na bexiga favorece infecções e pode comprometer os rins.",
+          "sources": [
+            "p",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Depois da drenagem",
+          "body": "A equipe revê possíveis fatores precipitantes, avalia a função renal quando indicado e planeja nova tentativa de micção. Falha nessa tentativa ou sintomas persistentes justificam avaliação urológica.",
+          "sources": [
+            "p",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Após uma cirurgia, um adulto sente forte vontade de urinar há horas e não elimina urina. O baixo ventre está doloroso e distendido. Qual é a prioridade?",
+          "sources": [
+            "p",
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O quadro sugere retenção aguda. É preciso atendimento de emergência para avaliar e descomprimir a bexiga com segurança enquanto se investiga a causa.",
+          "sources": [
+            "p",
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Urinary Retention in Adults. Evaluation and Initial Management. Am Fam Physician. 2018. PMID 30277739.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30277739/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "NIDDK · Symptoms & Causes of Urinary Retention",
+          "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-retention/symptoms-causes",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "e",
+          "citation": "American Family Physician · Urinary Retention in Adults. Evaluation and Initial Management",
+          "url": "https://www.aafp.org/pubs/afp/issues/2018/1015/p496.html",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/",
+          "accessed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "urologia.hematuria",
+      "title": "Hematúria · sangue visível ou microscópico",
+      "version": 1,
+      "category": "Urologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Sangue na urina",
+          "body": "Na hematúria macroscópica, a urina pode ficar rosada, vermelha ou castanha. Na microscópica, o exame detecta hemácias mesmo quando a cor parece habitual.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Origem do sangramento",
+          "body": "As hemácias podem entrar na urina nos rins ou ao longo do trato urinário. Uma pequena quantidade de sangue já pode alterar a cor. Coágulos podem bloquear a passagem de urina.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "O que perguntar",
+          "body": "Dor no flanco, ardor, febre, exercício intenso recente e possível contaminação menstrual orientam a investigação. Vale perguntar sobre tabagismo e episódios prévios de sangue visível.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Confirmar a hematúria",
+          "body": "Uma fita reagente positiva para sangue pede confirmação por microscopia em amostra adequada. A avaliação inclui história, exame físico e função renal para orientar a investigação.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Da infecção ao tumor",
+          "body": "Infecção urinária, cálculos, doença glomerular e tumores do trato urinário estão entre as causas. Alguns alimentos e medicamentos também podem mudar a cor da urina.",
+          "sources": [
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Investigação conforme o risco",
+          "body": "Na micro-hematúria, a probabilidade de doença urológica relevante orienta a escolha entre repetir o exame e investigar com cistoscopia e imagem do trato urinário superior.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Quando a cor muda",
+          "body": "Sangue visível na urina exige avaliação médica urgente, mesmo em um único episódio indolor. Incapacidade de urinar associada a coágulos exige atendimento de emergência.",
+          "sources": [
+            "g",
+            "e",
+            "u"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Após uma causa transitória",
+          "body": "Quando a hematúria foi atribuída a uma infecção urinária, é importante repetir a análise microscópica após o tratamento para confirmar que o sangramento desapareceu.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um homem de 62 anos com histórico de tabagismo viu sangue na urina ontem, sem dor. Hoje a cor está normal. Qual é o próximo passo?",
+          "sources": [
+            "p",
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O episódio de sangue visível requer avaliação médica urgente. A resolução espontânea e a ausência de dor não excluem doença urológica importante. O tabagismo aumenta a preocupação com tumor urotelial.",
+          "sources": [
+            "p",
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Updates to Microhematuria. AUA/SUFU Guideline (2025). J Urol. 2025. PMID 40013563.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40013563/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "NIDDK · Hematuria (Blood in the Urine)",
+          "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/hematuria-blood-urine",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "e",
+          "citation": "NHS · Blood in urine",
+          "url": "https://www.nhs.uk/symptoms/blood-in-urine/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "u",
+          "citation": "NIDDK · Symptoms & Causes of Urinary Retention",
+          "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-retention/symptoms-causes",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/",
+          "accessed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "urologia.torcao",
+      "title": "Torção testicular · dor escrotal súbita",
+      "version": 1,
+      "category": "Urologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Uma emergência cirúrgica",
+          "body": "Dor intensa e abrupta em um lado do escroto, sobretudo com náuseas ou vômitos, exige avaliação de emergência por possível torção testicular. Também pode ocorrer em adultos.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "O cordão espermático",
+          "body": "A rotação do cordão espermático compromete primeiro a drenagem venosa. Com o aumento do edema e a redução do fluxo arterial, o testículo sofre isquemia.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Posição e reflexo",
+          "body": "O testículo pode estar elevado ou horizontal. A ausência do reflexo cremastérico reforça a suspeita. Um reflexo presente ainda permite a possibilidade de torção.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "O papel do Doppler",
+          "body": "Quando há dúvida, a ultrassonografia com Doppler ajuda a avaliar o fluxo sanguíneo. Se a história e o exame sugerem fortemente torção, esperar pela imagem pode atrasar a cirurgia.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outras causas de escroto agudo",
+          "body": "Sintomas urinários e sensibilidade no epidídimo podem sugerir epididimite. Dor localizada no polo superior pode acompanhar a torção do apêndice testicular. Os achados podem se sobrepor.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Acionamento da cirurgia",
+          "body": "A suspeita clínica forte exige avaliação cirúrgica imediata para exploração escrotal. A equipe corrige a torção, avalia a viabilidade do testículo e decide sobre a fixação testicular.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Tempo e viabilidade",
+          "body": "A chance de preservar o testículo diminui com a duração da isquemia. Mesmo uma apresentação tardia exige avaliação de emergência, pois a viabilidade varia entre pacientes.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Quando a dor desaparece",
+          "body": "Crises abruptas que cedem sozinhas podem refletir torção intermitente. O exame entre episódios pode parecer normal. A história merece avaliação urológica e nova dor súbita exige atendimento imediato.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um jovem de 20 anos apresenta dor escrotal unilateral súbita, vômitos e testículo elevado, com reflexo cremastérico ausente. O Doppler só estará disponível em horas. Qual é a prioridade?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O conjunto indica alta suspeita de torção testicular. A equipe deve acionar imediatamente a avaliação cirúrgica, sem aguardar a disponibilidade do Doppler.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Testicular torsion. Diagnosis, evaluation, and management. Am Fam Physician. 2013. PMID 24364548.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24364548/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "American Family Physician · Testicular Torsion. Diagnosis, Evaluation, and Management",
+          "url": "https://www.aafp.org/pubs/afp/issues/2013/1215/p835.html",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/",
+          "accessed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "urologia.incontinencia",
+      "title": "Incontinência urinária na mulher · esforço e urgência",
+      "version": 1,
+      "category": "Urologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Não substitui avaliação ou prescrição individual. Em emergência no Brasil, ligue 192.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Entender a perda de urina",
+          "body": "A incontinência urinária é a perda involuntária de urina. Perguntar o que acontecia imediatamente antes da perda ajuda a identificar o padrão e o impacto nas atividades diárias.",
+          "sources": [
+            "p",
+            "g",
+            "ss"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Entender o mecanismo"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigar"
+            },
+            {
+              "target": "manejo",
+              "label": "Revisar o manejo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Esforço e urgência",
+          "body": "Na incontinência de esforço, a elevação da pressão abdominal supera a capacidade de fechamento da uretra. Na de urgência, a perda acompanha uma vontade súbita e difícil de adiar.",
+          "sources": [
+            "p",
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "O padrão misto",
+          "body": "Tosse, riso e exercício podem provocar perdas por esforço. Quando a mesma pessoa também perde urina a caminho do banheiro após urgência súbita, o padrão pode ser misto.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Diário e exame",
+          "body": "Um diário miccional registra líquidos, horários, perdas e gatilhos. Análise de urina, exame pélvico e observação de perda ao tossir ajudam a esclarecer o quadro.",
+          "sources": [
+            "p",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Causas reversíveis",
+          "body": "Infecção urinária, medicamentos, constipação e dificuldade de chegar ao banheiro podem contribuir. Jato fraco com sensação de esvaziamento incompleto pede avaliação de retenção.",
+          "sources": [
+            "p",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Medidas iniciais",
+          "body": "Treino orientado dos músculos do assoalho pélvico ajuda nas perdas por esforço. O treino vesical pode ajudar quando predomina urgência. O plano considera as preferências da paciente.",
+          "sources": [
+            "p",
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Sinais para aprofundar a avaliação",
+          "body": "Sangue na urina, dificuldade persistente de esvaziamento ou suspeita de fístula exigem investigação adicional. A equipe pode indicar avaliação especializada.",
+          "sources": [
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Avaliar a resposta",
+          "body": "Compare a frequência de perdas no diário e o impacto nas atividades que a paciente deseja retomar. Persistência de sintomas justifica rever o tipo de incontinência e as opções de tratamento.",
+          "sources": [
+            "p",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher relata escapes de urina ao tossir e durante a corrida. Nega vontade súbita de urinar antes das perdas e não refere dificuldade de esvaziamento. Qual padrão é mais provável?",
+          "sources": [
+            "p",
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A relação com aumento da pressão abdominal sugere incontinência urinária de esforço. O relato não traz episódios precedidos de urgência que apontariam para um componente misto.",
+          "sources": [
+            "p",
+            "g",
+            "e"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Rever o caso"
+            },
+            {
+              "target": "inicio",
+              "label": "Voltar ao roteiro"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Evaluation and management of female urinary incontinence. Can J Urol. 2021. PMID 34453426.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34453426/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "g",
+          "citation": "NHS · Urinary incontinence",
+          "url": "https://www.nhs.uk/conditions/urinary-incontinence/",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "e",
+          "citation": "American Family Physician · Urinary Incontinence in Women. Evaluation and Management",
+          "url": "https://www.aafp.org/afp/2019/0915/p339",
+          "accessed": "2026-12-29"
+        },
+        {
+          "id": "ss",
+          "citation": "SAMU 192 — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/",
+          "accessed": "2026-12-29"
+        }
+      ]
+    }
+  ]
+}

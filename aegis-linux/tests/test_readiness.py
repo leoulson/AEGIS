@@ -14,6 +14,22 @@ from aegis import readiness, updates, wifi
 
 
 class ReadinessTests(unittest.TestCase):
+    def test_microsd_snapshot_is_bounded_and_has_no_identifiers(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "AEGIS.TXT"
+            unavailable = readiness.micro_sd_at_boot(path)
+            self.assertIn("Sem dados", unavailable["estado"])
+            for value, expected in (("1", True), ("0", False), ("?", None)):
+                path.write_text(f"OS | microSD mmcblk0, 16000 MiB, RO={value} (nao mede saude fisica)\nserial\n")
+                info = readiness.micro_sd_at_boot(path)
+                self.assertEqual(info["capacidade_mib"], 16000)
+                self.assertIs(info["bloco_somente_leitura"], expected)
+                self.assertNotIn("serial", str(info))
+            path.write_text("OS | microSD mmcblk0, serial, RO=1 (nao mede saude fisica)")
+            self.assertEqual(readiness.micro_sd_at_boot(path), unavailable)
+            path.write_text("OS | microSD mmcblk0, capacidade indisponivel, RO=? (nao mede saude fisica)")
+            self.assertIsNone(readiness.micro_sd_at_boot(path)["capacidade_mib"])
+
     def test_process_memory_is_optional(self):
         with patch.object(readiness, "read", return_value="VmHWM:  3072 kB\nVmRSS:\t2048 kB"):
             self.assertEqual(readiness.process_memory(), {"rss_mib": 2.0, "pico_mib": 3.0})
@@ -39,13 +55,14 @@ class ReadinessTests(unittest.TestCase):
             info = readiness.survey()
             self.assertEqual(info["networkmanager"],"Indisponível")
             self.assertIn("leds", info)
+            self.assertIn("microsd_no_boot", info)
             self.assertNotIn("ssid",str(info).lower())
 
     def test_review_has_every_section_and_no_signoff(self):
         rows = list(csv.reader(io.StringIO(readiness.review_csv()),delimiter=";"))[1:]
-        self.assertEqual(len(rows),848)
-        self.assertEqual(len({(r[4],r[6]) for r in rows}),848)
-        self.assertEqual(len({r[4] for r in rows}),80)
+        self.assertEqual(len(rows),1048)
+        self.assertEqual(len({(r[4],r[6]) for r in rows}),1048)
+        self.assertEqual(len({r[4] for r in rows}),100)
         for r in rows:
             self.assertIn("https://",r[9])
             self.assertEqual(r[10: ],["pending","","","",""])

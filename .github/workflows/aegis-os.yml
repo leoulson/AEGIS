@@ -2,7 +2,7 @@ name: AEGIS OS · Raspberry Pi 1 Model B+
 on:
   workflow_dispatch:
   push:
-    branches: [codex/aegis-os-0.4.7]
+    branches: [codex/aegis-os-0.4.8]
 permissions:
   contents: read
   id-token: write
@@ -41,13 +41,23 @@ jobs:
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-path: |
-            dist/AEGIS-OS-0.4.7-Pi1Bplus-armhf.img.xz
+            dist/AEGIS-OS-0.4.8-Pi1Bplus-armhf.img.xz
             downloads/AEGIS-Linux-atualizado.zip
             downloads/update.json
       - uses: actions/upload-artifact@v4
         with:
-          name: AEGIS-OS-0.4.7-Pi1Bplus-armhf
+          name: AEGIS-OS-0.4.8-Pi1Bplus-armhf
           path: dist/
           if-no-files-found: error
           compression-level: 0
+          retention-days: 14
+      - name: Iniciar a cópia do AEGIS OS no laboratório ARMv6
+        run: |
+          sudo apt-get install --no-install-recommends -y qemu-system-arm device-tree-compiler
+          bash os/emulation/run.sh dist/AEGIS-OS-0.4.8-Pi1Bplus-armhf.img.xz 0.4.8 103
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AEGIS-OS-0.4.8-serial
+          path: reports/
           retention-days: 14

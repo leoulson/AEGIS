@@ -75,6 +75,20 @@ def exercise(library, study, expected):
         stats = study.read(db, "reviews")
         check(sum(g["correct"] for g in stats["categories"]) == 1, "review count mismatch")
         report("reopened=OK favorite=OK grade=OK")
+        if expected == 103:
+            from aegis import clinical, practice, notebook
+            check(len(clinical.tools()) == 8, "tools missing")
+            check("22,22" in clinical.calculate("imc", dict(age="30", weight="72", height="180")), "IMC")
+            bank = practice.overview(db)
+            check(bank["total"] == 50 and len(bank["areas"]) == 20, "question bank")
+            test = practice.start(db, limit=1)
+            check(practice.finish(db, test["session"], [None], 7)["score"] == 0, "empty answer")
+            notebook.save(db, key, "Exercício", "Revisar", 7)
+            snapshot = Path(tmp) / "backup.sqlite3"
+            library.snapshot(db, snapshot)
+            check(notebook.read(snapshot)["goal"] == 7, "study goal lost")
+            check(len(practice.overview(snapshot)["errors"]) == 1, "mistake history lost")
+            report("questions=50 areas=20 calculators=8 IMC=OK exam=OK notebook=OK backup=OK")
 
 
 def main():

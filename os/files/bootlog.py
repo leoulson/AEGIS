@@ -39,6 +39,27 @@ ADVICE = {
 }
 
 
+def micro_sd(sysfs=Path("/sys/class")):
+    """Read only fixed sysfs fields. Block flags cannot attest to media health."""
+    device = sysfs/"block/mmcblk0"
+
+    def field(path):
+        try:
+            with (device/path).open("rb") as stream:
+                return stream.readline(32).strip()
+        except OSError:
+            return b""
+
+    if field("device/type") not in (b"SD", b"SDcombo"):
+        return "microSD sem dados SD em mmcblk0"
+    sectors = field("size")
+    # Linux exports the size in sectors of 512 bytes, even with larger blocks.
+    capacity = (f"{int(sectors) // 2048} MiB" if re.fullmatch(rb"[1-9][0-9]{0,14}", sectors)
+                else "capacidade indisponivel")
+    mode = {b"1": "RO=1", b"0": "RO=0"}.get(field("ro"), "RO=?")
+    return f"microSD mmcblk0, {capacity}, {mode} (nao mede saude fisica)"
+
+
 def video(sysfs=Path("/sys/class")):
     """Snapshot kernel-reported connector state, without EDID or device IDs."""
     def read(file):
@@ -133,11 +154,15 @@ def summary(path):
     return "\n".join(result)
 
 
-def memory():
-    with open("/proc/meminfo") as source:
-        for line in source:
-            if line.startswith("MemAvailable:"):
-                return int(line.split()[1]) // 1024
+def memory(path=Path("/proc/meminfo")):
+    try:
+        with path.open("rb") as source:
+            for line in source:
+                match = re.fullmatch(rb"MemAvailable:\s+([0-9]{1,15})\s+kB\s*", line)
+                if match:
+                    return int(match[1]) // 1024
+    except OSError:
+        pass
     return -1
 
 
@@ -175,7 +200,7 @@ def events(pipe, run=RUN, state=STATE, boot=BOOT):
             current.replace(state/"ANTERIOR.TXT")
     except OSError as exc:
         print("Falha ao preservar registro anterior", exc, flush=True)
-    header = "AEGIS OS 0.4.7 | " + platform.machine() + " | segundos desde o boot | " + video()
+    header = "AEGIS OS 0.4.8 | " + platform.machine() + " | segundos desde o boot | " + video() + " | " + micro_sd()
     lines = deque(maxlen=32)
     data = (header + "\r\n").encode("ascii")
     event = "BOOT"

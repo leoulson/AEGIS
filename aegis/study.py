@@ -22,6 +22,10 @@ def migrate(db):
     db.execute("""CREATE TABLE IF NOT EXISTS study_progress (
         doc TEXT PRIMARY KEY, digest TEXT NOT NULL, grade TEXT NOT NULL)""")
     reviews.migrate(db)
+    from . import practice
+    practice.migrate(db)
+    from . import notebook
+    notebook.migrate(db)
     db.execute("""CREATE TABLE IF NOT EXISTS study_organizer (
         doc TEXT PRIMARY KEY REFERENCES documents(id) ON DELETE CASCADE,
         folder TEXT NOT NULL DEFAULT '', review INTEGER NOT NULL CHECK(review IN (0,1)))""")
