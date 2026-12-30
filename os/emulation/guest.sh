@@ -8,4 +8,8 @@ for i in $(seq 1 125); do
     sleep 1
 done
 if [[ -r $log ]]; then cat "$log"; fi
+for dev in /dev/dri/card* /dev/fb*; do if [[ -c $dev ]]; then echo "AEGIS-LAB VIDEO $dev"; fi; done
+for trace in "$HOME/.local/share/xorg/Xorg.0.log" /var/log/Xorg.0.log; do
+    if [[ -r $trace ]]; then grep -F "(EE)" "$trace" | tail -12 || true; fi
+done
 echo 'AEGIS-LAB FINISHED'

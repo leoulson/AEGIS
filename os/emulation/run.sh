@@ -34,7 +34,7 @@ cd "$out"
 # confined to the external device tree, never the one on the microSD.
 pm=$(fdtget -l bplus.dtb /soc | grep '@7e100000$' | head -1)
 echo "Virtual machine only: disable /soc/$pm" >> "$reports/qemu.txt"
-fdtput -t s bplus.dtb "/soc/$pm" status disabled
+sudo fdtput -t s bplus.dtb "/soc/$pm" status disabled
 opts=()
 if [[ -s initramfs ]]; then opts=(-initrd initramfs); fi
 # The guest receives no host network, host disks, shared folders or credentials.
