@@ -26,6 +26,8 @@ def migrate(db):
     practice.migrate(db)
     from . import notebook
     notebook.migrate(db)
+    from . import learning
+    learning.migrate(db)
     db.execute("""CREATE TABLE IF NOT EXISTS study_organizer (
         doc TEXT PRIMARY KEY REFERENCES documents(id) ON DELETE CASCADE,
         folder TEXT NOT NULL DEFAULT '', review INTEGER NOT NULL CHECK(review IN (0,1)))""")
@@ -204,7 +206,16 @@ def change(path, body):
         db.execute("BEGIN IMMEDIATE")
         if action == "settings" and set(body) == {"action", "value"} and valid(body["value"]):
             db.execute("INSERT OR REPLACE INTO study_settings VALUES (1,?)", (json.dumps(body["value"]),))
+            if not body["value"]["remember"]:
+                db.execute("DELETE FROM search_terms")
+        elif action == "reading-time" and set(body) == {"action", "seconds"}:
+            from . import learning
+            learning.reading_time(db, body["seconds"])
+        elif action == "search" and set(body) == {"action", "term"}:
+            from . import learning
+            learning.remember(db, body["term"])
         elif action == "clear" and len(body) == 1:
+            db.execute("DELETE FROM search_terms")
             db.execute("DELETE FROM recent_reads")
             db.execute("DELETE FROM reading_positions")
         elif (action == "organize" and set(body) == {"action", "id", "folder", "review"}

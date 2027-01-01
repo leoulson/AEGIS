@@ -22,6 +22,19 @@ root="$out/root"
 test "$(cat "$root/etc/aegis/image-version")" = "$2"
 install -m 644 os/emulation/probe.py "$root/usr/local/lib/aegis/probe.py"
 install -m 755 os/emulation/guest.sh "$root/usr/local/lib/aegis/guest.sh"
+mode=${4:-standard}
+if [[ $2 == 0.4.9 ]]; then
+    # Only the disposable guest launches GTK with a keyboard observer.
+    session="$root/usr/local/lib/aegis/session"
+    grep -Fxq '/usr/bin/python3 "$app" --kiosk' "$session"
+    sed -i 's|^/usr/bin/python3 "$app" --kiosk$|/usr/bin/python3 -I -B /usr/local/lib/aegis/keyboard.py "$app" --kiosk|' "$session"
+    install -m 644 os/emulation/keyboard.py "$root/usr/local/lib/aegis/keyboard.py"
+    if [[ $mode == full ]]; then
+        install -m 644 os/emulation/upgrade.py "$root/usr/local/lib/aegis/upgrade.py"
+        install -d "$root/usr/local/share/aegis-lab"
+        install -m 644 "$out/media/"{previous.zip,test.pem,update.json,update.sig,AEGIS-Linux-atualizado.zip} "$root/usr/local/share/aegis-lab"
+    fi
+fi
 cat > "$root/etc/systemd/system/aegis-lab.service" <<EOF
 [Unit]
 Description=AEGIS temporary offline QEMU acceptance
@@ -34,6 +47,6 @@ WorkingDirectory=/home/aegis
 StandardOutput=tty
 TTYPath=/dev/ttyAMA0
 StandardError=inherit
-ExecStart=/usr/local/lib/aegis/guest.sh $2 $3
+ExecStart=/usr/local/lib/aegis/guest.sh $2 $3 $mode
 EOF
 ln -s ../aegis-lab.service "$root/etc/systemd/system/multi-user.target.wants/aegis-lab.service"

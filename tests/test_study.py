@@ -18,14 +18,14 @@ class StudyTests(unittest.TestCase):
         return study.change(self.path, dict(action=action, **data))
 
     def test_cases_match_acervo(self):
-        self.assertEqual(len(self.deck), 100)
-        self.assertEqual(len({c["category"] for c in self.deck}), 20)
+        self.assertEqual(len(self.deck), 120)
+        self.assertEqual(len({c["category"] for c in self.deck}), 24)
         for row in self.deck:
             self.assertTrue(row["question"] and row["answer"])
             self.assertEqual(row["status"], "pending")
             self.assertIsNone(row["grade"])
         with closing(library.connect(self.path)) as db:
-            self.assertEqual(db.execute("SELECT COUNT(*) FROM sections").fetchone()[0], 1048)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM sections").fetchone()[0], 1248)
 
     def test_progress_is_bound_to_the_studied_revision(self):
         row = self.deck[0]

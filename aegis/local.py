@@ -74,7 +74,7 @@ def session(app, database, diagnostics, updater=None, power=None, wifi=None, con
             endpoint = parts.path[len(prefix):]
             args = {k: v[0] for k, v in parse_qs(parts.query).items()}
             if self.command == "POST":
-                if (endpoint not in ("favorite", "import", "update", "power", "study", "wifi", "control", "notebook", "practice", "clinical") or self.headers.get("Origin") != origin
+                if (endpoint not in ("favorite", "import", "update", "power", "study", "wifi", "control", "learning", "notebook", "practice", "clinical") or self.headers.get("Origin") != origin
                         or self.headers.get_content_type() != "application/json"):
                     return self.reply({}, 403)
                 length = int(self.headers.get("Content-Length", 0))
@@ -85,12 +85,17 @@ def session(app, database, diagnostics, updater=None, power=None, wifi=None, con
                     try:
                         package = cards.decode(raw)
                         with library.exclusive(database.with_suffix(".lock")):
-                            changed = library.write(database, package=package)
+                            changed = library.import_cards(database, package)
                     except ValueError as error:
                         return self.reply({"error": str(error)}, 400)
                     return self.reply({"changed": changed})
                 body = json.loads(raw)
                 if not isinstance(body, dict):
+                    return self.reply({}, 400)
+                if endpoint == "learning":
+                    from . import learning
+                    if body == {"action": "export"}:
+                        return self.reply(learning.export(database))
                     return self.reply({}, 400)
                 if endpoint == "notebook":
                     from . import notebook
@@ -104,9 +109,9 @@ def session(app, database, diagnostics, updater=None, power=None, wifi=None, con
                         if endpoint == "clinical" and set(body) == {"id", "values"}:
                             return self.reply(dict(result=clinical.calculate(body["id"], body["values"])))
                         if endpoint == "practice":
-                            if body.get("action") == "start" and set(body) <= {"action", "category", "limit", "errors"}:
+                            if body.get("action") == "start" and set(body) <= {"action", "category", "limit", "errors", "focus"}:
                                 return self.reply(practice.start(database, body.get("category", ""),
-                                    body.get("limit", 5), body.get("errors", False)))
+                                    body.get("limit", 5), body.get("errors", False), body.get("focus", False)))
                             if body.get("action") == "finish" and set(body) == {"action","session","answers","seconds"}:
                                 return self.reply(practice.finish(database, body["session"], body["answers"], body["seconds"]))
                     except ValueError as error:
@@ -135,6 +140,12 @@ def session(app, database, diagnostics, updater=None, power=None, wifi=None, con
                     return self.reply(updater.request(body["action"]))
                 library.favorite(database, body.get("id"), body.get("saved"))
                 return self.reply({"ok": True})
+            if endpoint == "learning":
+                from . import learning
+                if "q" in args:
+                    with closing(library.connect(database)) as db:
+                        return self.reply(learning.search_terms(db, args["q"]))
+                return self.reply(learning.summary(database))
             if endpoint == "notebook":
                 from . import notebook
                 return self.reply(notebook.read(database))

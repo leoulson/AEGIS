@@ -28,7 +28,8 @@ BUNDLED = (DENGUE, INFECTOLOGIA, CARDIOLOGIA, PNEUMOLOGIA, ENDOCRINOLOGIA, NEURO
     DEMO.parent / area / (area + ".json")
     for area in ("reumatologia", "dermatologia", "pediatria", "psiquiatria",
                  "ginecologia", "ortopedia", "emergencia", "oftalmologia",
-                 "urologia", "otorrino", "geriatria", "mfc"))
+                 "urologia", "otorrino", "geriatria", "mfc",
+                 "oncologia", "cirurgia", "intensiva", "alergia"))
 FIELDS = ("id", "title", "category", "source", "reviewed", "body")
 
 
@@ -92,6 +93,19 @@ def write(path, *, docs=None, package=None):
             [tuple(doc[k] for k in FIELDS) for doc in docs])
         lookup.refresh(db)
     return len(docs)
+
+
+def import_cards(path, package):
+    """Install a validated editorial edition. Caller holds the catalogue lock."""
+    from . import study
+    if path.exists():
+        with closing(connect(path)) as db:
+            if lookup.exists(db, "packages"):
+                old = db.execute("SELECT * FROM packages WHERE id=?", (package["package"],)).fetchone()
+                if old and not cards.newer(old, package):
+                    return 0
+        study.backup_before_update(path)
+    return write(path, package=package)
 
 
 def inspect_db(path, *, packages=None, report=None, structural_only=False):
@@ -252,6 +266,10 @@ def snapshot(source, destination, *, structural_only=False):
                                    ("mistakes", "doc,digest"),
                                    ("learning_notes", "doc,note,highlight"),
                                    ("learning_goal", "id,goal"),
+                                   ("exam_areas", "area,attempts,correct"),
+                                   ("exam_days", "day,attempts,correct,seconds,sessions"),
+                                   ("search_terms", "seq,term"),
+                                   ("reading_days", "day,seconds"),
                                    ("study_organizer", "doc,folder,review"),
                                    ("reading_positions", "seq,doc,revision,position")):
                 if lookup.exists(copy, table):

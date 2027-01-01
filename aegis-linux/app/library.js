@@ -60,7 +60,7 @@
       body: JSON.stringify(changes)
     } : {};
     if (signal) options.signal = signal;
-    if (changes?.action === 'position') options.keepalive = true;
+    if (['position','reading-time'].includes(changes?.action)) options.keepalive = true;
     const response = await fetch(url, options);
     if (!response.ok) throw Error('Falha na consulta local.');
     return response.json();
@@ -278,6 +278,16 @@
         context += state.target ? ' · Abra pelo menu do Linux para ativar a atualização automática.'
           : ' · Esta instalação exige um pacote assinado.';
       }
+      now.dataset.pending = String(state.pending);
+      if (state.preview && !state.busy) {
+        const data = state.preview;
+        context += ' · v' + data.release + ' · ' + (data.size / 1024).toFixed(1) + ' KiB · ' +
+          (data.signed ? 'Manifesto assinado' : 'Sem assinatura oficial');
+      }
+      if (state.pending && state.size) {
+        const sign = state.signed ? 'Assinatura Ed25519 verificada' : 'Sem assinatura oficial';
+        context += ' · v' + state.release + ' · ' + (state.size / 1024).toFixed(1) + ' KiB · ' + sign;
+      }
       mode.textContent = context;
       auto.closest('label').hidden = !state.installed || Boolean(state.blocked);
       auto.checked = state.auto;
@@ -285,11 +295,11 @@
       now.disabled = !state.enabled || state.busy;
       now.setAttribute('aria-busy', String(state.busy));
       now.textContent = state.reopen ? 'Feche a janela para concluir' : state.busy ? 'Verificando…'
-        : state.pending ? 'Instalar e reabrir' : 'Atualizar AEGIS';
-      install.hidden = !state.local || state.pending || state.busy || !state.enabled;
+        : state.pending ? 'Instalar e reabrir' : state.preview ? 'Baixar' : 'Atualizar AEGIS';
+      install.hidden = !state.local || Boolean(state.preview) || state.pending || state.busy || !state.enabled;
       install.textContent = 'Instalar v' + state.version + ' no Linux';
-      stop.hidden = !state.enabled || !(state.busy || state.pending || (state.retry && !state.auto));
-      stop.textContent = state.busy ? 'Cancelar consulta' : state.pending ? (state.installed ? 'Cancelar instalação' : 'Descartar pacote') : 'Cancelar nova tentativa';
+      stop.hidden = !state.enabled || !(state.busy || state.pending || state.preview || (state.retry && !state.auto));
+      stop.textContent = state.busy ? 'Cancelar consulta' : state.pending ? (state.installed ? 'Cancelar instalação' : 'Descartar pacote') : state.preview ? 'Cancelar consulta' : 'Cancelar nova tentativa';
       const message = state.message + (state.notes ? ' Novidades · ' + state.notes : '');
       if (info.textContent !== message) info.textContent = message;
       if (state.enabled && !state.pending && (state.busy || state.auto || state.retry)) {
@@ -300,7 +310,7 @@
     async function sync(action) {
       // A background poll must not swallow a click or clear the user's choice.
       if (syncing) {
-        if (action === 'check') info.textContent = 'Consulta solicitada…';
+        if (action === 'check' || action === 'consultar') info.textContent = 'Consulta solicitada…';
         if (action !== 'tick' && (action !== 'online' || !queued)) queued = action;
         return;
       }
@@ -309,7 +319,7 @@
       const manual = !['tick','status','online'].includes(action);
       if (manual) {
         now.disabled = auto.disabled = install.disabled = stop.disabled = true;
-        if (action === 'check') {
+        if (action === 'check' || action === 'consultar') {
           info.textContent = 'Consultando o GitHub…';
           now.textContent = 'Verificando…';
         }
@@ -358,7 +368,7 @@
     back.onclick = () => dialog.close();
     stop.onclick = () => sync('cancel');
     install.onclick = () => ask(true);
-    now.onclick = () => current?.pending ? ask(false) : sync(disconnected ? 'status' : 'check');
+    now.onclick = () => current?.pending ? ask(false) : sync(disconnected ? 'status' : current?.preview ? 'check' : 'consultar');
     auto.onchange = () => sync(auto.checked ? 'enable' : 'disable');
     panel.hidden = false;
     sync('tick');
@@ -488,7 +498,12 @@
     const info = element('div', '');
     info.append(element('div', book.title, 'book-name'),
       element('p', view === 'sources' ? book.source + ' · ' + book.reviewed : book.category, 'meta'),
-      button('Ler referência →', () => openBook(book)));
+      button('Ler referência →', () => {
+        const term = search.value.trim();
+        if (!preview && term.length >= 2 && term.length <= 96)
+          request('study',{action:'search',term}).catch(() => {});
+        openBook(book);
+      }));
     if (book.status) {
       info.insertBefore(element('p', reviewLabel(book.status), 'card-review'), info.lastChild);
     }
@@ -647,11 +662,23 @@
       else buttons[Math.min(index, buttons.length - 1)]?.focus();
     }
   });
+  const hints = root.querySelector('#search-hints');
+  const suggest = async () => {
+    if (preview) return;
+    const q = search.value.trim();
+    try {
+      const rows = await request('learning?q=' + encodeURIComponent(q));
+      if (q === search.value.trim() && document.activeElement === search)
+        hints.replaceChildren(...rows.map(title => new Option(title,title)));
+    } catch { hints.replaceChildren(); }
+  };
+  search.addEventListener('focus',suggest);
+  search.addEventListener('blur',() => hints.replaceChildren());
   search.oninput = () => {
     loadingResults();
     revision++;
     clearTimeout(timer);
-    timer = setTimeout(render, 180);
+    timer = setTimeout(() => { render(); suggest(); }, 180);
   };
   if (preview) {
     status.textContent = 'Prévia HTML · exemplos e favoritos temporários. Abra pelo lançador para consultar o SQLite.';

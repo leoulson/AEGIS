@@ -26,12 +26,12 @@ class PracticeTests(TestCase):
 
     def test_complete_bank_and_correction_match_card_revisions(self):
         bank = practice.overview(self.path)
-        self.assertEqual((len(QUESTIONS), bank["total"], len(bank["areas"])), (50, 50, 20))
-        self.assertEqual(sum(area["total"] for area in bank["areas"]), 50)
+        self.assertEqual((len(QUESTIONS), bank["total"], len(bank["areas"])), (100, 100, 24))
+        self.assertEqual(sum(area["total"] for area in bank["areas"]), 100)
         deck = {c["id"]: c for c in study.read(self.path, "cards")}
-        exam = practice.start(self.path, limit=50)
+        exam = practice.start(self.path, limit=100)
         questions = exam["questions"]
-        self.assertEqual(len(questions), 50)
+        self.assertEqual(len(questions), 100)
         self.assertEqual({q["id"] for q in questions}, set(QUESTIONS))
         for question in questions:
             self.assertEqual(set(question), {"id", "question", "options"})
@@ -41,7 +41,7 @@ class PracticeTests(TestCase):
             self.assertEqual(len(set(question["options"])), 3)
         choices = [answer(q) for q in questions]
         result = practice.finish(self.path, exam["session"], choices, 123)
-        self.assertEqual((result["score"], result["total"], len(result["items"])), (50, 50, 50))
+        self.assertEqual((result["score"], result["total"], len(result["items"])), (100, 100, 100))
         for question, item, choice in zip(questions, result["items"], choices):
             key = question["id"]
             self.assertEqual((item["id"], item["options"]), (key, question["options"]))
@@ -55,7 +55,7 @@ class PracticeTests(TestCase):
 
     def test_mistakes_revisit_without_duplicates_and_reject_replay(self):
         area = practice.overview(self.path)["areas"][0]
-        initial = practice.start(self.path, category=area["category"], limit=50)
+        initial = practice.start(self.path, category=area["category"], limit=100)
         self.assertEqual(len(initial["questions"]), area["total"])
         selected = [answer(q) for q in initial["questions"]]
         selected[0] = (selected[0] + 1) % 3
@@ -85,7 +85,7 @@ class PracticeTests(TestCase):
                 practice.start(self.path, errors=True)
 
     def test_bad_input_keeps_session_open_without_scoring(self):
-        for params in (dict(limit=True), dict(limit=0), dict(limit=51), dict(limit=2.5),
+        for params in (dict(limit=True), dict(limit=0), dict(limit=101), dict(limit=2.5),
                        dict(errors=1), dict(category=None), dict(category="ausente")):
             with self.assertRaises(ValueError):
                 practice.start(self.path, **params)
@@ -109,7 +109,7 @@ class PracticeTests(TestCase):
                 card["version"] += 1
                 library.write(self.path, package=package)
                 break
-        self.assertEqual(practice.overview(self.path)["total"], 49)
+        self.assertEqual(practice.overview(self.path)["total"], 99)
         with self.assertRaises(ValueError):
             practice.finish(self.path, exam["session"], [None, None], 5)
         self.assertFalse(practice.overview(self.path)["errors"])
@@ -154,7 +154,7 @@ class PracticeTests(TestCase):
             with self.assertRaises(ValueError):
                 notebook.change(self.path, dict(values, **changes))
         data = notebook.read(self.path)
-        self.assertEqual((data["goal"], len(data["items"])), (12, 100))
+        self.assertEqual((data["goal"], len(data["items"])), (12, 120))
         item = data["items"][0]
         self.assertEqual((item["id"], item["note"], item["highlight"]), (self.doc, "Rever\ncapítulo 1", "Estudo"))
         export = Path(notebook.change(self.path, {"export": True})["file"])
@@ -205,7 +205,7 @@ class PracticeTests(TestCase):
                 db.execute(f"DROP TABLE {table}")
         library.restore(self.path, legacy)
         library.prepare(self.path, bundled=library.BUNDLED)
-        self.assertEqual(practice.overview(self.path)["total"], 50)
+        self.assertEqual(practice.overview(self.path)["total"], 100)
         self.assertEqual(notebook.read(self.path)["goal"], 5)
         before = library.file_digest(self.path)
         for table in tables:

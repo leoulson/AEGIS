@@ -6,11 +6,11 @@
 
 O **AEGIS** é uma biblioteca médica para estudar sem depender de uma conexão com a internet. Você pode pesquisar por tema, consultar fichas e suas fontes, salvar referências e revisar casos com flashcards. O acervo e o progresso de estudo ficam no dispositivo.
 
-**Versão 0.4.8 · Protótipo educacional sem validação clínica.**
+**Candidata 0.4.9 · Protótipo educacional sem validação clínica.**
 
 ## AEGIS Linux e AEGIS OS
 
-[Novidades e testes da 0.4.8](os/VALIDACAO-0.4.8.md) · [Versões publicadas](https://github.com/leoulson/AEGIS/releases)
+[Novidades e testes da 0.4.9](os/VALIDACAO-0.4.9.md) · [Versões publicadas](https://github.com/leoulson/AEGIS/releases)
 
 Em **Flashcards**, escolha uma especialidade e inicie uma sessão de até 5, 10 ou 20 cartões. O AEGIS mostra primeiro as revisões pendentes. O progresso fica no aparelho e a sessão funciona sem internet.
 
@@ -42,11 +42,11 @@ O [modelo B+](https://www.raspberrypi.com/products/raspberry-pi-1-model-b-plus/)
 ### Arquitetura técnica
 ![Fluxo de dados local](docs/assets/aegis-architecture.svg)
 
-## AEGIS OS 0.4.8 · edição experimental
+## AEGIS OS 0.4.9 · edição experimental
 
 [Imagens publicadas para o Raspberry Pi 1 Model B+](https://github.com/leoulson/AEGIS/releases) · [Guia de instalação e recuperação](os/README.md)
 
-Em ARMv6, o AEGIS abre a interface nativa GTK 3 com 103 documentos no banco local. Use **Ctrl+K** para buscar, **F2** para abrir a calculadora e **F10** para voltar ao menu. A opção **9** do menu configura a rede. O primeiro boot no hardware real ainda precisa ser validado.
+Em ARMv6, o AEGIS abre a interface nativa GTK 3 com 123 documentos no banco local. Use **Ctrl+K** para buscar, **F2** para abrir a calculadora e **F10** para voltar ao menu. A opção **9** do menu configura a rede. O primeiro boot no hardware real ainda precisa ser validado.
 
 Na primeira abertura, o B+ usa vídeo sem aceleração. **Pressione Enter somente se enxergar a biblioteca**. Sem confirmação em 45 segundos após o primeiro quadro, o sistema tenta recuperar o console e oferece a leitura em modo texto. O supervisor continua verificando a resposta do GTK durante a leitura.
 
@@ -54,7 +54,7 @@ Pressione Espaço no aviso inicial para entrar na recuperação. **L** abre o pa
 
 Use um segundo microSD para testar. A gravação apaga o cartão escolhido. O pacote de atualização do aplicativo preserva o Linux e não inclui os novos recursos de inicialização.
 
-## AEGIS Linux 0.4.8
+## AEGIS Linux 0.4.9
 
 [Baixar pacote Linux](downloads/AEGIS-Linux-atualizado.zip) · [Instalação, atualização e recuperação](aegis-linux/LEIA-ME.md)
 
@@ -73,15 +73,22 @@ O início após login aceita XDG ou labwc. A tela mostra diagnóstico, busca por
 
 No B+, use **Alt+U** na janela GTK. As instruções abaixo sobre instalação pela pasta extraída e atalhos da interface completa se aplicam à edição web.
 
-Na v0.4.8, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
+Na v0.4.9, **Alt+U → Atualizar AEGIS** consulta o GitHub tanto na instalação Linux quanto na pasta extraída. O painel identifica o modo e a versão em uso. O cancelamento ganhou um botão separado. Uma consulta que exceda o limite de espera libera o botão para outra tentativa.
 
-**Se o botão antigo estiver desativado**, feche o AEGIS, extraia o ZIP completo da v0.4.8 e execute `python3 aegis-linux/aegis.py` na raiz extraída. Pressione **Alt+U**, escolha **Instalar v0.4.8 no Linux** e confirme. Se a janela continuar aberta, feche com **Alt+F4**. A cópia instalada reabre com o mesmo banco. Depois, use o menu do Linux para abrir o aplicativo e, se desejar, habilitar as atualizações automáticas.
+**Se o botão antigo estiver desativado**, feche o AEGIS, extraia o ZIP completo da v0.4.9 e execute `python3 aegis-linux/aegis.py` na raiz extraída. Pressione **Alt+U**, escolha **Instalar v0.4.9 no Linux** e confirme. Se a janela continuar aberta, feche com **Alt+F4**. A cópia instalada reabre com o mesmo banco. Depois, use o menu do Linux para abrir o aplicativo e, se desejar, habilitar as atualizações automáticas.
 
 Veja [instalação e atualização](aegis-linux/LEIA-ME.md#atualização) para os detalhes de verificação, assinatura e recuperação.
 
 ### Uso sem mouse na interface completa
 
 Pressione **Ctrl+K** para buscar, use as setas para percorrer os resultados e Enter para abrir. **Esc** volta à lista. **Alt+M** abre a calculadora e **Alt+U** leva às atualizações. O indicador de rede distingue a conexão local do resultado da última consulta ao GitHub. O painel mostra os 20 eventos mais recentes de instalação e atualização. O AEGIS solicita confirmação antes de reiniciar ou desligar o dispositivo.
+
+### Novidades da 0.4.9
+
+- **Desempenho e avisos** reúne a meta diária, a agenda de revisões, a atividade de 7 ou 30 dias, os acertos por área e a exportação em CSV. No painel nativo, use **F8**. O treino seleciona até três especialidades com erros e menor aproveitamento.
+- O acervo tem 120 fichas, 120 flashcards e 1.248 seções em 24 especialidades. Entraram Oncologia, Cirurgia Geral, Medicina Intensiva e Alergia e Imunologia. Há 100 questões com comentários sobre as alternativas e 12 ferramentas de cálculo para estudo. A revisão clínica continua pendente.
+- **Alt+U** mostra a versão e o tamanho antes do download manual. As notas aparecem quando disponíveis. No GTK, a central também permite importar fichas JSON e usar mídia assinada com chave previamente configurada. O canal público ainda não tem assinatura oficial.
+- O OS inicia sem aguardar a rede. O laboratório testa a interface por teclado e mede o tempo de abertura em cópias da imagem. Consulte os [critérios de validação](os/VALIDACAO-0.4.9.md).
 
 ### Novidades da 0.4.8
 
@@ -258,7 +265,7 @@ O banco padrão fica em `~/.local/share/aegis/library.sqlite3`. Use `--db CAMINH
 
 A calculadora aceita dose prescrita e referências experimentais de paracetamol, ibuprofeno e cetirizina. O [cadastro](aegis-linux/app/medication-sources.js) identifica fontes e datas. O [motor aritmético](aegis-linux/app/medication-core.js) bloqueia resultados abaixo da precisão de exibição na apresentação. Referências internacionais exigem revisão profissional antes do uso clínico.
 
-O acervo contém 100 fichas educacionais em 20 especialidades e três exemplos de navegação. Permanecem pendentes a validação física no Raspberry Pi 1 Model B+ com Raspberry Pi OS de 32 bits, a curadoria clínica e a configuração de uma chave oficial de distribuição. O [histórico anterior](aegis-linux/VALIDACAO.md) registra os ensaios do protótipo inicial.
+O acervo contém 120 fichas educacionais em 24 especialidades e três exemplos de navegação. Permanecem pendentes a validação física no Raspberry Pi 1 Model B+ com Raspberry Pi OS de 32 bits, a curadoria clínica e a configuração de uma chave oficial de distribuição. O [histórico anterior](aegis-linux/VALIDACAO.md) registra os ensaios do protótipo inicial.
 
 ## Testes
 

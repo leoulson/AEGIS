@@ -13,16 +13,17 @@ CURB = dict(age="64", confusion="0", urea="7", rr="29", sbp="90", dbp="61")
 class TestClinical(unittest.TestCase):
     def test_catalogue(self):
         catalogue = tools()
-        self.assertEqual(len(catalogue), 8)
+        self.assertEqual(len(catalogue), 12)
         self.assertEqual({t["id"] for t in catalogue},
                          {"imc", "mosteller", "ckd_epi", "cockcroft", "glasgow",
-                          "curb65", "cha2ds2_vasc", "unidades"})
+                          "curb65", "cha2ds2_vasc", "unidades", "wells", "has_bled", "qsofa", "anion_gap"})
         self.assertEqual(json.loads(json.dumps(catalogue)), catalogue)
         for t in catalogue:
             for prop in ("title", "formula", "source", "population", "limits", "fields"):
                 self.assertTrue(t[prop])
             self.assertTrue(t["url"].startswith("https://"))
-            self.assertEqual(t["date"], "2026-12-29")
+            new = t["id"] in ("wells", "has_bled", "qsofa", "anion_gap")
+            self.assertEqual(t["date"], "2026-12-31" if new else "2026-12-29")
             self.assertEqual(len({f["id"] for f in t["fields"]}), len(t["fields"]))
             for field in t["fields"]:
                 self.assertTrue(field["label"])
@@ -80,6 +81,50 @@ class TestClinical(unittest.TestCase):
                 values = dict(zip(factors, bits), age=age, sex=sex)
                 expected = years + int(sex == "F") + bits.count("1") + int(values["stroke"])
                 self.assertIn(f"· {expected}/9", calculate("cha2ds2_vasc", values))
+
+    def test_wells_two_level(self):
+        factors = ("dvt", "alternative", "immobility", "previous", "hemoptysis", "cancer")
+        for hr, *bits in product(("100", "101"), *["01"] * len(factors)):
+            values = dict(zip(factors, bits), hr=hr)
+            score = (1.5 if hr == "101" else 0) + sum(
+                int(b) * w for b, w in zip(bits, (3, 3, 1.5, 1.5, 1, 1)))
+            result = calculate("wells", values)
+            self.assertIn(f"· {score:g}/12,5".replace(".", ","), result)
+            self.assertIn("TEP provável" if score > 4 else "TEP improvável", result)
+        for invalid in ("", "-60", "100,2", "401"):
+            with self.assertRaises(ValueError):
+                calculate("wells", dict(values, hr=invalid))
+
+    def test_has_bled_esc_2020(self):
+        factors = ("renal", "liver", "drugs", "alcohol", "inr")
+        for bits in product("01", repeat=len(factors)):
+            values = dict(zip(factors, bits), age="65", frailty="0", sbp="160", stroke="0", bleeding="0")
+            self.assertIn(f"· {bits.count('1')}/9", calculate("has_bled", values))
+        # With all five independent risk factors set, a haemorrhagic stroke
+        # counts for both S and B, and age + frailty count together just once.
+        for age, frail, expected in [("65", "0", 5), ("65", "1", 6), ("66", "0", 6), ("66", "1", 6)]:
+            self.assertIn(f"· {expected}/9", calculate("has_bled", dict(values, age=age, frailty=frail)))
+        for stroke, bleed, expected in [("0","1",6), ("1","0",6), ("1","1",7), ("2","0",7), ("2","1",7)]:
+            self.assertIn(f"· {expected}/9", calculate("has_bled", dict(values, stroke=stroke, bleeding=bleed)))
+        self.assertIn("· 9/9", calculate("has_bled", dict(values, age="75", sbp="161", stroke="2")))
+        with self.assertRaises(ValueError):
+            calculate("has_bled", dict(values, age="17"))
+
+    def test_qsofa_thresholds(self):
+        for rr, sbp, altered in product(("21", "22"), ("101", "100"), "01"):
+            score = (rr == "22") + (sbp == "100") + int(altered)
+            result = calculate("qsofa", dict(rr=rr, sbp=sbp, altered=altered))
+            self.assertIn(f"· {score}/3", result)
+        with self.assertRaises(ValueError):
+            calculate("qsofa", dict(rr="22", sbp="100", altered=""))
+
+    def test_anion_gap(self):
+        data = dict(na="140", cl="104", hco3="24")
+        for change, expected in [({}, "12"), ({"na":"139,5"}, "11,5"), ({"cl":"118"}, "-2"), ({"cl":"116"}, "0")]:
+            self.assertIn(f"· {expected} mmol/L", calculate("anion_gap", dict(data, **change)))
+        for change in ({"na":"0"}, {"cl":"221"}, {"hco3":""}, {"k":"4"}, {"na":"NaN"}):
+            with self.assertRaises(ValueError):
+                calculate("anion_gap", dict(data, **change))
 
     def test_units(self):
         for value, src, dest, expected in [

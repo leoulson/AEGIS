@@ -446,6 +446,22 @@ class Window(Gtk.Window):
         dialog.run()
         dialog.destroy()
 
+    def select_file(self, folder=False):
+        chooser = Gtk.FileChooserDialog(title="Pasta da atualização" if folder else "Pacote de fichas",
+            transient_for=self, action=Gtk.FileChooserAction.SELECT_FOLDER if folder else Gtk.FileChooserAction.OPEN)
+        chooser.add_buttons("Cancelar", Gtk.ResponseType.CANCEL, "Selecionar", Gtk.ResponseType.OK)
+        chooser.set_local_only(True)
+        if not folder:
+            matches = Gtk.FileFilter()
+            matches.set_name("Fichas JSON")
+            matches.add_pattern("*.json")
+            chooser.add_filter(matches)
+        try:
+            if chooser.run() == Gtk.ResponseType.OK:
+                return chooser.get_filename()
+        finally:
+            chooser.destroy()
+
     def update(self):
         dialog = Gtk.Dialog(title="Atualizações do aplicativo", transient_for=self, modal=True)
         status = Gtk.Label(wrap=True, max_width_chars=46, margin=10, xalign=0)
@@ -454,6 +470,10 @@ class Window(Gtk.Window):
         details.add(log)
         panel = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         panel.pack_start(status, False, False, 0)
+        media = button("Atualizar pelo pendrive", lambda: dialog.response(4))
+        cards_button = button("Importar fichas JSON", lambda: dialog.response(5))
+        panel.pack_start(media, False, False, 4)
+        panel.pack_start(cards_button, False, False, 4)
         panel.pack_start(details, False, False, 0)
         scroll = Gtk.ScrolledWindow(min_content_width=430, min_content_height=205)
         scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
@@ -472,6 +492,17 @@ class Window(Gtk.Window):
         def poll():
             data = self.updater.request("status")
             text = "AEGIS " + __version__ + " · apenas aplicativo\n" + data["message"]
+            media.set_sensitive(data["installed"] and not data["busy"] and not data["pending"]
+                                and not data["blocked"])
+            cards_button.set_sensitive(not data["busy"] and not data["pending"])
+            preview = data.get("preview")
+            check.set_label("Baixar" if preview and not data["busy"] else "Verificar")
+            if preview and not data["busy"]:
+                sign = "Manifesto assinado" if preview["signed"] else "Sem assinatura oficial"
+                text += f'\nv{preview["release"]} · {preview["size"]/1024:.1f} KiB · {sign}'
+            if data.get("pending") and data.get("size"):
+                sign = "Assinatura Ed25519 verificada" if data["signed"] else "Sem assinatura oficial"
+                text += f'\nv{data["release"]} · {data["size"]/1024:.1f} KiB · {sign}'
             if data.get("notes"):
                 text += "\n\nNovidades · " + data["notes"]
             if status.get_text() != text:
@@ -482,7 +513,7 @@ class Window(Gtk.Window):
                 log.set_text(events)
             check.set_sensitive(not data["busy"] and not data["pending"])
             apply.set_sensitive(data["pending"] and not data["blocked"])
-            cancel.set_sensitive(data["pending"] or data["busy"])
+            cancel.set_sensitive(bool(data["pending"] or data["busy"] or preview))
             return True
 
         poll()
@@ -491,9 +522,40 @@ class Window(Gtk.Window):
         try:
             while True:
                 action = dialog.run()
+                if action in (4, 5):
+                    from pathlib import Path
+                    from . import cards
+                    path = self.select_file(folder=action == 4)
+                    if not path:
+                        continue
+                    try:
+                        if action == 4:
+                            self.updater.prepare_media(Path(path))
+                        else:
+                            if not Path(path).is_file():
+                                raise ValueError("Selecione um arquivo JSON local.")
+                            package = cards.load(path)
+                            prompt = Gtk.MessageDialog(transient_for=dialog, modal=True, text="Atualizar fichas?")
+                            prompt.format_secondary_text(
+                                f'{package["package"]} · versão {package["version"]} · {len(package["cards"])} fichas. '
+                                'Use somente material de origem confiável. Este JSON não possui assinatura. '
+                                'Uma cópia do acervo será salva antes de atualizar.')
+                            prompt.add_buttons("Cancelar", Gtk.ResponseType.CANCEL, "Importar", Gtk.ResponseType.OK)
+                            accepted = prompt.run() == Gtk.ResponseType.OK
+                            prompt.destroy()
+                            if accepted:
+                                with library.exclusive(self.database.with_suffix(".lock")):
+                                    changed = library.import_cards(self.database, package)
+                                message(dialog, f"{changed} fichas alteradas. Reabra o AEGIS para atualizar o painel.")
+                    except (ValueError, OSError, RuntimeError, sqlite3.Error) as error:
+                        message(dialog, str(error))
+                    continue
                 if action not in (1, 2, 3):
                     break
-                self.updater.request({1:"cancel", 2:"check", 3:"apply"}[action])
+                if action == 2:
+                    self.updater.request("check" if check.get_label() == "Baixar" else "consultar")
+                else:
+                    self.updater.request({1:"cancel", 3:"apply"}[action])
                 if action == 3:
                     self.close()
                     break

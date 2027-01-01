@@ -61,6 +61,18 @@ def inspect_backup(database, name):
     return {"message": "Cópia verificada · " + detail}
 
 
+def require_auto_backup(database, path):
+    """Check the published backup on the destination before switching application trees."""
+    if path is None or path.parent != database.parent:
+        raise ValueError("Não foi possível confirmar o backup antes de instalar.")
+    match = library.AUTO_BACKUP.fullmatch(path.name)
+    database_id = sha256(os.fsencode(database.name)).hexdigest()[:12]
+    stamp = library._restore_target(path)
+    if (not match or match[1] != database_id or not stamp or path.samefile(database)
+            or library.file_digest(path) != match[3] or library._restore_target(path) != stamp):
+        raise ValueError("Backup automático inválido. A versão instalada foi mantida.")
+
+
 def verified_copy(source, destination):
     manifest = source / "manifest.json"
     if manifest.is_symlink() or not manifest.is_file() or manifest.stat().st_size > updates.CHUNK:
@@ -111,6 +123,10 @@ def verified_copy(source, destination):
     if version >= (0, 4, 8):
         required.update({"aegis/notebook.py", "app/notebook.js", "aegis/practice.py", "aegis/questions.py", "aegis/clinical.py", "aegis/workbench.py"})
         for area in ("urologia", "otorrino", "geriatria", "mfc"):
+            required.add(f"content/{area}/{area}.json")
+    if version >= (0, 4, 9):
+        required.add("aegis/learning.py")
+        for area in ("oncologia", "cirurgia", "intensiva", "alergia"):
             required.add(f"content/{area}/{area}.json")
     if not required <= files.keys():
         raise ValueError("Aplicativo incompleto.")
@@ -214,19 +230,32 @@ def rollback(target, source):
     return release, old if old.exists() else None
 
 
+def _trial_digest(folder):
+    manifest = folder / "manifest.json"
+    if manifest.is_symlink() or not manifest.is_file() or manifest.stat().st_size > updates.CHUNK:
+        raise ValueError("Manifesto anterior inválido.")
+    return library.file_digest(manifest)
+
+
 def arm(staged, previous, target):
     """Tie one startup attempt to the exact installation being replaced."""
-    info = dict(previous=previous.name, digest=sha256((target / "manifest.json").read_bytes()).hexdigest())
+    info = dict(previous=previous.name, digest=_trial_digest(target))
     (staged / "first-start.json").write_text(json.dumps(info), encoding="utf-8")
 
 
 def trial_source(target, release):
     trial = target / "first-start.json"
-    if trial.is_file():
-        info = json.loads(trial.read_bytes())
+    if os.path.lexists(trial):
+        if trial.is_symlink() or not trial.is_file() or trial.stat().st_size > updates.CHUNK:
+            raise ValueError("Marcador de recuperação inválido.")
+        info = json.loads(trial.read_bytes(), object_pairs_hook=updates.unique_fields)
+        if (not isinstance(info, dict) or set(info) != {"previous", "digest"}
+                or not isinstance(info["previous"], str) or not info["previous"]
+                or Path(info["previous"]).name != info["previous"]):
+            raise ValueError("Marcador de recuperação inválido.")
         source = target.parent / info["previous"]
         if (source.parent != target.parent or not source.name.startswith(target.name + "-anterior-")
-                or source.is_symlink() or sha256((source / "manifest.json").read_bytes()).hexdigest() != info["digest"]):
+                or source.is_symlink() or _trial_digest(source) != info["digest"]):
             raise ValueError("Origem da recuperação alterada.")
         return source
 

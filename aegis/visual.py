@@ -83,7 +83,7 @@ def style(dark, font, large, scale=100, contrast=False):
 #desk #sidebar, #desk #sidebar viewport, #desk #sidebar scrolledwindow {{
   background:{side};color:#f0f6f2;
 }}
-#desk #sidebar button {{background:transparent;border:0;color:#e5edea;padding:5px 10px;min-height:{pad+16}px;}}
+#desk #sidebar button {{background:transparent;border:0;color:#e5edea;padding:3px 9px;min-height:{pad+14}px;}}
 #desk #sidebar button:hover {{background:#284742;}}
 #desk #sidebar button.active {{background:#365953;color:white;font-weight:bold;}}
 #desk #sidebar #brand {{color:#fffaf1;letter-spacing:2px;font-size:19px;font-weight:700;}}

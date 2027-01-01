@@ -33,7 +33,7 @@ def execute(args, p):
         path = Path(args.db).resolve()
         if sys.platform.startswith('linux'):
             with exclusive(path.with_suffix('.lock')):
-                count = library.write(path, package=package)
+                count = library.import_cards(path, package)
         else:
             count = library.write(path, package=package)
         print('Fichas adicionadas ou atualizadas:', count)

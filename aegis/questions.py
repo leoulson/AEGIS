@@ -1,6 +1,91 @@
 """Educational items pending review. Card digest, then correct option first."""
 
 QUESTIONS = {
+    "alergia.alimentar": [
+        "f535c253b7cd2a0f2c3a3a2c15619cd3e9e38c4728f82e8ddf6916aaf54f866e",
+        [
+            [
+                "Existe sensibilização ao amendoim",
+                "A detecção de IgE específica pode ocorrer em pessoas que toleram o alimento."
+            ],
+            [
+                "Há alergia clínica confirmada",
+                "Falta história de reação, e a tolerância habitual é um dado importante."
+            ],
+            [
+                "O exame determina a gravidade de uma futura reação",
+                "O resultado isolado não prediz a gravidade clínica individual."
+            ]
+        ]
+    ],
+    "alergia.angioedema": [
+        "2fde68da44c2bd7579b859538231017de0a660fc7dc8e07923ee436c2200d387",
+        [
+            [
+                "Função e quantidade do inibidor de C1",
+                "Essas medidas avaliam a atividade e a concentração da proteína envolvida."
+            ],
+            [
+                "Somente IgE total",
+                "A IgE total não avalia o inibidor de C1 nem o mecanismo por bradicinina."
+            ],
+            [
+                "Somente C4 como teste definitivo",
+                "O C4 isolado tem limitações e não permite excluir todas as formas hereditárias."
+            ]
+        ]
+    ],
+    "alergia.idcv": [
+        "7ec13b6cca901cd346c3b3dad231b322a31e3b5a708464509f52e9539cbe7d12",
+        [
+            [
+                "Investigar causas secundárias e função dos anticorpos",
+                "É preciso diferenciar alterações primárias de perdas de proteínas e efeitos de doenças ou tratamentos."
+            ],
+            [
+                "Confirmar IDCV só pelos níveis de IgG e IgA",
+                "Os mesmos achados podem ocorrer em hipogamaglobulinemia secundária."
+            ],
+            [
+                "Excluir IDCV por ter começado na vida adulta",
+                "A doença pode se manifestar em adultos."
+            ]
+        ]
+    ],
+    "alergia.penicilina": [
+        "733e4d0aeeb72258ceb2278820377fe674da7e7b880cfc8773faa43fa58af8ff",
+        [
+            [
+                "Possível efeito adverso gastrointestinal",
+                "Diarreia isolada não estabelece mecanismo alérgico."
+            ],
+            [
+                "Anafilaxia comprovada",
+                "O relato não descreve o conjunto de manifestações de uma reação sistêmica grave."
+            ],
+            [
+                "Reação cutânea tardia grave",
+                "O episódio descrito não inclui nenhuma manifestação cutânea ou mucosa."
+            ]
+        ]
+    ],
+    "alergia.veneno": [
+        "8081bb27185234359d4f51c193351de8aa7318ff1eb33d5aa6301c48844329b3",
+        [
+            [
+                "Avaliação alergológica para possível imunoterapia",
+                "Uma reação sistêmica respiratória justifica investigar o veneno e discutir prevenção específica."
+            ],
+            [
+                "Acompanhamento apenas da área picada",
+                "A urticária generalizada e a falta de ar mostram envolvimento além do local da picada."
+            ],
+            [
+                "Definir o veneno apenas pela profissão",
+                "A exposição ocupacional não identifica sozinha o inseto responsável nem a sensibilização relevante."
+            ]
+        ]
+    ],
     "cardiologia.fibrilacao-atrial": [
         "ff06eefafc2d10f24f929c4910dd302e2c4e5cc66dadd2d505a6b7f2e0eb78e2",
         [
@@ -35,6 +120,142 @@ QUESTIONS = {
             ]
         ]
     ],
+    "cardiologia.insuficiencia-cardiaca": [
+        "8ece8d797986ded6473a49948fb3dd0a27e656a61d1ae1af7764ff1f711965e1",
+        [
+            [
+                "O conjunto favorece IC com fração de ejeção preservada.",
+                "A ortopneia e os sinais de congestão se associam a evidências de pressão de enchimento elevada."
+            ],
+            [
+                "A FEVE de 58% torna a hipótese de IC incompatível.",
+                "A fração de ejeção preservada pode coexistir com pressões de enchimento elevadas."
+            ],
+            [
+                "O edema isoladamente comprova que a causa é cardíaca.",
+                "O edema tem várias causas. Os demais achados clínicos e ecocardiográficos são importantes aqui."
+            ]
+        ]
+    ],
+    "cardiologia.sindrome-coronariana": [
+        "fde04b6b1b05bbbb27bc4d26f05cebb75eb9e22b06721ecec579932f4c058982",
+        [
+            [
+                "A coleta precoce e a dor persistente exigem reavaliação.",
+                "A primeira troponina pode ainda não estar elevada. É necessário reavaliar imediatamente e considerar testes seriados."
+            ],
+            [
+                "A ausência de supradesnivelamento descarta SCA.",
+                "A síndrome coronariana aguda também pode ocorrer sem supradesnivelamento do segmento ST."
+            ],
+            [
+                "A primeira troponina exclui isquemia independentemente do horário.",
+                "O intervalo curto entre início da dor e coleta limita a interpretação do primeiro resultado."
+            ]
+        ]
+    ],
+    "cirurgia.apendicite": [
+        "7ddb5d33408d64a4d1e0272de256e78e66c880c29cdaa1c4ae1e5823b8c62c67",
+        [
+            [
+                "Apendicite aguda",
+                "A migração da dor para a fossa ilíaca direita e a piora ao movimento são pistas importantes."
+            ],
+            [
+                "Colecistite aguda",
+                "A dor típica se concentra no quadrante superior direito."
+            ],
+            [
+                "Refluxo gastroesofágico",
+                "Queimação retroesternal ou regurgitação não explicam bem a dor focal com movimento."
+            ]
+        ]
+    ],
+    "cirurgia.colecistite": [
+        "dc3411cdea77f638f2e9109369db65835ff99468e9e936d86e166e691962ef20",
+        [
+            [
+                "Colecistite aguda calculosa",
+                "A dor prolongada, a febre e a inflamação ao redor da vesícula apontam para essa hipótese."
+            ],
+            [
+                "Cólica biliar simples",
+                "A obstrução transitória isolada não explica bem a febre e os sinais inflamatórios da vesícula."
+            ],
+            [
+                "Apendicite sem complicações",
+                "Os sintomas e a imagem localizam a alteração na vesícula, distante da posição habitual do apêndice."
+            ]
+        ]
+    ],
+    "cirurgia.diverticulite": [
+        "41701c19f623b2ceb0986a5bfe53c9fcda90de39d1b412d833b9f0833758ed01",
+        [
+            [
+                "Diverticulite complicada",
+                "A presença de abscesso estabelece uma complicação local."
+            ],
+            [
+                "Diverticulose assintomática",
+                "Há sintomas agudos e inflamação demonstrada na tomografia."
+            ],
+            [
+                "Diverticulite não complicada",
+                "O abscesso ultrapassa os critérios de inflamação localizada sem complicações."
+            ]
+        ]
+    ],
+    "cirurgia.hernia": [
+        "ec8dbe3b9762ce654834cc2801c52b1622375ce67b2ae7e7ab210a3d31fcdbed",
+        [
+            [
+                "Avaliação cirúrgica imediata",
+                "A dor de início agudo com perda da redutibilidade e vômitos sugere risco intestinal."
+            ],
+            [
+                "Programar apenas reparo eletivo de rotina",
+                "O quadro mudou e já não corresponde a uma hérnia estável e redutível."
+            ],
+            [
+                "Esperar que exames de sangue comprovem isquemia",
+                "Exames isolados podem não detectar sofrimento intestinal precoce."
+            ]
+        ]
+    ],
+    "cirurgia.obstrucao": [
+        "9ad4da338759f8033f9c9a059137d17cfbcee9a4cc42f4476c4755157395b674",
+        [
+            [
+                "Obstrução por aderência pós-operatória",
+                "O antecedente cirúrgico e a transição focal sem massa ou hérnia favorecem essa hipótese."
+            ],
+            [
+                "Íleo funcional difuso",
+                "A transição focal com alças distais colabadas apontaria mais para um obstáculo mecânico."
+            ],
+            [
+                "Gastroenterite sem complicações",
+                "O padrão de dilatação até um bloqueio definido é pouco compatível com gastroenterite simples."
+            ]
+        ]
+    ],
+    "dermatologia.acne": [
+        "a6f54e8ab331ecd110ce434ae2294346cd55b803001fbf3bfdb4f19ec9d5e002",
+        [
+            [
+                "A profundidade das lesões e as cicatrizes também importam.",
+                "Poucos nódulos profundos podem produzir cicatrizes e sofrimento relevantes."
+            ],
+            [
+                "O baixo número de lesões estabelece impacto mínimo.",
+                "A contagem não reflete o risco de cicatrizes nem o sofrimento associado."
+            ],
+            [
+                "Apenas a extensão da pele acometida determina a gravidade.",
+                "A distribuição das lesões é parte da avaliação, mas não substitui a análise da profundidade e das sequelas."
+            ]
+        ]
+    ],
     "dermatologia.escabiose": [
         "8c9e76edb4fe77cefb21b847fb2aafdae6b0b1b96b21e58d54e2330e47fbbf05",
         [
@@ -49,6 +270,40 @@ QUESTIONS = {
             [
                 "Todos os moradores já têm diagnóstico confirmado",
                 "O compartilhamento do ambiente indica exposição possível, sem comprovar infestação em cada contato."
+            ]
+        ]
+    ],
+    "dermatologia.psoriase": [
+        "afea90e67fcc6ee9310aa5b4e287710aa679d2407c1daaef74de985894547582",
+        [
+            [
+                "O padrão da rigidez justifica avaliar acometimento axial.",
+                "A melhora com movimento sugere um padrão inflamatório que merece avaliação mesmo com poucas placas."
+            ],
+            [
+                "A pequena área de pele afetada exclui acometimento axial.",
+                "A extensão cutânea não permite descartar envolvimento articular."
+            ],
+            [
+                "Melhorar com movimento confirma uma causa mecânica.",
+                "A melhora ao movimentar-se também é característica de quadros inflamatórios."
+            ]
+        ]
+    ],
+    "dermatologia.urticaria": [
+        "a4bbd52789e50f584aa592e39276095f1fbd356027d5e45974729aa7cebd9866",
+        [
+            [
+                "Há risco de comprometimento da via aérea e é uma emergência.",
+                "Rouquidão súbita e dificuldade respiratória com vergões exigem atendimento emergencial imediato."
+            ],
+            [
+                "Os vergões indicam uma reação restrita à pele.",
+                "Os sintomas respiratórios mostram que a avaliação precisa ir além das lesões cutâneas."
+            ],
+            [
+                "Somente a queda da pressão definiria urgência.",
+                "O comprometimento respiratório já representa risco mesmo sem hipotensão documentada."
             ]
         ]
     ],
@@ -83,6 +338,57 @@ QUESTIONS = {
             [
                 "Apenas a localização urinária da infecção",
                 "A urgência decorre dos novos sinais de possível disfunção de órgãos."
+            ]
+        ]
+    ],
+    "emergencia.sincope": [
+        "6f971ef4730cf3495641374aeeebb4a0c87185e24a9811817af2c8a3c8ee285c",
+        [
+            [
+                "A síncope durante esforço e a história familiar são sinais de alerta.",
+                "O evento em pleno exercício e a morte súbita precoce na família indicam necessidade de avaliação cardiovascular urgente."
+            ],
+            [
+                "O despertar rápido exclui uma causa cardíaca.",
+                "A recuperação espontânea rápida é compatível com síncope de diferentes origens."
+            ],
+            [
+                "A história familiar tem pouco valor porque o episódio foi breve.",
+                "A duração curta não elimina o alerta trazido por uma morte súbita precoce em parente próximo."
+            ]
+        ]
+    ],
+    "endocrinologia.cetoacidose": [
+        "28d53943fc72ad83ae5994c260e454a9fc5ada93f3220b5190bda294cdabb780",
+        [
+            [
+                "O quadro é compatível com cetoacidose diabética euglicêmica.",
+                "Diabetes prévio, cetonemia e acidose sustentam essa hipótese urgente mesmo sem grande elevação da glicose."
+            ],
+            [
+                "Uma glicose de 178 mg/dL exclui cetoacidose diabética.",
+                "A glicemia pode estar pouco elevada na cetoacidose associada a inibidores de SGLT2."
+            ],
+            [
+                "O jejum explica as cetonas e permite ignorar a acidose.",
+                "O pH baixo e o contexto de diabetes exigem considerar cetoacidose mesmo com antecedente de jejum."
+            ]
+        ]
+    ],
+    "endocrinologia.diabetes-tipo-2": [
+        "aa03bea566d3774acebdfd395b82defac9ecf0d298c898e2ba747a12bf44c35d",
+        [
+            [
+                "A glicemia de jejum precisa de confirmação laboratorial.",
+                "Os exames são discordantes e não há hiperglicemia inequívoca. A classificação do tipo vem depois da confirmação."
+            ],
+            [
+                "O exame de jejum isolado identifica diabetes tipo 2.",
+                "Um resultado alterado nessa situação não confirma diabetes nem estabelece sua etiologia."
+            ],
+            [
+                "A HbA1c elimina a necessidade de conferir a glicemia.",
+                "A HbA1c abaixo do critério diagnóstico não invalida uma glicemia de jejum elevada."
             ]
         ]
     ],
@@ -134,6 +440,40 @@ QUESTIONS = {
             [
                 "Não. A anemia já confirma doença celíaca",
                 "A anemia recorrente motiva a investigação, mas não estabelece a causa."
+            ]
+        ]
+    ],
+    "gastroenterologia.drge": [
+        "482db92d6a6a72d1bdc5b289d6fd55781915ee7f8712352772f7fe655cbb2ae1",
+        [
+            [
+                "A disfagia progressiva com perda de peso é sinal de alarme.",
+                "A piora para engolir sólidos e o emagrecimento justificam investigar obstrução por endoscopia prioritária."
+            ],
+            [
+                "A duração da pirose explica todos os sintomas atuais.",
+                "A história de pirose não explica de forma segura a dificuldade progressiva para engolir."
+            ],
+            [
+                "A preservação da deglutição de líquidos exclui obstrução.",
+                "A dificuldade inicialmente limitada a sólidos pode ocorrer justamente em uma obstrução mecânica."
+            ]
+        ]
+    ],
+    "gastroenterologia.pancreatite": [
+        "88faafc3fd2af23eea05e21fadffd0197b7dafc9145dc08c6a4fcdfa85ecea47",
+        [
+            [
+                "Dor típica e lipase elevada já fornecem dois critérios.",
+                "Os dois achados sustentam o diagnóstico. A necessidade de tomografia depende de dúvida, complicações e evolução."
+            ],
+            [
+                "A confirmação exige os três critérios simultaneamente.",
+                "Neste exemplo, a dor característica e a elevação enzimática indicada já atendem a dois critérios."
+            ],
+            [
+                "A lipase identifica a causa e a gravidade da pancreatite.",
+                "A elevação enzimática contribui para o diagnóstico, mas a etiologia e a gravidade precisam de avaliação própria."
             ]
         ]
     ],
@@ -256,6 +596,40 @@ QUESTIONS = {
             ]
         ]
     ],
+    "ginecologia.endometriose": [
+        "5fd551f2cf835497edf6356c1d840e9d5ad7430446fab8e2f2ba05062056460d",
+        [
+            [
+                "A hipótese persiste mesmo com ultrassonografia normal.",
+                "A imagem pode não revelar focos superficiais. A dor cíclica com impacto funcional merece investigação."
+            ],
+            [
+                "O exame normal exclui inclusive focos superficiais.",
+                "A sensibilidade da imagem varia conforme a localização e o tipo de lesão."
+            ],
+            [
+                "O padrão cíclico confirma endometriose com certeza.",
+                "A relação com a menstruação reforça a suspeita, mas outras causas de dor pélvica também precisam ser avaliadas."
+            ]
+        ]
+    ],
+    "ginecologia.miomas": [
+        "3e6c5a396c83d98fc5dee7061a1db71890518091526d63e223abe7dead22f9f0",
+        [
+            [
+                "A localização e a relação com a cavidade uterina são relevantes.",
+                "O achado isolado não justifica cirurgia. Sintomas e objetivos reprodutivos também influenciam a avaliação."
+            ],
+            [
+                "O desejo futuro de gravidez exige remover qualquer mioma.",
+                "O impacto na fertilidade varia com as características do mioma e com as consequências de cada intervenção."
+            ],
+            [
+                "O diâmetro pequeno elimina a necessidade de avaliar a localização.",
+                "Um nódulo pequeno pode ter relevância diferente conforme sua posição em relação à cavidade uterina."
+            ]
+        ]
+    ],
     "ginecologia.sop": [
         "67dd3f81300f4e0260d590211734e82bedb2ddedc091dbe369db013377e1cb71",
         [
@@ -270,6 +644,40 @@ QUESTIONS = {
             [
                 "Não. São necessários os três critérios juntos",
                 "Na adulta descrita, dois critérios já bastam após a exclusão de outras causas."
+            ]
+        ]
+    ],
+    "hematologia.b12": [
+        "0bd08e7a574877487b13c0b209a6d83e4624f36fd10a02cb13d0b60b0a3e7ae0",
+        [
+            [
+                "O antecedente cirúrgico e os sintomas justificam investigar B12.",
+                "A cirurgia pode comprometer a absorção. Alterações neurológicas podem ocorrer sem macrocitose."
+            ],
+            [
+                "O volume corpuscular normal afasta deficiência de B12.",
+                "O tamanho habitual das hemácias não exclui a deficiência na presença de sinais neurológicos."
+            ],
+            [
+                "A cirurgia basta para atribuir todos os sintomas à deficiência.",
+                "A história aumenta a suspeita, mas não confirma deficiência nem descarta outras causas neurológicas."
+            ]
+        ]
+    ],
+    "hematologia.ferropriva": [
+        "2352907c18e7568263224ef1c8fcdd2503b370e662ffb98176aedfe248f62dc6",
+        [
+            [
+                "A deficiência de ferro é provável e sua origem segue em aberto.",
+                "A melhora com ferro apoia o diagnóstico, mas perdas digestivas ocultas podem ocorrer sem sintomas."
+            ],
+            [
+                "A resposta ao ferro demonstra uma causa exclusivamente alimentar.",
+                "A reposição também pode melhorar a anemia decorrente de perdas crônicas."
+            ],
+            [
+                "A ausência de sintomas digestivos afasta sangramento oculto.",
+                "Uma perda gastrointestinal relevante pode passar despercebida pelo paciente."
             ]
         ]
     ],
@@ -307,6 +715,23 @@ QUESTIONS = {
             ]
         ]
     ],
+    "infectologia.hanseniase": [
+        "13da31c84f8e7af45c817b6ef04c5d3da79506173c4265e1bff5935682aca608",
+        [
+            [
+                "Multibacilar, com possível neurite silenciosa",
+                "A baciloscopia positiva define a classificação. A nova fraqueza exige avaliação urgente mesmo sem dor."
+            ],
+            [
+                "Paucibacilar, com possível neurite silenciosa",
+                "O déficit motor merece atenção, mas a baciloscopia positiva prevalece sobre a pequena quantidade de lesões."
+            ],
+            [
+                "Multibacilar, sem indício de comprometimento neural",
+                "Uma perda recente de força pode sinalizar lesão neural mesmo quando a pessoa não sente dor."
+            ]
+        ]
+    ],
     "infectologia.hiv": [
         "e1660ff46b0adf9d148959269a4768f757e270289f5c6364a7b75e75761240e9",
         [
@@ -338,6 +763,91 @@ QUESTIONS = {
             [
                 "Iniciar prevenção apenas pela prova positiva",
                 "A prova indica resposta imune. É preciso afastar doença ativa antes de considerar prevenção."
+            ]
+        ]
+    ],
+    "intensiva.choque": [
+        "304626fdd288663554fdc7bb9dda6025f3cfe8463eb3d5dfec6615e5390df599",
+        [
+            [
+                "Pode haver hipoperfusão persistente",
+                "Os achados periféricos e a diurese justificam reavaliação apesar da melhora da pressão."
+            ],
+            [
+                "A recuperação da pressão comprova perfusão normal",
+                "A pressão arterial isolada não caracteriza a perfusão de todos os órgãos."
+            ],
+            [
+                "A oligúria confirma falta de volume como única causa",
+                "A diurese pode cair por diversos mecanismos, incluindo disfunção renal ou cardíaca."
+            ]
+        ]
+    ],
+    "intensiva.desmame": [
+        "52e1d56c677f1941c3bdf8e5cb9238ffbecbf6346858fe21e0553f938d38e09e",
+        [
+            [
+                "Proteção da via aérea e eficácia da tosse",
+                "Secreções abundantes e tosse fraca elevam o risco de falha após extubação."
+            ],
+            [
+                "Somente o tempo total do teste",
+                "A duração por si só não informa a capacidade de eliminar secreções."
+            ],
+            [
+                "Apenas a saturação no fim do teste",
+                "Uma saturação adequada durante o teste pode coexistir com tosse ineficaz."
+            ]
+        ]
+    ],
+    "intensiva.pos-uti": [
+        "ea46e90309a6354276b8293435b98034ab8c84d1222fa02eeeb570c7478de7b1",
+        [
+            [
+                "Avaliar função física, cognição e saúde mental",
+                "As três dimensões aparecem no caso e podem interferir na recuperação."
+            ],
+            [
+                "Quantificar apenas a força muscular",
+                "A fraqueza é relevante, mas a concentração e os pesadelos também precisam de avaliação."
+            ],
+            [
+                "Considerar somente o desempenho cognitivo",
+                "Essa abordagem deixaria de avaliar a mobilidade e o sofrimento emocional."
+            ]
+        ]
+    ],
+    "intensiva.prona": [
+        "98032bb49275e4deb691baf1750f68a2659bc27f6e2c1d66a616e1769c474ce4",
+        [
+            [
+                "Mortalidade aos 28 dias",
+                "Esse foi o desfecho principal do ensaio e houve redução no grupo em prona."
+            ],
+            [
+                "Eliminação do risco de lesão por pressão",
+                "A lesão por pressão permanece um risco durante o posicionamento."
+            ],
+            [
+                "Dispensa imediata de ventilação invasiva",
+                "A estratégia foi estudada em pacientes que recebiam ventilação invasiva."
+            ]
+        ]
+    ],
+    "intensiva.sdra": [
+        "688f6ffe5bc961f032bdfecd3a660b4ddb352f8f528dd1254555413ecc15a2dd",
+        [
+            [
+                "Síndrome do desconforto respiratório agudo",
+                "A cronologia, o fator precipitante e o edema bilateral sem causa hidrostática predominante apontam para SDRA."
+            ],
+            [
+                "Edema hidrostático como única explicação",
+                "Os dados cardíacos e volêmicos fornecidos não explicam o quadro por esse mecanismo."
+            ],
+            [
+                "Derrame pleural unilateral isolado",
+                "Não justificaria satisfatoriamente novas opacidades parenquimatosas bilaterais."
             ]
         ]
     ],
@@ -426,6 +936,23 @@ QUESTIONS = {
             ]
         ]
     ],
+    "nefrologia.drc": [
+        "f82fbebe7b1f5619e5f336a2a39a4827435f2fd059c8ab09cbb8db8719ea3b3b",
+        [
+            [
+                "A albuminúria persistente sustenta doença renal crônica.",
+                "Os exames separados por quatro meses mostram dano renal persistente apesar da filtração relativamente preservada."
+            ],
+            [
+                "A TFGe de 85 exclui doença renal crônica.",
+                "A presença de albuminúria persistente pode definir dano renal mesmo nessa faixa de filtração."
+            ],
+            [
+                "A variação da RAC de 110 para 125 prova reversibilidade.",
+                "As duas medidas permanecem elevadas. Uma diferença numérica não demonstra resolução."
+            ]
+        ]
+    ],
     "nefrologia.hipercalemia": [
         "86da1cc2d4174d3ae1512706c79da0f4684af75ad63faab0e68a1eb2c234276a",
         [
@@ -460,6 +987,23 @@ QUESTIONS = {
             ]
         ]
     ],
+    "nefrologia.nefrotica": [
+        "acac3f16e6b4f12933f39696b2e152a488309afcaaed5d3b1f500f7544aa9b10",
+        [
+            [
+                "Há possível perda glomerular de proteínas com filtração preservada.",
+                "Edema, hipoalbuminemia e proteinúria importante apontam para síndrome nefrótica, cuja causa precisa ser investigada."
+            ],
+            [
+                "A creatinina normal exclui doença glomerular.",
+                "A barreira de filtração pode permitir perda de proteínas antes de a creatinina subir."
+            ],
+            [
+                "O edema e a albumina baixa estabelecem a causa específica.",
+                "Esse padrão sindrômico não distingue por si só as diferentes causas de proteinúria."
+            ]
+        ]
+    ],
     "neurologia.alzheimer": [
         "4dde8a6133b2724dc9d7f70177b0adb81355873e2ac61b4b3e70435bacfa9a3d",
         [
@@ -474,6 +1018,40 @@ QUESTIONS = {
             [
                 "Sim. A alternância de sonolência e agitação é tranquilizadora",
                 "A flutuação recente reforça a suspeita de delirium e aumenta a necessidade de avaliação."
+            ]
+        ]
+    ],
+    "neurologia.avc": [
+        "23516a3afff8ad51609cb863b53a33b73a07ff8f47076a2ed3f9b1c9ba14a4a3",
+        [
+            [
+                "O AVC isquêmico continua possível e a avaliação é urgente.",
+                "A tomografia precoce pode ser normal. O último momento sem sintomas e a avaliação vascular e por imagem continuam relevantes."
+            ],
+            [
+                "A ausência de isquemia visível exclui AVC agudo.",
+                "A lesão pode ainda não aparecer na tomografia inicial apesar de déficit focal."
+            ],
+            [
+                "Acordar com sintomas encerra a avaliação para reperfusão.",
+                "O horário exato desconhecido não dispensa a avaliação especializada dos critérios de seleção por imagem."
+            ]
+        ]
+    ],
+    "neurologia.epilepsia": [
+        "cc083b2945a5baa9c2fe5e28b1995aea35d3a391493262093df34fb7c76a49d4",
+        [
+            [
+                "O EEG deve ser interpretado com a história e o risco de recorrência.",
+                "Um exame normal entre crises não exclui epilepsia. Também importa esclarecer se houve um fator desencadeante agudo."
+            ],
+            [
+                "Um EEG de rotina normal afasta epilepsia.",
+                "Um registro breve pode não mostrar alterações entre eventos."
+            ],
+            [
+                "A primeira convulsão indica tratamento permanente por si só.",
+                "A causa do evento e o risco de recorrência influenciam a decisão."
             ]
         ]
     ],
@@ -511,6 +1089,23 @@ QUESTIONS = {
             ]
         ]
     ],
+    "oftalmologia.dmri": [
+        "12533a26bd31b4b943ee8442ed9e823599a193e2b32069e3406a67eac3bfbd98",
+        [
+            [
+                "A distorção recente exige avaliação imediata da mácula.",
+                "A nova metamorfopsia pode indicar progressão para doença neovascular mesmo com visão lateral preservada."
+            ],
+            [
+                "A visão lateral preservada exclui progressão macular.",
+                "A alteração da visão central pode ocorrer com percepção periférica ainda preservada."
+            ],
+            [
+                "A distorção confirma, por si só, a forma neovascular.",
+                "O sintoma exige avaliação imediata, mas a confirmação da causa depende de exame oftalmológico."
+            ]
+        ]
+    ],
     "oftalmologia.glaucoma": [
         "fbd6ad67af8e9d8cb7736dbdbcbae0338a13244030b5e4020d96b6c354e7cb02",
         [
@@ -528,6 +1123,108 @@ QUESTIONS = {
             ]
         ]
     ],
+    "oftalmologia.retinopatia-diabetica": [
+        "f114ca3212c9743d08962ff760ac3569a70fe70cdb98af9b4c0b736a524df630",
+        [
+            [
+                "A retina pode apresentar alterações mesmo com boa leitura.",
+                "A retinopatia diabética pode começar sem sintomas. A avaliação periódica busca alterações antes da perda visual perceptível."
+            ],
+            [
+                "A leitura preservada equivale a um exame de retina normal.",
+                "A capacidade de ler não avalia diretamente a integridade de toda a retina."
+            ],
+            [
+                "O rastreamento começa com o primeiro sintoma visual.",
+                "A finalidade do rastreamento é identificar doença que ainda não produziu queixas perceptíveis."
+            ]
+        ]
+    ],
+    "oncologia.colorretal": [
+        "801c14e80aa380ca9386763b27742e2b62ec05ee7ef3145a7151142646ffa35a",
+        [
+            [
+                "Prosseguir com avaliação diagnóstica prioritária",
+                "O teste negativo não encerra a investigação de sintomas de alarme."
+            ],
+            [
+                "Retomar apenas o rastreamento periódico",
+                "O paciente já apresenta sintomas e anemia sem causa definida."
+            ],
+            [
+                "Atribuir a anemia à dieta sem outros exames",
+                "Uma hipótese nutricional isolada não explica com segurança a mudança intestinal e a perda de peso."
+            ]
+        ]
+    ],
+    "oncologia.mama": [
+        "f03e718bb12f2c6de5f967247643745c1bce45c6ad409d196efbc7454e80411c",
+        [
+            [
+                "Avaliar a massa e solicitar imagem diagnóstica",
+                "O nódulo é um achado novo e precisa de correlação entre exame clínico e imagem."
+            ],
+            [
+                "Aguardar a próxima mamografia de rotina",
+                "Um intervalo de rastreamento se aplica a pessoas sem sintomas."
+            ],
+            [
+                "Investigar somente se surgir dor",
+                "A ausência de dor não exclui malignidade."
+            ]
+        ]
+    ],
+    "oncologia.ovario": [
+        "a839b8949e7f896ccca4b4f98386ca42a79a6ef6b4a09d347983f8427046557c",
+        [
+            [
+                "Doença ovariana",
+                "Distensão persistente e saciedade precoce após a menopausa justificam avaliação pélvica."
+            ],
+            [
+                "Bexiga hiperativa como explicação única",
+                "Explica a urgência urinária, mas deixa sem explicação a mudança abdominal e alimentar."
+            ],
+            [
+                "Intestino irritável presumido sem investigação",
+                "O início tardio e a mudança persistente pedem avaliação de outras causas."
+            ]
+        ]
+    ],
+    "oncologia.pancreas": [
+        "905fa99ab59b98b6df3eb08312243d2687fd1acb16c663f4f37d68d0d5236848",
+        [
+            [
+                "Obstrução extra-hepática do fluxo biliar",
+                "A proximidade da massa com o colédoco distal explica o bloqueio e a redução de pigmento nas fezes."
+            ],
+            [
+                "Destruição isolada de hemácias",
+                "A hemólise isolada não explica a obstrução do colédoco observada na imagem."
+            ],
+            [
+                "Deficiência isolada de enzimas digestivas",
+                "Pode prejudicar a digestão, mas não justifica o bloqueio biliar documentado."
+            ]
+        ]
+    ],
+    "oncologia.pulmao": [
+        "4c603e7e47cb0e66ad36773a9d13fca26bf0ff7edc59edf2cbc041b9d139ebca",
+        [
+            [
+                "Neoplasia pulmonar",
+                "Hemoptise recorrente, perda de peso e exposição ao tabaco aumentam a suspeita."
+            ],
+            [
+                "Rinite alérgica isolada",
+                "Uma origem nasal precisaria ser demonstrada e não explicaria bem a perda de peso."
+            ],
+            [
+                "Refluxo gastroesofágico sem complicações",
+                "Pode acompanhar tosse crônica, mas não basta para explicar a hemoptise recorrente."
+            ]
+        ]
+    ],
     "ortopedia.lca": [
         "8868be19d7069c27e9520662f9a211b917670336ca9be9001682fea43e23ec84",
         [
@@ -542,6 +1239,40 @@ QUESTIONS = {
             [
                 "Não. O estalo já confirma ruptura completa",
                 "O mecanismo e o edema levantam suspeita, mas não definem sozinhos a extensão da lesão."
+            ]
+        ]
+    ],
+    "ortopedia.manguito": [
+        "c1af89d20e4c9f4359adf399521659e0524230a687f751a9ae1cb70c81cc6f43",
+        [
+            [
+                "Tendões do manguito rotador",
+                "A perda súbita de força para elevar o braço após trauma sugere lesão tendínea, que pode escapar à radiografia."
+            ],
+            [
+                "Tendão distal do bíceps",
+                "A ruptura distal afetaria sobretudo a supinação do antebraço e a flexão do cotovelo, em vez da elevação do braço."
+            ],
+            [
+                "Tendão distal do tríceps",
+                "Uma lesão distal do tríceps causaria maior dificuldade de extensão do cotovelo. O caso destaca fraqueza ao elevar o braço."
+            ]
+        ]
+    ],
+    "ortopedia.quadril": [
+        "1e4750df03f0a37b7bd6612d0ccad252c202380e391a50f23ae13ae657881291",
+        [
+            [
+                "Ainda é possível uma fratura oculta do quadril.",
+                "Dor intensa e incapacidade para apoiar após queda mantêm a suspeita e justificam investigação urgente com imagem adicional."
+            ],
+            [
+                "A radiografia normal afasta fratura sem desvio.",
+                "Uma fratura sem desvio pode passar despercebida na radiografia inicial."
+            ],
+            [
+                "A dificuldade de apoiar estabelece apenas uma contusão.",
+                "A limitação funcional também pode acompanhar lesão óssea oculta."
             ]
         ]
     ],
@@ -647,6 +1378,23 @@ QUESTIONS = {
             ]
         ]
     ],
+    "pediatria.bronquiolite": [
+        "19296ce39ee00c79680f68409beba9cd2a7c5d7477a75734989a1eddd0533a8c",
+        [
+            [
+                "A pausa relatada exige avaliação emergencial.",
+                "Em lactentes pequenos, a apneia pode ser a manifestação inicial mesmo quando o exame parece tranquilo depois."
+            ],
+            [
+                "A melhora aparente exclui um episódio de apneia.",
+                "Um intervalo sem sintomas não invalida a pausa respiratória descrita pela família."
+            ],
+            [
+                "O relato só é relevante após nova pausa presenciada pela equipe.",
+                "Uma pausa respiratória relatada em lactente pequeno é sinal de alarme mesmo sem reprodução no exame."
+            ]
+        ]
+    ],
     "pediatria.febre": [
         "10823099fa1c773fb00e344480b627b7c88468cec9b1a085428c068940bb8396",
         [
@@ -678,6 +1426,23 @@ QUESTIONS = {
             [
                 "Sim. A idade gestacional é o único dado necessário",
                 "Mesmo com a mesma idade gestacional, é preciso considerar as horas de vida."
+            ]
+        ]
+    ],
+    "pneumologia.asma": [
+        "28917777238b88d8db8e945071ded6a038567c4d5d4065b73cffe4ea3e6c5a88",
+        [
+            [
+                "É preciso pesquisar a variabilidade da limitação ao fluxo aéreo.",
+                "O exame pode ser normal entre crises. Repeti-lo durante sintomas pode revelar essa variabilidade."
+            ],
+            [
+                "A função normal fora das crises exclui asma.",
+                "A obstrução pode variar e estar ausente no momento em que a espirometria é feita."
+            ],
+            [
+                "Tosse e chiado durante o exercício confirmam asma.",
+                "A história sugere asma, mas outras causas podem produzir sintomas semelhantes."
             ]
         ]
     ],
@@ -732,6 +1497,40 @@ QUESTIONS = {
             ]
         ]
     ],
+    "psiquiatria.depressao": [
+        "08d18bd5e0f8db88d4e6b6f963a150a15d996695b82155821a4ce9536b6a99cf",
+        [
+            [
+                "A anedonia e o prejuízo funcional justificam avaliar depressão.",
+                "A perda de prazer é um sintoma central. É necessário avaliar outros sintomas, segurança e condições físicas."
+            ],
+            [
+                "A ausência de tristeza exclui depressão.",
+                "A anedonia pode ser a principal manifestação relatada."
+            ],
+            [
+                "A perda de interesse isolada confirma o diagnóstico.",
+                "Duração e repercussão aumentam a suspeita, mas a avaliação clínica precisa ser mais abrangente."
+            ]
+        ]
+    ],
+    "psiquiatria.tag": [
+        "794f0d3b1faf45e6bd8df8723e0d2e5706c245da1a9fe1c95ea50099c3c2591c",
+        [
+            [
+                "Faltam dados de preocupação persistente e difícil de controlar.",
+                "A restrição à semana da prova e a recuperação posterior não demonstram ansiedade generalizada."
+            ],
+            [
+                "Uma preocupação intensa antes de prova confirma o transtorno.",
+                "O contexto, a persistência, os temas e o prejuízo são relevantes além da intensidade."
+            ],
+            [
+                "O bom funcionamento após a prova exclui qualquer ansiedade.",
+                "A recuperação posterior é compatível com ansiedade situacional e não apaga o sintoma ocorrido."
+            ]
+        ]
+    ],
     "psiquiatria.toc": [
         "eaf2d7508ef2a44c0954e4642250717e0c26fc81521d2cb91aa3a0aacf678d59",
         [
@@ -749,6 +1548,23 @@ QUESTIONS = {
             ]
         ]
     ],
+    "reumatologia.ar": [
+        "fc66349835e74ea62f82114b4da39958ed7b66c941d462fa1a93b4228566e731",
+        [
+            [
+                "A sinovite persistente requer avaliação especializada rápida.",
+                "A duração e a distribuição articular mantêm a suspeita de doença inflamatória apesar da sorologia negativa."
+            ],
+            [
+                "O fator reumatoide negativo exclui artrite reumatoide.",
+                "A artrite reumatoide pode ocorrer sem fator reumatoide detectável."
+            ],
+            [
+                "É necessário aguardar a positividade do fator reumatoide.",
+                "O encaminhamento por sinovite persistente não depende de soroconversão."
+            ]
+        ]
+    ],
     "reumatologia.artrose": [
         "b6814d6ab9b39a0b5a3d06baf392166bfc8ace3fd289ae734acfc9ae854e6cc6",
         [
@@ -763,6 +1579,40 @@ QUESTIONS = {
             [
                 "Não. Manter as atividades exclui qualquer limitação",
                 "É preciso perguntar sobre dor e dificuldade para cumprir as tarefas, mesmo quando a rotina é mantida."
+            ]
+        ]
+    ],
+    "reumatologia.fibromialgia": [
+        "2f2d0076ba6c908b2b8b0b047e6f9fc1642868a75e9dab8898dbafa234fd84f6",
+        [
+            [
+                "O inchaço sinovial objetivo exige investigar outra causa.",
+                "A fibromialgia pode coexistir com doença articular inflamatória. A nova sinovite precisa de avaliação própria."
+            ],
+            [
+                "A sinovite é consequência esperada da sensibilização à dor.",
+                "A percepção aumentada de dor não explica por si só inflamação sinovial objetiva."
+            ],
+            [
+                "A sinovite invalida necessariamente o diagnóstico anterior.",
+                "A possibilidade de outra doença associada não exclui a fibromialgia já diagnosticada."
+            ]
+        ]
+    ],
+    "reumatologia.gota": [
+        "2d05c3dada692c508c21180b3aa7363fe0ae31513173abced6b55c9ae344d3fd",
+        [
+            [
+                "A artrite séptica precisa ser investigada com urgência.",
+                "A combinação de inflamação articular aguda e febre exige considerar infecção mesmo em quem tem gota."
+            ],
+            [
+                "O histórico de gota identifica necessariamente a causa atual.",
+                "Uma infecção pode simular uma crise de gota ou coexistir com ela."
+            ],
+            [
+                "A febre confirma infecção e exclui gota.",
+                "A febre aumenta a preocupação, mas não estabelece sozinha a causa da inflamação."
             ]
         ]
     ],

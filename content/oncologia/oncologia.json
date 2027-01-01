@@ -1,0 +1,961 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.oncologia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "oncologia.mama",
+      "title": "Câncer de mama · investigação de nódulo palpável",
+      "version": 1,
+      "category": "Oncologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Um nódulo novo",
+          "body": "A maioria dos nódulos palpáveis tem causa benigna, mas um achado novo sem explicação exige investigação própria, mesmo após rastreamento recente.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "O que a palpação informa"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Avaliação por imagem"
+            },
+            {
+              "target": "manejo",
+              "label": "Quando indicar biópsia"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "O que a palpação informa",
+          "body": "Descreva localização, consistência, limites e mobilidade. Uma lesão firme e pouco móvel aumenta a suspeita. A confirmação da natureza da lesão depende de outros dados.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Além do nódulo",
+          "body": "Procure retração recente do mamilo, alteração de pele e linfonodos axilares. Um nódulo doloroso também pode exigir investigação.",
+          "sources": [
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação por imagem",
+          "body": "Na mulher a partir de 40 anos com massa palpável, a avaliação costuma incluir mamografia diagnóstica e, conforme os achados, ultrassonografia dirigida à região palpável.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Cisto ou massa sólida",
+          "body": "A ultrassonografia ajuda a distinguir conteúdo líquido de tecido sólido. Há lesões sólidas benignas, e o padrão de imagem orienta a necessidade de amostra.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Quando indicar biópsia",
+          "body": "Uma lesão suspeita requer avaliação histológica. O laudo deve explicar o achado que motivou a investigação e orientar o planejamento pela equipe.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Discordância é um alerta",
+          "body": "Um exame de imagem tranquilizador que não corresponde a uma alteração clínica suspeita exige reavaliação. Confirme que a área palpada foi examinada.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "O que vem depois",
+          "body": "Diante de câncer invasivo, extensão da doença e características do tumor, como receptores hormonais e HER2, ajudam a planejar o tratamento.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher de 56 anos percebeu um nódulo firme e persistente há um mês. A mamografia de rastreamento há oito meses foi normal. Qual avaliação é indicada agora?",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A equipe deve investigar o nódulo com avaliação clínica e imagem diagnóstica dirigida. Se persistir suspeita, a equipe avalia a necessidade de biópsia, mesmo com exame anterior normal.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "ACR Appropriateness Criteria® Palpable Breast Masses. PMID 28473077.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28473077/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "Early breast cancer: ESMO Clinical Practice Guideline for diagnosis, treatment and follow-up. 2024. PMID 38101773.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38101773/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "r",
+          "citation": "NICE. Suspected cancer · recognition and referral. NG12. Atualização de 2026.",
+          "url": "https://www.nice.org.uk/guidance/ng12",
+          "accessed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "oncologia.pulmao",
+      "title": "Câncer de pulmão · hemoptise e investigação",
+      "version": 1,
+      "category": "Oncologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Sangue ao tossir",
+          "body": "Hemoptise é a eliminação pela tosse de sangue das vias respiratórias inferiores. A primeira prioridade é reconhecer risco para a respiração e a circulação.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Origem do sangramento"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Do sintoma à investigação"
+            },
+            {
+              "target": "manejo",
+              "label": "Avaliação prioritária"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Origem do sangramento",
+          "body": "Antes de atribuir o sangue ao pulmão, investigue sangramento nasal ou oral e vômito com sangue. Pergunte como o episódio começou e se houve tosse.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Sinais que aumentam a suspeita",
+          "body": "Hemoptise sem causa definida, mudança persistente da tosse, perda de peso e passado de tabagismo justificam atenção para câncer de pulmão.",
+          "sources": [
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Do sintoma à investigação",
+          "body": "Avalie a estabilidade e a oxigenação. Em paciente estável, a investigação com imagem do tórax ajuda a localizar a origem e identificar causas possíveis.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outras causas relevantes",
+          "body": "Infecção respiratória, tuberculose e bronquiectasias também entram no diagnóstico diferencial. Exposição, duração dos sintomas e imagens ajudam a direcionar os exames.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Avaliação prioritária",
+          "body": "Em adulto com hemoptise inexplicada, sobretudo a partir da meia-idade, providencie investigação em tempo oportuno pelo fluxo local de suspeita de câncer.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Ameaça às vias aéreas",
+          "body": "Sangramento que compromete a ventilação, a oxigenação ou a circulação constitui emergência, mesmo sem uma estimativa precisa do volume de sangue.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Confirmação e extensão",
+          "body": "Se a imagem identificar lesão suspeita, a equipe define a estratégia para obter tecido e avaliar a extensão da doença. O subtipo tumoral interfere nas opções de tratamento.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um ex-fumante de 64 anos, estável, teve três episódios de sangue no escarro em duas semanas e perdeu peso. Qual hipótese relevante deve motivar investigação prioritária?",
+          "sources": [
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Inclua câncer de pulmão entre as prioridades da investigação. O quadro exige avaliação rápida, inclusive de outras causas como tuberculose. Hemoptise isolada não confirma neoplasia.",
+          "sources": [
+            "p",
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Respiratory Symptom Evaluation in Adults: Hemoptysis. 2023. PMID 37220189.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37220189/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "Non-small cell lung cancer (NSCLC): A review of risk factors, diagnosis, and treatment. 2023. PMID 36827002.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36827002/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "r",
+          "citation": "NICE. Suspected cancer · recognition and referral. NG12. Atualização de 2026.",
+          "url": "https://www.nice.org.uk/guidance/ng12",
+          "accessed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "oncologia.colorretal",
+      "title": "Câncer colorretal · sinais de alerta e investigação",
+      "version": 1,
+      "category": "Oncologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Sintomas e rastreamento",
+          "body": "Sangramento retal, mudança persistente do hábito intestinal ou anemia ferropriva sem explicação exigem avaliação diagnóstica, mesmo fora da faixa etária habitual de rastreamento.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Sangramento oculto"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Papel do teste fecal"
+            },
+            {
+              "target": "manejo",
+              "label": "Confirmar a suspeita"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Sangramento oculto",
+          "body": "Uma lesão da mucosa pode perder pequenas quantidades de sangue ao longo do tempo. Assim, a primeira manifestação pode ser deficiência de ferro sem sangue visível nas fezes.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Investigar o padrão",
+          "body": "Registre duração, perda de peso, alteração do hábito intestinal, histórico familiar e sinais de anemia. Verifique medicamentos e possíveis fontes alternativas de sangramento.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Papel do teste fecal",
+          "body": "O teste imunoquímico fecal detecta hemoglobina humana nas fezes. Alguns fluxos de investigação de sintomas usam o resultado para orientar o encaminhamento.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Um resultado negativo",
+          "body": "Mesmo com teste fecal negativo, sinais persistentes sem explicação e suspeita clínica relevante exigem reavaliação. Oriente sobre retorno e acompanhe a investigação.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Confirmar a suspeita",
+          "body": "A colonoscopia permite observar a mucosa e colher amostras de lesões suspeitas. A confirmação histológica e o estadiamento guiam a condução especializada.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Evitar encerramento precoce",
+          "body": "Hemorroidas podem coexistir com outra fonte de sangramento. A presença de doença anal não esclarece automaticamente uma anemia ferropriva progressiva.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Reavaliar o percurso",
+          "body": "Na persistência dos sintomas, confira resultados, encaminhamentos e realização dos exames. Atrasos podem surgir quando um resultado tranquilizador encerra o acompanhamento.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um homem de 62 anos tem anemia ferropriva recente, perda de peso e mudança do hábito intestinal. O teste fecal veio negativo. O que fazer diante da suspeita persistente?",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Cabe manter a investigação diagnóstica e encaminhar conforme o fluxo local. A anemia sem explicação e a perda de peso mantêm a preocupação mesmo após o resultado fecal negativo.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Colorectal cancer in symptomatic patients: How to improve the diagnostic pathway. 2023. PMID 37852715.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37852715/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "Colorectal cancer. 2019. PMID 31631858.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31631858/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "r",
+          "citation": "NICE. Suspected cancer · recognition and referral. NG12. Atualização de 2026.",
+          "url": "https://www.nice.org.uk/guidance/ng12",
+          "accessed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "oncologia.pancreas",
+      "title": "Câncer de pâncreas · icterícia e perda de peso",
+      "version": 1,
+      "category": "Oncologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Uma mudança na cor da pele",
+          "body": "Icterícia recente em adulto pode indicar obstrução das vias biliares. Entre as causas a investigar estão tumores da cabeça do pâncreas.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Relação com a anatomia"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Caracterizar a alteração"
+            },
+            {
+              "target": "manejo",
+              "label": "Investigação prioritária"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Relação com a anatomia",
+          "body": "A porção distal do colédoco passa junto à cabeça pancreática. Uma massa nessa região pode reduzir a passagem de bile e elevar a bilirrubina conjugada.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Pistas associadas",
+          "body": "Pergunte sobre urina escura, fezes claras, prurido, dor abdominal ou dorsal e perda de peso. A ausência de dor intensa não afasta obstrução.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Caracterizar a alteração",
+          "body": "Exames bioquímicos ajudam a caracterizar a colestase. A imagem avalia dilatação biliar e possíveis causas de obstrução.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outras causas",
+          "body": "Cálculos no colédoco e lesões da própria via biliar também podem causar icterícia obstrutiva. A localização da obstrução orienta a investigação.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Investigação prioritária",
+          "body": "Icterícia nova e inexplicada, especialmente com emagrecimento, requer avaliação médica rápida. Na suspeita de tumor, a equipe organiza a investigação especializada.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Limites do CA 19-9",
+          "body": "A obstrução biliar pode alterar o marcador CA 19-9. Um valor isolado tem utilidade limitada para confirmar ou excluir câncer pancreático.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Extensão da doença",
+          "body": "Tomografia com protocolo pancreático ou ressonância ajudam a examinar vasos próximos e possíveis metástases. Esses dados influenciam a avaliação de ressecabilidade.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher de 68 anos apresenta pele amarelada, perda de peso e fezes claras. A imagem mostra obstrução no colédoco distal e massa na cabeça do pâncreas. Qual mecanismo reúne esses achados?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Uma massa na cabeça pancreática pode dificultar a drenagem de bile pelo colédoco distal. O padrão é de obstrução biliar, e a etiologia da massa requer investigação prioritária.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Pancreatic Cancer: Rapid Evidence Review. 2024. PMID 38574214.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38574214/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "Diagnostic evaluation and staging of pancreatic ductal adenocarcinoma. 2015. PMID 25726049.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25726049/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "r",
+          "citation": "NICE. Suspected cancer · recognition and referral. NG12. Atualização de 2026.",
+          "url": "https://www.nice.org.uk/guidance/ng12",
+          "accessed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "oncologia.ovario",
+      "title": "Câncer de ovário · distensão abdominal persistente",
+      "version": 1,
+      "category": "Oncologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Queixas que se repetem",
+          "body": "Aumento persistente do volume abdominal, saciedade precoce, dor pélvica e urgência urinária podem ocorrer no câncer ovariano. Cada queixa isolada tem várias causas.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Frequência e duração"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigação inicial"
+            },
+            {
+              "target": "manejo",
+              "label": "Quando encaminhar"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Frequência e duração",
+          "body": "Pergunte o que mudou em relação ao padrão habitual. Sintomas novos, frequentes ou progressivos merecem atenção, sobretudo após a menopausa.",
+          "sources": [
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Exame físico",
+          "body": "Procure massa pélvica ou abdominal e sinais de ascite. Esses achados justificam investigação prioritária, mesmo quando predominam sintomas digestivos.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Investigação inicial",
+          "body": "A avaliação pode incluir ultrassonografia e CA-125 conforme idade, achados e fluxo local. A interpretação deve considerar o contexto clínico.",
+          "sources": [
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Sintomas digestivos novos",
+          "body": "Em pessoas com mais de 50 anos, sintomas recentes atribuídos a intestino irritável podem exigir investigação de causa ovariana antes de encerrar a avaliação.",
+          "sources": [
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Quando encaminhar",
+          "body": "Uma massa suspeita ou ascite de causa incerta exige avaliação especializada. Registre o início, a progressão e a repercussão das queixas na alimentação.",
+          "sources": [
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "O papel do marcador",
+          "body": "O CA-125 pode se elevar em outras condições. O resultado isolado não estabelece o diagnóstico, e um valor baixo não elimina a necessidade de reavaliar sintomas persistentes.",
+          "sources": [
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Após a primeira avaliação",
+          "body": "Se os exames iniciais não explicarem as queixas, procure outras causas e combine reavaliação caso as manifestações persistam ou se intensifiquem.",
+          "sources": [
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher de 63 anos relata distensão abdominal quase diária, saciedade precoce e urgência urinária há dois meses. Nunca teve quadro semelhante. Qual origem também deve ser investigada?",
+          "sources": [
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Uma doença ovariana, inclusive neoplasia, merece investigação por causa da combinação e da persistência dos sintomas. Eles não bastam para confirmar câncer.",
+          "sources": [
+            "p",
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "A Systematic Review of Symptoms for the Diagnosis of Ovarian Cancer. PMID 26541098.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26541098/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "Ovarian cancer red flags: help prevent delayed diagnosis. 2024. PMID 38446513.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38446513/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "r",
+          "citation": "NICE. Suspected cancer · recognition and referral. NG12. Atualização de 2026.",
+          "url": "https://www.nice.org.uk/guidance/ng12",
+          "accessed": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

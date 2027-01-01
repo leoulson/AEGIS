@@ -182,6 +182,21 @@ def save(path, data):
         os.close(fd)
 
 
+def persist(path, data, previous_size):
+    """Append only the new line and sync it. Replace on rotation or after an error."""
+    if previous_size:
+        fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_NOFOLLOW)
+        try:
+            if os.fstat(fd).st_size == previous_size:
+                line = data[previous_size:]
+                if os.write(fd, line) == len(line):
+                    os.fdatasync(fd)
+                    return
+        finally:
+            os.close(fd)
+    save(path, data)
+
+
 def export(boot, state, data):
     if not boot.is_mount():
         raise OSError("bootfs ausente")
@@ -200,19 +215,23 @@ def events(pipe, run=RUN, state=STATE, boot=BOOT):
             current.replace(state/"ANTERIOR.TXT")
     except OSError as exc:
         print("Falha ao preservar registro anterior", exc, flush=True)
-    header = "AEGIS OS 0.4.8 | " + platform.machine() + " | segundos desde o boot | " + video() + " | " + micro_sd()
+    header = "AEGIS OS 0.4.9 | " + platform.machine() + " | segundos desde o boot | " + video() + " | " + micro_sd()
     lines = deque(maxlen=32)
     data = (header + "\r\n").encode("ascii")
+    persisted = 0
     event = "BOOT"
     while event:
         try:
             if event in EVENTS:
+                if len(lines) == lines.maxlen:
+                    persisted = 0
                 lines.append(f"{time.monotonic():.1f}s  {event}  {EVENTS[event]}  {memory()} MiB disponiveis")
                 data = ("\r\n".join([header, *lines]) + "\r\n").encode("ascii")
                 save(run/"AEGIS.TXT", data)
                 # Preserve the last observed stage even if power fails before PAINT.
                 # No periodic heartbeats, X11 output or user input go to the card.
-                save(current, data)
+                persist(current, data, persisted)
+                persisted = len(data)
             elif event == "EXPORT":
                 result = "OK"
                 try:
@@ -222,6 +241,7 @@ def events(pipe, run=RUN, state=STATE, boot=BOOT):
                     result = "ERROR"
                 save(run/"result", f"{result} {time.monotonic_ns()}".encode("ascii"))
         except OSError as exc:
+            persisted = 0
             print("Falha no registro local", exc, flush=True)
         time.sleep(.1)
         raw = pipe.readline(64)

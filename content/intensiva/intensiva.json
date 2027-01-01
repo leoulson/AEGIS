@@ -1,0 +1,954 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.intensiva",
+  "version": 1,
+  "cards": [
+    {
+      "id": "intensiva.sdra",
+      "title": "SDRA · hipoxemia e opacidades bilaterais",
+      "version": 1,
+      "category": "Medicina Intensiva",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Reconhecer a síndrome",
+          "body": "A síndrome do desconforto respiratório agudo (SDRA) reúne insuficiência respiratória hipoxêmica aguda e alterações pulmonares bilaterais após um fator desencadeante.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Barreira alveolocapilar"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Oxigenação e imagem"
+            },
+            {
+              "target": "manejo",
+              "label": "Suporte e causa"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Barreira alveolocapilar",
+          "body": "A lesão inflamatória aumenta a passagem de líquido para o pulmão. Alvéolos pouco ventilados que continuam recebendo sangue contribuem para a hipoxemia.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Relação com o tempo",
+          "body": "Procure pneumonia, sepse ou aspiração recente. O início ou a piora respiratória na primeira semana após o insulto favorece a relação temporal prevista na definição.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Oxigenação e imagem",
+          "body": "Relacione a medida da oxigenação à fração inspirada de oxigênio e ao suporte em uso. As opacidades bilaterais não devem ser inteiramente explicadas por derrames, atelectasias ou massas.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Edema hidrostático",
+          "body": "Avalie função cardíaca e estado volêmico. A SDRA pode coexistir com doença cardíaca, mas o edema pulmonar não deve ser atribuído predominantemente à sobrecarga hídrica ou disfunção cardíaca.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Suporte e causa",
+          "body": "O atendimento intensivo aborda a causa desencadeante e a insuficiência respiratória. Na ventilação invasiva, a estratégia protetora busca limitar distensão excessiva e pressões lesivas.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Evitar erro de classificação",
+          "body": "Uma saturação baixa isolada não define SDRA. Registre a qualidade da medida, a modalidade de suporte respiratório e as condições em que a oxigenação foi avaliada.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Trajetória clínica",
+          "body": "Compare a evolução da necessidade de oxigênio e dos parâmetros ventilatórios com o tratamento da causa. Nova deterioração exige investigação de complicações ou de outro diagnóstico.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Três dias após pneumonia grave, um adulto ventilado apresenta hipoxemia e opacidades bilaterais novas. A avaliação cardíaca e o balanço hídrico não explicam o edema. Qual síndrome deve ser investigada?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O padrão sugere SDRA. Para verificar os critérios e classificar a gravidade, faltam medidas de oxigenação interpretadas em conjunto com o suporte respiratório.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Acute Respiratory Distress Syndrome: Definition, Diagnosis, and Routine Management. 2024. PMID 38432698.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38432698/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "A New Global Definition of Acute Respiratory Distress Syndrome. 2024. PMID 37487152.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37487152/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "r",
+          "citation": "An Update on Management of Adult Patients with Acute Respiratory Distress Syndrome: An Official American Thoracic Society Clinical Practice Guideline. 2024. PMID 38032683.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38032683/",
+          "accessed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "intensiva.prona",
+      "title": "Posição prona · papel na SDRA grave",
+      "version": 1,
+      "category": "Medicina Intensiva",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Por que discutir a posição?",
+          "body": "Na SDRA grave em ventilação invasiva, sessões prolongadas em posição prona integram estratégias com benefício demonstrado em pacientes selecionados. A indicação depende da equipe intensiva.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Distribuição da ventilação"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Avaliação antes da mudança"
+            },
+            {
+              "target": "manejo",
+              "label": "Segurança em equipe"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Distribuição da ventilação",
+          "body": "Deitar o paciente em decúbito ventral pode melhorar a distribuição do ar no pulmão e reduzir diferenças regionais de distensão. A ventilação protetora continua necessária.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Qual população foi estudada?",
+          "body": "O ensaio PROSEVA avaliou adultos com hipoxemia grave persistente sob ventilação mecânica. A aplicação de seus resultados exige reconhecer as características da população estudada.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação antes da mudança",
+          "body": "Confirme a gravidade após otimização do suporte. A equipe verifica estabilidade, limitações de posicionamento, via aérea, acessos e risco de lesões por pressão.",
+          "sources": [
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Benefício clínico e saturação",
+          "body": "A saturação é uma medida imediata de oxigenação. O estudo de referência também avaliou mortalidade, um desfecho que não pode ser inferido de uma única leitura do oxímetro.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Segurança em equipe",
+          "body": "A mudança de posição exige profissionais treinados, coordenação e monitorização contínua. Cada serviço deve seguir seu protocolo e avaliar contraindicações individuais.",
+          "sources": [
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Eventos adversos",
+          "body": "Deslocamento ou obstrução do tubo, lesões por pressão e alterações hemodinâmicas são riscos relevantes. Piora abrupta da ventilação ou da circulação exige resposta imediata.",
+          "sources": [
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Monitorar após a mudança",
+          "body": "Reavalie oxigenação e mecânica ventilatória, integridade da pele e posição dos dispositivos. A equipe define continuidade e retorno à posição supina conforme resposta e segurança.",
+          "sources": [
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Na discussão de um adulto intubado com SDRA grave, um estudante afirma que o ensaio PROSEVA só avaliou a saturação. Que desfecho clínico o estudo demonstrou melhorar com a estratégia de prona prolongada?",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O grupo em prona apresentou menor mortalidade aos 28 dias. A aplicabilidade desse resultado depende da gravidade, do contexto de ventilação protetora e de equipe treinada.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Prone positioning in severe acute respiratory distress syndrome. 2013. PMID 23688302.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23688302/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "ATS, ESICM e SCCM. Ventilação mecânica de adultos com SDRA. Diretriz de 2017. PMID 28459336.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28459336/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "r",
+          "citation": "Adverse Events of Prone Positioning in Mechanically Ventilated Adults With ARDS. PMID 34301802.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34301802/",
+          "accessed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "intensiva.desmame",
+      "title": "Desmame ventilatório · teste e extubação",
+      "version": 1,
+      "category": "Medicina Intensiva",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Duas decisões na UTI",
+          "body": "O teste de respiração espontânea avalia a capacidade de sustentar a respiração com pouco ou nenhum auxílio ventilatório. A retirada do tubo também depende da segurança da via aérea.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "O que o teste avalia"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Tolerância ao teste"
+            },
+            {
+              "target": "manejo",
+              "label": "Se houver intolerância"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "O que o teste avalia",
+          "body": "Ao reduzir a assistência, a demanda ventilatória passa a depender mais da capacidade muscular e da reserva cardiorrespiratória do paciente. Observe a resposta ao longo do teste.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Prontidão para avaliação",
+          "body": "Considere melhora da doença de base, oxigenação suficiente, capacidade de iniciar esforço respiratório e estabilidade circulatória. A equipe deve reavaliar a prontidão de forma sistemática.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Tolerância ao teste",
+          "body": "Observe padrão respiratório, esforço, conforto, oxigenação e estabilidade hemodinâmica. A interpretação deve considerar o contexto e os critérios do protocolo da unidade.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Respirar e proteger a via aérea",
+          "body": "Apesar de tolerar o teste, um paciente com tosse fraca e muitas secreções pode não conseguir eliminá-las após a retirada do tubo. Avalie também a condição neurológica.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Se houver intolerância",
+          "body": "A equipe deve restabelecer suporte adequado, identificar fatores reversíveis e programar nova avaliação. Repetições sem rever a causa podem prolongar a dificuldade de desmame.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Evitar falsa segurança",
+          "body": "Aumentar a oferta de oxigênio apenas para concluir o teste pode ocultar hipoxemia. Nenhum índice isolado substitui a avaliação clínica integrada.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Vigilância após extubação",
+          "body": "O trabalho respiratório, a oxigenação e o manejo de secreções continuam relevantes depois da retirada do tubo. Deterioração exige avaliação imediata pela equipe.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um paciente ventilado tolerou o teste de respiração espontânea. Ainda apresenta tosse muito fraca e grande quantidade de secreção. Qual aspecto requer atenção antes da extubação?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A capacidade de proteger a via aérea e eliminar secreções precisa de avaliação própria. A tolerância ventilatória não garante que a retirada do tubo será bem-sucedida.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "AARC Clinical Practice Guideline: Spontaneous Breathing Trials for Liberation From Adult Mechanical Ventilation. 2024. PMID 38443142.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38443142/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "Neurologic status, cough, secretions and extubation outcomes. PMID 14999444.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14999444/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "r",
+          "citation": "Spontaneous breathing trials: how and for how long? PMID 39445601.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39445601/",
+          "accessed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "intensiva.choque",
+      "title": "Choque circulatório · perfusão e reavaliação",
+      "version": 1,
+      "category": "Medicina Intensiva",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Pressão e perfusão",
+          "body": "No choque circulatório, a oferta ou a utilização de oxigênio pelos tecidos está comprometida. A avaliação integra pressão arterial, perfusão periférica e função dos órgãos.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Mecanismos possíveis"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Identificar o mecanismo"
+            },
+            {
+              "target": "manejo",
+              "label": "Decisões sobre fluidos"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Mecanismos possíveis",
+          "body": "Perda de volume, falha da bomba cardíaca, obstrução ao fluxo e alterações do tônus vascular podem causar choque. Mais de um mecanismo pode coexistir.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Pistas à beira do leito",
+          "body": "Tempo de enchimento capilar prolongado, pele fria ou moteada, redução da diurese e alteração de consciência merecem avaliação conjunta e seriada.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Identificar o mecanismo",
+          "body": "A ecocardiografia à beira do leito, quando disponível e realizada por equipe capacitada, contribui para esclarecer o mecanismo de choque e orientar a reavaliação.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Uma pressão melhor não encerra a avaliação",
+          "body": "Mesmo com pressão arterial recuperada, sinais persistentes de hipoperfusão exigem reavaliação. Examine a trajetória clínica e procure mecanismos ainda não corrigidos.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Decisões sobre fluidos",
+          "body": "Se o choque persiste após a reposição inicial, avalie a resposta provável a mais volume antes de prosseguir. Medidas dinâmicas adequadas ao contexto ajudam nessa decisão.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Resposta e tolerância",
+          "body": "A possibilidade de aumentar o débito cardíaco com volume é apenas parte da decisão. Considere o risco de congestão e a necessidade efetiva de melhorar o fluxo.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Acompanhar a evolução",
+          "body": "Reavalie perfusão periférica, estado mental, diurese e outros marcadores disponíveis após cada intervenção. Discordâncias entre os achados justificam investigar novamente a causa.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Após suporte inicial, um adulto recuperou a pressão arterial, mas mantém extremidades frias, enchimento capilar prolongado e oligúria. Qual interpretação é mais adequada?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Persistem sinais compatíveis com hipoperfusão. A equipe deve reavaliar imediatamente a causa e a resposta às intervenções, incluindo a provável resposta e a tolerância a novos fluidos.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "ESICM guidelines on circulatory shock and hemodynamic monitoring 2025. 2025. PMID 41236566.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41236566/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "ESICM. Fluidoterapia em adultos críticos. Parte 2, volume de fluidos na ressuscitação. 2025. PMID 40163133.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40163133/",
+          "accessed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "intensiva.pos-uti",
+      "title": "Síndrome pós-terapia intensiva · recuperação funcional",
+      "version": 1,
+      "category": "Medicina Intensiva",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "O que mudou depois da internação?",
+          "body": "A síndrome pós-terapia intensiva reúne limitações físicas, cognitivas ou emocionais novas ou agravadas após doença crítica. Elas podem persistir depois da alta.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Recuperação em vários domínios"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Avaliação estruturada"
+            },
+            {
+              "target": "manejo",
+              "label": "Metas de recuperação"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Recuperação em vários domínios",
+          "body": "Fraqueza pode dificultar atividades cotidianas, enquanto alterações de memória e ansiedade interferem na retomada da rotina. Cada pessoa combina esses problemas de forma diferente.",
+          "sources": [
+            "p",
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Pistas na consulta",
+          "body": "Pergunte sobre banho, mobilidade, retorno ao trabalho, sono, concentração, humor e lembranças angustiantes. Compare com o grau de autonomia anterior à internação.",
+          "sources": [
+            "p",
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação estruturada",
+          "body": "Instrumentos breves podem ajudar a identificar limitações funcionais, cognitivas e de saúde mental. A história do paciente e dos familiares contextualiza os resultados.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outras causas tratáveis",
+          "body": "Reveja efeitos de medicamentos, doenças prévias e complicações recentes. Confusão de início súbito ou falta de ar nova exigem avaliação imediata por possível doença aguda.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Metas de recuperação",
+          "body": "Construa com o paciente um plano de reabilitação alinhado ao que importa para sua vida diária. Mobilidade, autonomia e retorno às atividades podem exigir apoio de várias áreas.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Família e cuidadores",
+          "body": "Familiares também podem apresentar sofrimento emocional e sobrecarga após a internação. Pergunte sobre capacidade de apoio e necessidade de orientação ou acolhimento.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Reavaliação longitudinal",
+          "body": "Defina quais limitações serão acompanhadas e quem fará o seguimento. Registre objetivos concretos, como voltar a subir um lance de escadas com segurança.",
+          "sources": [
+            "p",
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Dois meses após uma internação prolongada na UTI, uma pessoa antes independente relata fraqueza, dificuldade de concentração e pesadelos. Qual estratégia de avaliação é mais abrangente?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Investigue os domínios físico, cognitivo e emocional em comparação ao estado anterior. Considere a síndrome pós-terapia intensiva e procure causas adicionais tratáveis.",
+          "sources": [
+            "p",
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Post-intensive care syndrome: a state-of-the-art review. PMID 41581088.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41581088/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "Society of Critical Care Medicine's International Consensus Conference on Prediction and Identification of Long-Term Impairments After Critical Illness. PMID 32947467.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32947467/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "r",
+          "citation": "Post-Intensive Care Syndrome: Physical Impairments and Function. 2025. PMID 39547718.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39547718/",
+          "accessed": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

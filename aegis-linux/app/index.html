@@ -182,6 +182,7 @@ html,body{margin:0;min-height:100%}
  <div class="shell">
   <div class="navigation">
   <nav class="nav-items" aria-label="Navegação principal"><button class="cursor-interaction" data-nav="all" aria-pressed="true"><i data-lucide="library" aria-hidden="true"></i> Biblioteca</button><button class="cursor-interaction" data-nav="saved" aria-pressed="false"><i data-lucide="bookmark" aria-hidden="true"></i> Salvos</button><button class="cursor-interaction" data-nav="sources" aria-pressed="false"><i data-lucide="file-check-2" aria-hidden="true"></i> Fontes</button><button data-study="cards" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h15v13H3zM6 4h15v13M7 12h8M7 16h5"/></svg> Flashcards</button>
+   <button data-study="learning" hidden><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 4v17h18M7 17v-6m5 6V4m5 13V8"/></svg> Desempenho</button>
    <button data-study="practice" hidden><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 3h16v18H4zM7 8l2 2 3-4M14 8h3M7 15l2 2 3-4M14 15h3"/></svg> Simulados</button>
    <button data-study="clinical" hidden><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 2h16v20H4zM7 7h10M7 13h4M9 11v4M13 13h4M7 18h10"/></svg> Cálculos clínicos</button>
    <button id="open-notebook" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 3h15v18H5zM3 8h4M3 16h4M10 8h7M10 12h7M10 16h5"/></svg> Meu caderno</button>
@@ -237,7 +238,7 @@ html,body{margin:0;min-height:100%}
    </details>
    </div>
    <p id="study-error" role="status"></p>
-   <label class="search"><i data-lucide="search" aria-hidden="true"></i><input id="aegis-search" type="search" maxlength="512" aria-label="Buscar na biblioteca" placeholder="Pesquisar por tema, título ou fonte"><kbd>Ctrl + K</kbd></label>
+   <label class="search"><i data-lucide="search" aria-hidden="true"></i><datalist id="search-hints"></datalist><input id="aegis-search" list="search-hints" type="search" maxlength="512" aria-label="Buscar na biblioteca" placeholder="Pesquisar por tema, título ou fonte"><kbd>Ctrl + K</kbd></label>
    <section class="detail" id="aegis-detail" hidden aria-live="polite"></section>
    <div class="filters"></div><div id="aegis-books" aria-live="polite"></div></section>
    <aside class="assistant"><h2>Dispositivo</h2>

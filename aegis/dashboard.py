@@ -184,6 +184,8 @@ class Dashboard(Window):
             add(i, MODES[i], symbol, lambda m=i: self.show_catalog(m))
         add(4, MODES[4], "clock", lambda: self.show_catalog(4))
         add("exams", "Simulados", "cards", lambda: self.open_workbench("exams")).set_tooltip_text("Simulados · F6")
+        add("learning", "Desempenho", "clock", lambda: self.open_workbench("learning")).set_tooltip_text(
+            "Desempenho e avisos · F8")
         add("calc", "Calculadora", "calc", self.calculate)
         add("clinical", "Cálculos clínicos", "calc", lambda: self.open_workbench("clinical")).set_tooltip_text(
             "Ferramentas clínicas · F7")
@@ -226,6 +228,14 @@ class Dashboard(Window):
         self.query = Gtk.SearchEntry(placeholder_text="Buscar no acervo  ·  Ctrl+K", max_length=512,
                                      width_chars=8, valign=Gtk.Align.CENTER)
         self.query.connect("activate", lambda *_: self.search(True))
+        self.hints = Gtk.ListStore(str)
+        completion = Gtk.EntryCompletion()
+        completion.set_model(self.hints)
+        completion.set_text_column(0)
+        completion.set_minimum_key_length(2)
+        completion.set_match_func(lambda *_: True)
+        self.query.set_completion(completion)
+        self.query.connect("search-changed", self.suggest)
         self.query.connect("stop-search", lambda *_: self.show_home())
         pack(self.tools, self.query, True)
         self.find_button = tool("Buscar · Enter", lambda: self.search(True), label("Buscar"))
@@ -426,11 +436,31 @@ class Dashboard(Window):
     def current_mode(self):
         return self.mode
 
+    def suggest(self, *_):
+        from contextlib import closing
+        from . import learning, library
+        self.hints.clear()
+        term = self.query.get_text().strip()
+        if not self.query.has_focus() or len(term) < 2:
+            return
+        try:
+            with closing(library.connect(self.database)) as db:
+                for title in learning.search_terms(db, term):
+                    self.hints.append([title])
+            self.query.get_completion().complete()
+        except sqlite3.Error:
+            self.hints.clear()
+
     def search(self, focus=False):
         self.return_home = False
         self.stack.set_visible_child_name("catalog")
         self.highlight(self.category or self.mode)
         super().search(focus)
+        if focus and self.rows and self.query.get_text().strip():
+            try:
+                study.change(self.database, dict(action="search", term=self.query.get_text()))
+            except (ValueError, sqlite3.Error):
+                pass
         title = self.category or MODES[self.mode]
         if self.mode == 1 and self.folder is not None:
             title += "  /  " + (self.folder or "Sem pasta")
@@ -501,7 +531,9 @@ class Dashboard(Window):
                     self.close()
                 return True
             return False
-        if key in ("F6", "F7"):
+        if key == "F8":
+            self.open_workbench("learning")
+        elif key in ("F6", "F7"):
             self.open_workbench("exams" if key == "F6" else "clinical")
         elif alt and key in ("1", "2", "3"):
             self.launch_shortcut(int(key) - 1)

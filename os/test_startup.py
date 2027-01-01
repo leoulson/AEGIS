@@ -49,14 +49,19 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
     (hdmi/"status").write_text("invalid-value")
     assert "invalid-value" not in bootlog.video(root)
     with patch.object(bootlog.time, "sleep"):
-        bootlog.events(BytesIO(b"SAFE\nX11\nAPP\nVERIFY\nGTK\n"), run, state, fat)
+        with patch.object(bootlog, "save", wraps=bootlog.save) as save, \
+                patch.object(os, "fdatasync", wraps=os.fdatasync) as sync:
+            bootlog.events(BytesIO(b"SAFE\nX11\nAPP\nVERIFY\nGTK\n"), run, state, fat)
+            assert sum(c.args[0] == state/"AEGIS.TXT" for c in save.call_args_list) == 1
+            assert sync.call_count == 5
+            assert (run/"AEGIS.TXT").read_bytes() == (state/"AEGIS.TXT").read_bytes()
         assert b"GTK" in (state/"AEGIS.TXT").read_bytes()
         assert not list(fat.iterdir())
         bootlog.events(BytesIO(b"CLASSIC\nuser query\nPAINT\nUNSEEN\n"), run, state, fat)
         assert not list(fat.iterdir())
         previous = (state/"AEGIS.TXT").read_bytes()
         assert b"GTK" in (state/"ANTERIOR.TXT").read_bytes()
-        assert b"0.4.8" in previous and b"CLASSIC" in previous
+        assert b"0.4.9" in previous and b"CLASSIC" in previous
         assert b"UNSEEN" in previous and b"user query" not in previous
         assert "UNSEEN" in bootlog.summary(state/"AEGIS.TXT")
         assert "Sem registro de encerramento" in bootlog.summary(state/"ANTERIOR.TXT")
@@ -103,6 +108,9 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
         report = bootlog.summary(trace)
         assert "(READY) em 1.5 s" in report and "Sem registro separado" in report
         assert "Falha ao abrir o leitor" in report and "confirmação:" not in report
+        with patch.object(os, "fdatasync", side_effect=OSError("sync")):
+            bootlog.events(BytesIO(b"SAFE\nGTK\n"), run, state, fat)
+            assert (run/"AEGIS.TXT").read_bytes() == (state/"AEGIS.TXT").read_bytes()
         bootlog.events(BytesIO(b"X11\n" * 100), run, state, fat)
         assert len((state/"AEGIS.TXT").read_bytes().splitlines()) == 33
     print("Registro limitado, última etapa antes de PAINT, exportação e bootfs ausente OK")
@@ -114,8 +122,8 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
 
         pending = root/".local/state/aegis/video-pending"
         pending.parent.mkdir(parents=True)
-        (pending.parent/"safe-047-ok").touch()
-        confirmed = pending.parent/"safe-048-ok"
+        (pending.parent/"safe-048-ok").touch()
+        confirmed = pending.parent/"safe-049-ok"
         ack = 'touch "$(dirname "$AEGIS_STAGE")/pulse"; echo READY > "$AEGIS_STAGE"'
         assert launch('test "$AEGIS_CONFIRM" = 1; echo READY > "$AEGIS_STAGE"') == 1
         record.assert_called_with("NOACK")
@@ -124,6 +132,10 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
         assert watch.supervise("safe", [str(root/"absent-startx")]) == 1
         record.assert_called_with("STARTERR")
         assert pending.read_text().strip() == "2"
+        with patch("builtins.print") as output:
+            assert launch('echo "(EE) no screens found secret"; exit 1') == 1
+            assert "entrada HDMI" in str(output.call_args_list)
+            assert "secret" not in str(output.call_args_list)
         classic = 'test "$AEGIS_SAFE:$AEGIS_CLASSIC:$AEGIS_CONFIRM" = 1:1:1; ' + ack
         assert launch(classic, "safe") == 0
         assert call("CLASSIC") in record.call_args_list

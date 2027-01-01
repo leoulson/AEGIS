@@ -1,8 +1,14 @@
 name: AEGIS OS · Raspberry Pi 1 Model B+
 on:
   workflow_dispatch:
+    inputs:
+      boots:
+        description: Partidas em cópias independentes da mesma imagem ARMv6
+        type: choice
+        options: ['1', '10']
+        default: '1'
   push:
-    branches: [codex/aegis-os-0.4.8]
+    branches: [codex/aegis-os-0.4.9]
 permissions:
   contents: read
   id-token: write
@@ -14,7 +20,9 @@ concurrency:
 jobs:
   image:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
+    outputs:
+      image_sha: ${{ steps.digest.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,6 +30,7 @@ jobs:
       - name: Testar recuperação e tela nativa
         run: |
           python3 os/test_startup.py
+          python3 os/emulation/test_reports.py
           sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update
           sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 install -y xvfb python3-gi gir1.2-gtk-3.0
           xvfb-run -a /usr/bin/python3 aegis-linux/tests/native_gtk.py
@@ -36,17 +45,23 @@ jobs:
           Xvfb :15 -ac -nolisten tcp -screen 0 800x480x24 &
           trap 'kill "$!" || true' EXIT
           AEGIS_ARM_TEST=1 bash os/build.sh
+      - name: Registrar o SHA-256 da imagem compartilhada
+        id: digest
+        run: |
+          cd dist
+          sha256sum -c AEGIS-OS-0.4.9-Pi1Bplus-armhf.img.xz.sha256
+          echo "sha=$(sha256sum AEGIS-OS-0.4.9-Pi1Bplus-armhf.img.xz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Atestar imagem, aplicativo e manifesto do mesmo código
         if: github.repository == 'leoulson/AEGIS' && github.event_name == 'push'
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-path: |
-            dist/AEGIS-OS-0.4.8-Pi1Bplus-armhf.img.xz
+            dist/AEGIS-OS-0.4.9-Pi1Bplus-armhf.img.xz
             downloads/AEGIS-Linux-atualizado.zip
             downloads/update.json
       - uses: actions/upload-artifact@v4
         with:
-          name: AEGIS-OS-0.4.8-Pi1Bplus-armhf
+          name: AEGIS-OS-0.4.9-Pi1Bplus-armhf
           path: dist/
           if-no-files-found: error
           compression-level: 0
@@ -54,10 +69,71 @@ jobs:
       - name: Iniciar a cópia do AEGIS OS no laboratório ARMv6
         run: |
           sudo apt-get install --no-install-recommends -y qemu-system-arm device-tree-compiler python3-pil
-          bash os/emulation/run.sh dist/AEGIS-OS-0.4.8-Pi1Bplus-armhf.img.xz 0.4.8 103
+          bash os/emulation/run.sh dist/AEGIS-OS-0.4.9-Pi1Bplus-armhf.img.xz 0.4.9 123 full
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: AEGIS-OS-0.4.8-serial
+          name: AEGIS-OS-0.4.9-serial
           path: reports/
           retention-days: 14
+  repeat:
+    name: ARMv6 · partida ${{ matrix.boot }} de 10
+    needs: image
+    if: inputs.boots == '10' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[lab-10]'))
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        boot: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 34
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: AEGIS-OS-0.4.9-Pi1Bplus-armhf
+          path: dist
+      - name: Conferir a imagem da primeira partida e executar o laboratório
+        env:
+          IMAGE_SHA: ${{ needs.image.outputs.image_sha }}
+          CYCLE: ${{ matrix.boot }}
+        run: |
+          set -euo pipefail
+          image=dist/AEGIS-OS-0.4.9-Pi1Bplus-armhf.img.xz
+          test "$(sha256sum "$image" | cut -d' ' -f1)" = "$IMAGE_SHA"
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y qemu-system-arm device-tree-compiler python3-pil
+          mode=standard
+          if [[ $CYCLE == 10 ]]; then mode=power; fi
+          bash os/emulation/run.sh "$image" 0.4.9 123 "$mode"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AEGIS-OS-0.4.9-serial-${{ matrix.boot }}
+          path: reports/
+          retention-days: 14
+  results:
+    name: Consolidar as dez partidas
+    needs: [image, repeat]
+    if: always() && needs.image.result == 'success' && needs.repeat.result != 'skipped'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: AEGIS-OS-0.4.9-serial*
+          path: cycles
+      - name: Conferir relatórios e apresentar os resultados reais
+        env:
+          IMAGE_SHA: ${{ needs.image.outputs.image_sha }}
+        run: python3 os/emulation/batch.py cycles "$IMAGE_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash

@@ -56,14 +56,23 @@ def _question(db, row, order, correction=False, selected=None):
     return result
 
 
-def start(path, category="", limit=5, errors=False):
-    if (not isinstance(category, str) or type(errors) is not bool
-            or type(limit) is not int or not 1 <= limit <= 50):
-        raise ValueError("Escolha de 1 a 50 questões.")
+def start(path, category="", limit=5, errors=False, focus=False):
+    if (not isinstance(category, str) or type(errors) is not bool or type(focus) is not bool
+            or type(limit) is not int or not 1 <= limit <= 100):
+        raise ValueError("Escolha de 1 a 100 questões.")
     with closing(library.connect(path, "rw")) as db, db:
         db.execute("BEGIN IMMEDIATE")
         pool = [r for r in _bank(db).values() if (not category or r["category"] == category)
                 and (not errors or r["missed"])]
+        if focus:
+            if category:
+                raise ValueError("Para treinar pontos fracos, escolha todas as especialidades.")
+            available = {r["category"] for r in pool}
+            weak = [r[0] for r in db.execute("""SELECT area FROM exam_areas WHERE correct<attempts
+                    ORDER BY 1.0*correct/attempts, attempts DESC, area""") if r[0] in available][:3]
+            if not weak:
+                raise ValueError("Ainda não há dificuldades registradas neste filtro.")
+            pool = [r for r in pool if r["category"] in weak]
         if not pool:
             raise ValueError("Nenhuma questão disponível para este filtro.")
         selected = _random.sample(pool, min(limit, len(pool)))
@@ -73,7 +82,7 @@ def start(path, category="", limit=5, errors=False):
             order = _random.sample(range(3), 3)
             items.append(_question(db, row, order))
             contents.append([row["id"], row["digest"], order])
-        name = category or "Todas as áreas"
+        name = "Pontos fracos" if focus else category or "Todas as áreas"
         db.execute("""INSERT INTO exams(token,category,contents,total) VALUES (?,?,?,?)""",
                    (token, "Erros · " + name if errors else name, json.dumps(contents), len(items)))
         db.execute("""DELETE FROM exams WHERE seq IN (SELECT seq FROM exams
@@ -87,7 +96,7 @@ def _contents(row):
         entries = json.loads(row["contents"])
     except (TypeError, ValueError, RecursionError) as error:
         raise ValueError(message) from error
-    if not isinstance(entries, list) or not 1 <= len(entries) == row["total"] <= 50:
+    if not isinstance(entries, list) or not 1 <= len(entries) == row["total"] <= 100:
         raise ValueError(message)
     seen = set()
     for entry in entries:
@@ -126,8 +135,11 @@ def finish(path, session, answers, seconds):
             else:
                 db.execute("INSERT OR REPLACE INTO mistakes VALUES (?,?)", (key, digest))
                 reviews.record(db, key, digest, "again")
+        from . import learning
+        finished = datetime.now().isoformat(timespec="seconds")
+        learning.record(db, bank, items, seconds, finished)
         db.execute("""UPDATE exams SET contents=NULL,score=?,seconds=?,finished=?
-                       WHERE token=?""", (score, seconds, datetime.now().isoformat(timespec="seconds"), session))
+                       WHERE token=?""", (score, seconds, finished, session))
         db.execute("""DELETE FROM exams WHERE seq IN (SELECT seq FROM exams
             WHERE finished IS NOT NULL ORDER BY seq DESC LIMIT -1 OFFSET 20)""")
         return dict(score=score, total=len(items), items=items)
