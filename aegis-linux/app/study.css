@@ -106,3 +106,6 @@
 #aegis-library #study-dialog .exam-clock{float:right;color:var(--soft);font-variant-numeric:tabular-nums}
 #aegis-library #study-dialog .exam-feedback .study-answer strong{color:var(--accent)}
 #aegis-library #study-dialog .study-insights button{margin:4px 0;width:100%}
+#aegis-library .review-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center;margin:12px 0}
+#aegis-library .review-week div{padding:6px 1px;border-radius:6px;background:var(--wash);font-variant-numeric:tabular-nums}
+#aegis-library .review-week strong{display:block;color:var(--blue);font-size:1.2em}

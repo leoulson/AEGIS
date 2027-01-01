@@ -1,4 +1,5 @@
 """Updates from the project's main branch. Optional detached manifest signature anchored outside the installation."""
+from contextlib import contextmanager, nullcontext
 from datetime import datetime, timezone
 from tempfile import TemporaryDirectory
 from hashlib import sha256
@@ -112,20 +113,46 @@ def checked_manifest(download):
     return _manifest(download, trusted_key())
 
 
-def offline_update(folder):
+@contextmanager
+def _media_reader(folder):
+    """Pin one directory on removable media. Never block on a FIFO or follow an entry link."""
+    flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+    try:
+        root = os.open(folder, flags | os.O_DIRECTORY)
+    except OSError as error:
+        raise ValueError("Não foi possível abrir a pasta da mídia.") from error
+
     def read(name, limit):
-        path = folder / name
-        if path.is_symlink() or not path.is_file():
-            raise ValueError("Arquivo ausente ou inválido — " + name)
-        with path.open("rb") as stream:
-            return stream.read(limit + 1)
+        if name not in ("update.json", "update.sig", PACKAGE):
+            raise ValueError("Arquivo de atualização desconhecido.")
+        try:
+            fd = os.open(name, flags, dir_fd=root)
+            with os.fdopen(fd, "rb") as stream:
+                entry = os.fstat(fd)
+                if S_IFMT(entry.st_mode) != S_IFREG or not 0 < entry.st_size <= limit:
+                    raise ValueError("Arquivo de mídia inválido — " + name)
+                data = stream.read(limit + 1)
+                if len(data) != entry.st_size or os.fstat(fd).st_ctime_ns != entry.st_ctime_ns:
+                    raise ValueError("A mídia foi alterada durante a leitura.")
+                return data
+        except OSError as error:
+            raise ValueError("Arquivo ausente ou inválido — " + name) from error
+
+    try:
+        yield read
+    finally:
+        os.close(root)
+
+
+def offline_update(folder):
     key = trusted_key()
     if key is None:
         raise ValueError("Atualização por mídia requer chave pública configurada em /etc/aegis/update.pem.")
-    info = _manifest(read, key)
-    if not info:
-        raise ValueError("A versão precisa ser mais recente que a instalada.")
-    data = read(PACKAGE, info["size"])
+    with _media_reader(folder) as read:
+        info = _manifest(read, key)
+        if not info:
+            raise ValueError("A versão precisa ser mais recente que a instalada.")
+        data = read(PACKAGE, info["size"])
     verify(data, info)
     if trusted_key() != key:
         raise SignatureError("A chave mudou durante a verificação. Tente novamente.")
@@ -237,6 +264,21 @@ def package_notes(data):
         return text if text.isprintable() and len(text) <= 320 else ""
 
 
+def release_preview(download, info, key):
+    """Optional text for this exact edition. Old channels may lack the extra file."""
+    try:
+        raw = download("preview.json", 2048)
+        if key is not None:
+            verify_signature(raw, download("preview.sig", 64), key=key)
+        obj = json.loads(raw, object_pairs_hook=unique_fields)
+        if (isinstance(obj, dict) and obj.get("package") == info and isinstance(obj.get("notes"), str)
+                and obj["notes"].isprintable() and len(obj["notes"]) <= 320):
+            return obj["notes"]
+    except (ValueError, OSError, HTTPException, RecursionError):
+        pass
+    return ""
+
+
 class StorageError(ValueError):
     """A local storage issue must not be reported as a network failure."""
 
@@ -338,6 +380,9 @@ class Updater:
         self.pending = None
         self.notes = ""
         self.pending_key = None
+        self.pending_hash = None
+        self.source = None
+        self.preview = None
         self.signed = requires_signature()
         self.reopen = False
         self.retry = False
@@ -353,16 +398,43 @@ class Updater:
         return (not self.installed and not self.blocked and not self.signed and not requires_signature()
                 and (not self.target_version or version(self.target_version) < version(__version__)))
 
+    def prepare_media(self, folder):
+        """GTK passes a user-selected directory locally. No arbitrary paths in the HTTP API."""
+        with self.lock:
+            if not self.installed or self.blocked or self.busy or self.pending or self.stopping:
+                raise ValueError("Abra a instalação ativa e conclua ou cancele a consulta anterior.")
+            if not requires_signature():
+                raise ValueError("A mídia exige uma chave pública configurada em /etc/aegis/update.pem.")
+            self._begin(Path(folder))
+        return self.request("status")
+
+    def _begin(self, media=None, *, inspect_only=False):
+        consent = self.preview if media is None and not inspect_only else None
+        self.busy = True
+        self.retry = False
+        self.transfer = self.preview = None
+        self.deadline = monotonic() + 75
+        self.generation += 1
+        self.message = "Consultando o GitHub…" if media is None else "Verificando mídia assinada…"
+        try:
+            args = (self.generation,)
+            if media is not None or inspect_only or consent:
+                args += (media, inspect_only, consent)
+            Thread(target=self._check, args=args, daemon=True).start()
+        except RuntimeError:
+            self.busy = False
+            self.message = "Não foi possível iniciar a consulta. Tente novamente."
+
     def request(self, action):
         with self.lock:
-            if action not in ("status", "enable", "disable", "check", "cancel", "tick", "online",
+            if action not in ("status", "enable", "disable", "check", "consultar", "cancel", "tick", "online",
                               "apply", "install-local"):
                 raise ValueError("Ação inválida.")
             if self.busy and self.deadline and monotonic() >= self.deadline:
                 self.generation += 1
                 self.busy = False
                 self.next_check = monotonic() + RETRY
-                self.transfer = None
+                self.transfer = self.preview = None
                 record(self.state, "Tempo de consulta esgotado", __version__)
                 self.message = "Tempo de consulta esgotado. Verifique a rede e tente novamente."
             if not self.stopping:
@@ -385,10 +457,14 @@ class Updater:
                 if action == "cancel" and self.busy:
                     self.generation += 1
                     self.busy = self.retry = False
-                    self.transfer = None
+                    self.transfer = self.preview = None
                     self.next_check = monotonic() + INTERVAL
                     self.message = "Consulta cancelada. A versão atual foi mantida."
                     record(self.state, "Consulta cancelada", __version__)
+                elif action == "cancel" and self.preview:
+                    self.preview = None
+                    self.message = "Consulta encerrada. Nenhum pacote foi baixado."
+                    self.next_check = monotonic() + INTERVAL
                 elif action == "cancel" and not self.busy and (self.pending or self.retry):
                     if self.pending:
                         record(self.state, "Instalação cancelada", self.pending[0])
@@ -396,7 +472,7 @@ class Updater:
                     self.retry = False
                     self.pending = None
                     self.pending_key = None
-                    self.transfer = None
+                    self.transfer = self.preview = None
                     self.next_check = monotonic() + INTERVAL
                 if action in ("apply", "install-local"):
                     if (self.busy or self.blocked or (action == "apply" and not self.pending)
@@ -406,23 +482,21 @@ class Updater:
                     self.stopping = True
                     self.message = "Instalação confirmada. Se a janela permanecer aberta, feche com Alt+F4. O AEGIS será reaberto."
                 due = (self.auto or self.retry) and monotonic() >= self.next_check
-                if not self.stopping and not self.busy and not self.pending and (action == "check" or
-                        (action in ("tick", "enable", "online") and due)):
-                    self.busy = True
-                    self.transfer = None
-                    self.deadline = monotonic() + 75
-                    self.generation += 1
-                    self.message = "Consultando o GitHub…"
-                    try:
-                        Thread(target=self._check, args=(self.generation,), daemon=True).start()
-                    except RuntimeError:
-                        self.busy = False
-                        self.message = "Não foi possível iniciar a consulta. Tente novamente."
+                if not self.stopping and not self.busy and not self.pending and (
+                        action in ("check", "consultar") or
+                        (action in ("tick", "enable", "online") and not self.preview and due)):
+                    self._begin(inspect_only=action == "consultar")
             return dict(enabled=not self.stopping, installed=self.installed, target=self.target_version,
                         local=self.can_install_local(), blocked=self.blocked, reopen=self.reopen,
                         transfer=self.transfer, auto=self.auto, busy=self.busy, history=history(self.state), github=self.github,
                         pending=bool(self.pending), release=self.pending[0] if self.pending else None,
-                        notes=self.notes if self.pending else "",
+                        notes=self.notes if self.pending or (self.preview and not self.busy) else "",
+                        size=len(self.pending[1]) if self.pending else None,
+                        sha256=self.pending_hash if self.pending else None,
+                        signed=bool(self.pending and self.pending_key is not None),
+                        signature_required=self.signed or requires_signature(),
+                        source=self.source if self.pending else None,
+                        preview=dict(self.preview) if self.preview else None,
                         retry=self.retry, message=self.message, version=__version__)
 
     def finish(self):
@@ -438,12 +512,12 @@ class Updater:
                     record(self.state, "Chave alterada ou inválida · instalação cancelada", self.pending[0])
                     self.pending = self.pending_key = None
                     return None, False
-            if self.reopen or (self.installed and self.pending):
+            if self.reopen or (self.installed and self.pending and self.source != "media"):
                 return self.pending, self.reopen
             return None, False
 
-    def _check(self, generation=None):
-        pending = None
+    def _check(self, generation=None, media=None, inspect_only=False, consent=None):
+        pending = preview = None
         notes = ""
         github = "unavailable"
         info = None
@@ -454,45 +528,63 @@ class Updater:
             key = trusted_key()
             if self.signed and key is None:
                 raise SignatureError("Chave pública ausente. Atualização bloqueada.")
-            info = _manifest(self.download, key)
-            github = "connected"
-            if info is None:
-                message = f"Nenhuma versão mais recente no GitHub para a v{__version__}."
-            elif not self.installed and self.target_version and version(info["version"]) <= version(self.target_version):
-                message = f"A versão instalada já é a v{self.target_version}. Abra o AEGIS pelo menu do Linux."
-            elif self.blocked:
-                message = f"Versão {info['version']} disponível. Confira a instalação local."
-            else:
-                # The compatible manifest only gives compressed bytes. Repeat
-                # with the actual expanded budget as soon as the ZIP is verified.
-                require_space(self.state.parent, 2 * info["size"], self.database)
-                with self.lock:
-                    if generation is not None and generation != self.generation:
+            if media is not None and key is None:
+                raise SignatureError("Chave pública ausente. Atualização por mídia bloqueada.")
+            with (_media_reader(media) if media is not None else nullcontext(self.download)) as download:
+                info = _manifest(download, key)
+                github = "connected" if media is None else self.github
+                if info is None:
+                    message = ("A mídia precisa conter uma versão mais recente." if media is not None else
+                               f"Nenhuma versão mais recente no GitHub para a v{__version__}.")
+                elif not self.installed and self.target_version and version(info["version"]) <= version(self.target_version):
+                    message = f"A versão instalada já é a v{self.target_version}. Abra o AEGIS pelo menu do Linux."
+                elif self.blocked:
+                    message = f"Versão {info['version']} disponível. Confira a instalação local."
+                else:
+                    # Bind manual confirmation to this exact advertised package.
+                    # The original three-field manifest remains readable by older installations.
+                    candidate = dict(release=info["version"], size=info["size"],
+                                     signed=key is not None, sha256=info["sha256"])
+                    if inspect_only or (consent is not None and consent != candidate):
+                        preview = candidate
+                        if download is fetch:
+                            notes = release_preview(download, info, key)
+                        message = ("Confira os dados e selecione Baixar." if inspect_only else
+                                   "O pacote anunciado mudou. Confira os dados antes de baixar.")
                         return
-                    self.message = "Baixando e verificando a versão " + info["version"] + "…"
-                start = monotonic()
-                def progress(received):
+                    # The compatible manifest only gives compressed bytes. Repeat
+                    # with the actual expanded budget as soon as the ZIP is verified.
+                    require_space(self.state.parent, 2 * info["size"], self.database)
                     with self.lock:
                         if generation is not None and generation != self.generation:
-                            raise InterruptedError("Consulta encerrada.")
-                        self.transfer = dict(received=received, total=info["size"],
-                                             rate=int(received / max(.001, monotonic() - start)))
+                            return
+                        self.preview = candidate
+                        verb = "Lendo a mídia e verificando a versão " if media is not None else "Baixando e verificando a versão "
+                        self.message = verb + info["version"] + "…"
+                    start = monotonic()
+                    def progress(received):
+                        with self.lock:
+                            if generation is not None and generation != self.generation:
+                                raise InterruptedError("Consulta encerrada.")
+                            self.transfer = dict(received=received, total=info["size"],
+                                                 rate=int(received / max(.001, monotonic() - start)))
 
-                progress(0)
-                if self.download is fetch:
-                    data = fetch(PACKAGE, info["size"], progress)
-                else:
-                    data = self.download(PACKAGE, info["size"])
-                progress(len(data))
-                verify(data, info)
-                require_space(self.state.parent, staging_bytes(data), self.database)
-                if trusted_key() != key:
-                    raise SignatureError("A chave mudou durante a transferência. Consulte novamente.")
-                notes = package_notes(data)
-                pending = (info["version"], data)
-                message = "Versão " + info["version"] + " verificada. " + (
-                    "Será instalada ao fechar normalmente. Você também pode instalar e reabrir agora."
-                    if self.installed else "Confirme a instalação no Linux. A pasta extraída será preservada.")
+                    progress(0)
+                    if download is fetch:
+                        data = fetch(PACKAGE, info["size"], progress)
+                    else:
+                        data = download(PACKAGE, info["size"])
+                    progress(len(data))
+                    verify(data, info)
+                    require_space(self.state.parent, staging_bytes(data), self.database)
+                    if trusted_key() != key:
+                        raise SignatureError("A chave mudou durante a transferência. Consulte novamente.")
+                    notes = package_notes(data)
+                    pending = (info["version"], data)
+                    message = "Versão " + info["version"] + " verificada. " + (
+                        "Confirme a instalação da mídia." if media is not None else
+                        "Será instalada ao fechar normalmente. Você também pode instalar e reabrir agora."
+                        if self.installed else "Confirme a instalação no Linux. A pasta extraída será preservada.")
         except StorageError as error:
             github = "storage"
             message = str(error)
@@ -509,7 +601,12 @@ class Updater:
                 message = f"Falha HTTP {error.code} ao consultar o GitHub."
             else:
                 message = "GitHub indisponível. Confira a conexão com a internet."
-            message += " Nova tentativa em 5 minutos com o aplicativo aberto."
+            if inspect_only or consent or media is not None:
+                retry = False
+                if media is not None:
+                    message = "Falha na leitura da mídia. Confira os arquivos e tente novamente."
+            else:
+                message += " Nova tentativa em 5 minutos com o aplicativo aberto."
         except (ValueError, RecursionError, BadZipFile, RuntimeError, CompressionError, EOFError):
             github = "invalid"
             message = "Pacote inválido ou incompleto. A versão atual foi mantida."
@@ -525,7 +622,11 @@ class Updater:
                                   "unavailable": message.split(".")[0]}
                         if github in events:
                             record(self.state, events[github], info["version"] if info else __version__)
-                    self.github = github if github in ("connected", "unavailable") else "unknown"
+                    if media is None:
+                        self.github = github if github in ("connected", "unavailable") else "unknown"
+                    self.preview = preview
+                    self.source = ("media" if media is not None else "github") if pending else None
+                    self.pending_hash = info["sha256"] if pending else None
                     self.busy = False
                     self.message = message
                     self.pending = pending

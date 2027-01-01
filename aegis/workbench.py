@@ -44,7 +44,9 @@ class Workbench(Gtk.Box):
         self.footer = pack(self, Gtk.Box(spacing=10))
 
     def open(self):
-        if self.section == "clinical":
+        if self.section == "learning":
+            self.report()
+        elif self.section == "clinical":
             self.calculators()
         else:
             self.setup()
@@ -147,6 +149,72 @@ class Workbench(Gtk.Box):
             result = str(exc)
         self.result.set_text(result)
 
+    def report(self, period=7):
+        from . import learning
+        self.reset("Desempenho")
+        try:
+            data = learning.summary(self.window.database)
+        except (ValueError, OSError, sqlite3.Error):
+            pack(self.body, paragraph("Não foi possível consultar o desempenho."))
+            self.show_page(self.back)
+            return
+        totals = data["totals"]
+        pack(self.body, paragraph(f'{totals["sessions"]} simulados   ·   {totals["correct"]}/{totals["attempts"]} acertos'
+                                   f'   ·   {duration(totals["seconds"])} em simulados desde a 0.4.9'))
+        pack(self.body, paragraph(f'Leitura estimada · {duration(totals["reading"])}   ·   '
+                                   f'Total · {duration(totals["reading"] + totals["seconds"])}'))
+        pack(self.body, paragraph("Avisos", "heading"))
+        remaining = max(0, data["goal"] - data["series"][-1]["reviews"])
+        progress = f"Faltam {remaining} revisões para a meta de hoje." if remaining else "Meta de hoje atingida."
+        pack(self.body, paragraph(f'{progress}   ·   Caderno de erros · {data["errors"]}'))
+        if self.window.updater and getattr(self.window.updater, "pending", None):
+            pack(self.body, paragraph("Atualização disponível. Volte e use Alt+U para conferir."))
+        pack(self.body, paragraph("Revisões agendadas · atrasadas incluídas hoje", "heading"))
+        calendar = pack(self.body, Gtk.Box(spacing=3, homogeneous=True))
+        for day in data["calendar"]:
+            caption = datetime.fromisoformat(day["day"]).strftime("%d/%m")
+            pack(calendar, label(f'{caption}\n{day["cards"]}', "heavy"), True)
+        row = pack(self.body, Gtk.Box(spacing=8))
+        pack(row, paragraph("Atividade", "heading"), True)
+        for n in (7, 30):
+            choice = pack(row, action(f"{n} dias", lambda size=n: self.report(size)))
+            if n == period:
+                styled(choice, "primary")
+        series = data["series"][-period:]
+        pack(self.body, paragraph(f'{sum(d["reviews"] for d in series)} revisões   ·   '
+                                   f'{sum(d["attempts"] for d in series)} questões   ·   barras por meta diária'))
+        for day in reversed(series):
+            stamp = datetime.fromisoformat(day["day"]).strftime("%d/%m")
+            bar = pack(self.body, Gtk.ProgressBar(show_text=True))
+            bar.set_fraction(min(1, day["reviews"] / data["goal"]))
+            bar.set_text(f'{stamp}   ·   {day["reviews"]}/{data["goal"]} revisões   ·   '
+                         f'{day["correct"]}/{day["attempts"]} acertos')
+        pack(self.body, paragraph("Acertos por especialidade · menor aproveitamento primeiro", "heading"))
+        if not data["areas"]:
+            pack(self.body, paragraph("Conclua um simulado para iniciar a análise."))
+        for item in data["areas"]:
+            pack(self.body, paragraph(f'{item["area"]}   ·   {item["correct"]}/{item["attempts"]}  ({item["accuracy"]}%)'))
+        self.notice = pack(self.body, paragraph(""))
+        self.notice.set_selectable(True)
+        train = pack(self.footer, action("Treinar pontos fracos", self.training))
+        train.set_sensitive(any(r["correct"] < r["attempts"] for r in data["areas"]))
+        pack(self.footer, action("Meu caderno", self.notebook))
+        pack(self.footer, action("Exportar CSV", self.csv))
+        self.show_page(self.back)
+
+    def training(self):
+        self.setup()
+        self.area.set_active_id("@focus")
+        self.begin.grab_focus()
+
+    def csv(self):
+        from . import learning
+        try:
+            self.notice.set_text("Exportado em " + learning.export(self.window.database)["file"])
+        except (OSError, ValueError, sqlite3.Error):
+            self.notice.set_text("Não foi possível exportar. Confira o espaço disponível.")
+        self.notice.grab_focus()
+
     def notebook(self):
         from . import notebook
         notebook.open_gtk(self.window)
@@ -164,9 +232,13 @@ class Workbench(Gtk.Box):
         pack(self.body, paragraph(f'{data["total"]} questões · Erros e respostas em branco entram na revisão.'))
         areas = [("", "Todas as especialidades")]
         areas.extend((a["category"], f'{a["category"]} · {a["total"]}') for a in data["areas"])
+        areas.append(("@focus", "Treinar até três áreas de menor aproveitamento"))
         self.area = pack(self.body, picker("Especialidade", areas))
+        for cell in self.area.get_cells():
+            cell.set_property("ellipsize", Pango.EllipsizeMode.END)
+            cell.set_property("max-width-chars", 34)
         self.limit = pack(self.body, picker("Tamanho do simulado", [(str(n), f"Até {n} questões")
-                                                                    for n in (5, 10, 20, 50)]))
+                                                                    for n in (5, 10, 20, 50, 100)]))
         self.errors = pack(self.body, Gtk.CheckButton(label=f'Só o caderno de erros ({len(data["errors"])})'))
         self.errors.set_sensitive(bool(data["errors"]))
         pack(self.footer, action("Meu caderno", self.notebook))
@@ -188,8 +260,9 @@ class Workbench(Gtk.Box):
     def start(self):
         from . import practice
         try:
-            exam = practice.start(self.window.database, self.area.get_active_id(),
-                                  int(self.limit.get_active_id()), self.errors.get_active())
+            area = self.area.get_active_id()
+            exam = practice.start(self.window.database, "" if area == "@focus" else area,
+                                  int(self.limit.get_active_id()), self.errors.get_active(), area == "@focus")
         except (sqlite3.Error, ValueError) as exc:
             self.feedback.set_text(str(exc))
             return

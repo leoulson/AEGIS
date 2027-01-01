@@ -1,0 +1,938 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.alergia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "alergia.alimentar",
+      "title": "Alergia alimentar · sensibilização e reação clínica",
+      "version": 1,
+      "category": "Alergia e Imunologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "O que aconteceu após comer?",
+          "body": "Na alergia alimentar mediada por IgE, a ingestão do alimento pode provocar sintomas em minutos ou poucas horas. A investigação começa pela descrição detalhada da reação.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Sensibilização"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Testes dirigidos"
+            },
+            {
+              "target": "manejo",
+              "label": "Quando a dúvida permanece"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Sensibilização",
+          "body": "A presença de IgE específica demonstra sensibilização. Uma pessoa sensibilizada pode consumir o alimento sem sintomas. Para discutir alergia clínica, correlacione os testes com a história.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Reconstruir o episódio",
+          "body": "Investigue alimentos e ingredientes, quantidade, intervalo até o início dos sintomas, manifestações em outros órgãos e exposições anteriores ou posteriores toleradas.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Testes dirigidos",
+          "body": "A equipe escolhe testes cutâneos ou IgE específica conforme os alimentos suspeitos. Painéis amplos sem hipótese clínica podem produzir resultados positivos sem relevância.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Intolerância ou alergia?",
+          "body": "Sintomas digestivos isolados após leite podem ter várias causas. Urticária de início rápido acompanhada de sintomas respiratórios favorece reação alérgica sistêmica e exige emergência.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Quando a dúvida permanece",
+          "body": "Em casos selecionados, a provocação oral supervisionada é o exame de referência. A equipe especializada avalia o risco e dispõe de recursos para tratar uma possível reação.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Evitar restrições desnecessárias",
+          "body": "Excluir alimentos apenas por um teste positivo pode prejudicar a nutrição e a qualidade de vida. A orientação deve considerar o que já é tolerado e o diagnóstico confirmado.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Plano individual",
+          "body": "Na alergia confirmada, discuta leitura de rótulos, prevenção de exposição ao alimento implicado e reconhecimento de sinais de emergência. A equipe deve fornecer plano de ação individual.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa consome amendoim regularmente sem sintomas. Um painel inespecífico mostrou IgE para amendoim positiva. O que esse resultado permite afirmar?",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Há evidência de sensibilização. O consumo habitual sem reação torna inadequado concluir alergia clínica somente pelo exame. A equipe deve revisar a indicação e a história alimentar.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "EAACI guidelines on the diagnosis of IgE-mediated food allergy. PMID 37815205.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37815205/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "EAACI guidelines on the management of IgE-mediated food allergy. PMID 39473345.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39473345/",
+          "accessed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "alergia.penicilina",
+      "title": "Alergia à penicilina · revisar o registro",
+      "version": 1,
+      "category": "Alergia e Imunologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "O que significa a anotação?",
+          "body": "Um registro de alergia à penicilina pode refletir alergia verdadeira, efeito adverso não alérgico ou informação incompleta. Esclareça o episódio antes de modificar o prontuário.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Momento da reação"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Classificação do risco"
+            },
+            {
+              "target": "manejo",
+              "label": "Avaliar o registro"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Momento da reação",
+          "body": "Urticária ou broncoespasmo logo após a exposição sugerem reação imediata. Quadros tardios incluem desde erupções leves até lesões cutâneas graves ou comprometimento de órgãos.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Perguntas essenciais",
+          "body": "Identifique o medicamento, quando ocorreu o episódio, o intervalo até os sintomas, a necessidade de atendimento e o que aconteceu em exposições posteriores.",
+          "sources": [
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Classificação do risco",
+          "body": "A história orienta a estratificação do risco. A equipe decide se são necessários avaliação especializada, testes cutâneos ou provocação supervisionada em contexto apropriado.",
+          "sources": [
+            "p",
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Efeito adverso comum",
+          "body": "Diarreia isolada durante o uso de um antibiótico pode ser efeito adverso sem mecanismo alérgico. Um histórico familiar de alergia também não confirma alergia no paciente.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Avaliar o registro",
+          "body": "Pessoas de baixo risco podem ser elegíveis a protocolos de avaliação supervisionada. A decisão é da equipe habilitada e depende da descrição original. Evite reexposição por conta própria.",
+          "sources": [
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Reações graves tardias",
+          "body": "Bolhas, lesões de mucosa ou comprometimento de órgãos após o medicamento exigem atenção especial. Suspeita de reação tardia grave contraindica provocação direta e requer avaliação especializada.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Documentar com precisão",
+          "body": "Registre o fármaco, a manifestação, a data aproximada e a conclusão da avaliação. Se o diagnóstico for revisto, comunique o resultado ao paciente e atualize os registros pertinentes.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa tem a anotação de alergia à penicilina desde a infância. Relata apenas diarreia durante o tratamento, sem lesões de pele, edema ou sintomas respiratórios. Como interpretar o relato?",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O relato é mais compatível com efeito adverso gastrointestinal do que com alergia imediata. A equipe deve revisar a história antes de decidir sobre investigação ou mudança do registro.",
+          "sources": [
+            "p",
+            "g",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Drug allergy: A 2022 practice parameter update. 2022. PMID 36122788.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36122788/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "Drug Allergy Practice Parameter Updates to Incorporate Into Your Clinical Practice. 2023. PMID 36563781.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36563781/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "r",
+          "citation": "CDC. Clinical Features of Penicillin Allergy.",
+          "url": "https://www.cdc.gov/antibiotic-use/hcp/clinical-signs/index.html",
+          "accessed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "alergia.angioedema",
+      "title": "Angioedema hereditário · edema recorrente sem urticária",
+      "version": 1,
+      "category": "Alergia e Imunologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Episódios recorrentes",
+          "body": "Edema recorrente de extremidades ou face, crises de dor abdominal e episódios de edema de via aérea levantam suspeita de angioedema hereditário, especialmente sem urticária.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Mecanismo por bradicinina"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Função e quantidade"
+            },
+            {
+              "target": "manejo",
+              "label": "Priorizar a via aérea"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Mecanismo por bradicinina",
+          "body": "Nas formas relacionadas ao inibidor de C1, a deficiência ou disfunção dessa proteína facilita excesso de bradicinina. O aumento da permeabilidade vascular leva ao edema.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "História familiar",
+          "body": "Investigue início das crises, localização, duração e episódios em familiares. Uma história familiar negativa não exclui a doença. A ausência de urticária também não é específica.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Função e quantidade",
+          "body": "A atividade funcional do inibidor de C1 é central na investigação das formas associadas a essa proteína. A concentração antigênica ajuda a diferenciar deficiência quantitativa de defeito funcional.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outras causas de edema",
+          "body": "Considere mecanismos mastocitários, medicamentos como inibidores da enzima conversora de angiotensina e formas adquiridas. A avaliação depende da história e dos exames dirigidos.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Priorizar a via aérea",
+          "body": "Mudança de voz, dificuldade para engolir ou respirar e edema de língua exigem atendimento emergencial. O manejo da via aérea e o tratamento de urgência não devem esperar exames confirmatórios.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Limites do complemento",
+          "body": "O C4 pode apoiar a investigação, mas um resultado isolado não basta para descartar a doença. Há formas hereditárias com valores normais de quantidade e função do inibidor de C1.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Prevenção e orientação",
+          "body": "O seguimento especializado inclui plano de ação para crises, avaliação de prevenção individualizada e orientação para investigação de familiares quando indicada.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um jovem adulto tem edema recorrente sem urticária e crises de dor abdominal desde a adolescência. O pai tem episódios semelhantes. Qual avaliação é central na investigação das formas por deficiência ou disfunção do inibidor de C1?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A atividade funcional e a dosagem antigênica do inibidor de C1 ajudam a identificar deficiência ou disfunção da proteína. O C4 complementa a avaliação, conforme disponibilidade e contexto.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "The 2025 WAO Guidelines for the classification, diagnosis, and treatment of hereditary angioedema, with consideration of worldwide disparities. 2026. PMID 42165046.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42165046/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "The international WAO/EAACI guideline for the management of hereditary angioedema - The 2021 revision and update. 2022. PMID 35497649.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35497649/",
+          "accessed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "alergia.idcv",
+      "title": "Imunodeficiência comum variável · infecções recorrentes",
+      "version": 1,
+      "category": "Alergia e Imunologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "O padrão das infecções",
+          "body": "Pneumonias e sinusites recorrentes, sobretudo quando graves ou associadas a complicações, justificam investigar a defesa por anticorpos. A imunodeficiência comum variável (IDCV) pode surgir na idade adulta.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Defesa humoral"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Avaliação inicial"
+            },
+            {
+              "target": "manejo",
+              "label": "Avaliação especializada"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Defesa humoral",
+          "body": "Na IDCV, a produção de anticorpos é insuficiente. Há redução persistente de IgG e de pelo menos outra classe conforme o critério adotado. A resposta a antígenos também pode estar prejudicada.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Além das infecções",
+          "body": "Manifestações autoimunes, alterações gastrointestinais e aumento de linfonodos podem fazer parte do quadro. Reconstrua a história clínica e os tratamentos prévios.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação inicial",
+          "body": "Meça IgG, IgA e IgM e compare com os valores de referência para a idade. Em geral é preciso confirmar níveis baixos em avaliações distintas e investigar a resposta funcional de anticorpos.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Excluir causas secundárias",
+          "body": "Revise medicamentos que afetam linfócitos B, perdas de proteínas pelos rins ou trato digestivo e doenças hematológicas. A definição de IDCV exige considerar outras explicações para a hipogamaglobulinemia.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Avaliação especializada",
+          "body": "A imunologia clínica orienta a investigação funcional, incluindo resposta a vacinas quando apropriada. Sempre que viável, essa análise precede a reposição de imunoglobulina.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Complicações respiratórias",
+          "body": "Infecções pulmonares repetidas podem contribuir para bronquiectasias. Tosse persistente e declínio da função respiratória justificam atenção no acompanhamento.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Seguimento ampliado",
+          "body": "Registre a frequência e a gravidade das infecções. O seguimento também procura manifestações não infecciosas que podem persistir apesar da redução das infecções.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher de 34 anos apresenta pneumonias bacterianas recorrentes e níveis reduzidos de IgG e IgA em duas ocasiões. Que etapa é essencial antes de atribuir o quadro à IDCV?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A equipe deve excluir causas secundárias e avaliar a capacidade de produzir anticorpos específicos conforme indicado. A redução persistente das imunoglobulinas justifica investigação, mas é insuficiente para fechar o diagnóstico.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "International Consensus Document (ICON): Common Variable Immunodeficiency Disorders. 2016. PMID 26563668.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26563668/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "\"Common variable immunodeficiency: Challenges for diagnosis\". 2022. PMID 36027932.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36027932/",
+          "accessed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "alergia.veneno",
+      "title": "Alergia a venenos de insetos · reação local ou sistêmica",
+      "version": 1,
+      "category": "Alergia e Imunologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Após a picada",
+          "body": "Uma picada de abelha ou vespa pode causar reação limitada ao local ou manifestações sistêmicas. A distribuição dos sintomas e os órgãos afetados orientam a avaliação.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Sensibilização ao veneno"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Avaliação após estabilização"
+            },
+            {
+              "target": "manejo",
+              "label": "Reação grave"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Sensibilização ao veneno",
+          "body": "Em pessoas sensibilizadas, componentes do veneno podem desencadear resposta mediada por IgE. A presença de IgE específica precisa ser interpretada à luz do episódio clínico.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Quais órgãos foram afetados?",
+          "body": "Registre manifestações longe do local da picada. Urticária disseminada, alteração da voz, falta de ar, tontura ou perda de consciência merecem atenção especial.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação após estabilização",
+          "body": "Reconstrua o intervalo entre picada e sintomas, o inseto provável, a exposição habitual e o atendimento realizado. A investigação especializada pode incluir testes cutâneos e IgE específica.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Reação local extensa",
+          "body": "Edema que se prolonga pelo membro picado pode ser uma reação local extensa. A presença de sintomas respiratórios ou circulatórios muda decisivamente a classificação de risco.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Reação grave",
+          "body": "Dispneia, edema de via aérea ou sinais circulatórios após picada exigem atendimento imediato por possível anafilaxia. A discussão sobre prevenção ocorre após estabilizar o episódio.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Prevenir recorrências",
+          "body": "Em pacientes com reação sistêmica moderada ou grave e sensibilização relevante confirmada, a equipe especializada avalia imunoterapia com o veneno responsável para reduzir risco futuro.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Plano para nova exposição",
+          "body": "Combine medidas para reduzir picadas, plano individual de emergência e seguimento com alergista. Ocupação, frequência de exposição e comorbidades influenciam a avaliação do risco.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Após picada de vespa, um apicultor de 44 anos teve urticária generalizada e falta de ar. Foi atendido na emergência e está estável na consulta de retorno. Qual medida de prevenção deve ser discutida?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O episódio sistêmico com sintomas respiratórios justifica encaminhamento ao alergista, plano de emergência e avaliação de imunoterapia se houver sensibilização relevante ao veneno implicado.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "EAACI guidelines on allergen immunotherapy: Hymenoptera venom allergy. PMID 28748641.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28748641/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "Venom allergen immunotherapy. 2022. PMID 35818146.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35818146/",
+          "accessed": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

@@ -153,6 +153,11 @@ def start_attempt(pending):
         handle.flush()
         os.fsync(handle.fileno())
     temp.replace(pending)
+    fd = os.open(pending.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
 
 
 def video_config(dev=Path("/dev")):
@@ -173,12 +178,12 @@ def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
     pending = folder/"video-pending"
     # A classic session or an older marker cannot vouch for the new interface.
     profile = "classic" if classic else "lean" if lean else "safe" if safe else mode
-    confirmed = folder/f"{profile}-048-ok"
+    confirmed = folder/f"{profile}-049-ok"
     if pending.exists():
         # Interrupted power can bypass the failure cleanup. A later successful
         # classic trial must not silently re-enable the interrupted panel.
         for name in ("safe", "native", "lean"):
-            (folder/f"{name}-048-ok").unlink(missing_ok=True)
+            (folder/f"{name}-049-ok").unlink(missing_ok=True)
     ask = native and (classic or pending.exists() or not confirmed.exists())
     start_attempt(pending)
     label = "modo leve" if lean else "interface clássica" if classic else "interface nova" if native else mode
@@ -186,7 +191,7 @@ def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
         print(f"Modo leve automático · menos de {LEAN_THRESHOLD_MIB} MiB disponíveis.")
     print("\n[1/3] Iniciando vídeo ·", label, flush=True)
     if ask:
-        print("Quando vir a biblioteca, confirme com Enter. Sem confirmação, o menu volta.", flush=True)
+        print(f"Quando vir a biblioteca, confirme com Enter em até {confirmation} s.", flush=True)
     record(profile.upper())
     args = command + (["-config", video_config(), "-extension", "GLX"] if safe else [])
     runtime = Path(os.getenv("XDG_RUNTIME_DIR") or "/dev/shm")
@@ -217,6 +222,9 @@ def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
         pending.unlink(missing_ok=True)
     else:
         confirmed.unlink(missing_ok=True)
+        if b"no screens found" in tail.lower() or b"no devices detected" in tail.lower():
+            print("O X11 não encontrou uma tela utilizável. Confira o cabo e a entrada HDMI.")
+            print("Vídeo agora ·", bootlog.video())
         print("D mostra o diagnóstico · E exporta · 7 abre a interface clássica · 8 abre o leitor em texto.")
     return result
 

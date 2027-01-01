@@ -205,6 +205,7 @@ class Bookmark:
     """Restore after GTK has laid out the text; write once on leaving the reader."""
     def __init__(self, window):
         self.window = window
+        self.started = None
         self.identifier = self.pending = None
         window.stack.connect("notify::visible-child-name", self.page_changed)
         window.connect("destroy", self.finish)
@@ -214,6 +215,7 @@ class Bookmark:
             self.finish()
 
     def begin(self, identifier, initial):
+        self.started = GLib.get_monotonic_time()
         self.initial = initial
         self.identifier = identifier
         if self.initial:
@@ -235,6 +237,14 @@ class Bookmark:
 
     def finish(self, *_):
         identifier, self.identifier = self.identifier, None
+        if identifier and self.started:
+            seconds = min(1800, (GLib.get_monotonic_time() - self.started) // 1000000)
+            self.started = None
+            if seconds:
+                try:
+                    study.change(self.window.database, {"action":"reading-time", "seconds":seconds})
+                except (sqlite3.Error, ValueError, OSError):
+                    self.window.status.set_text("Não foi possível registrar a duração.")
         if self.pending is not None:
             GLib.source_remove(self.pending)
             self.pending = None

@@ -50,6 +50,10 @@ def build(sign_key=None, public_key=None):
         updates.available(json.dumps(info))
         updates.verify(data, info)
         meta.write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
+        preview = Path(temp) / "preview.json"
+        preview.write_text(json.dumps({"package": info, "notes": updates.package_notes(data)},
+                                      ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        preview_sig = Path(temp) / "preview.sig"
         signature = Path(temp) / "update.sig"
         if sign_key:
             subprocess.run(["/usr/bin/openssl", "pkeyutl", "-sign", "-rawin", "-inkey", str(sign_key),
@@ -61,11 +65,16 @@ def build(sign_key=None, public_key=None):
                                      stdout=subprocess.PIPE, check=True, timeout=60).stdout
             # Use the same algorithm and exact bytes that the client verifies.
             updates.verify_signature(meta.read_bytes(), signature.read_bytes(), key=key)
-        if not sign_key and (output / "update.sig").exists():
+            subprocess.run(["/usr/bin/openssl", "pkeyutl", "-sign", "-rawin", "-inkey", str(sign_key),
+                            "-in", str(preview), "-out", str(preview_sig)], check=True, timeout=60)
+            updates.verify_signature(preview.read_bytes(), preview_sig.read_bytes(), key=key)
+        if not sign_key and any((output / n).exists() for n in ("update.sig", "preview.sig")):
             raise ValueError("Já há uma assinatura. Assine novamente ou retire a assinatura anterior.")
         bundle.replace(output / bundle.name)
         if sign_key:
             signature.replace(output / signature.name)
+            preview_sig.replace(output / preview_sig.name)
+        preview.replace(output / preview.name)
         meta.replace(output / meta.name)
         print(meta.name, info)
 

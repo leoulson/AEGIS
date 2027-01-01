@@ -1,0 +1,923 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.cirurgia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "cirurgia.apendicite",
+      "title": "Apendicite aguda · migração da dor",
+      "version": 1,
+      "category": "Cirurgia Geral",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Onde a dor começou?",
+          "body": "A apendicite pode começar com desconforto ao redor do umbigo e evoluir para dor localizada no quadrante inferior direito. Há apresentações atípicas.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Da dor visceral à localizada"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Estimar a probabilidade"
+            },
+            {
+              "target": "manejo",
+              "label": "Avaliação cirúrgica"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Da dor visceral à localizada",
+          "body": "A inflamação inicial produz dor visceral pouco precisa. Quando alcança o peritônio parietal, a dor tende a se localizar melhor e piorar com movimentos.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Dados do exame",
+          "body": "Investigue perda de apetite, náusea, febre e sensibilidade localizada. A ausência isolada de um desses achados não exclui apendicite.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Estimar a probabilidade",
+          "body": "História, exame e marcadores inflamatórios podem compor escores clínicos. A equipe usa o risco estimado para escolher entre observação supervisionada, imagem e avaliação cirúrgica.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Diagnósticos alternativos",
+          "body": "Cólica ureteral, ileíte e doenças ginecológicas podem produzir dor semelhante. Em pessoa com possibilidade de gravidez, inclua gestação ectópica entre as hipóteses urgentes.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Avaliação cirúrgica",
+          "body": "A suspeita exige avaliação urgente. A apendicectomia laparoscópica é uma abordagem habitual. Em casos não complicados selecionados, a equipe pode discutir alternativas e risco de recorrência.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Complicações",
+          "body": "Perfuração, abscesso e peritonite modificam a estratégia. Piora da dor com rigidez abdominal ou sinais de instabilidade exige atendimento imediato.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Depois de um abscesso",
+          "body": "Em adultos tratados sem cirurgia imediata por abscesso apendicular, planeje o seguimento com a equipe. Um objetivo é investigar uma possível lesão tumoral subjacente.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um homem de 23 anos começou com dor periumbilical e náusea. Após algumas horas, a dor se concentrou na fossa ilíaca direita e piorou ao caminhar. Qual hipótese é mais compatível?",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O padrão sugere apendicite aguda com irritação peritoneal localizada. É necessário avaliar com urgência a probabilidade clínica e a presença de complicações.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Diagnosis and Management of Acute Appendicitis in Adults: A Review. 2021. PMID 34905026.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34905026/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "Diagnosis and Treatment of Acute Appendicitis: 2025 Edition of the World Society of Emergency Surgery Jerusalem Guidelines. PMID 41604201.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41604201/",
+          "accessed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "cirurgia.colecistite",
+      "title": "Colecistite aguda · dor persistente no hipocôndrio direito",
+      "version": 1,
+      "category": "Cirurgia Geral",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Dor e inflamação",
+          "body": "Na colecistite aguda calculosa, a inflamação da vesícula costuma causar dor persistente na parte superior direita do abdome. Náusea e febre podem acompanhar o quadro.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Obstrução do ducto cístico"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Ultrassonografia inicial"
+            },
+            {
+              "target": "manejo",
+              "label": "Controle da fonte"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Obstrução do ducto cístico",
+          "body": "Um cálculo impactado no ducto cístico dificulta o esvaziamento da vesícula. A distensão e a inflamação ajudam a explicar a persistência da dor.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Sinal de Murphy",
+          "body": "Durante a palpação do hipocôndrio direito, a inspiração pode ser interrompida pela dor. O sinal contribui para a suspeita e precisa ser combinado com outros dados.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Ultrassonografia inicial",
+          "body": "A ultrassonografia costuma ser o primeiro exame de imagem. Procure cálculos, espessamento da parede, líquido ao redor da vesícula e dor provocada pelo transdutor.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Cólica biliar ou colecistite?",
+          "body": "A cólica biliar tende a ceder quando a obstrução é transitória. Dor prolongada com febre e sinais inflamatórios aumenta a suspeita de colecistite.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Controle da fonte",
+          "body": "A avaliação hospitalar inclui suporte clínico e avaliação cirúrgica precoce. Quando o paciente tem condições e há recursos, a colecistectomia laparoscópica precoce costuma ser preferida.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Se houver icterícia",
+          "body": "Icterícia ou alterações colestáticas exigem avaliar a via biliar principal. Febre, icterícia e dor levantam suspeita de colangite, uma emergência.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Risco operatório",
+          "body": "A equipe diferencia pacientes de risco aumentado daqueles sem condições de operar. Em situações selecionadas, pode considerar drenagem da vesícula e nova avaliação após estabilização.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher de 48 anos tem dor contínua no hipocôndrio direito desde ontem e febre. A ultrassonografia mostra cálculo no colo da vesícula, parede espessada e líquido perivesicular. Qual hipótese reúne os achados?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A combinação de sintomas persistentes, inflamação e imagem favorece colecistite aguda calculosa. A paciente precisa de avaliação hospitalar com participação da cirurgia.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Acute Cholecystitis: A Review. 2022. PMID 35258527.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35258527/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "2020 World Society of Emergency Surgery updated guidelines for the diagnosis and treatment of acute calculus cholecystitis. PMID 33153472.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33153472/",
+          "accessed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "cirurgia.diverticulite",
+      "title": "Diverticulite · distinguir doença complicada",
+      "version": 1,
+      "category": "Cirurgia Geral",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Inflamação junto ao cólon",
+          "body": "Divertículos são pequenas bolsas na parede do cólon. A diverticulite ocorre quando há inflamação associada a um ou mais divertículos.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Extensão da inflamação"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Quando obter imagem"
+            },
+            {
+              "target": "manejo",
+              "label": "Decisões pela gravidade"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Extensão da inflamação",
+          "body": "A inflamação pode ficar restrita ao cólon e à gordura adjacente ou se estender e formar um abscesso. Essa distinção muda a avaliação de gravidade.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Apresentação à esquerda",
+          "body": "Na doença do sigmoide, dor persistente no quadrante inferior esquerdo, febre e mudança do hábito intestinal são manifestações possíveis. A localização pode variar.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Quando obter imagem",
+          "body": "A tomografia ajuda a esclarecer dúvida diagnóstica e identificar abscesso, perfuração ou outra causa de dor. Avalie sinais de instabilidade antes de definir exames.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Diagnósticos alternativos",
+          "body": "Colites, tumores de cólon e doenças urinárias podem produzir manifestações semelhantes. Persistência dos sintomas ou curso atípico justificam rever a hipótese.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Decisões pela gravidade",
+          "body": "Alguns adultos estáveis com doença leve não complicada podem ter acompanhamento ambulatorial supervisionado. A seleção depende de comorbidades, tolerância oral e retorno garantido.",
+          "sources": [
+            "p",
+            "r"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Abscesso e perfuração",
+          "body": "Uma coleção compatível com abscesso indica doença complicada. A equipe considera suporte hospitalar, antimicrobianos e necessidade de drenagem ou cirurgia. Peritonite difusa exige avaliação cirúrgica emergencial.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Após a recuperação",
+          "body": "Discuta com a equipe a necessidade de avaliação posterior do cólon, especialmente após doença complicada. Leve em conta exames prévios e sinais de alarme.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um homem de 60 anos tem febre e dor na fossa ilíaca esquerda. A tomografia mostra divertículos no sigmoide, inflamação adjacente e uma coleção descrita como abscesso. Como classificar o episódio?",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Trata-se de diverticulite complicada pela formação de abscesso. É preciso avaliar estabilidade, extensão da infecção e opções de controle da fonte.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "2020 update of the WSES guidelines for the management of acute colonic diverticulitis in the emergency setting. PMID 32381121.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32381121/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "ACG Clinical Guideline: Colonic Diverticulitis. 2026. PMID 42390126.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42390126/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "r",
+          "citation": "Diagnosis and Management of Acute Left-Sided Colonic Diverticulitis: A Clinical Guideline From the American College of Physicians. 2022. PMID 35038273.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35038273/",
+          "accessed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "cirurgia.hernia",
+      "title": "Hérnia da virilha · perda aguda da redutibilidade",
+      "version": 1,
+      "category": "Cirurgia Geral",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "O que mudou na virilha?",
+          "body": "Uma saliência que antes desaparecia ao deitar e de repente se torna fixa e dolorosa levanta suspeita de hérnia agudamente irredutível. Trata-se de uma urgência cirúrgica.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Irredutibilidade e sofrimento intestinal"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Avaliação clínica"
+            },
+            {
+              "target": "manejo",
+              "label": "Quando a urgência é imediata"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Irredutibilidade e sofrimento intestinal",
+          "body": "Uma alça presa no defeito da parede pode sofrer obstrução e perda de suprimento sanguíneo. Estrangulamento implica comprometimento da circulação do conteúdo herniado.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Pistas de complicação",
+          "body": "Pergunte sobre início da dor, vômitos e parada de eliminação de gases. Examine a pele sobre a hérnia e procure sinais de comprometimento geral.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação clínica",
+          "body": "A história e o exame frequentemente identificam a hérnia. Em casos duvidosos, a ultrassonografia pode ajudar. Diante de suspeita de isquemia, a avaliação cirúrgica não deve esperar por exames eletivos.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outros nódulos na região",
+          "body": "Linfonodos aumentados e outras massas também causam abaulamento. Uma saliência que variava com esforço ou posição favorece a hipótese de hérnia.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Quando a urgência é imediata",
+          "body": "A suspeita de estrangulamento requer intervenção cirúrgica emergencial. A decisão sobre tentativa de redução cabe à equipe capacitada quando não há sinais de isquemia. Evite manipulação em casa.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Limites dos exames",
+          "body": "Marcadores laboratoriais isolados podem falhar em detectar isquemia de uma alça pequena. A evolução dos sintomas e o exame local orientam a decisão em conjunto.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Após a redução",
+          "body": "Mesmo quando a redução realizada pela equipe tem sucesso, é preciso observar o paciente e planejar o reparo. Dor persistente ou piora exige nova avaliação urgente.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um homem de 59 anos tinha uma saliência inguinal que desaparecia ao deitar. Hoje ela ficou fixa e muito dolorosa, com vômitos. Qual é a prioridade?",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A hérnia tornou-se agudamente irredutível. A possibilidade de obstrução ou estrangulamento exige avaliação cirúrgica imediata.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "International guidelines for groin hernia management. 2018. PMID 29330835.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29330835/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "Update of the international HerniaSurge guidelines for groin hernia management. 2023. PMID 37862616.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37862616/",
+          "accessed": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "cirurgia.obstrucao",
+      "title": "Obstrução do intestino delgado · aderências",
+      "version": 1,
+      "category": "Cirurgia Geral",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Uma pista no passado cirúrgico",
+          "body": "Aderências após uma operação abdominal são causa frequente de obstrução do intestino delgado. A complicação pode aparecer anos depois da cirurgia.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Como a passagem se interrompe"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Contribuição da tomografia"
+            },
+            {
+              "target": "manejo",
+              "label": "Avaliação hospitalar"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Como a passagem se interrompe",
+          "body": "Faixas de tecido cicatricial podem dobrar ou comprimir uma alça. Gases e líquidos se acumulam antes do bloqueio, contribuindo para distensão e vômitos.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Padrão dos sintomas",
+          "body": "Dor em cólica, distensão, vômitos e redução de gases ou fezes sugerem obstrução. No início ou em obstrução parcial, ainda pode haver evacuação.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Contribuição da tomografia",
+          "body": "A tomografia identifica o ponto de transição, procura outras causas e avalia sinais de isquemia ou alça fechada. As aderências podem ser inferidas pela ausência de outra causa.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Obstrução ou íleo?",
+          "body": "No íleo, há redução da motilidade sem obstáculo mecânico definido. Um ponto de transição bem delimitado entre alças dilatadas e colabadas favorece obstrução mecânica.",
+          "sources": [
+            "p"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Avaliação hospitalar",
+          "body": "Sem sinais de isquemia, estrangulamento ou peritonite, a equipe pode indicar manejo não operatório com vigilância hospitalar, reposição de líquidos e descompressão conforme a situação.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Quando reconsiderar a estratégia",
+          "body": "Dor contínua com defesa abdominal, instabilidade ou sinais de isquemia na imagem exige avaliação cirúrgica imediata. A obstrução pode comprometer a irrigação da alça.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Risco de recorrência",
+          "body": "A obstrução por aderências pode recorrer mesmo depois de melhora inicial. O plano de alta deve explicar quais sintomas motivam retorno imediato à emergência.",
+          "sources": [
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Após uma laparotomia antiga, um adulto tem dor em cólica, vômitos e distensão. A tomografia mostra dilatação do delgado até um ponto de transição, sem massa ou hérnia identificável. Qual causa é provável?",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Uma aderência pós-operatória pode explicar o bloqueio mecânico. A equipe deve avaliar sinais de isquemia e de peritonite antes de considerar observação hospitalar.",
+          "sources": [
+            "p",
+            "g"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "p",
+          "citation": "Adhesive small bowel obstruction - an update. PMID 33173587.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33173587/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "id": "g",
+          "citation": "WSES. Diretrizes de Bolonha para obstrução do intestino delgado por aderências. Atualização de 2017, publicada em 2018. PMID 29946347.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29946347/",
+          "accessed": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

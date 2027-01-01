@@ -96,7 +96,7 @@ def payload():
                  "study.py", "recovery.py", "integrity.py", "wifi.py", "readiness.py", "control.py", "desktop.py",
                  "native.py", "medication.py", "startup.py", "reader.py", "panel.py", "dashboard.py", "visual.py",
                  "settings.py", "network_page.py", "hardware_page.py", "hardware.py", "artwork.py", "reading_tools.py", "reviews.py",
-                 "notebook.py", "practice.py", "questions.py", "clinical.py", "workbench.py"):
+                 "learning.py", "notebook.py", "practice.py", "questions.py", "clinical.py", "workbench.py"):
         files["aegis/" + name] = BASE / "aegis" / name
     files["content/demo.json"] = library.DEMO
     for source in library.BUNDLED:
@@ -177,6 +177,7 @@ def install(upgrade=False, database=None, pending=None):
         if database.exists():
             from aegis import study
             backup = study.backup_before_update(database)
+            recovery.require_auto_backup(database, backup)
             print("Backup do acervo em", backup)
         if upgrade:
             previous = target.with_name(target.name + "-anterior-" + uuid4().hex)

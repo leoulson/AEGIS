@@ -11,9 +11,9 @@ def _field(key, label, options=None):
     return entry
 
 
-def _tool(key, title, fields, formula, population, limits, source, url):
+def _tool(key, title, fields, formula, population, limits, source, url, *, date="2026-12-29"):
     return dict(id=key, title=title, fields=fields, formula=formula, population=population,
-                limits=limits, source=source, url=url, date="2026-12-29")
+                limits=limits, source=source, url=url, date=date)
 
 
 def _gcs(key, label, responses):
@@ -89,6 +89,60 @@ _TOOLS = (
           "Considere como exemplos vasculares infarto prévio e doença arterial periférica.",
           "ACC/AHA/ACCP/HRS · Diretriz de fibrilação atrial, 2023",
           "https://pmc.ncbi.nlm.nih.gov/articles/PMC11104284/"),
+    _tool("wells", "Wells · TEP", [
+        _field("dvt", "Sinais e sintomas de TVP", _YN),
+        _field("alternative", "TEP mais provável que outra causa", _YN),
+        _field("hr", "Frequência cardíaca (bpm)"),
+        _field("immobility", "Imobilização > 3 dias ou cirurgia nas últimas 4 semanas", _YN),
+        _field("previous", "TVP ou TEP anteriores", _YN),
+        _field("hemoptysis", "Hemoptise", _YN),
+        _field("cancer", "Neoplasia em tratamento, tratada nos últimos 6 meses ou em cuidados paliativos", _YN)],
+          "TVP clínica e TEP mais provável somam 3 cada. Frequência > 100 bpm, imobilização ou cirurgia "
+          "e tromboembolismo prévio somam 1,5 por item. Hemoptise e neoplasia somam 1 cada. "
+          "Dois níveis de probabilidade pré-teste, com corte em > 4 pontos.",
+          "Adultos com suspeita de tromboembolismo pulmonar (TEP), fora da gestação.",
+          "No item de trombose venosa profunda (TVP), exigir pelo menos edema de perna e dor à palpação "
+          "das veias profundas. O escore isolado não confirma nem exclui TEP.",
+          "Wells et al. · PMID 10744147 · NICE NG158, tabela 2",
+          "https://www.nice.org.uk/guidance/ng158/resources/venous-thromboembolic-diseases-"
+          "diagnosis-management-and-thrombophilia-testing-pdf-66141847001797#page=12", date="2026-12-31"),
+    _tool("has_bled", "HAS-BLED · ESC 2020", [
+        _AGE, _field("sbp", "Pressão sistólica (mmHg)"),
+        _field("renal", "Diálise, transplante renal ou creatinina > 200 µmol/L", _YN),
+        _field("liver", "Disfunção hepática pelo critério abaixo", _YN),
+        _field("stroke", "AVC prévio", [("0", "Não"), ("1", "Isquêmico"), ("2", "Hemorrágico")]),
+        _field("bleeding", "Outra hemorragia maior prévia, anemia ou plaquetopenia grave", _YN),
+        _field("inr", "Em antagonista da vitamina K com tempo na faixa terapêutica < 60%", _YN),
+        _field("frailty", "Fragilidade extrema", _YN),
+        _field("drugs", "Uso de antiagregante ou anti-inflamatório não esteroidal", _YN),
+        _field("alcohol", "Consumo excessivo de álcool", _YN)],
+          "Um ponto por fator. Hipertensão se sistólica > 160 mmHg. Idade > 65 anos ou fragilidade extrema "
+          "somam no máximo 1. Rim e fígado contam separadamente, assim como medicamentos e álcool. "
+          "AVC hemorrágico conta em AVC e sangramento, sem duplicar o ponto de sangramento.",
+          "Adultos com fibrilação atrial. Exercício de risco hemorrágico pela tabela 10 da ESC 2020.",
+          "Fígado com cirrose ou bilirrubina > 2 vezes o limite superior junto de AST, ALT ou fosfatase "
+          "alcalina > 3 vezes o respectivo limite. Álcool em excesso com impacto clínico, por exemplo, "
+          "> 14 unidades por semana. O total isolado não define anticoagulação.",
+          "Pisters et al. · PMID 20299623 · ESC 2020, tabela 10",
+          "https://academic.oup.com/eurheartj/article/42/5/373/5899003", date="2026-12-31"),
+    _tool("qsofa", "qSOFA", [
+        _field("rr", "Frequência respiratória (irpm)"), _field("sbp", "Pressão sistólica (mmHg)"),
+        _field("altered", "Alteração do estado mental", _YN)],
+          "Um ponto para cada achado. Frequência respiratória ≥ 22 irpm, pressão sistólica ≤ 100 mmHg "
+          "e alteração do estado mental. Total de 0 a 3.",
+          "Adultos com suspeita de infecção fora da UTI.",
+          "Instrumento prognóstico. Não usar isoladamente para triagem, diagnóstico ou exclusão de sepse.",
+          "Singer et al. · Sepsis-3, JAMA 2016 · PMID 26903338",
+          "https://pubmed.ncbi.nlm.nih.gov/26903338/", date="2026-12-31"),
+    _tool("anion_gap", "Ânion gap · sem potássio", [
+        _field("na", "Sódio (mmol/L)"), _field("cl", "Cloreto (mmol/L)"),
+        _field("hco3", "Bicarbonato (mmol/L)")],
+          "Ânion gap = Na⁺ − (Cl⁻ + HCO₃⁻). Use os eletrólitos da mesma amostra de soro.",
+          "Exercícios de equilíbrio acidobásico em adultos.",
+          "Sem correção por albumina. A hipoalbuminemia pode reduzir o resultado. "
+          "O intervalo de referência depende do método do laboratório.",
+          "Kraut e Madias · Clin J Am Soc Nephrol, 2007 · PMID 17699401",
+          "https://pubmed.ncbi.nlm.nih.gov/17699401/", date="2026-12-31"),
     _tool("unidades", "Conversão de unidades", [
         _field("value", "Valor"), _field("from", "De", _CHOICES), _field("to", "Para", _CHOICES)],
           "Multiplicar por 10 elevado à diferença entre os expoentes dos prefixos de origem e destino.",
@@ -105,6 +159,7 @@ def tools():
 
 # Input guardrails for the examples, not diagnostic ranges.
 _BOUNDS = {"weight": ("10", "600"), "height": ("50", "280"), "cr": ("0.1", "50"),
+           "hr": ("1", "400"), "na": ("60", "250"), "cl": ("20", "220"), "hco3": ("0.1", "100"),
            "urea": ("0.1", "200"), "rr": ("1", "150"), "sbp": ("1", "400"), "dbp": ("1", "300")}
 
 
@@ -120,7 +175,7 @@ def _parse(tool, field, raw):
     if not re.fullmatch(r"[0-9]{1,12}(?:\.[0-9]{1,9})?", value):
         raise ValueError(f"Confira {label}. Use um decimal sem separador de milhar.")
     number = Decimal(value)
-    if key in ("age", "rr", "sbp", "dbp") and number != int(number):
+    if key in ("age", "rr", "hr", "sbp", "dbp") and number != int(number):
         raise ValueError(f"Use um número inteiro em {label}.")
     if key == "age":
         low, high = (20 if tool == "imc" else 18), (92 if tool == "cockcroft" else 120)
@@ -191,6 +246,24 @@ def _result(key, v):
         total = (years + (v["sex"] == "F") + 2 * int(v["stroke"])
                  + sum(int(v[f]) for f in ("hf", "htn", "dm", "vascular")))
         return f"CHA₂DS₂-VASc · {total}/9 · {years} por idade e {2 * int(v['stroke'])} por AVC, AIT ou embolia."
+    if key == "wells":
+        units = (6 * (int(v["dvt"]) + int(v["alternative"]))
+                 + 3 * ((v["hr"] > 100) + int(v["immobility"]) + int(v["previous"]))
+                 + 2 * (int(v["hemoptysis"]) + int(v["cancer"])))
+        score = Decimal(units) / 2
+        level = "provável" if score > 4 else "improvável"
+        return f"Wells · {_fmt(score)}/12,5 · TEP {level} na classificação de dois níveis."
+    if key == "has_bled":
+        history = int(v["stroke"] != "0") + int(v["stroke"] == "2" or v["bleeding"] == "1")
+        total = (int(v["sbp"] > 160) + history + int(v["age"] > 65 or v["frailty"] == "1")
+                 + sum(int(v[k]) for k in ("renal", "liver", "inr", "drugs", "alcohol")))
+        return f"HAS-BLED · {total}/9 · ESC 2020"
+    if key == "qsofa":
+        total = int(v["rr"] >= 22) + int(v["sbp"] <= 100) + int(v["altered"])
+        return f"qSOFA · {total}/3 · Escore prognóstico"
+    if key == "anion_gap":
+        gap = v["na"] - v["cl"] - v["hco3"]
+        return f"Ânion gap · {_fmt(gap)} mmol/L · Sem K⁺, sem correção por albumina"
     src, dest = v["from"], v["to"]
     kind, exp = _UNITS[src]
     target, target_exp = _UNITS[dest]

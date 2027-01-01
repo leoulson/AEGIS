@@ -11,7 +11,7 @@
     const names = {
       cards:'Flashcards', history:'Leituras', saved:'Salvos', search:'Busca',
       calculator:'Calculadora', updates:'Atualizações', wifi:'Wi-Fi', settings:'Preferências', backup:'Recuperação',
-      organizer:'Meu estudo', organize:'Organizar referência', practice:'Simulados', clinical:'Cálculos clínicos'
+      organizer:'Meu estudo', organize:'Organizar referência', learning:'Desempenho e avisos', practice:'Simulados', clinical:'Cálculos clínicos'
     };
     const read = page => request('study?page=' + page);
     const change = (action, fields = {}) => request('study', {action, ...fields});
@@ -429,10 +429,71 @@
 
     const duration = seconds => Math.floor(seconds / 60) + ' min ' + String(seconds % 60).padStart(2,'0') + ' s';
     let examTimer;
-    function practice(data, current) {
+    function performanceReport(data, current, period = 7) {
+      const totals = data.totals;
+      const date = day => day.slice(8) + '/' + day.slice(5,7);
+      const latest = data.series.at(-1);
+      const left = Math.max(0, data.goal - latest.reviews);
+      const alerts = element('section','','study-case');
+      alerts.append(element('strong','Avisos'),
+        element('p', left ? 'Faltam ' + left + ' revisões para a meta de hoje.' : 'Meta de hoje atingida.'),
+        element('p', data.errors + ' questões no caderno de erros.'));
+      const updates = byId('updates');
+      if (updates && !updates.hidden && updates.querySelector('[data-pending="true"]'))
+        alerts.append(element('p', 'Atualização disponível. Confira com Alt+U.'));
+      const calendar = element('div','','review-week');
+      data.calendar.forEach(day => {
+        const cell = element('div','');
+        cell.append(element('span', date(day.day)), element('strong',day.cards));
+        calendar.append(cell);
+      });
+      const actions = element('div','','study-actions');
+      const train = button('Treinar pontos fracos', () => show('practice',{focus:true}));
+      train.disabled = !data.areas.some(a => a.correct < a.attempts);
+      const save = button('Exportar CSV', async () => {
+        save.disabled = true;
+        try {
+          const result = await request('learning',{action:'export'});
+          if (current === revision) note.textContent = 'Exportado em ' + result.file;
+        } catch {
+          if (current === revision) note.textContent = 'Falha ao exportar o desempenho.';
+        } finally { save.disabled = false; }
+      });
+      actions.append(train,save);
+      const tabs = element('div','','study-actions');
+      for (const n of [7,30]) {
+        const choice = button(n + ' dias',() => performanceReport(data,current,n));
+        choice.setAttribute('aria-pressed',String(n === period));
+        tabs.append(choice);
+      }
+      const bars = element('section','','study-progress');
+      for (const day of data.series.slice(-period).reverse()) {
+        const bar = element('progress','');
+        bar.max = data.goal;
+        bar.value = day.reviews;
+        const caption = date(day.day) + ' · ' + day.reviews + '/' + data.goal + ' revisões · ' +
+          day.correct + '/' + day.attempts + ' acertos';
+        bar.setAttribute('aria-label',caption);
+        bars.append(element('span',caption),bar);
+      }
+      body.replaceChildren(element('p',totals.sessions + ' simulados · ' + totals.correct + '/' + totals.attempts +
+        ' acertos · ' + duration(totals.seconds) + ' em simulados desde a 0.4.9'),
+        element('p','Leitura estimada · ' + duration(totals.reading) + ' · Total · ' +
+          duration(totals.reading + totals.seconds)),actions,alerts,
+        element('h3','Revisões agendadas · atrasadas incluídas hoje'),calendar,
+        element('h3','Acertos por área · menor aproveitamento primeiro'));
+      if (!data.areas.length) body.append(element('p','Conclua um simulado para iniciar a análise.'));
+      for (const a of data.areas) body.append(element('p',a.area + ' · ' + a.correct + '/' + a.attempts +
+        ' (' + a.accuracy + '%)'));
+      body.append(tabs,bars);
+    }
+
+    function practice(data, current, focus = false) {
       const area = select('Especialidade do simulado', [['','Todas as áreas'],
         ...data.areas.map(a => [a.category, a.category + ' (' + a.total + ')'])], '');
-      const limit = select('Limite de questões', [1,5,10,20,50].map(n => [n, 'Até ' + n]), 5);
+      area.append(new Option('Treinar até três áreas de menor aproveitamento','@focus'));
+      if (focus) area.value = '@focus';
+      const limit = select('Limite de questões', [1,5,10,20,50,100].map(n => [n, 'Até ' + n]), 5);
       const onlyErrors = element('input','');
       onlyErrors.type = 'checkbox';
       onlyErrors.disabled = data.errors.length === 0;
@@ -441,7 +502,8 @@
       const grid = element('div','','study-grid');
       grid.append(field('Especialidade',area), field('Limite de questões',limit));
       const start = button('Iniciar simulado', async () => {
-        const params = {action:'start',category:area.value,limit:Number(limit.value),errors:onlyErrors.checked};
+        const params = {action:'start',category:area.value === '@focus' ? '' : area.value,
+          focus:area.value === '@focus',limit:Number(limit.value),errors:onlyErrors.checked};
         start.disabled = true;
         note.textContent = '';
         try {
@@ -455,6 +517,11 @@
       });
       const count = element('span','', 'study-kicker');
       function updateCount() {
+        if (area.value === '@focus') {
+          count.textContent = 'Até ' + limit.value + ' questões de áreas com erros';
+          start.disabled = false;
+          return;
+        }
         const available = onlyErrors.checked ? data.errors.filter(r => !area.value || r.category === area.value).length
           : area.value ? data.areas.find(a => a.category === area.value).total : data.total;
         const n = Math.min(available, Number(limit.value));
@@ -628,10 +695,11 @@
       dialog.showModal();
       heading.focus();
       try {
-        if (action === 'practice' || action === 'clinical') {
+        if (['practice','clinical','learning'].includes(action)) {
           const data = await request(action);
           if (current !== revision || !dialog.open) return;
-          if (action === 'practice') practice(data, current);
+          if (action === 'practice') practice(data, current, context?.focus);
+          else if (action === 'learning') performanceReport(data, current);
           else clinical(data);
         }
         if (action === 'history') await history();
@@ -689,15 +757,22 @@
         byId('study-error').textContent = 'Não foi possível salvar a posição no texto.';
       });
     }
+    function elapsed() {
+      if (!active || active.start == null) return;
+      const seconds = Math.min(1800,Math.floor((performance.now() - active.start) / 1000));
+      active.start = null;
+      if (prefs.remember && seconds > 0)
+        lastOpen = lastOpen.then(() => change('reading-time',{seconds})).catch(() => {});
+    }
     function leave(save = true) {
       if (!active) return;
-      if (save) flush();
+      if (save) { elapsed(); flush(); }
       clearTimeout(active.timer);
       active.pane.onscroll = null;
       active = null;
     }
     function track(id, pane) {
-      const current = {id, pane};
+      const current = {id, pane, start:performance.now()};
       active = current;
       pane.onscroll = () => {
         const range = pane.scrollHeight - pane.clientHeight;
@@ -720,8 +795,11 @@
         byId('study-error').textContent = 'Não foi possível registrar a leitura.';
       });
     }
-    window.addEventListener('pagehide', flush);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+    window.addEventListener('pagehide', () => { elapsed(); flush(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { elapsed(); flush(); }
+      else if (active) active.start = performance.now();
+    });
     return {track, leave, savePending: () => { flush(); return Promise.all([lastOpen, lastGrade.catch(() => {})]); }, edit: (book, updated) => show('organize', {book, updated})};
   };
 })();

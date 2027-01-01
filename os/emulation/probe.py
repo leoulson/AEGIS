@@ -3,6 +3,10 @@ import os
 from pathlib import Path
 import platform
 import pwd
+import signal
+import sqlite3
+import subprocess
+from time import monotonic
 import sys
 from tempfile import TemporaryDirectory
 
@@ -55,9 +59,12 @@ def exercise(library, study, expected):
         report(f"documents={count}")
         check(count == expected and library.inspect_db(db) == expected, "catalog mismatch")
         key = "pediatria.bronquiolite"
+        started = monotonic()
         matches = library.search(db, "bronquiolite apneia")
         check(matches and matches[0]["id"] == key, "unexpected search result")
+        searched = monotonic()
         check(library.read(db, key, view="text")["body"], "empty document")
+        report(f"sqlite_search_ms={1000*(searched-started):.1f} sqlite_read_ms={1000*(monotonic()-searched):.1f}")
         library.favorite(db, key, True)
         deck = study.read(db, "cards")
         check(len(deck) == expected - 3, "flashcard count mismatch")
@@ -75,12 +82,13 @@ def exercise(library, study, expected):
         stats = study.read(db, "reviews")
         check(sum(g["correct"] for g in stats["categories"]) == 1, "review count mismatch")
         report("reopened=OK favorite=OK grade=OK")
-        if expected == 103:
+        if expected in (103, 123):
             from aegis import clinical, practice, notebook
-            check(len(clinical.tools()) == 8, "tools missing")
+            tools, questions, areas = (12, 100, 24) if expected == 123 else (8, 50, 20)
+            check(len(clinical.tools()) == tools, "tools missing")
             check("22,22" in clinical.calculate("imc", dict(age="30", weight="72", height="180")), "IMC")
             bank = practice.overview(db)
-            check(bank["total"] == 50 and len(bank["areas"]) == 20, "question bank")
+            check(bank["total"] == questions and len(bank["areas"]) == areas, "question bank")
             test = practice.start(db, limit=1)
             check(practice.finish(db, test["session"], [None], 7)["score"] == 0, "empty answer")
             notebook.save(db, key, "Exercício", "Revisar", 7)
@@ -88,17 +96,49 @@ def exercise(library, study, expected):
             library.snapshot(db, snapshot)
             check(notebook.read(snapshot)["goal"] == 7, "study goal lost")
             check(len(practice.overview(snapshot)["errors"]) == 1, "mistake history lost")
-            report("questions=50 areas=20 calculators=8 IMC=OK exam=OK notebook=OK backup=OK")
+            report(f"questions={questions} areas={areas} calculators={tools} IMC=OK exam=OK notebook=OK backup=OK")
+            if expected == 123:
+                interrupted_transaction(db, library, key)
+
+
+def interrupted_transaction(db, library, key):
+    # The child dies in a private database with dirty pages and an open journal.
+    code = """
+import os, signal, sqlite3, sys
+connection = sqlite3.connect(sys.argv[1])
+connection.execute("PRAGMA cache_size=4")
+connection.execute("BEGIN IMMEDIATE")
+connection.execute("DELETE FROM favorites")
+connection.execute("CREATE TABLE incomplete (contents BLOB)")
+connection.execute("INSERT INTO incomplete VALUES (zeroblob(131072))")
+os.kill(os.getpid(), signal.SIGKILL)
+"""
+    child = subprocess.run([sys.executable, "-I", "-c", code, db], timeout=50)
+    check(child.returncode == -signal.SIGKILL, "transaction interruption failed")
+    with sqlite3.connect(db) as connection:
+        check(connection.execute("PRAGMA integrity_check").fetchone() == ("ok",), "invalid recovery")
+        check(not connection.execute("SELECT 1 FROM sqlite_master WHERE name='incomplete'").fetchone(),
+              "partial schema after interruption")
+    connection.close()
+    check(library.read(db, key, view="text")["saved"], "favorite lost after interruption")
+    report("sqlite_interruption=OK")
 
 
 def main():
-    version, total = sys.argv[1:]
-    check((version, total) in {("0.4.7", "83"), ("0.4.8", "103")}, "unknown image profile")
+    version, total = sys.argv[1:3]
+    check((version, total) in {("0.4.7", "83"), ("0.4.8", "103"), ("0.4.9", "123")}, "unknown image profile")
     guest(version)
     library, readiness, study = installed(version)
     hardware = readiness.hardware()
     report(f"bits={hardware['bits_python']}")
     check(hardware["pi1_b_plus"] and hardware["bits_python"] == 32, "unexpected DT or ABI")
+    if sys.argv[3:] == ["after-cut"]:
+        from aegis import practice
+        check(library.inspect_db(library.DB_DEFAULT) == int(total), "catalog after interruption")
+        history = practice.overview(library.DB_DEFAULT)["history"]
+        check(history and history[0]["total"] == 5, "interactive result lost")
+        report("POWER-CYCLE PASS")
+        return
     exercise(library, study, int(total))
     report("PASS")
 
