@@ -1,8 +1,8 @@
 {
   "package": {
     "version": "0.4.9",
-    "size": 567227,
-    "sha256": "010f1e4520bd5acfa45e576240662e37a550124c06e83fcab19ef53f4a9d5ace"
+    "size": 567403,
+    "sha256": "f8532c20c6af5d120a5c58bbc9243674445ae5835808e5e0233b485db9dd6099"
   },
   "notes": "120 fichas e flashcards em 24 especialidades, 100 questões comentadas e 12 cálculos de estudo. O painel mostra desempenho, agenda, treino por dificuldade e exportação CSV. Confira a versão e o tamanho antes de baixar. Revisão clínica pendente."
 }

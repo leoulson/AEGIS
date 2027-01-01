@@ -237,7 +237,13 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     assert.equal(await study.locator('.study-progress progress').count(),30);
     assert.equal(await study.locator('.review-week > div').count(),7);
     await examButton('Exportar CSV').click();
-    await study.getByText(/Exportado em desempenho-/).waitFor();
+    const exported = study.locator('#study-note');
+    await exported.getByText(/^Exportado em .*desempenho-.*\.csv$/).waitFor();
+    const csvPath = (await exported.innerText()).replace('Exportado em ', '');
+    const rows = fs.readFileSync(csvPath, 'utf8').trim().split(/\r?\n/);
+    assert.equal(rows.filter(line => line.startsWith('Dia;')).length,30);
+    assert.ok(rows.some(line => line.startsWith('Área desde 0.4.9;')));
+    assert.ok(rows.at(-1).startsWith('Desde 0.4.9;;1;0;1;'));
     await examButton('Treinar pontos fracos').click();
     await study.getByText(/questões de áreas com erros/).waitFor();
     assert.equal(await study.getByLabel('Especialidade do simulado').inputValue(),'@focus');
@@ -259,7 +265,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await page.keyboard.press('Escape');
     await page.locator('#aegis-detail').waitFor({state:'hidden'});
     // The 180 ms debounce must not send early keystrokes to the old list.
-    await page.getByRole('searchbox').fill('bronquiolite apneia');
+    await page.getByLabel('Buscar na biblioteca',{exact:true}).fill('bronquiolite apneia');
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await page.locator('#aegis-detail h2').getByText(/Bronquiolite/).waitFor();
@@ -306,7 +312,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     assert.equal(await automatic.isChecked(), true);
     await automatic.uncheck();
     assert.ok(await page.locator('svg').count()>0);
-    await page.getByRole('searchbox').fill('dengue hemoconcentracao');
+    await page.getByLabel('Buscar na biblioteca',{exact:true}).fill('dengue hemoconcentracao');
     await page.waitForFunction(() => document.querySelectorAll('.book').length === 1 &&
       document.querySelector('.book').textContent.includes('Dengue'));
     await page.locator('.book button').click();
@@ -373,7 +379,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
       ['sifilis prozona', 'Sífilis', 'O título não data a aquisição'],
       ['hiv reservatorios', 'HIV/aids', 'A prioridade é avaliar a PEP imediatamente'],
     ]) {
-      await page.getByRole('searchbox').fill(query);
+      await page.getByLabel('Buscar na biblioteca',{exact:true}).fill(query);
       await page.waitForFunction(name => document.querySelectorAll('.book').length === 1 &&
         document.querySelector('.book-name')?.textContent.startsWith(name), title);
       await page.locator('.book button').click();
@@ -383,7 +389,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
       await reader.getByText(explanation).waitFor();
       assert.ok(await reader.locator('a[href^="https://pubmed.ncbi.nlm.nih.gov/"]').count() > 0);
     }
-    await page.getByRole('searchbox').fill('SQLite');
+    await page.getByLabel('Buscar na biblioteca',{exact:true}).fill('SQLite');
     await page.waitForFunction(() => document.querySelectorAll('.book').length === 1 &&
       document.querySelector('.book').textContent.includes('modo offline'));
     await page.locator('.book button').click();
@@ -466,7 +472,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await page.locator('#card-file').setInputFiles(sample);
     await page.locator('#card-submit').click();
     await page.getByText('Fichas adicionadas ou atualizadas: 1').waitFor();
-    await page.getByRole('searchbox').fill('medica navegacao');
+    await page.getByLabel('Buscar na biblioteca',{exact:true}).fill('medica navegacao');
     await page.waitForFunction(() => document.querySelectorAll('.book').length === 1 &&
       document.querySelector('.book').textContent.includes('Como consultar'));
     await page.locator('.book button').click();
