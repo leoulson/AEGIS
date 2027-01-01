@@ -39,7 +39,7 @@ jobs:
           unzip -p qemu.zip report.json | jq -e '.success and .checks.signed_upgrade_rollback and .checks.keyboard'
           unzip -p qemu.zip exam.png > AEGIS-0.4.9-simulado.png
           test -s AEGIS-0.4.9-simulado.png
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/downloads/AEGIS-Linux-atualizado.zip?ref=$TARGET" > AEGIS-Linux-atualizado.zip
+          curl --fail --location --retry 3 --silent --show-error "https://raw.githubusercontent.com/$GH_REPO/$TARGET/downloads/AEGIS-Linux-atualizado.zip" -o AEGIS-Linux-atualizado.zip
           echo 'f8532c20c6af5d120a5c58bbc9243674445ae5835808e5e0233b485db9dd6099  AEGIS-Linux-atualizado.zip' | sha256sum --check -
           unzip -tq AEGIS-Linux-atualizado.zip
           unzip -p qemu.zip panel.png > AEGIS-0.4.9-qemu.png
