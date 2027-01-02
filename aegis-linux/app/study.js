@@ -437,8 +437,8 @@
       const left = Math.max(0, data.goal - latest.reviews);
       const alerts = element('section','','study-case');
       alerts.append(element('strong','Avisos'),
-        element('p', left ? 'Faltam ' + left + ' revisões para a meta de hoje.' : 'Meta de hoje atingida.'),
-        element('p', data.errors + ' questões no caderno de erros.'));
+        element('p', left ? (left === 1 ? 'Falta 1 revisão' : 'Faltam ' + left + ' revisões') + ' para a meta de hoje.' : 'Meta de hoje atingida.'),
+        element('p', data.errors + (data.errors === 1 ? ' questão' : ' questões') + ' no caderno de erros.'));
       const updates = byId('updates');
       if (updates && !updates.hidden && updates.querySelector('[data-pending="true"]'))
         alerts.append(element('p', 'Atualização disponível. Confira com Alt+U.'));

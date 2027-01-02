@@ -167,7 +167,10 @@ class Workbench(Gtk.Box):
         pack(self.body, paragraph(data["weekly"]["text"]))
         pack(self.body, paragraph("Plano de hoje e avisos", "heading"))
         remaining = max(0, data["goal"] - data["series"][-1]["reviews"])
-        progress = f"Faltam {remaining} revisões para a meta de hoje." if remaining else "Meta de hoje atingida."
+        progress = "Meta de hoje atingida."
+        if remaining:
+            amount = "Falta 1 revisão" if remaining == 1 else f"Faltam {remaining} revisões"
+            progress = amount + " para a meta de hoje."
         pack(self.body, paragraph(f'{progress}   ·   Caderno de erros · {data["errors"]}'))
         if self.window.updater and getattr(self.window.updater, "pending", None):
             pack(self.body, paragraph("Atualização disponível. Volte e use Alt+U para conferir."))
