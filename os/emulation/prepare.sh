@@ -23,12 +23,15 @@ test "$(cat "$root/etc/aegis/image-version")" = "$2"
 install -m 644 os/emulation/probe.py "$root/usr/local/lib/aegis/probe.py"
 install -m 755 os/emulation/guest.sh "$root/usr/local/lib/aegis/guest.sh"
 mode=${4:-standard}
-if [[ $2 == 0.4.9 ]]; then
+if [[ $2 == 0.5.0-alpha ]]; then
     # Only the disposable guest launches GTK with a keyboard observer.
     session="$root/usr/local/lib/aegis/session"
     grep -Fxq '/usr/bin/python3 "$app" --kiosk' "$session"
     sed -i 's|^/usr/bin/python3 "$app" --kiosk$|/usr/bin/python3 -I -B /usr/local/lib/aegis/keyboard.py "$app" --kiosk|' "$session"
     install -m 644 os/emulation/keyboard.py "$root/usr/local/lib/aegis/keyboard.py"
+    if [[ $mode == soak ]]; then
+        install -m 644 os/emulation/soak.py "$root/usr/local/lib/aegis/soak.py"
+    fi
     if [[ $mode == full ]]; then
         install -m 644 os/emulation/upgrade.py "$root/usr/local/lib/aegis/upgrade.py"
         install -d "$root/usr/local/share/aegis-lab"

@@ -57,7 +57,7 @@
       if (byId('medication') && !byId('medication').hidden) {
         root.querySelector('[data-nav="all"]').click();
       }
-      openBook(row);
+      openBook(row.id.endsWith('#2') ? {...row,id:row.id.slice(0,-2)} : row);
     }
 
     function settings() {
@@ -77,7 +77,8 @@
       font.onchange = () => { root.dataset.font = font.value; };
       const picks = prefs.shortcuts.map((key, i) => {
         const label = element('label', 'Alt+' + (i + 1));
-        label.append(select('Atalho ' + (i + 1), Object.entries(names).slice(0,7), key));
+        label.append(select('Atalho ' + (i + 1), Object.entries(names).filter(([id]) =>
+          ['cards','history','calculator','saved','search','updates','wifi','practice','clinical','learning'].includes(id)), key));
         return label;
       });
       const grid = element('div', '', 'study-grid');
@@ -441,6 +442,14 @@
       const updates = byId('updates');
       if (updates && !updates.hidden && updates.querySelector('[data-pending="true"]'))
         alerts.append(element('p', 'Atualização disponível. Confira com Alt+U.'));
+      const agenda = element('section','','study-plan');
+      agenda.append(element('h3','Plano de hoje'), element('p',data.plan.due +
+        ' cartões para rever agora. A prioridade estima o risco de esquecimento pelo atraso e pelos erros.'));
+      for (const row of data.plan.readings) {
+        const go = button(row.title, () => fullCard(row));
+        go.prepend(element('small',row.reason));
+        agenda.append(go);
+      }
       const calendar = element('div','','review-week');
       data.calendar.forEach(day => {
         const cell = element('div','');
@@ -479,7 +488,8 @@
       body.replaceChildren(element('p',totals.sessions + ' simulados · ' + totals.correct + '/' + totals.attempts +
         ' acertos · ' + duration(totals.seconds) + ' em simulados desde a 0.4.9'),
         element('p','Leitura estimada · ' + duration(totals.reading) + ' · Total · ' +
-          duration(totals.reading + totals.seconds)),actions,alerts,
+          duration(totals.reading + totals.seconds)),actions,
+        element('h3','Últimos 7 dias'),element('p',data.weekly.text),alerts,agenda,
         element('h3','Revisões agendadas · atrasadas incluídas hoje'),calendar,
         element('h3','Acertos por área · menor aproveitamento primeiro'));
       if (!data.areas.length) body.append(element('p','Conclua um simulado para iniciar a análise.'));
@@ -493,7 +503,7 @@
         ...data.areas.map(a => [a.category, a.category + ' (' + a.total + ')'])], '');
       area.append(new Option('Treinar até três áreas de menor aproveitamento','@focus'));
       if (focus) area.value = '@focus';
-      const limit = select('Limite de questões', [1,5,10,20,50,100].map(n => [n, 'Até ' + n]), 5);
+      const limit = select('Limite de questões', [1,5,10,20,50,100,200].map(n => [n, 'Até ' + n]), 5);
       const onlyErrors = element('input','');
       onlyErrors.type = 'checkbox';
       onlyErrors.disabled = data.errors.length === 0;

@@ -1,0 +1,942 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.neurocirurgia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "neurocirurgia.subdural",
+      "title": "Hematoma subdural crônico · declínio após queda",
+      "version": 1,
+      "category": "Neurocirurgia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Uma evolução lenta",
+          "body": "Semanas após um traumatismo aparentemente leve podem surgir cefaleia, alteração da marcha ou mudança de comportamento.",
+          "sources": [
+            "n1",
+            "n1b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Localização da coleção"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Tomografia de crânio"
+            },
+            {
+              "target": "manejo",
+              "label": "Avaliação neurocirúrgica"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Localização da coleção",
+          "body": "Sangue e líquido se acumulam entre a dura-máter e a aracnoide. O aumento progressivo da coleção pode comprimir o cérebro.",
+          "sources": [
+            "n1",
+            "n1b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "História dirigida",
+          "body": "Pergunte a familiares sobre quedas, autonomia prévia e uso de anticoagulantes. Algumas pessoas sequer recordam o trauma.",
+          "sources": [
+            "n1",
+            "n1b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Tomografia de crânio",
+          "body": "A equipe procura uma coleção extra-axial em crescente, avalia a compressão cerebral e verifica se há desvio da linha média.",
+          "sources": [
+            "n1",
+            "n1b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Quando parece demência",
+          "body": "O declínio cognitivo subagudo, sobretudo com cefaleia ou fraqueza assimétrica, exige investigar causas estruturais potencialmente tratáveis.",
+          "sources": [
+            "n1",
+            "n1b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Avaliação neurocirúrgica",
+          "body": "Sintomas, efeito de massa, estado funcional e comorbidades orientam a escolha entre observação especializada e drenagem.",
+          "sources": [
+            "n1",
+            "n1b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Alerta neurológico",
+          "body": "Piora da consciência, convulsão ou déficit focal recente requer atendimento de emergência, mesmo longe da data da queda.",
+          "sources": [
+            "n1",
+            "n1b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Recorrência",
+          "body": "A volta da dificuldade para andar ou da confusão após melhora inicial justifica nova avaliação. Registre o nível funcional na alta.",
+          "sources": [
+            "n1",
+            "n1b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um homem de 78 anos usa anticoagulante. Três semanas após cair, apresenta cefaleia progressiva, confusão e fraqueza no braço esquerdo. Qual hipótese estrutural deve ser investigada com urgência?",
+          "sources": [
+            "n1",
+            "n1b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Hematoma subdural crônico. A evolução depois do trauma e o déficit focal exigem avaliação emergencial com neuroimagem, incluindo investigação de outras causas agudas.",
+          "sources": [
+            "n1",
+            "n1b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "n1",
+          "citation": "Clinical practice guidelines for the care of patients with a chronic subdural haematoma: multidisciplinary recommendations from presentation to recovery. PMID 39523882.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39523882/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "n1b",
+          "citation": "NHS. Subdural haematoma.",
+          "url": "https://www.nhs.uk/conditions/subdural-haematoma/",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "neurocirurgia.cauda",
+      "title": "Síndrome da cauda equina · sinais de compressão",
+      "version": 1,
+      "category": "Neurocirurgia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Uma mudança no padrão da dor",
+          "body": "Dor lombar com nova alteração urinária, sensitiva perineal ou intestinal exige considerar compressão das raízes lombossacras.",
+          "sources": [
+            "n2",
+            "n2b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Raízes sacrais"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Ressonância urgente"
+            },
+            {
+              "target": "manejo",
+              "label": "Encaminhamento"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Raízes sacrais",
+          "body": "As raízes que participam do controle vesical e intestinal também conduzem sensibilidade da região em sela.",
+          "sources": [
+            "n2",
+            "n2b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Perguntas específicas",
+          "body": "Investigue dificuldade de iniciar a micção, redução da percepção do enchimento da bexiga e mudança de sensibilidade ao se limpar.",
+          "sources": [
+            "n2",
+            "n2b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Ressonância urgente",
+          "body": "Uma suspeita clínica relevante requer avaliação de emergência e ressonância urgente para identificar compressão e sua causa.",
+          "sources": [
+            "n2",
+            "n2b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Ciatalgia comum",
+          "body": "Dor irradiada isolada pode decorrer de radiculopatia. Perda sensitiva em sela e disfunção esfincteriana mudam a prioridade.",
+          "sources": [
+            "n2",
+            "n2b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Encaminhamento",
+          "body": "A equipe aciona o serviço de coluna em caráter de urgência diante de compressão confirmada. O tempo de evolução deve ser documentado.",
+          "sources": [
+            "n2",
+            "n2b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Falsa tranquilidade",
+          "body": "A pessoa ainda pode urinar em formas incompletas. Um achado isolado normal no exame clínico tem capacidade limitada de exclusão.",
+          "sources": [
+            "n2",
+            "n2b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Impacto funcional",
+          "body": "Mesmo após o tratamento, a recuperação da marcha e das funções vesical, intestinal e sexual pode exigir seguimento prolongado.",
+          "sources": [
+            "n2",
+            "n2b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher com lombociatalgia passou a ter dormência perineal e dificuldade de iniciar a micção. Ainda consegue urinar. Qual é a prioridade?",
+          "sources": [
+            "n2",
+            "n2b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Suspeitar de síndrome da cauda equina e encaminhar para avaliação emergencial com ressonância urgente. A micção preservada parcialmente é compatível com apresentação incompleta.",
+          "sources": [
+            "n2",
+            "n2b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "n2",
+          "citation": "Cauda equina, conus medullaris and syndromes mimicking sciatic pain: WFNS spine committee recommendations. PMID 38496349.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38496349/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "n2b",
+          "citation": "NHS. Sciatica. Emergency signs.",
+          "url": "https://www.nhs.uk/conditions/sciatica/",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "neurocirurgia.hidrocefalia",
+      "title": "Hidrocefalia de pressão normal · marcha e cognição",
+      "version": 1,
+      "category": "Neurocirurgia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "O que aparece primeiro",
+          "body": "Na hidrocefalia de pressão normal idiopática, a alteração da marcha costuma ser precoce e pode dominar a apresentação.",
+          "sources": [
+            "n3",
+            "n3b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Dinâmica do líquor"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Leitura da imagem"
+            },
+            {
+              "target": "manejo",
+              "label": "Teste de resposta"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Dinâmica do líquor",
+          "body": "Há aumento dos ventrículos cerebrais associado a alterações na dinâmica do líquido cefalorraquidiano. Uma pressão de abertura normal isolada pouco esclarece.",
+          "sources": [
+            "n3",
+            "n3b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Marcha em passos curtos",
+          "body": "Observe dificuldade para iniciar o passo e girar, instabilidade e base alargada. Lentificação cognitiva e urgência urinária podem coexistir.",
+          "sources": [
+            "n3",
+            "n3b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Leitura da imagem",
+          "body": "A ressonância pode mostrar ventriculomegalia, sulcos apertados na alta convexidade e fissuras silvianas alargadas. A correlação clínica é essencial.",
+          "sources": [
+            "n3",
+            "n3b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Atrofia e parkinsonismo",
+          "body": "A perda de volume cerebral também amplia ventrículos. Doenças degenerativas podem coexistir e influenciar o resultado funcional.",
+          "sources": [
+            "n3",
+            "n3b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Teste de resposta",
+          "body": "Na avaliação especializada, compara-se objetivamente a marcha antes e após retirada de líquor. Melhora ajuda a estimar a resposta à derivação.",
+          "sources": [
+            "n3",
+            "n3b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Limite do teste",
+          "body": "A ausência de melhora em uma única avaliação após a punção não exclui benefício. O momento da reavaliação influencia o resultado.",
+          "sources": [
+            "n3",
+            "n3b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Objetivo do seguimento",
+          "body": "Para julgar o ganho funcional, compare velocidade da marcha, capacidade de fazer curvas, quedas e autonomia ao longo do tempo.",
+          "sources": [
+            "n3",
+            "n3b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa de 74 anos tem passos curtos, dificuldade para iniciar a marcha, urgência urinária e ventriculomegalia. Qual achado após teste de retirada de líquor reforça a hipótese de benefício com derivação?",
+          "sources": [
+            "n3",
+            "n3b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Uma melhora objetiva da marcha, comparada à avaliação inicial, reforça a possibilidade de resposta. A indicação depende do conjunto clínico, funcional e radiológico.",
+          "sources": [
+            "n3",
+            "n3b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "n3",
+          "citation": "Guidelines for Management of Idiopathic Normal Pressure Hydrocephalus (Third Edition): Endorsed by the Japanese Society of Normal Pressure Hydrocephalus. PMID 33455998.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33455998/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "n3b",
+          "citation": "NHS. Hydrocephalus. Diagnosis.",
+          "url": "https://www.nhs.uk/conditions/hydrocephalus/diagnosis/",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "neurocirurgia.subaracnoidea",
+      "title": "Hemorragia subaracnóidea · cefaleia em trovoada",
+      "version": 1,
+      "category": "Neurocirurgia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Tempo até o pico",
+          "body": "Dor de cabeça que atinge intensidade máxima em poucos minutos exige excluir hemorragia subaracnóidea e outras emergências vasculares.",
+          "sources": [
+            "n4",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Ruptura de aneurisma"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Investigação inicial"
+            },
+            {
+              "target": "manejo",
+              "label": "Origem do sangramento"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Ruptura de aneurisma",
+          "body": "A ruptura pode liberar sangue no espaço que contém o líquor. A irritação meníngea contribui para cefaleia e rigidez cervical.",
+          "sources": [
+            "n4",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Apresentações variadas",
+          "body": "Vômitos, fotofobia, perda transitória da consciência ou crise convulsiva podem acompanhar a dor. O exame focal pode estar normal.",
+          "sources": [
+            "n4",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Investigação inicial",
+          "body": "A tomografia de crânio sem contraste é prioritária. Registre o horário de início porque a sensibilidade diminui com o tempo.",
+          "sources": [
+            "n4",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outras causas",
+          "body": "Vasoconstrição cerebral reversível e dissecção arterial também podem causar dor abrupta. A história ajuda a orientar a investigação complementar.",
+          "sources": [
+            "n4",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Origem do sangramento",
+          "body": "Após confirmar a hemorragia, a equipe investiga a fonte vascular com urgência e discute o caso com o centro neurovascular.",
+          "sources": [
+            "n4",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Ressangramento",
+          "body": "A ruptura de um aneurisma pode recorrer precocemente. Alívio parcial da dor não garante que a causa esteja controlada.",
+          "sources": [
+            "n4",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Vigilância hospitalar",
+          "body": "Hidrocefalia e isquemia cerebral tardia podem alterar o nível de consciência ou produzir novos déficits durante a internação.",
+          "sources": [
+            "n4",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa apresenta cefaleia máxima em menos de um minuto durante esforço e desmaia brevemente. Ao chegar à emergência, está orientada e sem déficit focal. Que causa potencialmente fatal precisa ser excluída?",
+          "sources": [
+            "n4",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Hemorragia subaracnóidea. O pico abrupto e a perda transitória da consciência justificam investigação imediata mesmo com melhora do exame.",
+          "sources": [
+            "n4",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "n4",
+          "citation": "2023 Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage: A Guideline From the American Heart Association/American Stroke Association. PMID 37212182.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37212182/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "n4b",
+          "citation": "NICE NG228. Subarachnoid haemorrhage caused by a ruptured aneurysm.",
+          "url": "https://www.nice.org.uk/guidance/ng228/resources/subarachnoid-haemorrhage-caused-by-a-ruptured-aneurysm-diagnosis-and-management-pdf-66143842385605",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "neurocirurgia.mielopatia",
+      "title": "Mielopatia cervical degenerativa · mãos e marcha",
+      "version": 1,
+      "category": "Neurocirurgia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Duas queixas relacionadas",
+          "body": "Perder destreza manual e apresentar desequilíbrio progressivo pode indicar doença da medula cervical, mesmo sem dor intensa no pescoço.",
+          "sources": [
+            "n5",
+            "n5b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Compressão medular"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Exame e imagem"
+            },
+            {
+              "target": "manejo",
+              "label": "Encaminhamento especializado"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Compressão medular",
+          "body": "Alterações de discos, ligamentos e estruturas ósseas podem estreitar o canal cervical e comprometer vias motoras e sensitivas.",
+          "sources": [
+            "n5",
+            "n5b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Atividades cotidianas",
+          "body": "Pergunte se ficou difícil abotoar a roupa, escrever ou segurar talheres. Investigue tropeços, quedas e mudança da marcha.",
+          "sources": [
+            "n5",
+            "n5b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Exame e imagem",
+          "body": "Hiperreflexia e marcha espástica sugerem comprometimento de vias longas. A ressonância cervical define o local de compressão para correlação clínica.",
+          "sources": [
+            "n5",
+            "n5b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Nervo periférico ou medula",
+          "body": "Uma neuropatia mediana pode causar parestesia na mão, mas não costuma explicar hiperreflexia nas pernas e alteração da marcha.",
+          "sources": [
+            "n5",
+            "n5b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Encaminhamento especializado",
+          "body": "A progressão funcional exige avaliação ágil pela equipe de coluna. A gravidade e a evolução orientam a discussão sobre descompressão.",
+          "sources": [
+            "n5",
+            "n5b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Piora rápida",
+          "body": "Fraqueza que progride rapidamente, perda súbita da marcha ou nova disfunção esfincteriana exigem avaliação de emergência.",
+          "sources": [
+            "n5",
+            "n5b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Acompanhamento",
+          "body": "Documente a função das mãos, a capacidade de caminhar e a necessidade de apoio. Alterações de imagem também podem existir sem sintomas.",
+          "sources": [
+            "n5",
+            "n5b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher tem dificuldade crescente para abotoar blusas e tropeça com frequência. Há hiperreflexia nos membros inferiores. Onde uma única lesão poderia explicar o conjunto?",
+          "sources": [
+            "n5",
+            "n5b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Na medula cervical. O comprometimento da destreza das mãos e os sinais de vias longas nas pernas sugerem mielopatia e justificam investigação dirigida.",
+          "sources": [
+            "n5",
+            "n5b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "n5",
+          "citation": "Degenerative Cervical Myelopathy: Recognition and Management. PMID 33320508.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33320508/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "n5b",
+          "citation": "Leeds Community Healthcare NHS. Degenerative cervical myelopathy.",
+          "url": "https://leedscommunityhealthcare.nhs.uk/our-services-a-z/musculoskeletal-msk/neck-problems/known-and-diagnosed-neck-problems/degenerative-cervical-myelopathy/",
+          "accessed": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

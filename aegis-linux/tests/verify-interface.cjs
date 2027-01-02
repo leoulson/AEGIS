@@ -49,6 +49,8 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await next.click();
     await next.waitFor();
     await next.click();
+    await next.waitFor();
+    await next.click();
     await page.waitForFunction(() => document.querySelectorAll('.book').length === 3);
     assert.equal(await next.count(),0);
     await previous.click();
@@ -57,6 +59,8 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await previous.click();
     await previous.waitFor();
     assert.equal(await page.locator('.book').count(),30);
+    await previous.click();
+    await previous.waitFor();
     await previous.click();
     await previous.waitFor();
     await previous.click();
@@ -118,10 +122,10 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
       await page.locator('#study-close').click();
       await study.waitFor({state:'hidden'});
     };
-    await page.getByText('Pacotes verificados · 25').click();
+    await page.getByText('Pacotes verificados · 31').click();
     await page.getByText('Verificado · aegis.neurologia', {exact:true}).waitFor();
     await tools('cards');
-    await study.getByText(/1 de 120$/).waitFor();
+    await study.getByText(/1 de 150$/).waitFor();
     await study.getByLabel('Especialidade dos flashcards').selectOption('Neurologia');
     await study.getByRole('button',{name:'Mostrar resposta'}).click();
     await study.locator('.study-answer').waitFor();
@@ -184,7 +188,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await tools('clinical');
     const picker = study.getByLabel('Ferramenta',{exact:true});
     await picker.waitFor();
-    assert.equal(await picker.locator('option').count(),12);
+    assert.equal(await picker.locator('option').count(),18);
     for (const tool of ['glasgow','mosteller','curb65','cha2ds2_vasc','cockcroft','ckd_epi','unidades','wells','has_bled','qsofa','anion_gap','imc']) {
       await picker.selectOption(tool);
       assert.ok(await study.locator('.clinical-grid :is(input,select)').evaluateAll(nodes =>
@@ -233,6 +237,8 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await closeStudy();
     await page.setViewportSize({width:1440,height:810});
     await tools('learning');
+    await study.getByText('Plano de hoje', {exact:true}).waitFor();
+    await study.locator('.study-plan button').first().waitFor();
     await examButton('30 dias').click();
     assert.equal(await study.locator('.study-progress progress').count(),30);
     assert.equal(await study.locator('.review-week > div').count(),7);
@@ -284,7 +290,7 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
     await study.getByRole('button',{name:'Criar backup verificado'}).click();
     await page.locator('#study-note').getByText(/Backup verificado em/).waitFor();
     await study.getByRole('button',{name:'Verificar',exact:true}).first().click();
-    await study.getByText(/Cópia verificada · 123 documentos/).waitFor();
+    await study.getByText(/Cópia verificada · 153 documentos/).waitFor();
     await closeStudy();
     await page.keyboard.press('Alt+m');
     await page.locator('#medication').waitFor();
@@ -380,9 +386,14 @@ const {chromium} = require(process.env.AEGIS_PLAYWRIGHT || 'playwright');
       ['hiv reservatorios', 'HIV/aids', 'A prioridade é avaliar a PEP imediatamente'],
     ]) {
       await page.getByLabel('Buscar na biblioteca',{exact:true}).fill(query);
-      await page.waitForFunction(name => document.querySelectorAll('.book').length === 1 &&
-        document.querySelector('.book-name')?.textContent.startsWith(name), title);
-      await page.locator('.book button').click();
+      const matches = page.locator('#aegis-books:not([aria-busy]) .book').filter({
+        has: page.locator('.book-name').filter({hasText:title})
+      });
+      await matches.first().waitFor();
+      const titles = await matches.locator('.book-name').allTextContents();
+      const exact = titles.findIndex(value => value.startsWith(title));
+      assert.notEqual(exact,-1,query);
+      await matches.nth(exact).locator('button').click();
       await reader.getByText('Revisão pendente', {exact:true}).waitFor();
       await reader.getByRole('combobox').selectOption('caso');
       await reader.getByRole('button', {name:'Conferir resposta comentada'}).click();

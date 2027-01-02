@@ -19,16 +19,32 @@ def migrate(db):
         doc TEXT PRIMARY KEY, digest TEXT NOT NULL)""")
 
 
-def _bank(db):
+def catalog():
+    """The original question keeps its card ID, including pre-alpha mistakes."""
     from .questions import QUESTIONS
-    rows = db.execute("""SELECT c.id,c.digest,d.title,d.category,m.doc AS missed
+    from .more_questions import BASE, EXTRA
+    return {**QUESTIONS, **BASE, **{doc + "#2": (r[0], r[3]) for doc, r in EXTRA.items()}}
+
+
+def document(key):
+    return key.partition("#")[0]
+
+
+def _bank(db):
+    questions = catalog()
+    rows = db.execute("""SELECT c.id,c.digest,d.title,d.category
         FROM cards c JOIN documents d USING(id)
         JOIN sections q ON q.card=c.id AND q.id='caso'
         JOIN sections a ON a.card=c.id AND a.id='resposta'
-        LEFT JOIN mistakes m ON m.doc=c.id AND m.digest=c.digest
         ORDER BY d.category,d.title""")
-    return {r["id"]: r for r in rows
-            if r["id"] in QUESTIONS and QUESTIONS[r["id"]][0] == r["digest"]}
+    cards = {row["id"]: row for row in rows}
+    missed = dict(db.execute("SELECT doc,digest FROM mistakes"))
+    bank = {}
+    for key, (digest, _) in questions.items():
+        row = cards.get(document(key))
+        if row and row["digest"] == digest:
+            bank[key] = dict(row, id=key, choices=questions[key][1], missed=missed.get(key) == digest)
+    return bank
 
 
 def overview(path):
@@ -45,10 +61,14 @@ def overview(path):
 
 
 def _question(db, row, order, correction=False, selected=None):
-    from .questions import QUESTIONS
+    from .more_questions import EXTRA
     key = row["id"]
-    choices = QUESTIONS[key][1]
-    texts = dict(db.execute("SELECT id,body FROM sections WHERE card=? AND id IN ('caso','resposta')", (key,)))
+    doc = document(key)
+    choices = row["choices"]
+    if doc == key:
+        texts = dict(db.execute("SELECT id,body FROM sections WHERE card=? AND id IN ('caso','resposta')", (doc,)))
+    else:
+        texts = dict(caso=EXTRA[doc][1], resposta=EXTRA[doc][2])
     result = dict(id=key, question=texts["caso"], options=[choices[i][0] for i in order])
     if correction:
         result.update(title=row["title"], explanation=texts["resposta"], selected=selected,
@@ -58,8 +78,8 @@ def _question(db, row, order, correction=False, selected=None):
 
 def start(path, category="", limit=5, errors=False, focus=False):
     if (not isinstance(category, str) or type(errors) is not bool or type(focus) is not bool
-            or type(limit) is not int or not 1 <= limit <= 100):
-        raise ValueError("Escolha de 1 a 100 questões.")
+            or type(limit) is not int or not 1 <= limit <= 200):
+        raise ValueError("Escolha de 1 a 200 questões.")
     with closing(library.connect(path, "rw")) as db, db:
         db.execute("BEGIN IMMEDIATE")
         pool = [r for r in _bank(db).values() if (not category or r["category"] == category)
@@ -75,7 +95,14 @@ def start(path, category="", limit=5, errors=False, focus=False):
             pool = [r for r in pool if r["category"] in weak]
         if not pool:
             raise ValueError("Nenhuma questão disponível para este filtro.")
-        selected = _random.sample(pool, min(limit, len(pool)))
+        _random.shuffle(pool)
+        if focus:
+            # Prioritize unresolved mistakes, then cards already due.
+            from time import time
+            due = {r[0] for r in db.execute("""SELECT s.doc FROM review_schedule s
+                JOIN cards c ON s.doc=c.id AND s.digest=c.digest WHERE s.due_at<=?""", (int(time()),))}
+            pool.sort(key=lambda r: (not r["missed"], document(r["id"]) not in due))
+        selected = pool[:limit]
         token = uuid4().hex
         items, contents = [], []
         for row in selected:
@@ -96,7 +123,7 @@ def _contents(row):
         entries = json.loads(row["contents"])
     except (TypeError, ValueError, RecursionError) as error:
         raise ValueError(message) from error
-    if not isinstance(entries, list) or not 1 <= len(entries) == row["total"] <= 100:
+    if not isinstance(entries, list) or not 1 <= len(entries) == row["total"] <= 200:
         raise ValueError(message)
     seen = set()
     for entry in entries:
@@ -124,6 +151,7 @@ def finish(path, session, answers, seconds):
             raise ValueError("Simulado encerrado ou incompleto.")
         bank = _bank(db)
         items, score = [], 0
+        reviewed = set()
         for (key, digest, order), selected in zip(_contents(row), answers):
             if key not in bank or bank[key]["digest"] != digest:
                 raise ValueError("Ficha atualizada. Inicie outro simulado.")
@@ -134,7 +162,11 @@ def finish(path, session, answers, seconds):
                 db.execute("DELETE FROM mistakes WHERE doc=?", (key,))
             else:
                 db.execute("INSERT OR REPLACE INTO mistakes VALUES (?,?)", (key, digest))
-                reviews.record(db, key, digest, "again")
+                # Two distinct missed questions may refer to the same flashcard.
+                doc = document(key)
+                if doc not in reviewed:
+                    reviews.record(db, doc, digest, "again")
+                    reviewed.add(doc)
         from . import learning
         finished = datetime.now().isoformat(timespec="seconds")
         learning.record(db, bank, items, seconds, finished)

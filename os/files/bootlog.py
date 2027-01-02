@@ -215,7 +215,7 @@ def events(pipe, run=RUN, state=STATE, boot=BOOT):
             current.replace(state/"ANTERIOR.TXT")
     except OSError as exc:
         print("Falha ao preservar registro anterior", exc, flush=True)
-    header = "AEGIS OS 0.4.9 | " + platform.machine() + " | segundos desde o boot | " + video() + " | " + micro_sd()
+    header = "AEGIS OS 0.5.0-alpha | " + platform.machine() + " | segundos desde o boot | " + video() + " | " + micro_sd()
     lines = deque(maxlen=32)
     data = (header + "\r\n").encode("ascii")
     persisted = 0

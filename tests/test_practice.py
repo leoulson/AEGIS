@@ -9,7 +9,9 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from aegis import cards, library, notebook, practice, study
-from aegis.questions import QUESTIONS
+from aegis.more_questions import EXTRA
+
+QUESTIONS = practice.catalog()
 
 
 def answer(question):
@@ -26,27 +28,29 @@ class PracticeTests(TestCase):
 
     def test_complete_bank_and_correction_match_card_revisions(self):
         bank = practice.overview(self.path)
-        self.assertEqual((len(QUESTIONS), bank["total"], len(bank["areas"])), (100, 100, 24))
-        self.assertEqual(sum(area["total"] for area in bank["areas"]), 100)
+        self.assertEqual((len(QUESTIONS), bank["total"], len(bank["areas"])), (200, 200, 30))
+        self.assertEqual(sum(area["total"] for area in bank["areas"]), 200)
         deck = {c["id"]: c for c in study.read(self.path, "cards")}
-        exam = practice.start(self.path, limit=100)
+        exam = practice.start(self.path, limit=200)
         questions = exam["questions"]
-        self.assertEqual(len(questions), 100)
+        self.assertEqual(len(questions), 200)
         self.assertEqual({q["id"] for q in questions}, set(QUESTIONS))
         for question in questions:
             self.assertEqual(set(question), {"id", "question", "options"})
-            card = deck[question["id"]]
-            self.assertEqual(card["digest"], QUESTIONS[card["id"]][0])
-            self.assertEqual(question["question"], card["question"])
+            key = question["id"]
+            doc = practice.document(key)
+            card = deck[doc]
+            self.assertEqual(card["digest"], QUESTIONS[key][0])
+            self.assertEqual(question["question"], card["question"] if key == doc else EXTRA[doc][1])
             self.assertEqual(len(set(question["options"])), 3)
         choices = [answer(q) for q in questions]
         result = practice.finish(self.path, exam["session"], choices, 123)
-        self.assertEqual((result["score"], result["total"], len(result["items"])), (100, 100, 100))
+        self.assertEqual((result["score"], result["total"], len(result["items"])), (200, 200, 200))
         for question, item, choice in zip(questions, result["items"], choices):
             key = question["id"]
             self.assertEqual((item["id"], item["options"]), (key, question["options"]))
             self.assertEqual((item["answer"], item["selected"]), (choice, choice))
-            self.assertEqual(item["explanation"], deck[key]["answer"])
+            self.assertEqual(item["explanation"], deck[key]["answer"] if "#" not in key else EXTRA[practice.document(key)][2])
             self.assertEqual(dict(zip(item["options"], item["reasons"])), dict(QUESTIONS[key][1]))
             self.assertTrue(all(reason.strip() for reason in item["reasons"]))
         self.assertFalse(practice.overview(self.path)["errors"])
@@ -55,7 +59,7 @@ class PracticeTests(TestCase):
 
     def test_mistakes_revisit_without_duplicates_and_reject_replay(self):
         area = practice.overview(self.path)["areas"][0]
-        initial = practice.start(self.path, category=area["category"], limit=100)
+        initial = practice.start(self.path, category=area["category"], limit=200)
         self.assertEqual(len(initial["questions"]), area["total"])
         selected = [answer(q) for q in initial["questions"]]
         selected[0] = (selected[0] + 1) % 3
@@ -76,7 +80,7 @@ class PracticeTests(TestCase):
             self.assertEqual(study.read(self.path, "reviews")["due"], 0)
             clock.return_value = now + 600
             reviews = study.read(self.path, "reviews")
-            self.assertEqual((reviews["due"], reviews["queue"][0]["id"]), (1, key))
+            self.assertEqual((reviews["due"], reviews["queue"][0]["id"]), (1, practice.document(key)))
             self.assertEqual(reviews["difficult"][0]["errors"], 2)
             last = practice.start(self.path, errors=True)
             practice.finish(self.path, last["session"], [answer(last["questions"][0])], 8)
@@ -85,7 +89,7 @@ class PracticeTests(TestCase):
                 practice.start(self.path, errors=True)
 
     def test_bad_input_keeps_session_open_without_scoring(self):
-        for params in (dict(limit=True), dict(limit=0), dict(limit=101), dict(limit=2.5),
+        for params in (dict(limit=True), dict(limit=0), dict(limit=201), dict(limit=2.5),
                        dict(errors=1), dict(category=None), dict(category="ausente")):
             with self.assertRaises(ValueError):
                 practice.start(self.path, **params)
@@ -100,7 +104,7 @@ class PracticeTests(TestCase):
 
     def test_replacing_a_case_invalidates_session_without_partial_grades(self):
         exam = practice.start(self.path, limit=2)
-        key = exam["questions"][-1]["id"]
+        key = practice.document(exam["questions"][-1]["id"])
         for source in library.BUNDLED:
             package = cards.load(source)
             card = next((c for c in package["cards"] if c["id"] == key), None)
@@ -109,7 +113,7 @@ class PracticeTests(TestCase):
                 card["version"] += 1
                 library.write(self.path, package=package)
                 break
-        self.assertEqual(practice.overview(self.path)["total"], 99)
+        self.assertEqual(practice.overview(self.path)["total"], 198 if key in EXTRA else 199)
         with self.assertRaises(ValueError):
             practice.finish(self.path, exam["session"], [None, None], 5)
         self.assertFalse(practice.overview(self.path)["errors"])
@@ -154,7 +158,7 @@ class PracticeTests(TestCase):
             with self.assertRaises(ValueError):
                 notebook.change(self.path, dict(values, **changes))
         data = notebook.read(self.path)
-        self.assertEqual((data["goal"], len(data["items"])), (12, 120))
+        self.assertEqual((data["goal"], len(data["items"])), (12, 150))
         item = data["items"][0]
         self.assertEqual((item["id"], item["note"], item["highlight"]), (self.doc, "Rever\ncapítulo 1", "Estudo"))
         export = Path(notebook.change(self.path, {"export": True})["file"])
@@ -194,7 +198,7 @@ class PracticeTests(TestCase):
         self.assertEqual(notes["goal"], 7)
         self.assertEqual(notes["items"][0]["note"], "Meu texto")
         self.assertEqual(practice.overview(self.path), record)
-        self.assertEqual(study.read(self.path, "reviews")["difficult"][0]["id"], missed)
+        self.assertEqual(study.read(self.path, "reviews")["difficult"][0]["id"], practice.document(missed))
 
     def test_older_optional_tables_migrate_but_malformed_copies_do_not_install(self):
         legacy = self.path.with_name("older.db")
@@ -205,7 +209,7 @@ class PracticeTests(TestCase):
                 db.execute(f"DROP TABLE {table}")
         library.restore(self.path, legacy)
         library.prepare(self.path, bundled=library.BUNDLED)
-        self.assertEqual(practice.overview(self.path)["total"], 100)
+        self.assertEqual(practice.overview(self.path)["total"], 200)
         self.assertEqual(notebook.read(self.path)["goal"], 5)
         before = library.file_digest(self.path)
         for table in tables:

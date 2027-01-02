@@ -18,9 +18,11 @@ class Reports(unittest.TestCase):
 
     def cycle(self, number, mode):
         suffix = "" if number == 1 else "-" + str(number)
-        folder = self.root / ("AEGIS-OS-0.4.9-serial" + suffix)
+        folder = self.root / ("AEGIS-OS-0.5.0-alpha-serial" + suffix)
         folder.mkdir()
-        (folder / "image.txt").write_text("0.4.9 example\n")
+        (folder / "image.txt").write_text("0.5.0-alpha example\n")
+        memory = 256 if number % 2 == 0 else 512
+        (folder / "qemu.txt").write_text(f"guest_limit={memory}\n")
         (folder / "panel.png").write_bytes(b"first frame")
         (folder / "exam.png").write_bytes(b"second frame")
         text = ("17.3s  PAINT  Quadro GTK pronto, aguardando Enter  233 MiB disponiveis\r\n"
@@ -28,6 +30,7 @@ class Reports(unittest.TestCase):
                 "AEGIS-PROBE sqlite_search_ms=1.5 sqlite_read_ms=2.0\n"
                 "AEGIS-PROBE sqlite_interruption=OK\nAEGIS-PROBE PASS\n"
                 "EXAM GRADED 5\nKEYBOARD PASS\n")
+        text += f"AEGIS-PROBE guest_MemTotal_KiB={(memory - 40)*1024}\n"
         if mode == "full":
             text += "AEGIS-LAB UPGRADE PASS\n"
         if mode == "power":
@@ -56,8 +59,8 @@ class Reports(unittest.TestCase):
         self.assertFalse(result(folder, "full")["success"])
 
     def test_batch_checks_underlying_evidence(self):
-        for index in range(1, 11):
-            last = self.cycle(index, {1: "full", 10: "power"}.get(index, "standard"))
+        for index in range(1, 31):
+            last = self.cycle(index, "full" if index <= 5 else "power" if index >= 21 else "standard")
         with redirect_stdout(StringIO()):
             self.assertEqual(batch.main(self.root, "example"), 0)
             self.assertEqual(batch.main(self.root, "different"), 1)

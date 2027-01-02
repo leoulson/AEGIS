@@ -1,1 +1,1 @@
-120 fichas e flashcards em 24 especialidades, 100 questões comentadas e 12 cálculos de estudo. O painel mostra desempenho, agenda, treino por dificuldade e exportação CSV. Confira a versão e o tamanho antes de baixar. Revisão clínica pendente.
+0.5.0-alpha para testes. São 150 fichas em 30 especialidades, 200 questões e 18 ferramentas de cálculo. Consulte o plano de hoje e o resumo semanal em Desempenho. Atalhos de estudo personalizáveis. Revisão clínica e teste na placa física pendentes.

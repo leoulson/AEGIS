@@ -7,6 +7,7 @@ from . import study
 
 SHORTCUTS = {
     "cards": "Flashcards", "history": "Histórico", "calculator": "Calculadora",
+    "practice": "Simulados", "clinical": "Cálculos clínicos", "learning": "Desempenho",
     "saved": "Favoritos", "search": "Busca", "updates": "Atualizações", "wifi": "Wi-Fi",
 }
 

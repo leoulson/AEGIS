@@ -1,0 +1,945 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.legal",
+  "version": 1,
+  "cards": [
+    {
+      "id": "legal.consentimento",
+      "title": "Consentimento informado · decisão em procedimento eletivo",
+      "version": 1,
+      "category": "Medicina Legal",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Autonomia no Brasil",
+          "body": "O Código de Ética Médica protege a decisão livre sobre o próprio cuidado. Consentir pressupõe receber e compreender informações pertinentes.",
+          "sources": [
+            "l1",
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Esclarecimento"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Quem decide"
+            },
+            {
+              "target": "manejo",
+              "label": "Recusa informada"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Esclarecimento",
+          "body": "Discuta finalidade, benefícios esperados, riscos relevantes e alternativas em linguagem compatível com a compreensão da pessoa.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Como verificar compreensão",
+          "body": "Convide a pessoa a explicar o que espera do procedimento e quais pontos ainda a preocupam. Isso ajuda a identificar mal-entendidos.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Quem decide",
+          "body": "Em um procedimento eletivo, um adulto com capacidade para decidir exerce a própria escolha. Um acompanhante pode ajudar se a pessoa desejar.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Assinatura e diálogo",
+          "body": "Um formulário documenta parte do processo. A simples existência de uma assinatura não demonstra que dúvidas relevantes tenham sido esclarecidas.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Recusa informada",
+          "body": "Diante de recusa, investigue os motivos sem coerção, esclareça consequências e alternativas e registre a conversa e a decisão.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Limite da regra",
+          "body": "O artigo 22 ressalva o risco iminente de morte. Situações complexas exigem análise das normas aplicáveis e das circunstâncias concretas.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Registro clínico",
+          "body": "Anote a indicação, o que foi discutido, as dúvidas levantadas e a escolha manifestada. Mudanças relevantes no plano podem exigir nova conversa.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa adulta capaz assinou o termo de um procedimento eletivo. Antes de entrar na sala, diz que desconhece os riscos e pede explicações. O que deve acontecer?",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A equipe deve retomar o esclarecimento antes de prosseguir e confirmar a decisão livre da pessoa. O documento assinado não resolve a dúvida atual.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "l1",
+          "citation": "The Role of Informed Consent in Clinical and Research Settings. PMID 35725232.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35725232/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "te",
+          "citation": "CFM. Código de Ética Médica. Resolução CFM nº 2.217/2018 e alterações.",
+          "url": "https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2018/2217_2018.pdf",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "legal.sigilo",
+      "title": "Sigilo profissional · exposição indireta de informações",
+      "version": 1,
+      "category": "Medicina Legal",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Dados reconhecíveis",
+          "body": "Um diagnóstico raro associado à cidade, ao local de trabalho e à data de internação pode identificar alguém mesmo sem nome ou fotografia.",
+          "sources": [
+            "l2",
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Dever de confidencialidade"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Comunicação pública"
+            },
+            {
+              "target": "manejo",
+              "label": "Responsabilidade docente"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Dever de confidencialidade",
+          "body": "O artigo 73 do Código de Ética Médica protege fatos conhecidos no exercício profissional. A obrigação persiste após o falecimento.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Exceções delimitadas",
+          "body": "O artigo 73 prevê motivo justo, dever legal ou consentimento escrito do paciente. A finalidade e outras restrições aplicáveis também precisam ser avaliadas.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Comunicação pública",
+          "body": "O artigo 75 veda a exposição de casos identificáveis na divulgação médica em meios de comunicação mesmo quando há autorização do paciente.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Ensino e exposição",
+          "body": "Discussão clínica supervisionada em ambiente autorizado tem finalidade diferente da postagem em rede social. Evite detalhes identificadores desnecessários.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Responsabilidade docente",
+          "body": "O artigo 78 atribui ao médico o dever de orientar auxiliares e estudantes e zelar pelo respeito ao sigilo.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Reidentificação",
+          "body": "A pessoa pode ser reconhecida pela soma de detalhes narrativos. Remover apenas o nome ou cobrir os olhos numa imagem pode ser insuficiente.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Estudo fora do serviço",
+          "body": "Prefira casos fictícios para anotações pessoais. Não copie prontuários, imagens identificáveis ou dados reais para ferramentas de estudo.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um estudante quer divulgar em perfil público um caso raro. Excluiu o nome, mas manteve profissão singular, município pequeno e data de atendimento. Qual problema persiste?",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Os dados combinados podem permitir identificar a pessoa. Para o exercício didático, substitua a situação por caso fictício e discuta a proteção do sigilo com a supervisão.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "l2",
+          "citation": "Social Media, Medical Students, and Patient Exposure: Perceptions and Attitudes. PMID 41987940.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41987940/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "te",
+          "citation": "CFM. Código de Ética Médica. Resolução CFM nº 2.217/2018 e alterações.",
+          "url": "https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2018/2217_2018.pdf",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "legal.obito",
+      "title": "Declaração de óbito · sequência causal",
+      "version": 1,
+      "category": "Medicina Legal",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Função do documento",
+          "body": "No Brasil, a Declaração de Óbito alimenta a informação sobre mortalidade e fundamenta o registro civil da morte. A qualidade dos dados depende da descrição causal.",
+          "sources": [
+            "l3",
+            "do",
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Causa básica"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Intervalos de tempo"
+            },
+            {
+              "target": "manejo",
+              "label": "Mecanismo terminal"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Causa básica",
+          "body": "É a doença ou circunstância que iniciou a cadeia de eventos responsável pela morte. A causa imediata é a condição que produziu diretamente o óbito.",
+          "sources": [
+            "do",
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Leitura da Parte I",
+          "body": "Na linha a registra-se a causa imediata. Nas linhas abaixo aparecem os antecedentes em sequência, com a causa básica na última linha utilizada da cadeia.",
+          "sources": [
+            "do",
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Intervalos de tempo",
+          "body": "Estime o intervalo entre o início de cada condição e a morte. A coerência temporal ajuda a revisar a ordem proposta.",
+          "sources": [
+            "do",
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Função da Parte II",
+          "body": "Registre condições significativas que contribuíram para a morte sem integrar a sequência principal. Evite incluir diagnósticos incidentais sem contribuição conhecida.",
+          "sources": [
+            "do",
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Mecanismo terminal",
+          "body": "Parada cardiorrespiratória isolada descreve como a vida terminou, mas não identifica a doença causal. Procure no prontuário a sequência clinicamente fundamentada.",
+          "sources": [
+            "do",
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Causa externa",
+          "body": "Indícios de morte violenta exigem o fluxo médico-legal adequado. Não atribua automaticamente morte natural a quem faleceu no hospital após trauma.",
+          "sources": [
+            "do",
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Revisão final",
+          "body": "Verifique se cada antecedente explica a condição acima e se a sequência corresponde à história disponível. Evite siglas que gerem ambiguidade.",
+          "sources": [
+            "do",
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Em morte natural assistida, a equipe estabelece a sequência de câncer de pulmão, obstrução brônquica e pneumonia pós-obstrutiva fatal. Qual condição iniciou a cadeia descrita?",
+          "sources": [
+            "do",
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O câncer de pulmão é a causa básica informada nessa cadeia. A pneumonia pós-obstrutiva é a causa imediata e a obstrução é intermediária.",
+          "sources": [
+            "do",
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "l3",
+          "citation": "Common errors in reporting cause-of-death statement on death certificates: A systematic review and meta-analysis. PMID 34325081.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34325081/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "do",
+          "citation": "Ministério da Saúde. Declaração de óbito. Manual de instruções para preenchimento.",
+          "url": "https://bvsms.saude.gov.br/bvs/publicacoes/declaracao_obito_manual_preenchimento.pdf",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "te",
+          "citation": "CFM. Código de Ética Médica. Resolução CFM nº 2.217/2018 e alterações.",
+          "url": "https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2018/2217_2018.pdf",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "legal.prontuario",
+      "title": "Prontuário médico · cronologia e responsabilidade",
+      "version": 1,
+      "category": "Medicina Legal",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Valor assistencial",
+          "body": "O prontuário permite reconstruir o que a equipe sabia, quais decisões tomou e como a pessoa evoluiu entre avaliações.",
+          "sources": [
+            "l4",
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Dados necessários"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Fatos e interpretação"
+            },
+            {
+              "target": "manejo",
+              "label": "Guarda e acesso"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Dados necessários",
+          "body": "O artigo 87 do Código de Ética Médica exige prontuário legível, com os dados clínicos necessários à boa condução de cada caso.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Tempo e autoria",
+          "body": "Cada avaliação deve seguir ordem cronológica e identificar data, hora, assinatura e número de registro do médico no CRM.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Fatos e interpretação",
+          "body": "Diferencie o relato da pessoa, o que foi observado no exame e o que ainda é hipótese. Isso torna explícito o grau de certeza.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Reavaliação",
+          "body": "Ao mudar a hipótese, registre quais achados motivaram a alteração. Repetir uma evolução anterior sem conferir o estado atual pode ocultar deterioração.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Guarda e acesso",
+          "body": "O prontuário fica sob guarda do médico ou da instituição assistente. O artigo 88 trata do acesso do paciente e das ressalvas de risco.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Proteção dos dados",
+          "body": "O acesso deve respeitar a finalidade assistencial e o dever de sigilo. Uma estação aberta pode expor dados a pessoas sem autorização.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Transição de cuidado",
+          "body": "O sumário de alta reúne informações para continuidade do atendimento. Pendências e motivos de retorno devem estar compreensíveis.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma evolução legível descreve a reavaliação do paciente e traz assinatura e CRM, mas não informa a hora. O texto permite saber em qual dia ocorreu. Qual requisito ainda falta?",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O horário da avaliação. O artigo 87 exige data e hora para preservar a sequência clínica, especialmente quando há mudanças no mesmo dia.",
+          "sources": [
+            "te"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "l4",
+          "citation": "The Importance of the Medical Record: A Critical Professional Responsibility. PMID 27249883.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27249883/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "te",
+          "citation": "CFM. Código de Ética Médica. Resolução CFM nº 2.217/2018 e alterações.",
+          "url": "https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2018/2217_2018.pdf",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "legal.violencia",
+      "title": "Violência contra a mulher · notificação e proteção",
+      "version": 1,
+      "category": "Medicina Legal",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Suspeita no atendimento",
+          "body": "No Brasil, indícios ou confirmação de violência contra a mulher atendida em serviço público ou privado acionam obrigações de notificação.",
+          "sources": [
+            "l5",
+            "lt",
+            "vl",
+            "pol"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Dois fluxos"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Vigilância em saúde"
+            },
+            {
+              "target": "manejo",
+              "label": "Sigilo da ficha"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Dois fluxos",
+          "body": "A notificação em saúde alimenta a vigilância epidemiológica. A comunicação à autoridade policial segue base legal e fluxo próprios.",
+          "sources": [
+            "lt",
+            "vl",
+            "pol"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Acolhimento",
+          "body": "Priorize segurança e privacidade. Escute sem julgamentos, avalie necessidades imediatas e explique à mulher os limites legais do sigilo.",
+          "sources": [
+            "lt",
+            "vl",
+            "pol"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Vigilância em saúde",
+          "body": "A suspeita de violência doméstica integra a vigilância. Na violência sexual, a notificação sanitária é imediata, em até 24 horas, à Secretaria Municipal de Saúde.",
+          "sources": [
+            "lt",
+            "vl",
+            "pol"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Comunicação externa",
+          "body": "A Lei nº 10.778/2003 prevê comunicação à autoridade policial em até 24 horas. A Portaria GM/MS nº 78/2021 disciplina o fluxo e a proteção da identidade.",
+          "sources": [
+            "lt",
+            "vl",
+            "pol"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Sigilo da ficha",
+          "body": "A ficha do Sinan tem finalidade sanitária. A equipe deve seguir o fluxo institucional de comunicação externa e preservar dados identificadores conforme a norma.",
+          "sources": [
+            "lt",
+            "vl",
+            "pol"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Exposição indevida",
+          "body": "O encaminhamento automático do prontuário ou da ficha de notificação à polícia pode expor a mulher e contraria a separação dos instrumentos.",
+          "sources": [
+            "lt",
+            "vl",
+            "pol"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Rede de cuidado",
+          "body": "Organize continuidade do atendimento e articulação com a rede de proteção. Consulte as regras específicas aplicáveis à idade e à situação da pessoa.",
+          "sources": [
+            "lt",
+            "vl",
+            "pol"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma unidade privada atende uma mulher adulta com indícios de violência doméstica. A equipe considera aguardar um boletim de ocorrência antes de notificar a vigilância. Qual o equívoco?",
+          "sources": [
+            "lt",
+            "vl",
+            "pol"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A notificação sanitária abrange suspeitas e independe do boletim de ocorrência. A comunicação à autoridade policial tem fluxo próprio, com os cuidados legais de sigilo.",
+          "sources": [
+            "lt",
+            "vl",
+            "pol"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "l5",
+          "citation": "[Challenges facing health professionals in the notification of violence: mandatory implementation and follow-up procedures]. PMID 26060966.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26060966/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "lt",
+          "citation": "Brasil. Lei nº 10.778/2003 e alterações.",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.778.htm",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "vl",
+          "citation": "Ministério da Saúde. VIVA/SINAN. Vigilância contínua.",
+          "url": "https://www.gov.br/saude/pt-br/composicao/svsa/inqueritos-de-saude/viva-sinan",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "pol",
+          "citation": "Ministério da Saúde. Portaria GM/MS nº 78/2021. Comunicação externa de violência contra a mulher.",
+          "url": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2021/prt0078_19_01_2021.html",
+          "accessed": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

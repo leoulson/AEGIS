@@ -235,7 +235,7 @@ class Dashboard(Window):
         completion.set_minimum_key_length(2)
         completion.set_match_func(lambda *_: True)
         self.query.set_completion(completion)
-        self.query.connect("search-changed", self.suggest)
+        self.query.connect("search-changed", self.suggest_titles)
         self.query.connect("stop-search", lambda *_: self.show_home())
         pack(self.tools, self.query, True)
         self.find_button = tool("Buscar · Enter", lambda: self.search(True), label("Buscar"))
@@ -329,6 +329,8 @@ class Dashboard(Window):
         if key == "search":
             self.show_home()
             self.query.grab_focus()
+        elif key in ("practice", "clinical", "learning"):
+            self.open_workbench("exams" if key == "practice" else key)
         elif key == "wifi":
             self.open_settings("network")
         elif key == "calculator":
@@ -436,7 +438,7 @@ class Dashboard(Window):
     def current_mode(self):
         return self.mode
 
-    def suggest(self, *_):
+    def suggest_titles(self, *_):
         from contextlib import closing
         from . import learning, library
         self.hints.clear()

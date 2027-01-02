@@ -63,7 +63,7 @@ class ProgressTests(TestCase):
             package = dict(package, version=package["version"] + 1)
             library.import_cards(self.path, package)
         backup, = self.path.parent.glob("backup-auto-*.sqlite3")
-        self.assertEqual(library.inspect_db(backup), 123)
+        self.assertEqual(library.inspect_db(backup), 153)
 
     def test_preview_requires_matching_package_and_clean_text(self):
         info = {"version": "1.2.3", "sha256": "a" * 64, "size": 300}
@@ -74,3 +74,19 @@ class ProgressTests(TestCase):
         self.assertEqual(updates.release_preview(fetch, dict(info, size=20), None), "")
         doc["notes"] = "a" * 321
         self.assertEqual(updates.release_preview(fetch, info, None), "")
+
+    def test_plan_uses_due_cards_and_real_activity(self):
+        with closing(library.connect(self.path)) as db:
+            self.assertTrue(any(t.startswith("AVC") for t in learning.search_terms(db, "derrame cerebral")))
+        self.assertEqual(learning.summary(self.path)["weekly"]["current"]["attempts"], 0)
+        test = practice.start(self.path, limit=1)
+        practice.finish(self.path, test["session"], [None], 9)
+        key = practice.document(test["questions"][0]["id"])
+        with closing(library.connect(self.path, "rw")) as db, db:
+            db.execute("UPDATE review_schedule SET due_at=1 WHERE doc=?", (key,))
+        data = learning.summary(self.path)
+        self.assertEqual(data["plan"]["readings"][0]["id"], key)
+        self.assertEqual(data["plan"]["due"], 1)
+        self.assertEqual(data["weekly"]["current"]["seconds"], 9)
+        self.assertEqual(data["weekly"]["previous"]["seconds"], 0)
+        self.assertEqual(data["errors"], 1)

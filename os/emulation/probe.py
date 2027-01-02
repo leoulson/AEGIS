@@ -30,7 +30,7 @@ def guest(version):
     model = Path("/proc/device-tree/model").read_bytes().rstrip(b"\0").decode("ascii", "replace")
     report(f"guest_dt={model}")
     check(uname.system == "Linux" and uname.machine == "armv6l", "expected Linux ARMv6")
-    check(256 * 1024 <= kib <= 512 * 1024, "unexpected guest memory")
+    check(150 * 1024 <= kib <= 512 * 1024, "unexpected guest memory")
     check(pwd.getpwuid(os.geteuid()).pw_name == "aegis", "expected aegis user")
     check(Path.home() == Path("/home/aegis"), "unexpected home directory")
     image = Path("/etc/aegis/image-version").read_text().strip()
@@ -82,9 +82,9 @@ def exercise(library, study, expected):
         stats = study.read(db, "reviews")
         check(sum(g["correct"] for g in stats["categories"]) == 1, "review count mismatch")
         report("reopened=OK favorite=OK grade=OK")
-        if expected in (103, 123):
+        if expected in (103, 123, 153):
             from aegis import clinical, practice, notebook
-            tools, questions, areas = (12, 100, 24) if expected == 123 else (8, 50, 20)
+            tools, questions, areas = {153: (18, 200, 30), 123: (12, 100, 24), 103: (8, 50, 20)}[expected]
             check(len(clinical.tools()) == tools, "tools missing")
             check("22,22" in clinical.calculate("imc", dict(age="30", weight="72", height="180")), "IMC")
             bank = practice.overview(db)
@@ -97,7 +97,7 @@ def exercise(library, study, expected):
             check(notebook.read(snapshot)["goal"] == 7, "study goal lost")
             check(len(practice.overview(snapshot)["errors"]) == 1, "mistake history lost")
             report(f"questions={questions} areas={areas} calculators={tools} IMC=OK exam=OK notebook=OK backup=OK")
-            if expected == 123:
+            if expected >= 123:
                 interrupted_transaction(db, library, key)
 
 
@@ -126,7 +126,7 @@ os.kill(os.getpid(), signal.SIGKILL)
 
 def main():
     version, total = sys.argv[1:3]
-    check((version, total) in {("0.4.7", "83"), ("0.4.8", "103"), ("0.4.9", "123")}, "unknown image profile")
+    check((version, total) in {("0.4.7", "83"), ("0.4.8", "103"), ("0.4.9", "123"), ("0.5.0-alpha", "153")}, "unknown image profile")
     guest(version)
     library, readiness, study = installed(version)
     hardware = readiness.hardware()

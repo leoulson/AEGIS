@@ -1700,5 +1700,515 @@ QUESTIONS = {
                 "O início abrupto e a posição anormal do testículo tornam prioritária a exclusão de torção."
             ]
         ]
+    ],
+    "neurocirurgia.subdural": [
+        "cb11f6ee9194cc45155216ef25cfd57dd7c3917d41f998597499bfbd5b9e9cea",
+        [
+            [
+                "Hematoma subdural crônico",
+                "O intervalo de semanas, a exposição ao anticoagulante e a progressão focal são compatíveis com essa coleção."
+            ],
+            [
+                "Doença de Alzheimer inicial",
+                "Essa doença costuma evoluir mais lentamente e não explica bem a fraqueza focal nova."
+            ],
+            [
+                "Vertigem posicional benigna",
+                "Crises breves de vertigem ao mover a cabeça não justificam confusão progressiva com hemiparesia."
+            ]
+        ]
+    ],
+    "neurocirurgia.cauda": [
+        "50a13b213a8efcd9ec42f6b7fd8d6b17d57a3681953d77557ccc3308c02ef205",
+        [
+            [
+                "Avaliação emergencial por possível compressão da cauda equina",
+                "A combinação de alteração em sela e disfunção urinária eleva a suspeita de compressão sacral."
+            ],
+            [
+                "Esperar retenção urinária completa",
+                "Alterações iniciais de sensibilidade e micção podem preceder a retenção completa."
+            ],
+            [
+                "Investigar apenas infecção urinária",
+                "A infecção isolada não explica a nova perda sensitiva perineal no contexto de lombociatalgia."
+            ]
+        ]
+    ],
+    "neurocirurgia.hidrocefalia": [
+        "3d7ee00c627292357a4ca20212593b52ece81cb3ca54fe91f032c07b7ad13ad5",
+        [
+            [
+                "Redução consistente do tempo em percurso padronizado",
+                "A comparação mensurável da marcha fornece evidência de resposta funcional ao teste."
+            ],
+            [
+                "Pressão de abertura dentro da referência, isoladamente",
+                "Esse dado pode ocorrer na síndrome, mas não mede melhora funcional."
+            ],
+            [
+                "Ausência de incontinência fecal",
+                "A continência fecal isolada não avalia a resposta da marcha à retirada do líquor."
+            ]
+        ]
+    ],
+    "neurocirurgia.subaracnoidea": [
+        "01e5b46bbb4638e4f5b5c747b92a3e5b0c03356f51d6b6cb8bd6559af44532c9",
+        [
+            [
+                "Hemorragia subaracnóidea",
+                "O início explosivo associado ao desmaio é um sinal de alarme neurovascular."
+            ],
+            [
+                "Cefaleia tensional habitual",
+                "O curso típico é diferente do início explosivo com perda transitória da consciência."
+            ],
+            [
+                "Cefaleia primária de esforço já estabelecida",
+                "No primeiro episódio abrupto, é necessário investigar causas secundárias antes de adotar essa classificação."
+            ]
+        ]
+    ],
+    "neurocirurgia.mielopatia": [
+        "44b64acde8f75d6b04cb0defd5c5465007d42a7677f88f47a13a60e693562812",
+        [
+            [
+                "Medula cervical",
+                "Uma lesão cervical pode afetar a função das mãos e os tratos motores que seguem para as pernas."
+            ],
+            [
+                "Nervo mediano no punho",
+                "Essa localização explica parte das queixas manuais, mas não os reflexos exaltados nas pernas."
+            ],
+            [
+                "Raiz lombar isolada",
+                "Uma radiculopatia lombar não explica a perda progressiva de destreza das mãos."
+            ]
+        ]
+    ],
+    "vascular.claudicacao": [
+        "97e6b4d169254b7e48d3ed0b72573e5151353870d31781222475db6f561ddb11",
+        [
+            [
+                "Oferta arterial insuficiente durante a marcha",
+                "O exercício revela a limitação de fluxo e a pressão relativa no tornozelo está reduzida."
+            ],
+            [
+                "Refluxo venoso superficial isolado",
+                "Pode causar peso ao permanecer em pé, mas não explica bem o ITB baixo e a distância reprodutível."
+            ],
+            [
+                "Compressão nervosa no túnel do tarso",
+                "A compressão nervosa costuma produzir sintomas sensitivos no pé e não reduz o ITB."
+            ]
+        ]
+    ],
+    "vascular.aneurisma": [
+        "0e681bac49554c1ffe22cbe409f2bfa7fdaad835e17607a8bf1ffe43bbc37969",
+        [
+            [
+                "Ruptura do aneurisma",
+                "A perda de estabilidade circulatória associada à dor aguda sugere sangramento importante."
+            ],
+            [
+                "Crescimento assintomático sem complicações",
+                "Dor abrupta e hipotensão desautorizam interpretar o quadro como simples achado de vigilância."
+            ],
+            [
+                "Lombalgia mecânica não complicada",
+                "Uma causa mecânica isolada não costuma provocar síncope com hipotensão persistente."
+            ]
+        ]
+    ],
+    "vascular.varizes": [
+        "bf5e454f20e233c30c760603319960df35f8e39ef3c5060d94320b0babbc30af",
+        [
+            [
+                "Ultrassonografia duplex venosa",
+                "Permite localizar segmentos com fluxo retrógrado e avaliar o sistema venoso."
+            ],
+            [
+                "Índice tornozelo-braquial isolado",
+                "Ajuda a investigar perfusão arterial, sem mapear o refluxo nas veias."
+            ],
+            [
+                "Dosagem de dímero D",
+                "Pode integrar a investigação de trombose aguda, mas não localiza insuficiência valvar."
+            ]
+        ]
+    ],
+    "vascular.carotida": [
+        "758be012d9dc1531db4dfe51190f3f69d528f0f4bab496813c0f426632796b30",
+        [
+            [
+                "Carótida interna direita",
+                "A circulação oftálmica habitualmente se origina na carótida interna do mesmo lado do olho."
+            ],
+            [
+                "Carótida interna esquerda",
+                "A lateralidade contralateral vale para muitos déficits motores hemisféricos, não para a retina direita."
+            ],
+            [
+                "As duas carótidas obrigatoriamente",
+                "Um evento em uma única retina pode resultar de uma fonte unilateral."
+            ]
+        ]
+    ],
+    "vascular.trombose": [
+        "ef5e2baa2d3bbad7c6e8c217677634290ceaae555f6f66508f64de3d8971e3f4",
+        [
+            [
+                "Ultrassonografia venosa com compressão",
+                "Permite avaliar diretamente as veias profundas no membro sintomático."
+            ],
+            [
+                "Repetir apenas o dímero D",
+                "A positividade pode decorrer da própria cirurgia e não localiza um trombo."
+            ],
+            [
+                "Doppler exclusivamente arterial",
+                "Avalia artérias, enquanto a hipótese principal envolve o sistema venoso profundo."
+            ]
+        ]
+    ],
+    "anestesiologia.viaaerea": [
+        "7179bb8116b4261b99df049d2f1cb7922ae9f0e0c9e67fe711454efe6da49690",
+        [
+            [
+                "Descrição das dificuldades e dos recursos eficazes na anestesia anterior",
+                "A informação específica orienta o preparo de alternativas pela equipe."
+            ],
+            [
+                "Apenas o resultado atual da abertura oral",
+                "A abertura oral preservada deixa de avaliar outros fatores associados à dificuldade."
+            ],
+            [
+                "Apenas a duração da internação anterior",
+                "O tempo de internação não esclarece em que etapa ocorreu o problema de via aérea."
+            ]
+        ]
+    ],
+    "anestesiologia.apneia": [
+        "3f2920a201fdad15b067e088fefce6c5fb99ce679f2e60b592689c95563a8068",
+        [
+            [
+                "Há suspeita relevante para o planejamento perioperatório",
+                "O questionário identifica pessoas que podem necessitar de precauções e investigação adicional."
+            ],
+            [
+                "A gravidade foi medida pelo número de apneias por hora",
+                "O questionário não mede diretamente eventos respiratórios durante o sono."
+            ],
+            [
+                "Qualquer cirurgia precisa ser cancelada",
+                "O resultado de rastreamento exige ponderar riscos e recursos de cada situação."
+            ]
+        ]
+    ],
+    "anestesiologia.nausea": [
+        "a0f2fa0c3304eb8c4f1c32a38a6661b6ff122d8fb3ed0a38ba41c67bbd89ff07",
+        [
+            [
+                "Três",
+                "Os dois antecedentes eméticos pertencem a um único componente do escore."
+            ],
+            [
+                "Quatro",
+                "Essa soma contaria em dobro os antecedentes ou acrescentaria opioides que não estão previstos."
+            ],
+            [
+                "Dois",
+                "Além dos dois primeiros fatores, há um item positivo pelos antecedentes eméticos."
+            ]
+        ]
+    ],
+    "anestesiologia.delirium": [
+        "219998066c60b9a4edf0133ce6fc33da66db78057c93d6e8fd8d885a07a3a81a",
+        [
+            [
+                "Delirium hipoativo",
+                "A diminuição de atividade pode acompanhar alteração flutuante da atenção."
+            ],
+            [
+                "Demência como explicação isolada",
+                "O surgimento em horas com oscilação sugere um processo agudo, inclusive em quem já tem demência."
+            ],
+            [
+                "Envelhecimento habitual",
+                "Mudança abrupta da atenção após cirurgia não é característica do envelhecimento normal."
+            ]
+        ]
+    ],
+    "anestesiologia.consciencia": [
+        "717a80c86a47f7b66ef185417e76e9991e0af6f794e7ff6f6c52b7e054023486",
+        [
+            [
+                "O movimento pode ter sido impedido pelo bloqueio",
+                "A função muscular e o estado de consciência dependem de mecanismos distintos."
+            ],
+            [
+                "A ausência de movimento comprova inconsciência",
+                "O registro motor fica limitado durante bloqueio neuromuscular."
+            ],
+            [
+                "A lembrança define sozinha o instante exato do evento",
+                "A cronologia exige comparação entre a experiência descrita e as fases da anestesia."
+            ]
+        ]
+    ],
+    "radiologia.tornozelo": [
+        "7f9fd4936652003652a84682b8e10986772301c56dbaf2a1d9a65e53d62d49f5",
+        [
+            [
+                "Radiografia do tornozelo",
+                "O ponto doloroso ósseo específico indica investigar fratura."
+            ],
+            [
+                "Dispensar imagem apenas porque consegue andar",
+                "A capacidade de marcha não anula o critério de dor óssea maleolar."
+            ],
+            [
+                "Ressonância obrigatória como primeiro exame",
+                "Na apresentação descrita a avaliação inicial habitual é radiográfica."
+            ]
+        ]
+    ],
+    "radiologia.lombar": [
+        "e2767db4ff394cd9799ae5494cca2dee794a3040f868420bf9f5aae68fd52211",
+        [
+            [
+                "Sem imagem de rotina neste momento",
+                "A apresentação aguda não complicada tem baixa probabilidade de se beneficiar de imagem imediata."
+            ],
+            [
+                "Tomografia para localizar qualquer alteração degenerativa",
+                "Identificar alterações frequentes não estabelece a causa da dor e implica exposição à radiação."
+            ],
+            [
+                "Ressonância com contraste em toda lombalgia recente",
+                "A indicação de contraste depende de uma hipótese específica ausente no caso."
+            ]
+        ]
+    ],
+    "radiologia.cefaleia": [
+        "91a4dfeb2dd18278b221e77018e1d2cca6fa56bfc1b3e6489f47a88fbb27665a",
+        [
+            [
+                "Tomografia de crânio sem contraste",
+                "O método é rápido e adequado à detecção inicial de sangue intracraniano agudo."
+            ],
+            [
+                "Radiografia simples de crânio",
+                "Não permite avaliar adequadamente sangue nos espaços liquóricos."
+            ],
+            [
+                "Ressonância eletiva ambulatorial",
+                "O caráter explosivo exige investigação emergencial e impede adiar a avaliação."
+            ]
+        ]
+    ],
+    "radiologia.contraste": [
+        "0598e6e2a0b1ed668d5532b76a03c0bf2f3d3cb1d6f8dfd5b3582fc2dbdf11b4",
+        [
+            [
+                "Há associação temporal com causas concorrentes plausíveis",
+                "A exposição precede o achado, mas existem outros fatores de lesão renal."
+            ],
+            [
+                "A causalidade está demonstrada pela cronologia",
+                "A elevação posterior da creatinina não isola o efeito do contraste."
+            ],
+            [
+                "A existência de choque exclui qualquer contribuição do contraste",
+                "Diferentes fatores podem coexistir e a cronologia não permite separar o peso de cada um."
+            ]
+        ]
+    ],
+    "radiologia.ressonancia": [
+        "f5c62a7e45005e436ead2c2564215c1d57683be7ce964b5f9e64aa1160ebeeb2",
+        [
+            [
+                "As condições de uso documentadas para o sistema implantado",
+                "A classificação condicional restringe a utilização a parâmetros e situações definidos."
+            ],
+            [
+                "Somente a ausência de sintomas no exame anterior",
+                "O equipamento, o protocolo ou o sistema implantado podem ter mudado."
+            ],
+            [
+                "Apenas a data em que o implante foi colocado",
+                "A data isolada não identifica os componentes nem estabelece compatibilidade."
+            ]
+        ]
+    ],
+    "legal.consentimento": [
+        "592531c6068ffa63b8e0e2d8033bdccec9c3cee5d15e61d8af42ca19226b13a4",
+        [
+            [
+                "Esclarecer as dúvidas e confirmar a escolha antes do procedimento",
+                "A decisão eletiva deve ser informada e tomada sem coerção."
+            ],
+            [
+                "Considerar suficiente a assinatura obtida na recepção",
+                "A manifestação explícita de dúvida exige retomar a conversa."
+            ],
+            [
+                "Transferir a escolha ao acompanhante disponível",
+                "A pessoa é capaz de decidir e não pediu que o acompanhante a representasse."
+            ]
+        ]
+    ],
+    "legal.sigilo": [
+        "8f4cf1762ba38d440abe8751e2452abb1db0b24c9ee769c1957282b509a9d66d",
+        [
+            [
+                "A combinação de informações permite reidentificação",
+                "O risco depende do conjunto de dados e do contexto em que circulam."
+            ],
+            [
+                "A omissão do nome garante anonimato",
+                "As demais características podem apontar para uma única pessoa."
+            ],
+            [
+                "A finalidade educativa libera a divulgação de casos reconhecíveis",
+                "A intenção didática não afasta os deveres de confidencialidade e supervisão."
+            ]
+        ]
+    ],
+    "legal.obito": [
+        "b80f211e35a134b79fe16931cd0650da728841f01052424ca1abbae468135aa5",
+        [
+            [
+                "Câncer de pulmão",
+                "A neoplasia iniciou a sequência que levou à obstrução e à pneumonia."
+            ],
+            [
+                "Pneumonia pós-obstrutiva",
+                "É a condição final da cadeia apresentada."
+            ],
+            [
+                "Obstrução brônquica",
+                "Ocorreu como consequência do câncer e antecedeu a pneumonia."
+            ]
+        ]
+    ],
+    "legal.prontuario": [
+        "ec77ebc875849dd0dbfc12f778073fbf13844292c40b8ce78a2fcf92590482b3",
+        [
+            [
+                "Hora da reavaliação",
+                "A ordem temporal depende da identificação de data e hora em cada avaliação."
+            ],
+            [
+                "Uma nova assinatura do acompanhante em toda evolução",
+                "A assinatura do acompanhante não substitui o registro do horário pelo médico."
+            ],
+            [
+                "Repetir integralmente a admissão em cada anotação",
+                "Copiar a admissão não esclarece o momento nem a evolução da reavaliação."
+            ]
+        ]
+    ],
+    "legal.violencia": [
+        "eacde126c437c18047d85a5365bdbc5fc6a0a80aa62ca1c0b702ca07efad24a1",
+        [
+            [
+                "Condicionar a notificação em saúde ao boletim de ocorrência",
+                "A obrigação sanitária decorre dos indícios identificados no atendimento."
+            ],
+            [
+                "Considerar que existe dever de sigilo",
+                "A proteção da identidade continua relevante mesmo diante de deveres legais de comunicação."
+            ],
+            [
+                "Reconhecer que os serviços privados integram a vigilância",
+                "A legislação abrange serviços públicos e privados."
+            ]
+        ]
+    ],
+    "trabalho.pair": [
+        "34b7c79a77164325a5ec3de9354c5d94036a391a4c95256220e5f803bed3de36",
+        [
+            [
+                "Correlacionar a audiometria com a história de exposição ao ruído",
+                "O padrão auditivo deve ser interpretado em conjunto com duração, intensidade e outras possíveis causas."
+            ],
+            [
+                "Atribuir o nexo ao trabalho apenas pelo entalhe",
+                "O entalhe não identifica onde ocorreu a exposição nem exclui outras causas."
+            ],
+            [
+                "Descartar lesão porque a conversa em silêncio é preservada",
+                "Alterações em frequências altas podem ocorrer antes de dificuldade evidente em ambiente silencioso."
+            ]
+        ]
+    ],
+    "trabalho.silicose": [
+        "9829d798e19904c964f9ee241c063d3095f4972397bb40e0d0b17c374f990d2a",
+        [
+            [
+                "História detalhada de exposição à sílica respirável",
+                "As tarefas e materiais permitem estimar a plausibilidade de uma pneumoconiose."
+            ],
+            [
+                "Apenas o título formal do último cargo",
+                "O nome do cargo não informa todas as tarefas nem as exposições acumuladas."
+            ],
+            [
+                "Apenas o tempo transcorrido desde a aposentadoria",
+                "A doença pode persistir e progredir após o término da exposição."
+            ]
+        ]
+    ],
+    "trabalho.lerdort": [
+        "d83b53750722c465d25d86ae25fba9972545049cd49c3c24ed629a2bd7ae794c",
+        [
+            [
+                "Análise do trabalho real e da evolução dos sintomas",
+                "O aumento de demanda pode ter alterado exposição a força, repetição e recuperação."
+            ],
+            [
+                "Excluir qualquer relação ocupacional pelo ultrassom normal",
+                "Nem toda manifestação dolorosa relacionada ao trabalho tem alteração ultrassonográfica demonstrável."
+            ],
+            [
+                "Confirmar uma lesão específica apenas pela meta maior",
+                "A mudança de ritmo é uma pista de exposição, mas não localiza a estrutura comprometida."
+            ]
+        ]
+    ],
+    "trabalho.burnout": [
+        "c8c265775aa4993ca99a556c7c631f5dbd188f45f29fb6d3fe800199a5477aee",
+        [
+            [
+                "Redução da eficácia profissional",
+                "É a terceira dimensão ocupacional descrita na CID-11."
+            ],
+            [
+                "Perda obrigatória de prazer em toda atividade de lazer",
+                "Esse sintoma pode motivar investigação de depressão, mas não é uma das três dimensões."
+            ],
+            [
+                "Presença obrigatória de crises de pânico",
+                "Crises de pânico exigem avaliação própria e não definem burnout."
+            ]
+        ]
+    ],
+    "trabalho.cat": [
+        "9b0321d3e4f98c3c95da83e89de7f23c2d10b816f909733eb7def6ef5c996ccc",
+        [
+            [
+                "A emissão da CAT não substitui a notificação em saúde",
+                "A comunicação à Previdência e a vigilância epidemiológica têm finalidades e fluxos próprios."
+            ],
+            [
+                "A CAT substitui todos os registros sanitários",
+                "O registro previdenciário não equivale à notificação do agravo em saúde."
+            ],
+            [
+                "A vigilância só recebe acidentes fatais de adultos",
+                "O item da lista nacional abrange acidentes de trabalho além daqueles com morte."
+            ]
+        ]
     ]
 }

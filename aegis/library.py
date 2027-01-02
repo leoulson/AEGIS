@@ -29,7 +29,8 @@ BUNDLED = (DENGUE, INFECTOLOGIA, CARDIOLOGIA, PNEUMOLOGIA, ENDOCRINOLOGIA, NEURO
     for area in ("reumatologia", "dermatologia", "pediatria", "psiquiatria",
                  "ginecologia", "ortopedia", "emergencia", "oftalmologia",
                  "urologia", "otorrino", "geriatria", "mfc",
-                 "oncologia", "cirurgia", "intensiva", "alergia"))
+                 "oncologia", "cirurgia", "intensiva", "alergia",
+                 "neurocirurgia", "vascular", "anestesiologia", "radiologia", "legal", "trabalho"))
 FIELDS = ("id", "title", "category", "source", "reviewed", "body")
 
 

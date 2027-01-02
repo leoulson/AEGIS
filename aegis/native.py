@@ -579,12 +579,15 @@ def splash():
         progressbar progress {min-height:5px;background:#f58b44;border:0;}
     """)
     box.add(brand(166))
+    mode = "Modo leve" if os.getenv("AEGIS_LEAN") == "1" else "Biblioteca offline"
+    edition = Gtk.Label(label=f"{mode}  ·  {__version__}")
+    box.add(edition)
     label = Gtk.Label()
     box.add(label)
     bar = Gtk.ProgressBar()
     bar.set_size_request(302, -1)
     box.add(bar)
-    for widget in (window, label, bar):
+    for widget in (window, edition, label, bar):
         widget.get_style_context().add_provider(palette, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
     window.show_all()
 

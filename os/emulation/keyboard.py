@@ -110,8 +110,8 @@ def exercise(window, folder, stage, log):
     yield from wait_for(lambda: window.areas.get_visible_child_name() == "workbench",
                         "F7 did not open the study tools")
     tools = window.areas.get_visible_child()
-    if tools.section != "clinical" or len(tools.tools) != 12:
-        raise RuntimeError("F7 did not open the twelve calculators")
+    if tools.section != "clinical" or len(tools.tools) != 18:
+        raise RuntimeError("F7 did not open the eighteen calculators")
     keys.send("Escape")
     yield from wait_for(lambda: window.areas.get_visible_child_name() == "library",
                         "Esc did not return to the library")
@@ -123,6 +123,7 @@ def main():
     folder = Path.home() / ".cache/aegis-lab"
     folder.mkdir(parents=True, exist_ok=True)
     stage = Path(os.environ["AEGIS_STAGE"])
+    (folder / "monitor").write_text(f"{stage}\n{os.getpid()}\n")
     events = folder / "events"
     events.write_text("")
     sequence = None

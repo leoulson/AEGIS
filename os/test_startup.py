@@ -61,7 +61,7 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
         assert not list(fat.iterdir())
         previous = (state/"AEGIS.TXT").read_bytes()
         assert b"GTK" in (state/"ANTERIOR.TXT").read_bytes()
-        assert b"0.4.9" in previous and b"CLASSIC" in previous
+        assert b"0.5.0-alpha" in previous and b"CLASSIC" in previous
         assert b"UNSEEN" in previous and b"user query" not in previous
         assert "UNSEEN" in bootlog.summary(state/"AEGIS.TXT")
         assert "Sem registro de encerramento" in bootlog.summary(state/"ANTERIOR.TXT")
@@ -122,8 +122,8 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
 
         pending = root/".local/state/aegis/video-pending"
         pending.parent.mkdir(parents=True)
-        (pending.parent/"safe-048-ok").touch()
-        confirmed = pending.parent/"safe-049-ok"
+        (pending.parent/"safe-049-ok").touch()
+        confirmed = pending.parent/"safe-050-alpha-ok"
         ack = 'touch "$(dirname "$AEGIS_STAGE")/pulse"; echo READY > "$AEGIS_STAGE"'
         assert launch('test "$AEGIS_CONFIRM" = 1; echo READY > "$AEGIS_STAGE"') == 1
         record.assert_called_with("NOACK")
@@ -140,10 +140,10 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
         assert launch(classic, "safe") == 0
         assert call("CLASSIC") in record.call_args_list
         assert not pending.exists()
-        assert launch('test "$AEGIS_LEAN:$AEGIS_CLASSIC:$AEGIS_CONFIRM:$AEGIS_SAFE" = 1:0:1:1; ' + ack, "lean") == 0
+        assert launch('test "$AEGIS_LEAN:$AEGIS_CLASSIC:$AEGIS_CONFIRM:$AEGIS_SAFE:$MALLOC_ARENA_MAX" = 1:0:1:1:1; ' + ack, "lean") == 0
         assert call("LEAN") in record.call_args_list
         available.return_value = 219
-        assert launch('test "$AEGIS_LEAN:$AEGIS_SAFE" = 1:1; ' + ack) == 0
+        assert launch('test "$AEGIS_LEAN:$AEGIS_SAFE:$MALLOC_ARENA_MAX" = 1:1:1; ' + ack) == 0
         available.return_value = 220
         assert not pending.exists()
         assert launch('test "$AEGIS_CONFIRM:$AEGIS_CLASSIC" = 1:0; echo X11 > "$AEGIS_STAGE"; exec sleep 30', timeout=.5) == 1
@@ -180,7 +180,14 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=tmp, XDG_
             echo READY > "$AEGIS_STAGE"
             for i in 1 2 3 4 5 6; do touch "$(dirname "$AEGIS_STAGE")/pulse"; sleep .3; done''') == 0
         assert not pending.exists()
-        assert launch('test "$AEGIS_CONFIRM" = 0; echo READY > "$AEGIS_STAGE"; sleep .5') == 0
+        with patch.object(watch, "sync_folder", wraps=watch.sync_folder) as sync:
+            assert launch('test "$AEGIS_CONFIRM" = 0; echo READY > "$AEGIS_STAGE"; sleep .5') == 0
+            assert sync.call_args_list == [call(pending.parent), call(pending.parent)]
+        # A power loss can leave the attempt in its temporary file. The old
+        # display confirmation must not be reused in this case.
+        pending.with_suffix(".new").touch()
+        assert launch('test "$AEGIS_CONFIRM" = 1; ' + ack) == 0
+        assert confirmed.is_file() and not pending.with_suffix(".new").exists()
         assert launch(classic, "safe") == 0
         assert launch('test "$AEGIS_CONFIRM:$AEGIS_CLASSIC:$AEGIS_SAFE" = 1:0:0; ' + ack, "native") == 0
         pending.touch()
@@ -244,6 +251,9 @@ mock_client() {
     assert boot() == ["lean"]
     (fat/"AEGIS-SAFE.TXT").touch()
     assert boot() == ["safe", "rescue", "aegis.reader"]
+    pending.with_suffix(".new").touch()
+    assert boot() == ["rescue", "aegis.reader"]
+    pending.with_suffix(".new").unlink()
     pending.touch()
     assert boot() == ["rescue", "aegis.reader"]
     assert boot(cancel=True) == ["cancel"]

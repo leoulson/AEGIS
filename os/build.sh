@@ -2,8 +2,8 @@
 # This file wraps a pi-gen image. Writes only to a fresh image under the build directory.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-name=AEGIS-OS-0.4.9-Pi1Bplus-armhf
-test "$(python3 aegis-linux/aegis.py --version)" = 0.4.9
+name=AEGIS-OS-0.5.0-alpha-Pi1Bplus-armhf
+test "$(python3 aegis-linux/aegis.py --version)" = 0.5.0-alpha
 python3 - <<'PY'
 import json, zipfile
 from pathlib import Path

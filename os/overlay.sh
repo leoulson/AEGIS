@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 # Called from build.sh in a private mount namespace on a disposable Linux builder.
-[[ $EUID == 0 && -f "$1" && "$1" == "$PWD"/tmp.*/AEGIS-OS-0.4.9-Pi1Bplus-armhf.img ]]
+[[ $EUID == 0 && -f "$1" && "$1" == "$PWD"/tmp.*/AEGIS-OS-0.5.0-alpha-Pi1Bplus-armhf.img ]]
 root=$(mktemp -d)
 loop=$(losetup --find --show --partscan "$1")
 cleanup() {
@@ -68,7 +68,7 @@ install -Dm644 os/files/openbox.xml "$root/etc/aegis/openbox.xml"
 install -Dm644 os/files/issue "$root/etc/issue"
 install -Dm755 os/files/console "$root/usr/local/lib/aegis/console"
 install -Dm755 os/files/session "$root/usr/local/lib/aegis/session"
-echo 0.4.9 > "$root/etc/aegis/image-version"
+echo 0.5.0-alpha > "$root/etc/aegis/image-version"
 mkdir -p "$root/opt/aegis"
 # Include only project runtime data from the checked ZIP, never the checkout or .git.
 unzip -q downloads/AEGIS-Linux-atualizado.zip 'aegis/*' 'aegis-linux/*' 'content/*' -d "$root/opt/aegis"
@@ -87,8 +87,8 @@ runuser -u aegis -- env HOME=/home/aegis AEGIS_VIEW=native DISPLAY=:0 /usr/bin/p
 runuser -u aegis -- env HOME=/home/aegis /usr/bin/python3 - <<'PY'
 from aegis import library, study
 db = library.DB_DEFAULT
-assert library.prepare(db, bundled=library.BUNDLED) == 123
-assert len(study.read(db, "cards")) == 120
+assert library.prepare(db, bundled=library.BUNDLED) == 153
+assert len(study.read(db, "cards")) == 150
 assert library.search(db, "bronquiolite apneia")[0]["id"] == "pediatria.bronquiolite"
 print("ARM · SQLite OK")
 PY

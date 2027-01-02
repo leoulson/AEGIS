@@ -163,12 +163,21 @@ class Workbench(Gtk.Box):
                                    f'   ·   {duration(totals["seconds"])} em simulados desde a 0.4.9'))
         pack(self.body, paragraph(f'Leitura estimada · {duration(totals["reading"])}   ·   '
                                    f'Total · {duration(totals["reading"] + totals["seconds"])}'))
-        pack(self.body, paragraph("Avisos", "heading"))
+        pack(self.body, paragraph("Últimos 7 dias", "heading"))
+        pack(self.body, paragraph(data["weekly"]["text"]))
+        pack(self.body, paragraph("Plano de hoje e avisos", "heading"))
         remaining = max(0, data["goal"] - data["series"][-1]["reviews"])
         progress = f"Faltam {remaining} revisões para a meta de hoje." if remaining else "Meta de hoje atingida."
         pack(self.body, paragraph(f'{progress}   ·   Caderno de erros · {data["errors"]}'))
         if self.window.updater and getattr(self.window.updater, "pending", None):
             pack(self.body, paragraph("Atualização disponível. Volte e use Alt+U para conferir."))
+        pack(self.body, paragraph(f'{data["plan"]["due"]} cartões para rever agora. '
+                                  'A prioridade estima o risco de esquecimento pelo atraso e pelos erros.', "hint"))
+        for reading in data["plan"]["readings"]:
+            caption = reading["reason"] + "  ·  " + reading["title"]
+            entry = pack(self.body, action(caption, lambda item=reading: self.read_plan(item),
+                                           label(caption, trim=True)))
+            entry.set_tooltip_text(caption)
         pack(self.body, paragraph("Revisões agendadas · atrasadas incluídas hoje", "heading"))
         calendar = pack(self.body, Gtk.Box(spacing=3, homogeneous=True))
         for day in data["calendar"]:
@@ -201,6 +210,13 @@ class Workbench(Gtk.Box):
         pack(self.footer, action("Meu caderno", self.notebook))
         pack(self.footer, action("Exportar CSV", self.csv))
         self.show_page(self.back)
+
+    def read_plan(self, item):
+        window = self.window
+        self.leave()
+        window.show_home()
+        window.return_home = True
+        window.open_item(item)
 
     def training(self):
         self.setup()
@@ -238,7 +254,7 @@ class Workbench(Gtk.Box):
             cell.set_property("ellipsize", Pango.EllipsizeMode.END)
             cell.set_property("max-width-chars", 34)
         self.limit = pack(self.body, picker("Tamanho do simulado", [(str(n), f"Até {n} questões")
-                                                                    for n in (5, 10, 20, 50, 100)]))
+                                                                    for n in (5, 10, 20, 50, 100, 200)]))
         self.errors = pack(self.body, Gtk.CheckButton(label=f'Só o caderno de erros ({len(data["errors"])})'))
         self.errors.set_sensitive(bool(data["errors"]))
         pack(self.footer, action("Meu caderno", self.notebook))

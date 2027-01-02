@@ -1,0 +1,929 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.trabalho",
+  "version": 1,
+  "cards": [
+    {
+      "id": "trabalho.pair",
+      "title": "Perda auditiva induzida por ruído · exposição ocupacional",
+      "version": 1,
+      "category": "Medicina do Trabalho",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Relação com o trabalho",
+          "body": "A exposição repetida a ruído intenso no trabalho pode produzir perda auditiva progressiva. A história inclui ocupações anteriores, jornada e exposições fora da empresa.",
+          "sources": [
+            "t1",
+            "pa"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Lesão coclear"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Leitura da audiometria"
+            },
+            {
+              "target": "manejo",
+              "label": "Prevenção coletiva"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Lesão coclear",
+          "body": "A perda induzida por ruído é neurossensorial e geralmente bilateral. Pode persistir depois que a pessoa deixa o ambiente ruidoso.",
+          "sources": [
+            "pa"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Queixas iniciais",
+          "body": "Zumbido e dificuldade para entender fala em ambientes movimentados podem anteceder a percepção de perda em uma conversa tranquila.",
+          "sources": [
+            "pa"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Leitura da audiometria",
+          "body": "Um entalhe entre 3 e 6 kHz pode apoiar a hipótese. A comparação com audiometrias anteriores e a caracterização da exposição são essenciais.",
+          "sources": [
+            "pa"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outras causas",
+          "body": "Idade, medicamentos ototóxicos e exposições recreativas também influenciam a audição. Assimetria acentuada merece investigação de outras causas.",
+          "sources": [
+            "pa"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Prevenção coletiva",
+          "body": "A equipe de saúde e segurança deve avaliar controle do ruído na fonte e na trajetória, organização do trabalho e proteção auditiva adequada.",
+          "sources": [
+            "pa"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Quadro súbito",
+          "body": "Perda auditiva súbita em um ouvido exige avaliação urgente. O histórico de trabalho ruidoso não explica automaticamente uma mudança abrupta.",
+          "sources": [
+            "pa"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Vigilância",
+          "body": "Acompanhe a evolução individual e procure padrões entre colegas expostos. Esses achados podem indicar a necessidade de rever medidas preventivas.",
+          "sources": [
+            "pa"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um operador de máquinas tem zumbido e entalhe bilateral em 4 kHz na audiometria periódica. Qual passo ajuda a avaliar se o achado está relacionado ao trabalho?",
+          "sources": [
+            "pa"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Reconstruir as exposições ocupacionais e extraocupacionais, comparar exames anteriores e avaliar outras causas. O padrão tonal é sugestivo, sem determinar sozinho o nexo.",
+          "sources": [
+            "pa"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "t1",
+          "citation": "Occupational Noise-Induced Hearing Loss. PMID 30095587.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30095587/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "pa",
+          "citation": "Ministério da Saúde. Perda auditiva induzida por ruído. Protocolo de saúde do trabalhador.",
+          "url": "https://bvsms.saude.gov.br/bvs/publicacoes/protocolo_perda_auditiva.pdf",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "trabalho.silicose",
+      "title": "Silicose · história de exposição à sílica",
+      "version": 1,
+      "category": "Medicina do Trabalho",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "A atividade real",
+          "body": "Corte e acabamento de rochas, mineração e outras atividades com poeira de sílica cristalina respirável podem causar doença pulmonar ocupacional.",
+          "sources": [
+            "t2",
+            "st"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Fibrose pulmonar"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Correlação radiológica"
+            },
+            {
+              "target": "manejo",
+              "label": "Saúde do trabalhador"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Fibrose pulmonar",
+          "body": "A deposição de partículas nos pulmões desencadeia inflamação e fibrose. A doença pode progredir mesmo após cessar a exposição.",
+          "sources": [
+            "st"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Linha do tempo",
+          "body": "Investigue materiais utilizados, tarefas, intensidade da poeira, duração do trabalho e controles ambientais. O cargo registrado pode ocultar tarefas de risco.",
+          "sources": [
+            "st"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Correlação radiológica",
+          "body": "Pequenas opacidades nodulares com predomínio superior podem ocorrer na forma crônica. A interpretação associa exposição, imagem e avaliação clínica.",
+          "sources": [
+            "st"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Diagnóstico diferencial",
+          "body": "Infecções e outras doenças granulomatosas também produzem nódulos pulmonares. A silicose eleva o risco de tuberculose.",
+          "sources": [
+            "st"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Saúde do trabalhador",
+          "body": "A equipe avalia função pulmonar, necessidade de afastamento da exposição e medidas de controle coletivo. Investigue outros trabalhadores expostos.",
+          "sources": [
+            "st"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Sintomas novos",
+          "body": "Febre, emagrecimento e tosse persistente em pessoa com silicose justificam investigar tuberculose e outras complicações.",
+          "sources": [
+            "st"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Seguimento longitudinal",
+          "body": "O acompanhamento continua após a mudança de função ou aposentadoria. Compare sintomas, função respiratória e imagens ao longo do tempo.",
+          "sources": [
+            "st"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um trabalhador aposentado de marmoraria relata tosse e dispneia. A radiografia mostra pequenos nódulos nos lobos superiores. Qual informação ocupacional é especialmente útil?",
+          "sources": [
+            "st"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A descrição do corte e polimento de materiais contendo sílica, do tempo de exposição à poeira e das medidas de controle ajuda a investigar silicose.",
+          "sources": [
+            "st"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "t2",
+          "citation": "Guidelines for the diagnosis and monitoring of silicosis. PMID 25479706.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25479706/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "st",
+          "citation": "Ministério da Saúde. Pneumoconioses. Protocolo de saúde do trabalhador.",
+          "url": "https://bvsms.saude.gov.br/bvs/publicacoes/protocolo_pneumoconioses.pdf",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "trabalho.lerdort",
+      "title": "LER/DORT · análise das tarefas e da organização",
+      "version": 1,
+      "category": "Medicina do Trabalho",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Um conjunto de condições",
+          "body": "Lesões por esforços repetitivos e distúrbios osteomusculares relacionados ao trabalho abrangem diferentes síndromes. O termo não identifica uma estrutura anatômica única.",
+          "sources": [
+            "t3",
+            "le"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Exposições combinadas"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Avaliação clínica"
+            },
+            {
+              "target": "manejo",
+              "label": "Adaptação da atividade"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Exposições combinadas",
+          "body": "Força, repetição, postura mantida e pouco tempo de recuperação podem se combinar com metas rígidas e ritmo intenso.",
+          "sources": [
+            "le"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "História funcional",
+          "body": "Pergunte quais movimentos pioram a dor, como os sintomas evoluem durante a jornada e quais tarefas dentro e fora do trabalho ficaram difíceis.",
+          "sources": [
+            "le"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação clínica",
+          "body": "Localize a queixa e avalie mobilidade, força e sensibilidade. Exames complementares dependem da hipótese e não substituem a análise ocupacional.",
+          "sources": [
+            "le"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Nexo e diagnóstico",
+          "body": "Uma tendinopatia pode ter mais de um fator associado. A relação com o trabalho exige comparar o quadro clínico e a exposição na tarefa real.",
+          "sources": [
+            "le"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Adaptação da atividade",
+          "body": "Discuta com a equipe e a pessoa trabalhadora mudanças que reduzam a sobrecarga e permitam recuperação. Avalie ritmo, pausas e distribuição de tarefas.",
+          "sources": [
+            "le"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Deterioração funcional",
+          "body": "Perda progressiva de força ou alteração sensitiva persistente exige reavaliação para investigar comprometimento neurológico e outras causas.",
+          "sources": [
+            "le"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Retorno ao trabalho",
+          "body": "Acompanhe a tolerância às tarefas após adaptações. O objetivo inclui recuperar função e evitar a repetição dos fatores que contribuíram para o quadro.",
+          "sources": [
+            "le"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma trabalhadora passou a sentir dor nos punhos após aumento da meta de produção. O ultrassom não revela alteração. Que parte da investigação continua sendo importante?",
+          "sources": [
+            "le"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Avaliar a clínica, o impacto funcional e as tarefas executadas, incluindo ritmo e recuperação. O exame de imagem isolado não decide se há relação com o trabalho.",
+          "sources": [
+            "le"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "t3",
+          "citation": "Relationships and Mechanisms Between Occupational Risk Factors and Distal Upper Extremity Disorders. PMID 31314601.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31314601/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "le",
+          "citation": "Ministério da Saúde. Dor relacionada ao trabalho. LER/DORT.",
+          "url": "https://bvsms.saude.gov.br/bvs/publicacoes/dor_relacionada_trabalho_ler_dort.pdf",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "trabalho.burnout",
+      "title": "Esgotamento profissional · dimensões do burnout",
+      "version": 1,
+      "category": "Medicina do Trabalho",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Contexto ocupacional",
+          "body": "A OMS descreve burnout na CID-11 como fenômeno ocupacional ligado ao estresse crônico no trabalho que não foi manejado de modo eficaz.",
+          "sources": [
+            "t4",
+            "bt",
+            "t4b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Exaustão"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Eficácia profissional"
+            },
+            {
+              "target": "manejo",
+              "label": "Avaliação do contexto"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Exaustão",
+          "body": "A pessoa pode sentir perda de energia e dificuldade de se recuperar entre jornadas. A presença isolada de cansaço tem muitas explicações possíveis.",
+          "sources": [
+            "bt",
+            "t4b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Distanciamento",
+          "body": "Aumento da distância mental em relação ao trabalho, negativismo ou cinismo diante das tarefas compõe outra dimensão do fenômeno.",
+          "sources": [
+            "bt",
+            "t4b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Eficácia profissional",
+          "body": "A percepção de menor eficácia no papel profissional completa as três dimensões. Investigue como a pessoa avalia mudanças no próprio funcionamento.",
+          "sources": [
+            "bt",
+            "t4b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outras hipóteses",
+          "body": "Sintomas persistentes em vários contextos exigem investigar depressão, ansiedade, distúrbios do sono e condições clínicas que podem coexistir.",
+          "sources": [
+            "bt",
+            "t4b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Avaliação do contexto",
+          "body": "Explore carga de trabalho, possibilidade de recuperação e apoio disponível. O plano pode integrar cuidado em saúde e mudanças na organização laboral.",
+          "sources": [
+            "bt",
+            "t4b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Risco imediato",
+          "body": "Ideação suicida ou incapacidade de manter a própria segurança exige avaliação urgente, independentemente da hipótese ocupacional.",
+          "sources": [
+            "bt",
+            "t4b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Reavaliação",
+          "body": "Discuta com a equipe como acompanhar sintomas, funcionamento e condições de trabalho. A resposta às mudanças ajuda a ajustar o plano.",
+          "sources": [
+            "bt",
+            "t4b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma profissional relata exaustão e crescente cinismo em relação ao emprego. Qual outra dimensão integra a descrição de burnout pela OMS?",
+          "sources": [
+            "bt",
+            "t4b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A redução da eficácia profissional percebida integra a descrição junto de exaustão e distanciamento mental ou negativismo em relação ao trabalho.",
+          "sources": [
+            "bt",
+            "t4b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "t4",
+          "citation": "Job burnout. PMID 11148311.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11148311/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "bt",
+          "citation": "OMS. Burn-out an occupational phenomenon.",
+          "url": "https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "t4b",
+          "citation": "Ministério da Saúde. Burnout.",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/sindrome-de-burnout",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "trabalho.cat",
+      "title": "Acidente de trabalho · CAT e notificação em saúde",
+      "version": 1,
+      "category": "Medicina do Trabalho",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Duas finalidades no Brasil",
+          "body": "A Comunicação de Acidente de Trabalho é um instrumento previdenciário. A notificação sanitária alimenta a vigilância em saúde. O mesmo acidente pode exigir os dois registros.",
+          "sources": [
+            "t5",
+            "cat",
+            "ats"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "O que a CAT comunica"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Se a empresa se omite"
+            },
+            {
+              "target": "manejo",
+              "label": "Fluxo de saúde"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "O que a CAT comunica",
+          "body": "A CAT pode comunicar acidente de trabalho, acidente de trajeto ou doença ocupacional. Esta ficha aborda o exemplo de pessoa empregada por empresa.",
+          "sources": [
+            "cat",
+            "ats"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Responsabilidade da empresa",
+          "body": "No caso de empregado acidentado, a empresa deve informar o acidente até o primeiro dia útil seguinte à ocorrência. Em caso de morte, a comunicação é imediata.",
+          "sources": [
+            "cat",
+            "ats"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Se a empresa se omite",
+          "body": "O próprio acidentado, dependentes, sindicato, médico assistente ou autoridade pública podem registrar a CAT nas condições previstas pelo serviço previdenciário.",
+          "sources": [
+            "cat",
+            "ats"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Vigilância epidemiológica do agravo",
+          "body": "A Portaria GM/MS nº 217/2023 ampliou o item da lista nacional para acidente de trabalho, retirando a restrição anterior a graves, fatais e casos em crianças e adolescentes.",
+          "sources": [
+            "cat",
+            "ats"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Fluxo de saúde",
+          "body": "O serviço assistencial segue a definição de caso e o fluxo de notificação em saúde. A emissão de CAT pela empresa não encerra essa obrigação.",
+          "sources": [
+            "cat",
+            "ats"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Vínculos diferentes",
+          "body": "Para outros vínculos, confira o enquadramento previdenciário. A avaliação do acidente pela vigilância em saúde independe de apresentar uma CAT.",
+          "sources": [
+            "cat",
+            "ats"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Finalidade preventiva",
+          "body": "Conhecer circunstâncias, atividade e local do acidente apoia a investigação dos riscos e o planejamento de ações para evitar novos casos.",
+          "sources": [
+            "cat",
+            "ats"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um empregado é atendido após acidente típico não fatal em serviço. A empresa emitiu a CAT e pergunta se isso substitui a notificação do acidente à vigilância em saúde. Qual a resposta?",
+          "sources": [
+            "cat",
+            "ats"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "São instrumentos distintos. O serviço de saúde deve seguir o fluxo de notificação do acidente mesmo que a empresa já tenha feito a comunicação previdenciária.",
+          "sources": [
+            "cat",
+            "ats"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "t5",
+          "citation": "[Underreporting of non-fatal work-related injuries in Brazil]. PMID 15895146.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15895146/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "cat",
+          "citation": "Governo Federal. Cadastrar Comunicação de Acidente de Trabalho.",
+          "url": "https://www.gov.br/pt-br/servicos/registrar-comunicacao-de-acidente-de-trabalho-cat",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "ats",
+          "citation": "Ministério da Saúde. Portaria GM/MS nº 217/2023. Notificação de acidente de trabalho.",
+          "url": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2023/prt0217_02_03_2023.html",
+          "accessed": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

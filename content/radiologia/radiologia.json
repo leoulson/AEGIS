@@ -1,0 +1,958 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.radiologia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "radiologia.tornozelo",
+      "title": "Trauma agudo do tornozelo · indicação de radiografia",
+      "version": 1,
+      "category": "Radiologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Pergunta do exame",
+          "body": "Em adultos com trauma agudo isolado e exame confiável, as regras de Ottawa ajudam a selecionar quem precisa de radiografia para investigar fratura.",
+          "sources": [
+            "r1",
+            "r1b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Anatomia da dor"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Capacidade de apoio"
+            },
+            {
+              "target": "manejo",
+              "label": "Imagem inicial"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Anatomia da dor",
+          "body": "Localize a queixa na zona maleolar ou no mediopé. Cada região tem pontos ósseos próprios e pode exigir imagens diferentes.",
+          "sources": [
+            "r1",
+            "r1b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Pontos maleolares",
+          "body": "Na dor maleolar, a sensibilidade óssea na borda posterior distal ou ponta de qualquer maléolo favorece solicitar radiografia.",
+          "sources": [
+            "r1",
+            "r1b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Capacidade de apoio",
+          "body": "Incapacidade de sustentar o peso logo após o trauma e de dar quatro passos na avaliação é outro critério relevante.",
+          "sources": [
+            "r1",
+            "r1b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Lesão ligamentar",
+          "body": "Dor em tecidos moles pode acompanhar entorse. Uma regra positiva indica necessidade de imagem, sem determinar o diagnóstico final.",
+          "sources": [
+            "r1",
+            "r1b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Imagem inicial",
+          "body": "Quando a regra é aplicável e positiva para a zona maleolar, radiografias de tornozelo costumam ser o primeiro exame.",
+          "sources": [
+            "r1",
+            "r1b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Limitações",
+          "body": "Neuropatia com perda sensitiva ou avaliação clínica pouco confiável limita o uso da regra. Deformidade e alteração neurovascular exigem atenção imediata.",
+          "sources": [
+            "r1",
+            "r1b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Se a dor persiste",
+          "body": "Persistência importante após radiografias normais pode motivar reavaliação por lesão oculta. A escolha da próxima imagem depende da suspeita.",
+          "sources": [
+            "r1",
+            "r1b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um adulto alerta sofre entorse, mantém capacidade de andar, mas apresenta dor maleolar e sensibilidade óssea na ponta do maléolo lateral. Qual exame inicial é apropriado?",
+          "sources": [
+            "r1",
+            "r1b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Radiografia do tornozelo. Mesmo com marcha preservada, a dor óssea focal no local definido preenche um critério de Ottawa.",
+          "sources": [
+            "r1",
+            "r1b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "r1",
+          "citation": "ACR Appropriateness Criteria® Acute Trauma to the Ankle. PMID 33153549.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33153549/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "r1b",
+          "citation": "ACR. Acute Trauma to the Ankle. Appendix.",
+          "url": "https://acsearch.acr.org/list/GenerateAppendixPDF?TopicId=94",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "radiologia.lombar",
+      "title": "Lombalgia aguda · quando a imagem ajuda",
+      "version": 1,
+      "category": "Radiologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "A pergunta antes do pedido",
+          "body": "Em lombalgia aguda sem sinais de alerta, exames de imagem de rotina raramente mudam a abordagem inicial.",
+          "sources": [
+            "r2",
+            "r2b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Achados incidentais"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Exame dirigido"
+            },
+            {
+              "target": "manejo",
+              "label": "Escolha inicial"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Achados incidentais",
+          "body": "Alterações degenerativas podem estar presentes em pessoas assintomáticas. Uma protrusão discal precisa de correlação com a clínica.",
+          "sources": [
+            "r2",
+            "r2b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "História que muda a decisão",
+          "body": "Investigue trauma, fragilidade óssea, câncer prévio, imunossupressão, febre e alterações neurológicas recentes.",
+          "sources": [
+            "r2",
+            "r2b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Exame dirigido",
+          "body": "Avaliar força, sensibilidade e evolução dos sintomas ajuda a decidir se há suspeita de comprometimento neural relevante.",
+          "sources": [
+            "r2",
+            "r2b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Hipóteses distintas",
+          "body": "Fratura, infecção e compressão neural exigem estratégias de imagem diferentes. O pedido deve explicar a hipótese que se deseja esclarecer.",
+          "sources": [
+            "r2",
+            "r2b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Escolha inicial",
+          "body": "Na dor mecânica recente e não complicada, a equipe costuma iniciar cuidados clínicos e orientar reavaliação sem exame de imagem imediato.",
+          "sources": [
+            "r2",
+            "r2b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Emergência",
+          "body": "Nova alteração urinária associada a dormência em sela ou déficit motor progressivo exige investigação urgente para compressão neural.",
+          "sources": [
+            "r2",
+            "r2b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Reavaliação",
+          "body": "Persistência apesar do cuidado inicial pode justificar ressonância quando se considera intervenção e o resultado terá impacto na decisão.",
+          "sources": [
+            "r2",
+            "r2b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um homem de 32 anos apresenta três dias de lombalgia após esforço, sem trauma importante, sintomas sistêmicos ou déficit neurológico. A avaliação não identifica sinais de alerta. Qual a estratégia inicial de imagem?",
+          "sources": [
+            "r2",
+            "r2b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Adiar imagem de rotina e manter avaliação clínica com orientação de retorno. A decisão muda se surgirem sinais de alerta ou houver evolução desfavorável.",
+          "sources": [
+            "r2",
+            "r2b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "r2",
+          "citation": "ACR Appropriateness Criteria® Low Back Pain: 2021 Update. PMID 34794594.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34794594/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "r2b",
+          "citation": "ACR. Low Back Pain. Appropriateness Criteria.",
+          "url": "https://acsearch.acr.org/list/TopicNarrativePdf?topicId=141",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "radiologia.cefaleia",
+      "title": "Cefaleia súbita · escolha da imagem inicial",
+      "version": 1,
+      "category": "Radiologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Velocidade de instalação",
+          "body": "Na cefaleia nova e muito intensa, esclarecer em quanto tempo a dor atingiu o máximo orienta a urgência e o método de investigação.",
+          "sources": [
+            "r3",
+            "r3b",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Sangue na tomografia"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Primeiro exame"
+            },
+            {
+              "target": "manejo",
+              "label": "Resultado negativo"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Sangue na tomografia",
+          "body": "O sangue agudo pode aparecer hiperdenso nas cisternas e nos sulcos em tomografia sem contraste.",
+          "sources": [
+            "r3",
+            "r3b",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Informação ao radiologista",
+          "body": "Indique horário de início, tempo até o pico, sintomas associados, achados neurológicos e contexto traumático ou espontâneo.",
+          "sources": [
+            "r3",
+            "r3b",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Primeiro exame",
+          "body": "Na cefaleia espontânea súbita com suspeita de hemorragia subaracnóidea, a tomografia de crânio sem contraste costuma ser a investigação inicial.",
+          "sources": [
+            "r3",
+            "r3b",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Pergunta vascular",
+          "body": "A angiotomografia investiga vasos e pode localizar aneurismas. Encontrar um aneurisma por si só não demonstra que tenha sangrado.",
+          "sources": [
+            "r3",
+            "r3b",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Resultado negativo",
+          "body": "O valor de uma tomografia normal depende do tempo desde o início, qualidade do estudo, interpretação e probabilidade clínica.",
+          "sources": [
+            "r3",
+            "r3b",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Apresentação tardia",
+          "body": "Após seis horas, a sensibilidade da tomografia para sangue subaracnóideo diminui. Persistindo suspeita, a equipe considera investigação complementar.",
+          "sources": [
+            "r3",
+            "r3b",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Integração do resultado",
+          "body": "Quando há hemorragia confirmada, o padrão e a distribuição do sangue orientam a investigação vascular e a discussão urgente com especialistas.",
+          "sources": [
+            "r3",
+            "r3b",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher chega à emergência 90 minutos após cefaleia espontânea que atingiu o máximo em segundos. A principal hipótese é hemorragia subaracnóidea. Qual o exame de imagem inicial usual?",
+          "sources": [
+            "r3",
+            "r3b",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Tomografia de crânio sem contraste, obtida com urgência. O objetivo inicial é detectar sangue agudo e avaliar possíveis complicações.",
+          "sources": [
+            "r3",
+            "r3b",
+            "n4b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "r3",
+          "citation": "ACR Appropriateness Criteria® Headache: 2022 Update. PMID 37236753.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37236753/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "r3b",
+          "citation": "ACR. Headache. Appropriateness Criteria.",
+          "url": "https://acsearch.acr.org/docs/69482/Narrative/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "n4b",
+          "citation": "NICE NG228. Subarachnoid haemorrhage caused by a ruptured aneurysm.",
+          "url": "https://www.nice.org.uk/guidance/ng228/resources/subarachnoid-haemorrhage-caused-by-a-ruptured-aneurysm-diagnosis-and-management-pdf-66143842385605",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "radiologia.contraste",
+      "title": "Contraste iodado intravenoso · função renal e causalidade",
+      "version": 1,
+      "category": "Radiologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "A indicação vem primeiro",
+          "body": "A utilidade do contraste depende da hipótese clínica. Perder informação diagnóstica relevante também pode causar dano.",
+          "sources": [
+            "r4",
+            "kid"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Dois conceitos"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Filtração estimada"
+            },
+            {
+              "target": "manejo",
+              "label": "Discussão clínica"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Dois conceitos",
+          "body": "Lesão renal aguda associada a contraste descreve proximidade temporal. Lesão induzida pelo contraste implica uma relação causal.",
+          "sources": [
+            "r4",
+            "kid"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Risco basal",
+          "body": "Procure doença renal conhecida, lesão renal aguda e mudanças recentes de creatinina. A condição clínica modifica a avaliação de risco.",
+          "sources": [
+            "r4",
+            "kid"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Filtração estimada",
+          "body": "A taxa de filtração glomerular estimada ajuda na doença renal estável. Sua interpretação é limitada quando a creatinina muda rapidamente.",
+          "sources": [
+            "r4",
+            "kid"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Causas concorrentes",
+          "body": "Hipotensão, desidratação e outros agentes nefrotóxicos podem explicar piora renal durante uma internação com tomografia contrastada.",
+          "sources": [
+            "r4",
+            "kid"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Discussão clínica",
+          "body": "Em lesão renal aguda ou função renal muito reduzida, equipe solicitante e radiologia avaliam benefício, alternativas e medidas preventivas apropriadas.",
+          "sources": [
+            "r4",
+            "kid"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Urgência diagnóstica",
+          "body": "Postergar um exame decisivo em situação grave pode ter consequências. O risco renal precisa ser ponderado com a urgência do diagnóstico.",
+          "sources": [
+            "r4",
+            "kid"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Limites da evidência",
+          "body": "As recomendações sobre contraste iodado intravenoso em tomografia não são automaticamente aplicáveis à administração arterial ou ao gadolínio.",
+          "sources": [
+            "r4",
+            "kid"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa internada por choque apresenta aumento de creatinina após tomografia contrastada. A sequência temporal permite afirmar que o contraste causou a lesão renal?",
+          "sources": [
+            "r4",
+            "kid"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A sequência permite descrever associação temporal. O próprio choque compromete a perfusão renal e impede atribuir causalidade somente pela ordem dos eventos.",
+          "sources": [
+            "r4",
+            "kid"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "r4",
+          "citation": "Use of Intravenous Iodinated Contrast Media in Patients with Kidney Disease: Consensus Statements from the American College of Radiology and the National Kidney Foundation. PMID 31961246.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31961246/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "kid",
+          "citation": "ACR e RSNA. RadiologyInfo. Contrast materials.",
+          "url": "https://www.radiologyinfo.org/en/info/safety-contrast",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "radiologia.ressonancia",
+      "title": "Segurança em ressonância magnética · implantes",
+      "version": 1,
+      "category": "Radiologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Triagem específica",
+          "body": "A ressonância usa campo magnético e radiofrequência. A ausência de radiação ionizante não elimina os riscos de interação com dispositivos.",
+          "sources": [
+            "r5",
+            "r5b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Mecanismos de risco"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Classificação condicional"
+            },
+            {
+              "target": "manejo",
+              "label": "Decisão de segurança"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Mecanismos de risco",
+          "body": "Dependendo do material e do dispositivo, podem ocorrer deslocamento, aquecimento, mau funcionamento ou distorção da imagem.",
+          "sources": [
+            "r5",
+            "r5b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Identificação do implante",
+          "body": "O cartão do dispositivo e o relatório cirúrgico ajudam a identificar fabricante, modelo e componentes presentes.",
+          "sources": [
+            "r5",
+            "r5b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Classificação condicional",
+          "body": "Um dispositivo MR Conditional foi avaliado para condições determinadas. A equipe deve conferir os parâmetros e exigências previstos na documentação.",
+          "sources": [
+            "r5",
+            "r5b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "História de exame prévio",
+          "body": "Uma ressonância anterior sem eventos não comprova que o dispositivo atual e os parâmetros do novo exame sejam compatíveis.",
+          "sources": [
+            "r5",
+            "r5b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Decisão de segurança",
+          "body": "Se a identificação estiver incompleta, a equipe interrompe a liberação habitual para esclarecer a compatibilidade e discutir alternativas.",
+          "sources": [
+            "r5",
+            "r5b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Área controlada",
+          "body": "Objetos ferromagnéticos externos podem virar projéteis. Pacientes, acompanhantes e profissionais participam da triagem de segurança.",
+          "sources": [
+            "r5",
+            "r5b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Documentação",
+          "body": "Registre a fonte da identificação e as condições verificadas. Isso facilita a revisão em futuros atendimentos com outro aparelho ou protocolo.",
+          "sources": [
+            "r5",
+            "r5b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa apresenta cartão de implante marcado MR Conditional e informa ressonância anterior sem problemas. O que ainda é preciso verificar?",
+          "sources": [
+            "r5",
+            "r5b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A equipe deve conferir o modelo, os componentes e as condições específicas de uso no exame planejado. O histórico anterior não substitui a triagem atual.",
+          "sources": [
+            "r5",
+            "r5b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "r5",
+          "citation": "ACR guidance document on MR safe practices: Updates and critical information 2019. PMID 31355502.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31355502/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "r5b",
+          "citation": "FDA. MRI. Benefits and risks.",
+          "url": "https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks",
+          "accessed": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

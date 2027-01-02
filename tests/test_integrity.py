@@ -30,17 +30,17 @@ class IntegrityTests(unittest.TestCase):
         study.change(self.db, dict(action="grade", id=self.key, digest=row["digest"], grade="known"))
         self.modify("DELETE FROM citations WHERE card=? AND section='resposta'")
         self.modify("DELETE FROM sections WHERE card=? AND id='resposta'")
-        self.assertEqual(len(study.read(self.db, "cards")), 119)
+        self.assertEqual(len(study.read(self.db, "cards")), 149)
         with self.assertRaisesRegex(ValueError, self.key):
             library.inspect_db(self.db)
         with self.assertRaisesRegex(ValueError, self.key):
             study.change(self.db, {"action":"backup"})
         self.assertFalse(list(self.db.parent.glob("backup-*")))
         self.assertIsNone(self.repair(lambda keys: False))
-        self.assertEqual(len(study.read(self.db, "cards")), 119)
+        self.assertEqual(len(study.read(self.db, "cards")), 149)
         old = self.repair()
-        self.assertEqual(len(study.read(old, "cards")), 119)
-        self.assertEqual(len(study.read(self.db, "cards")), 120)
+        self.assertEqual(len(study.read(old, "cards")), 149)
+        self.assertEqual(len(study.read(self.db, "cards")), 150)
         self.assertEqual(study.read(self.db, "history")[0]["id"], self.key)
         self.assertTrue(library.read(self.db, self.key)["saved"])
         self.assertEqual(next(c["grade"] for c in study.read(self.db, "cards") if c["id"] == self.key), "known")
@@ -58,7 +58,7 @@ class IntegrityTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, self.key):
                     library.inspect_db(self.db)
                 self.repair()
-                self.assertEqual(library.inspect_db(self.db), 123)
+                self.assertEqual(library.inspect_db(self.db), 153)
         self.assertEqual(library.search(self.db, "avc penumbra")[0]["id"], self.key)
 
     def test_rollback_on_failed_repair(self):
@@ -77,7 +77,7 @@ class IntegrityTests(unittest.TestCase):
         report = {}
         library.inspect_db(self.db, report=report)
         self.assertEqual(report["external"], ["aegis.neurologia"])
-        self.assertEqual(len(report["verified"]), 24)
+        self.assertEqual(len(report["verified"]), 30)
         self.assertIsNone(self.repair())
         self.assertEqual(library.read(self.db, self.key)["title"], "Edição local atualizada")
 
@@ -90,4 +90,4 @@ class IntegrityTests(unittest.TestCase):
             library.restore(self.db, copy)
         with self.assertRaisesRegex(ValueError, 'divergente'):
             integrity.repair(copy, self.packages.values(), lambda keys: True)
-        self.assertEqual(library.inspect_db(self.db), 123)
+        self.assertEqual(library.inspect_db(self.db), 153)

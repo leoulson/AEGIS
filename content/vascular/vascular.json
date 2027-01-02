@@ -1,0 +1,942 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.vascular",
+  "version": 1,
+  "cards": [
+    {
+      "id": "vascular.claudicacao",
+      "title": "Doença arterial periférica · dor ao caminhar",
+      "version": 1,
+      "category": "Cirurgia Vascular",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Claudicação intermitente",
+          "body": "O desconforto muscular aparece ao caminhar, sobretudo em aclives, e melhora em poucos minutos com repouso.",
+          "sources": [
+            "v1",
+            "v1b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Oferta e demanda"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Índice tornozelo-braquial"
+            },
+            {
+              "target": "manejo",
+              "label": "Metas de cuidado"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Oferta e demanda",
+          "body": "Na doença aterosclerótica, o fluxo através de artérias estreitadas pode suprir o músculo em repouso e tornar-se insuficiente no esforço.",
+          "sources": [
+            "v1",
+            "v1b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Exame vascular",
+          "body": "Compare pulsos, temperatura, pele e feridas nos dois pés. Registre distância habitual até a dor e limitação das atividades.",
+          "sources": [
+            "v1",
+            "v1b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Índice tornozelo-braquial",
+          "body": "O ITB compara a pressão sistólica no tornozelo com a braquial. Valores de 0,90 ou menos apoiam o diagnóstico de doença arterial periférica.",
+          "sources": [
+            "v1",
+            "v1b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Dor neurogênica",
+          "body": "Na estenose lombar, sentar ou flexionar o tronco pode ser mais importante para o alívio que apenas interromper o esforço.",
+          "sources": [
+            "v1",
+            "v1b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Metas de cuidado",
+          "body": "A equipe discute exercício estruturado, cessação do tabagismo e redução do risco cardiovascular. Sintomas incapacitantes persistentes motivam avaliação vascular.",
+          "sources": [
+            "v1",
+            "v1b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Isquemia grave",
+          "body": "Dor em repouso e feridas sem cicatrização exigem avaliação rápida. Dor súbita com pé frio e perda de força é emergência.",
+          "sources": [
+            "v1",
+            "v1b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Quando o ITB engana",
+          "body": "Em pessoas com diabetes, calcificação arterial pode dificultar a compressão dos vasos. O índice normal ou elevado pode exigir testes adicionais.",
+          "sources": [
+            "v1",
+            "v1b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um homem tabagista sente dor na panturrilha após duas quadras. O desconforto desaparece ao parar em pé. O pulso distal é fraco e o ITB é 0,72. Qual mecanismo explica melhor o quadro?",
+          "sources": [
+            "v1",
+            "v1b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A limitação do fluxo arterial torna-se sintomática quando o esforço aumenta a demanda muscular. O padrão reprodutível e o ITB reduzido favorecem claudicação arterial.",
+          "sources": [
+            "v1",
+            "v1b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "v1",
+          "citation": "Brazilian Society of Angiology and Vascular Surgery guidelines on peripheral artery disease. PMID 39493832.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39493832/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "v1b",
+          "citation": "NICE CG147. Peripheral arterial disease.",
+          "url": "https://www.nice.org.uk/guidance/cg147/resources/peripheral-arterial-disease-diagnosis-and-management-35109575873989",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "vascular.aneurisma",
+      "title": "Aneurisma da aorta abdominal · vigilância e sintomas",
+      "version": 1,
+      "category": "Cirurgia Vascular",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Achado incidental",
+          "body": "A dilatação da aorta abdominal pode permanecer assintomática por anos e ser descoberta durante exame por outro motivo.",
+          "sources": [
+            "v2",
+            "v2b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Parede arterial"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Avaliação por ultrassom"
+            },
+            {
+              "target": "manejo",
+              "label": "Planejamento vascular"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Parede arterial",
+          "body": "Mudanças estruturais enfraquecem a parede aórtica. Diâmetro e velocidade de crescimento ajudam a estimar o risco de ruptura.",
+          "sources": [
+            "v2",
+            "v2b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Contexto de risco",
+          "body": "Idade avançada, tabagismo e história familiar aumentam a probabilidade de aneurisma. A palpação abdominal isolada pode deixar lesões passar.",
+          "sources": [
+            "v2",
+            "v2b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação por ultrassom",
+          "body": "A ultrassonografia permite medir a aorta e acompanhar seu diâmetro. Compare medidas obtidas com técnica equivalente.",
+          "sources": [
+            "v2",
+            "v2b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Dor lombar nova",
+          "body": "Cólica renal e doença musculoesquelética podem simular dor aórtica. A presença de aneurisma conhecido muda a urgência da avaliação.",
+          "sources": [
+            "v2",
+            "v2b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Planejamento vascular",
+          "body": "Em pacientes estáveis, a equipe pondera sintomas, crescimento, anatomia e risco cirúrgico ao discutir vigilância ou reparo.",
+          "sources": [
+            "v2",
+            "v2b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Suspeita de ruptura",
+          "body": "Dor abdominal ou lombar súbita com síncope ou hipotensão exige atendimento emergencial. A tríade clínica clássica pode estar incompleta.",
+          "sources": [
+            "v2",
+            "v2b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Acompanhamento",
+          "body": "Documente o diâmetro, a data e o método do exame. O intervalo de vigilância depende do tamanho e do protocolo adotado.",
+          "sources": [
+            "v2",
+            "v2b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa em seguimento por aneurisma da aorta abdominal tem dor lombar súbita, síncope e hipotensão. Que complicação deve ser considerada imediatamente?",
+          "sources": [
+            "v2",
+            "v2b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Ruptura do aneurisma com hemorragia interna. A combinação exige avaliação emergencial, mesmo sem massa pulsátil evidente.",
+          "sources": [
+            "v2",
+            "v2b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "v2",
+          "citation": "Editor's Choice -- European Society for Vascular Surgery (ESVS) 2024 Clinical Practice Guidelines on the Management of Abdominal Aorto-Iliac Artery Aneurysms. PMID 38307694.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38307694/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "v2b",
+          "citation": "NICE NG156. Abdominal aortic aneurysm.",
+          "url": "https://www.nice.org.uk/guidance/ng156/resources/abdominal-aortic-aneurysm-diagnosisand-management-pdf-66141843642565",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "vascular.varizes",
+      "title": "Varizes dos membros inferiores · refluxo venoso",
+      "version": 1,
+      "category": "Cirurgia Vascular",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Queixas no fim do dia",
+          "body": "Veias superficiais dilatadas e tortuosas podem acompanhar sensação de peso, prurido e edema, sobretudo depois de muitas horas em pé.",
+          "sources": [
+            "v3",
+            "v3b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Função das válvulas"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Mapeamento pelo duplex"
+            },
+            {
+              "target": "manejo",
+              "label": "Decisão compartilhada"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Função das válvulas",
+          "body": "A falha de válvulas venosas favorece fluxo retrógrado. A pressão venosa elevada pode afetar tecidos próximos ao tornozelo.",
+          "sources": [
+            "v3",
+            "v3b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Inspeção da pele",
+          "body": "Hiperpigmentação, eczema e cicatrizes de úlcera sugerem repercussão da doença venosa e justificam avaliação vascular.",
+          "sources": [
+            "v3",
+            "v3b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Mapeamento pelo duplex",
+          "body": "A ultrassonografia duplex associa imagem anatômica e análise de fluxo para identificar origem e extensão do refluxo.",
+          "sources": [
+            "v3",
+            "v3b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Edema recente",
+          "body": "Dor e edema unilateral de início agudo exigem investigar trombose. A presença de varizes antigas não encerra essa avaliação.",
+          "sources": [
+            "v3",
+            "v3b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Decisão compartilhada",
+          "body": "A equipe considera sintomas, alterações cutâneas e anatomia ao discutir medidas conservadoras e intervenções para o refluxo.",
+          "sources": [
+            "v3",
+            "v3b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Sangramento",
+          "body": "Sangramento ativo de variz exige atendimento imediato. Mesmo após cessar, merece encaminhamento vascular urgente pelo risco de recorrência.",
+          "sources": [
+            "v3",
+            "v3b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Evolução",
+          "body": "Acompanhe melhora de dor e edema, cicatrização e impacto nas atividades. Podem surgir novas varizes depois do tratamento.",
+          "sources": [
+            "v3",
+            "v3b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher com varizes dolorosas e eczema maleolar é encaminhada para avaliar uma intervenção. Qual exame permite localizar o refluxo e mapear os trajetos venosos?",
+          "sources": [
+            "v3",
+            "v3b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A ultrassonografia duplex venosa mostra a anatomia e a direção do fluxo. Esses dados ajudam a identificar os segmentos relacionados às queixas.",
+          "sources": [
+            "v3",
+            "v3b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "v3",
+          "citation": "The 2022 Society for Vascular Surgery, American Venous Forum, and American Vein and Lymphatic Society clinical practice guidelines for the management of varicose veins of the lower extremities. Part I. Duplex Scanning and Treatment of Superficial Truncal Reflux: Endorsed by the Society for Vascular Medicine and the International Union of Phlebology. PMID 36326210.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36326210/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "v3b",
+          "citation": "NICE CG168. Varicose veins.",
+          "url": "https://www.nice.org.uk/guidance/cg168/resources/varicose-veins-diagnosis-and-management-pdf-35109698485957",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "vascular.carotida",
+      "title": "Estenose carotídea · evento neurológico transitório",
+      "version": 1,
+      "category": "Cirurgia Vascular",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Sintoma transitório",
+          "body": "Perda visual súbita de um olho ou déficit focal que desaparece em minutos pode representar ataque isquêmico transitório e exige avaliação imediata.",
+          "sources": [
+            "v4",
+            "v4b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Embolia arterial"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Imagem vascular"
+            },
+            {
+              "target": "manejo",
+              "label": "Avaliação para intervenção"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Embolia arterial",
+          "body": "Fragmentos de uma placa carotídea podem alcançar a retina ou o território cerebral do mesmo lado da artéria.",
+          "sources": [
+            "v4",
+            "v4b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Localização clínica",
+          "body": "Sintoma retiniano monocular aponta para o lado do olho afetado. Fraqueza de um hemicorpo geralmente sugere lesão hemisférica contralateral.",
+          "sources": [
+            "v4",
+            "v4b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Imagem vascular",
+          "body": "Duplex, angiotomografia e angiorressonância podem avaliar estenose. O laudo deve identificar o método utilizado para quantificar a redução do lúmen.",
+          "sources": [
+            "v4",
+            "v4b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Causalidade",
+          "body": "Uma placa incidental pode coexistir com fibrilação atrial ou outras fontes de embolia. Compare território, sintomas e resultados dos exames.",
+          "sources": [
+            "v4",
+            "v4b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Avaliação para intervenção",
+          "body": "Em casos sintomáticos selecionados, a equipe discute endarterectomia precoce. Grau de estenose, incapacidade e risco perioperatório influenciam a escolha.",
+          "sources": [
+            "v4",
+            "v4b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Tempo importa",
+          "body": "O desaparecimento do déficit não elimina o risco de AVC precoce. Novo déficit ativo aciona o fluxo de emergência para AVC.",
+          "sources": [
+            "v4",
+            "v4b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Prevenção continuada",
+          "body": "O controle de fatores vasculares e o acompanhamento neurológico continuam relevantes mesmo após intervenção na carótida.",
+          "sources": [
+            "v4",
+            "v4b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um homem perdeu a visão do olho direito como se uma cortina descesse. Recuperou-se minutos depois. Se a origem for uma placa carotídea, que lado é mais compatível?",
+          "sources": [
+            "v4",
+            "v4b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A carótida interna direita irriga o território oftálmico direito. A perda monocular transitória exige avaliação imediata para causas vasculares e oculares.",
+          "sources": [
+            "v4",
+            "v4b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "v4",
+          "citation": "Editor's Choice - European Society for Vascular Surgery (ESVS) 2023 Clinical Practice Guidelines on the Management of Atherosclerotic Carotid and Vertebral Artery Disease. PMID 35598721.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35598721/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "v4b",
+          "citation": "NICE NG128. Stroke and transient ischaemic attack in over 16s.",
+          "url": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "vascular.trombose",
+      "title": "Trombose venosa profunda · probabilidade clínica",
+      "version": 1,
+      "category": "Cirurgia Vascular",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Edema assimétrico",
+          "body": "Dor e aumento unilateral do volume da perna levantam suspeita de trombose venosa profunda. O exame físico sozinho tem precisão limitada.",
+          "sources": [
+            "v5",
+            "v5b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Fatores predisponentes"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Ultrassonografia venosa"
+            },
+            {
+              "target": "manejo",
+              "label": "Papel do dímero D"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Fatores predisponentes",
+          "body": "Imobilização, cirurgia recente, câncer ativo e trombose prévia mudam a probabilidade inicial de um novo evento.",
+          "sources": [
+            "v5",
+            "v5b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Avaliação estruturada",
+          "body": "Critérios clínicos como os de Wells integram fatores de risco, sinais e plausibilidade de outro diagnóstico antes de selecionar exames.",
+          "sources": [
+            "v5",
+            "v5b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Ultrassonografia venosa",
+          "body": "A perda de compressibilidade de uma veia profunda é um achado importante. Extensão do exame e localização do trombo influenciam a interpretação.",
+          "sources": [
+            "v5",
+            "v5b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outras hipóteses",
+          "body": "Celulite, lesão muscular e ruptura de cisto poplíteo também podem produzir dor e edema unilateral.",
+          "sources": [
+            "v5",
+            "v5b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Papel do dímero D",
+          "body": "Em baixa probabilidade, um teste negativo de alta sensibilidade pode excluir trombose dentro de um protocolo validado. Um resultado positivo exige investigação adicional.",
+          "sources": [
+            "v5",
+            "v5b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Sinais de embolia",
+          "body": "Dispneia súbita, dor torácica ou síncope associadas ao quadro de perna exigem atendimento de emergência por possível embolia pulmonar.",
+          "sources": [
+            "v5",
+            "v5b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Persistência da suspeita",
+          "body": "Após ultrassonografia proximal negativa, certos protocolos indicam repetição conforme probabilidade clínica e dímero D.",
+          "sources": [
+            "v5",
+            "v5b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher apresenta edema unilateral após cirurgia. O dímero D está elevado e a probabilidade clínica de trombose é alta. Qual exame costuma ser prioritário para avaliar a perna?",
+          "sources": [
+            "v5",
+            "v5b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "A ultrassonografia venosa com compressão é o exame inicial usual. O dímero D pode aumentar após uma cirurgia por outras razões.",
+          "sources": [
+            "v5",
+            "v5b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "v5",
+          "citation": "Defining the role of risk stratification and duplex ultrasound in the diagnosis of acute lower extremity deep vein thrombosis. PMID 35307609.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35307609/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "v5b",
+          "citation": "NICE NG158. Venous thromboembolic diseases.",
+          "url": "https://www.nice.org.uk/guidance/ng158/resources/venous-thromboembolic-diseases-diagnosis-management-and-thrombophilia-testing-pdf-66141847001797",
+          "accessed": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
