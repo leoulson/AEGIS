@@ -26,7 +26,7 @@ def distance(a, b):
     return sum(ImageStat.Stat(delta).mean) / 3
 
 
-def check(vm, reports):
+def check(vm, reports, serial):
     started = time.monotonic()
     monitor = launcher.Monitor(vm)
     print("QEMU", monitor.request("query-version"), flush=True)
@@ -41,6 +41,12 @@ def check(vm, reports):
             with Image.open(frame_path) as raw:
                 frame = raw.convert("RGB")
             frame.save(reports / "ultimo.png")
+            try:
+                emergency = b"You are in emergency mode" in serial.read_bytes()
+            except (FileNotFoundError, PermissionError):
+                emergency = False
+            if emergency:
+                raise RuntimeError("Linux entrou em modo de emergência")
             if predicate(frame):
                 frame.save(reports / f"{name}.png")
                 print(name, round(time.monotonic()-started, 1), "s", flush=True)
@@ -68,24 +74,29 @@ def main(root, reports):
     manifest = root / "SHA256SUMS"
     initrd = launcher.verify(root, hashlib.sha256(manifest.read_bytes()).hexdigest())
     tools = launcher.qemu_dir()
+    if (root / "perfil.qcow2").exists():
+        raise FileExistsError("Use uma base sem perfil para o teste de CI")
     launcher.profile(root, tools)
     args = launcher.command(tools, initrd) + [
         "-display", "none", "-qmp", "stdio", "-serial", "file:serial.log", "-snapshot"]
+    if (root / "serial.log").exists():
+        raise FileExistsError("serial.log")
     vm = subprocess.Popen(args, cwd=root, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     try:
-        check(vm, reports)
+        check(vm, reports, root / "serial.log")
     finally:
         if vm.poll() is None:
             vm.kill()
             vm.wait(timeout=30)
         log = root / "serial.log"
         if log.is_file():
-            shutil.copyfile(log, reports / "serial.log")
-            lines = log.read_text(errors="replace").splitlines()
+            shutil.move(log, reports / "serial.log")
+            lines = (reports / "serial.log").read_text(errors="replace").splitlines()
             for line in lines:
                 if "QEMU USB" in line:
                     print(line, flush=True)
             print("\n".join(lines[-10:]), flush=True)
+    (root / "perfil.qcow2").unlink()
 
 
 if __name__ == "__main__":

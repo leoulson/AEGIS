@@ -19,6 +19,8 @@ KERNEL_ARGS = (
     "earlycon=pl011,0x20201000 console=tty1 console=ttyAMA0,115200 "
     "root=/dev/mmcblk0p2 rootfstype=ext4 rootwait rw loglevel=7 panic=1 oops=panic "
     "systemd.show_status=yes systemd.mask=serial-getty@ttyAMA0.service "
+    # With TCG and a USB hub, udev may take over 90 s to enumerate the boot volume.
+    "systemd.default_device_timeout_sec=360s systemd.default_timeout_start_sec=360s "
     "dwc_otg.lpm_enable=0 dwc_otg.fiq_enable=0 dwc_otg.fiq_fsm_enable=0"
 )
 

@@ -51,7 +51,7 @@ jobs:
     name: Montar o EXE e iniciar o Linux no QEMU para Windows x64
     needs: disk
     runs-on: windows-2025
-    timeout-minutes: 25
+    timeout-minutes: 32
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,6 +93,8 @@ jobs:
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
           Remove-Item -LiteralPath dist/AEGIS-Lab/perfil.qcow2,dist/AEGIS-Lab/sessao.lock
+      - name: Confirmar o painel e testar Enter, F6 e Esc no convidado
+        run: python -X utf8 os/windows/boot.py dist/AEGIS-Lab windows-evidence
       - uses: actions/upload-artifact@v4
         with:
           name: AEGIS-Lab-Windows-0.5.0-alpha
@@ -100,8 +102,6 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
-      - name: Confirmar o painel e testar Enter, F6 e Esc no convidado
-        run: python -X utf8 os/windows/boot.py dist/AEGIS-Lab windows-evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:

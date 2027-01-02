@@ -75,6 +75,9 @@ class LauncherTests(TestCase):
     def test_only_virtual_devices(self):
         args = launcher.command(self.root, False)
         self.assertEqual(args[args.index("-nic")+1], "none")
+        params = args[args.index("-append")+1].split()
+        self.assertIn("systemd.default_device_timeout_sec=360s", params)
+        self.assertIn("systemd.default_timeout_start_sec=360s", params)
         self.assertEqual(args.count("-drive"), 1)
         self.assertEqual(args[args.index("-drive")+1], "file=perfil.qcow2,if=sd,format=qcow2")
         self.assertIn("usb-kbd,id=keyboard", args)
