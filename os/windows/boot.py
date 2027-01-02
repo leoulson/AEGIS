@@ -1,5 +1,7 @@
 """Boot the exported card on the Windows runner, exercising USB through QMP."""
+import base64
 import hashlib
+from io import BytesIO
 from pathlib import Path
 import shutil
 import subprocess
@@ -47,17 +49,28 @@ def check(vm, reports, serial):
                 emergency = False
             if emergency:
                 raise RuntimeError("Linux entrou em modo de emergência")
+            if name != "confirmacao":
+                print(name, "barra", confirm_bar(frame), "RGB",
+                      [round(x) for x in ImageStat.Stat(frame).mean], flush=True)
             if predicate(frame):
                 frame.save(reports / f"{name}.png")
                 print(name, round(time.monotonic()-started, 1), "s", flush=True)
                 return frame
+        # Preserve a reduced last frame in the log even if artifact upload fails.
+        sample = BytesIO()
+        frame.resize((400, 240)).save(sample, format="JPEG", quality=75)
+        print("Último quadro", base64.b64encode(sample.getvalue()).decode(), flush=True)
         raise TimeoutError(name)
 
-    until("confirmacao", confirm_bar, 870)
+    until("confirmacao", confirm_bar, 1150)
+    # Wait for the kiosk to finish mapping the window and accepting input.
+    time.sleep(6)
     monitor.key("ret")
     home = until("biblioteca", lambda f: not confirm_bar(f) and ImageStat.Stat(f).mean[0] > 110, 28)
+    time.sleep(2)
     monitor.key("f6")
     exam = until("simulado", lambda f: distance(home, f) > 7, 55)
+    time.sleep(2)
     monitor.key("esc")
     until("retorno", lambda f: distance(home, f) < distance(exam, f) and distance(home, f) < 6, 55)
     monitor.request("quit")
@@ -93,7 +106,7 @@ def main(root, reports):
             shutil.move(log, reports / "serial.log")
             lines = (reports / "serial.log").read_text(errors="replace").splitlines()
             for line in lines:
-                if "QEMU USB" in line:
+                if "QEMU USB" in line or "input:" in line or "Failed to start" in line:
                     print(line, flush=True)
             print("\n".join(lines[-10:]), flush=True)
     (root / "perfil.qcow2").unlink()

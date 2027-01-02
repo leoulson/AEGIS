@@ -20,6 +20,8 @@ KERNEL_ARGS = (
     "root=/dev/mmcblk0p2 rootfstype=ext4 rootwait rw loglevel=7 panic=1 oops=panic "
     "systemd.show_status=yes systemd.mask=serial-getty@ttyAMA0.service "
     # With TCG and a USB hub, udev may take over 90 s to enumerate the boot volume.
+    # This image already has the locked, preconfigured aegis kiosk account.
+    "systemd.mask=userconfig.service "
     "systemd.default_device_timeout_sec=360s systemd.default_timeout_start_sec=360s "
     "dwc_otg.lpm_enable=0 dwc_otg.fiq_enable=0 dwc_otg.fiq_fsm_enable=0"
 )
@@ -159,7 +161,7 @@ class Monitor:
         return self.wait_for("return")
 
     def key(self, code):
-        self.request("send-key", keys=[dict(type="qcode", data=code)])
+        self.request("send-key", keys=[dict(type="qcode", data=code)], **{"hold-time": 250})
 
 
 def verify_usb(monitor):
