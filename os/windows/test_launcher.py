@@ -4,6 +4,7 @@ from pathlib import Path
 import struct
 from tempfile import TemporaryDirectory
 from unittest import TestCase, main
+from unittest.mock import Mock
 
 import launcher
 
@@ -60,13 +61,24 @@ class LauncherTests(TestCase):
             with self.assertRaises(ValueError):
                 launcher.profile(self.root, self.root)
 
+    def test_qmp_checks_both_devices(self):
+        monitor = Mock()
+        monitor.request.side_effect = [True, True]
+        launcher.verify_usb(monitor)
+        self.assertEqual([c.kwargs["path"] for c in monitor.request.call_args_list],
+                         ["/machine/peripheral/keyboard", "/machine/peripheral/pointer"])
+        for responses in ([False], [True, False], [True, "false"]):
+            monitor.request.side_effect = responses
+            with self.assertRaises(ValueError):
+                launcher.verify_usb(monitor)
+
     def test_only_virtual_devices(self):
         args = launcher.command(self.root, False)
         self.assertEqual(args[args.index("-nic")+1], "none")
         self.assertEqual(args.count("-drive"), 1)
         self.assertEqual(args[args.index("-drive")+1], "file=perfil.qcow2,if=sd,format=qcow2")
-        self.assertIn("usb-kbd", args)
-        self.assertIn("usb-tablet", args)
+        self.assertIn("usb-kbd,id=keyboard", args)
+        self.assertIn("usb-tablet,id=pointer", args)
         self.assertNotIn("-initrd", args)
         self.assertIn("-initrd", launcher.command(self.root, True))
 

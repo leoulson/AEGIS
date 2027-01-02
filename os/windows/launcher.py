@@ -2,6 +2,9 @@
 from contextlib import contextmanager
 import ctypes
 import hashlib
+from threading import Thread
+from queue import Empty, Queue
+import json
 import os
 from pathlib import Path
 import re
@@ -99,7 +102,7 @@ def command(tools, initramfs):
             "-accel", "tcg", "-m", "512M", "-kernel", "kernel.img", "-dtb", "bplus.dtb",
             "-append", KERNEL_ARGS, "-nic", "none", "-no-reboot",
             "-drive", "file=perfil.qcow2,if=sd,format=qcow2",
-            "-device", "usb-hub", "-device", "usb-kbd", "-device", "usb-tablet"]
+            "-device", "usb-hub", "-device", "usb-kbd,id=keyboard", "-device", "usb-tablet,id=pointer"]
     if initramfs:
         args += ["-initrd", "initramfs"]
     return args
@@ -119,6 +122,65 @@ def exclusive(root):
         except OSError as e:
             raise ValueError("Já existe uma sessão nesta pasta.") from e
         yield
+
+
+class Monitor:
+    def __init__(self, process):
+        self.process = process
+        self.lines = Queue()
+        def receive():
+            for line in process.stdout:
+                self.lines.put(line)
+            self.lines.put(None)
+        Thread(target=receive, daemon=True).start()
+        self.wait_for("QMP")
+        self.request("qmp_capabilities")
+
+    def wait_for(self, field):
+        while True:
+            try:
+                line = self.lines.get(timeout=60)
+            except Empty as error:
+                raise ValueError("O QEMU não respondeu ao monitor.") from error
+            if line is None:
+                raise ValueError("O QEMU encerrou o monitor.")
+            result = json.loads(line)
+            if "error" in result:
+                raise ValueError(result)
+            if field in result:
+                return result[field]
+
+    def request(self, name, **params):
+        msg = {"execute": name, "arguments": params}
+        self.process.stdin.write((json.dumps(msg) + "\n").encode("ascii"))
+        self.process.stdin.flush()
+        return self.wait_for("return")
+
+    def key(self, code):
+        self.request("send-key", keys=[dict(type="qcode", data=code)])
+
+
+def verify_usb(monitor):
+    for name in ("keyboard", "pointer"):
+        if monitor.request("qom-get", path="/machine/peripheral/" + name,
+                           property="realized") is not True:
+            raise ValueError(f"Dispositivo USB inativo: {name}")
+
+
+def check_devices(args, root):
+    # Query actual device state, independent of HMP presentation and locale.
+    with subprocess.Popen(args + ["-S", "-display", "none", "-qmp", "stdio",
+                                  "-serial", "null", "-snapshot"], cwd=root,
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as vm:
+        try:
+            monitor = Monitor(vm)
+            verify_usb(monitor)
+            monitor.request("quit")
+            if vm.wait(timeout=30):
+                raise ValueError("O QEMU encerrou com erro.")
+        finally:
+            if vm.poll() is None:
+                vm.kill()
 
 
 def main():
@@ -142,12 +204,7 @@ def main():
         if not display:
             raise ValueError("O QEMU instalado precisa de vídeo GTK ou SDL.")
         if sys.argv[1:]:
-            check = subprocess.run(args + ["-S", "-display", "none", "-monitor", "stdio",
-                                           "-serial", "null", "-snapshot"],
-                                   input=b"info usb\nquit\n", stdout=subprocess.PIPE, timeout=90,
-                                   cwd=root, check=True)
-            if b"Keyboard" not in check.stdout or b"Tablet" not in check.stdout:
-                raise ValueError("Teclado ou ponteiro USB indisponível.")
+            check_devices(args, root)
             print(f"Disco, CPU virtual em pausa, vídeo {display} e dispositivos USB verificados.")
             return
         print("A primeira abertura pode levar vários minutos. Ao ver a biblioteca, pressione Enter.")

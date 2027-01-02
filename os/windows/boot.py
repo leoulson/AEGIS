@@ -1,50 +1,14 @@
 """Boot the exported card on the Windows runner, exercising USB through QMP."""
 import hashlib
-import json
 from pathlib import Path
-from queue import Queue
 import shutil
 import subprocess
 import sys
-from threading import Thread
 import time
 
 from PIL import Image, ImageChops, ImageStat
 
 import launcher
-
-
-class Monitor:
-    def __init__(self, process):
-        self.process = process
-        self.lines = Queue()
-        def receive():
-            for line in process.stdout:
-                self.lines.put(line)
-            self.lines.put(None)
-        Thread(target=receive, daemon=True).start()
-        self.wait_for("QMP")
-        self.request("qmp_capabilities")
-
-    def wait_for(self, field):
-        while True:
-            line = self.lines.get(timeout=60)
-            if line is None:
-                raise RuntimeError("QEMU exited")
-            result = json.loads(line)
-            if "error" in result:
-                raise RuntimeError(result)
-            if field in result:
-                return result[field]
-
-    def request(self, name, **params):
-        msg = {"execute": name, "arguments": params}
-        self.process.stdin.write((json.dumps(msg) + "\n").encode("ascii"))
-        self.process.stdin.flush()
-        return self.wait_for("return")
-
-    def key(self, code):
-        self.request("send-key", keys=[dict(type="qcode", data=code)])
 
 
 def confirm_bar(frame):
@@ -64,7 +28,7 @@ def distance(a, b):
 
 def check(vm, reports):
     started = time.monotonic()
-    monitor = Monitor(vm)
+    monitor = launcher.Monitor(vm)
     print("QEMU", monitor.request("query-version"), flush=True)
     print("Ponteiro", monitor.request("query-mice"), flush=True)
     frame_path = reports / "frame.ppm"

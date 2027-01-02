@@ -11,14 +11,28 @@ on:
     branches: [codex/aegis-os-0.5.0-alpha]
 permissions:
   contents: read
+  actions: read
   id-token: write
   attestations: write
   artifact-metadata: write
 concurrency:
-  group: image-${{ github.ref }}
+  group: image-${{ github.ref }}-${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[lab-windows]') && 'windows' || 'os' }}
   cancel-in-progress: true
 jobs:
+  # A Windows-only change may replay the exact alpha image without
+  # cancelling the independent four-hour test on its original commit.
+  windows-replay:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[lab-windows]')
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/aegis-windows.yml
+    with:
+      source_run: '53247836047'
+      image_sha: '8034fb05c05e8fa1580c7897dc0f293ddeddf6d8016fee818d3dc04e7982091f'
+      image_name: AEGIS-OS-0.5.0-alpha-Pi1Bplus-armhf
   image:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[lab-windows]')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     outputs:
@@ -79,7 +93,7 @@ jobs:
   repeat:
     name: ARMv6 · partida ${{ matrix.boot }} de 30
     needs: image
-    if: inputs.boots == '30' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[lab-30]'))
+    if: needs.image.result == 'success' && (inputs.boots == '30' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[lab-30]')))
     strategy:
       max-parallel: 6
       fail-fast: false
@@ -122,6 +136,7 @@ jobs:
     needs: image
     permissions:
       contents: read
+      actions: read
     uses: ./.github/workflows/aegis-windows.yml
     with:
       image_sha: ${{ needs.image.outputs.image_sha }}
@@ -129,7 +144,7 @@ jobs:
   endurance:
     name: Quatro horas sem rede em ARMv6
     needs: image
-    if: inputs.boots == '30' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[lab-30]'))
+    if: needs.image.result == 'success' && (inputs.boots == '30' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[lab-30]')))
     permissions:
       contents: read
     runs-on: ubuntu-24.04

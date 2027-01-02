@@ -2,6 +2,9 @@ name: AEGIS Lab para Windows x64
 on:
   workflow_call:
     inputs:
+      source_run:
+        type: string
+        default: ''
       image_sha:
         required: true
         type: string
@@ -12,6 +15,9 @@ permissions:
   contents: read
 jobs:
   disk:
+    permissions:
+      actions: read
+      contents: read
     name: Preparar cartão virtual sem modificar a imagem publicada
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -21,6 +27,8 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run || github.run_id }}
           name: ${{ inputs.image_name }}
           path: dist
       - name: Conferir a imagem e gerar o disco QCOW2
