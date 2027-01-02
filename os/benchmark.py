@@ -16,7 +16,7 @@ def worker(directory):
     with TemporaryDirectory() as tmp:
         p = Path(tmp)/"test.db"
         total = library.prepare(p, bundled=library.BUNDLED)
-        assert total in (63, 83, 103, 123)
+        assert total in (63, 83, 103, 123, 153)
         for key in ["offline", "welcome", "pediatria.bronquiolite"]:
             study.change(p, dict(action='open', id=key))
         library.favorite(p,"welcome",True)

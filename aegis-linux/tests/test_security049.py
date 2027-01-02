@@ -1,4 +1,4 @@
-"""Exercise the 0.4.9 update and recovery boundaries in temporary directories."""
+"""Exercise the 0.5.0-alpha update and recovery boundaries in temporary directories."""
 from hashlib import sha256
 import json
 import os
@@ -248,22 +248,22 @@ class Recovery049(Sandbox):
         recovery.arm(target, previous, previous)
         marker = target / "first-start.json"
         raw = marker.read_text()
-        self.assertEqual(recovery.trial_source(target, "0.4.9"), previous)
+        self.assertEqual(recovery.trial_source(target, "0.5.0-alpha"), previous)
         for bad in ('{"previous":"extra",' + raw[1:], '{"extra":1,' + raw[1:],
                     raw.replace(previous.name, "../" + previous.name),
                     raw.replace(json.dumps(previous.name), "42"), " " * (updates.CHUNK + 1) + raw):
             marker.write_text(bad)
             with self.assertRaises(ValueError):
-                recovery.trial_source(target, "0.4.9")
+                recovery.trial_source(target, "0.5.0-alpha")
         marker.write_text(raw)
         manifest_path.write_bytes(b"{} ")
         with self.assertRaises(ValueError):
-            recovery.trial_source(target, "0.4.9")
+            recovery.trial_source(target, "0.5.0-alpha")
         manifest_path.write_bytes(b"{}")
         for path in (manifest_path, marker):
             saved = path.rename(self.root / path.name)
             path.symlink_to(saved)
             with self.assertRaises(ValueError):
-                recovery.trial_source(target, "0.4.9")
+                recovery.trial_source(target, "0.5.0-alpha")
             path.unlink()
             saved.rename(path)

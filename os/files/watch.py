@@ -17,6 +17,7 @@ X = ["startx", "/usr/local/lib/aegis/session", "--", ":0", "vt1", "-keeptty",
 RUNTIME = Path("/run/aegis-log")
 TAIL_LIMIT = 32 * 1024
 LEAN_THRESHOLD_MIB = 220
+VIDEO_REVISION = "050-alpha"
 
 
 def record(stage):
@@ -129,7 +130,10 @@ def monitor(task, marker, native, timeout, confirmation, stall, tail, ask=False)
             stop(task)
             print("Retorno ao menu ·", reason, "· última etapa", last or "STARTX")
             return 1
-        collect(task.stdout, tail, .2)
+        # Poll quickly while the display is coming up. During a confirmed
+        # session GTK pulses every three seconds, so five polls/s are wasteful.
+        interval = min(1.0, stall / 4) if last == "READY" else .2
+        collect(task.stdout, tail, min(interval, deadline - now))
     ok = task.returncode == 0 and last == "READY"
     # The native view creates its first pulse in accept(), after the user
     # confirms the rendered window. READY alone can also come from the updater.
@@ -143,21 +147,25 @@ def monitor(task, marker, native, timeout, confirmation, stall, tail, ask=False)
     return 0 if ok else 1
 
 
+def sync_folder(folder):
+    fd = os.open(folder, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
 def start_attempt(pending):
     """Count incomplete starts, including loss of power. Cap at two for recovery."""
-    count = 2 if pending.exists() else 1
     temp = pending.with_suffix(".new")
+    count = 2 if pending.exists() or temp.exists() else 1
     temp.unlink(missing_ok=True)
     with temp.open("x") as handle:
         handle.write(str(count) + "\n")
         handle.flush()
         os.fsync(handle.fileno())
     temp.replace(pending)
-    fd = os.open(pending.parent, os.O_RDONLY | os.O_DIRECTORY)
-    try:
-        os.fsync(fd)
-    finally:
-        os.close(fd)
+    sync_folder(pending.parent)
 
 
 def video_config(dev=Path("/dev")):
@@ -178,13 +186,14 @@ def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
     pending = folder/"video-pending"
     # A classic session or an older marker cannot vouch for the new interface.
     profile = "classic" if classic else "lean" if lean else "safe" if safe else mode
-    confirmed = folder/f"{profile}-049-ok"
-    if pending.exists():
+    confirmed = folder/f"{profile}-{VIDEO_REVISION}-ok"
+    interrupted = pending.exists() or pending.with_suffix(".new").exists()
+    if interrupted:
         # Interrupted power can bypass the failure cleanup. A later successful
         # classic trial must not silently re-enable the interrupted panel.
         for name in ("safe", "native", "lean"):
-            (folder/f"{name}-049-ok").unlink(missing_ok=True)
-    ask = native and (classic or pending.exists() or not confirmed.exists())
+            (folder/f"{name}-{VIDEO_REVISION}-ok").unlink(missing_ok=True)
+    ask = native and (classic or interrupted or not confirmed.is_file())
     start_attempt(pending)
     label = "modo leve" if lean else "interface clássica" if classic else "interface nova" if native else mode
     if auto_arm and lean:
@@ -201,6 +210,9 @@ def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
                    AEGIS_LEAN=str(int(lean)), PYTHONDONTWRITEBYTECODE="1",
                    AEGIS_STAGE=str(marker), AEGIS_WATCH=str(int(native)), AEGIS_CONFIRM=str(int(ask)),
                    AEGIS_SECONDS=str(confirmation), AEGIS_CLASSIC=str(int(classic)))
+        if lean:
+            # Bound glibc arenas in the low-memory X/GTK process tree.
+            env["MALLOC_ARENA_MAX"] = "1"
         tail = bytearray()
         try:
             task = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
@@ -220,6 +232,9 @@ def supervise(mode, command=X, timeout=120, confirmation=45, stall=30):
         if native and ask:
             confirmed.touch()
         pending.unlink(missing_ok=True)
+        # Persist the transition too, so a clean shutdown cannot leave a
+        # stale pending flag after an immediate power-off.
+        sync_folder(folder)
     else:
         confirmed.unlink(missing_ok=True)
         if b"no screens found" in tail.lower() or b"no devices detected" in tail.lower():

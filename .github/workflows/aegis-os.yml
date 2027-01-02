@@ -5,20 +5,34 @@ on:
       boots:
         description: Partidas em cópias independentes da mesma imagem ARMv6
         type: choice
-        options: ['1', '10']
+        options: ['1', '30']
         default: '1'
   push:
-    branches: [codex/aegis-os-0.4.9]
+    branches: [codex/aegis-os-0.5.0-alpha]
 permissions:
   contents: read
+  actions: read
   id-token: write
   attestations: write
   artifact-metadata: write
 concurrency:
-  group: image-${{ github.ref }}
+  group: image-${{ github.ref }}-${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[lab-windows]') && 'windows' || 'os' }}
   cancel-in-progress: true
 jobs:
+  # A Windows-only change may replay the exact alpha image without
+  # cancelling the independent four-hour test on its original commit.
+  windows-replay:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[lab-windows]')
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/aegis-windows.yml
+    with:
+      source_run: '53247836047'
+      image_sha: '8034fb05c05e8fa1580c7897dc0f293ddeddf6d8016fee818d3dc04e7982091f'
+      image_name: AEGIS-OS-0.5.0-alpha-Pi1Bplus-armhf
   image:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[lab-windows]')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     outputs:
@@ -49,19 +63,19 @@ jobs:
         id: digest
         run: |
           cd dist
-          sha256sum -c AEGIS-OS-0.4.9-Pi1Bplus-armhf.img.xz.sha256
-          echo "sha=$(sha256sum AEGIS-OS-0.4.9-Pi1Bplus-armhf.img.xz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          sha256sum -c AEGIS-OS-0.5.0-alpha-Pi1Bplus-armhf.img.xz.sha256
+          echo "sha=$(sha256sum AEGIS-OS-0.5.0-alpha-Pi1Bplus-armhf.img.xz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Atestar imagem, aplicativo e manifesto do mesmo código
         if: github.repository == 'leoulson/AEGIS' && github.event_name == 'push'
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-path: |
-            dist/AEGIS-OS-0.4.9-Pi1Bplus-armhf.img.xz
+            dist/AEGIS-OS-0.5.0-alpha-Pi1Bplus-armhf.img.xz
             downloads/AEGIS-Linux-atualizado.zip
             downloads/update.json
       - uses: actions/upload-artifact@v4
         with:
-          name: AEGIS-OS-0.4.9-Pi1Bplus-armhf
+          name: AEGIS-OS-0.5.0-alpha-Pi1Bplus-armhf
           path: dist/
           if-no-files-found: error
           compression-level: 0
@@ -69,33 +83,33 @@ jobs:
       - name: Iniciar a cópia do AEGIS OS no laboratório ARMv6
         run: |
           sudo apt-get install --no-install-recommends -y qemu-system-arm device-tree-compiler python3-pil
-          bash os/emulation/run.sh dist/AEGIS-OS-0.4.9-Pi1Bplus-armhf.img.xz 0.4.9 123 full
+          bash os/emulation/run.sh dist/AEGIS-OS-0.5.0-alpha-Pi1Bplus-armhf.img.xz 0.5.0-alpha 153 full
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: AEGIS-OS-0.4.9-serial
+          name: AEGIS-OS-0.5.0-alpha-serial
           path: reports/
           retention-days: 14
   repeat:
-    name: ARMv6 · partida ${{ matrix.boot }} de 10
+    name: ARMv6 · partida ${{ matrix.boot }} de 30
     needs: image
-    if: inputs.boots == '10' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[lab-10]'))
+    if: needs.image.result == 'success' && (inputs.boots == '30' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[lab-30]')))
     strategy:
-      max-parallel: 4
+      max-parallel: 6
       fail-fast: false
       matrix:
-        boot: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+        boot: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
     permissions:
       contents: read
     runs-on: ubuntu-24.04
-    timeout-minutes: 34
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: AEGIS-OS-0.4.9-Pi1Bplus-armhf
+          name: AEGIS-OS-0.5.0-alpha-Pi1Bplus-armhf
           path: dist
       - name: Conferir a imagem da primeira partida e executar o laboratório
         env:
@@ -103,21 +117,64 @@ jobs:
           CYCLE: ${{ matrix.boot }}
         run: |
           set -euo pipefail
-          image=dist/AEGIS-OS-0.4.9-Pi1Bplus-armhf.img.xz
+          image=dist/AEGIS-OS-0.5.0-alpha-Pi1Bplus-armhf.img.xz
           test "$(sha256sum "$image" | cut -d' ' -f1)" = "$IMAGE_SHA"
           sudo apt-get update -qq
           sudo apt-get install --no-install-recommends -y qemu-system-arm device-tree-compiler python3-pil
           mode=standard
-          if [[ $CYCLE == 10 ]]; then mode=power; fi
-          bash os/emulation/run.sh "$image" 0.4.9 123 "$mode"
+          if (( CYCLE <= 5 )); then mode=full; fi
+          if (( CYCLE >= 21 )); then mode=power; fi
+          if (( CYCLE % 2 == 0 )); then export AEGIS_MEMORY=256; fi
+          bash os/emulation/run.sh "$image" 0.5.0-alpha 153 "$mode"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: AEGIS-OS-0.4.9-serial-${{ matrix.boot }}
+          name: AEGIS-OS-0.5.0-alpha-serial-${{ matrix.boot }}
+          path: reports/
+          retention-days: 14
+  windows:
+    needs: image
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/aegis-windows.yml
+    with:
+      image_sha: ${{ needs.image.outputs.image_sha }}
+      image_name: AEGIS-OS-0.5.0-alpha-Pi1Bplus-armhf
+  endurance:
+    name: Quatro horas sem rede em ARMv6
+    needs: image
+    if: needs.image.result == 'success' && (inputs.boots == '30' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[lab-30]')))
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 305
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: AEGIS-OS-0.5.0-alpha-Pi1Bplus-armhf
+          path: dist
+      - name: Verificar progresso, busca, memória e resposta do GTK
+        env:
+          IMAGE_SHA: ${{ needs.image.outputs.image_sha }}
+        run: |
+          set -euo pipefail
+          image=dist/AEGIS-OS-0.5.0-alpha-Pi1Bplus-armhf.img.xz
+          test "$(sha256sum "$image" | cut -d' ' -f1)" = "$IMAGE_SHA"
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y qemu-system-arm device-tree-compiler python3-pil
+          bash os/emulation/run.sh "$image" 0.5.0-alpha 153 soak
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AEGIS-OS-0.5.0-alpha-endurance
           path: reports/
           retention-days: 14
   results:
-    name: Consolidar as dez partidas
+    name: Consolidar as 30 partidas
     needs: [image, repeat]
     if: always() && needs.image.result == 'success' && needs.repeat.result != 'skipped'
     permissions:
@@ -130,7 +187,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          pattern: AEGIS-OS-0.4.9-serial*
+          pattern: AEGIS-OS-0.5.0-alpha-serial*
           path: cycles
       - name: Conferir relatórios e apresentar os resultados reais
         env:

@@ -1,5 +1,5 @@
 #!/bin/bash
-# The legacy profiles remain headless observers. Only 0.4.9 drives XTEST.
+# The legacy profiles remain headless observers. Only 0.5.0-alpha drives XTEST.
 set -eu
 echo "AEGIS-LAB START $(uname -m) $(uname -r)"
 trap 'echo "AEGIS-LAB FAIL line $LINENO"' ERR
@@ -24,8 +24,8 @@ fi
 probe_pid=$!
 paint=0
 exam=0
-for i in $(seq 1 260); do
-    if [[ $1 == 0.4.9 ]]; then
+for i in $(seq 1 450); do
+    if [[ $1 == 0.5.0-alpha ]]; then
         if [[ -r $lab/events ]]; then
             if [[ $paint == 0 ]] && grep -qx FRAME "$lab/events"; then
                 echo 'AEGIS-LAB FRAME'
@@ -57,11 +57,13 @@ status=0
 wait "$probe_pid" || status=$?
 cat "$HOME/lab-probe.txt"
 test "$status" = 0
-if [[ $1 == 0.4.9 ]]; then
+if [[ $1 == 0.5.0-alpha ]]; then
     grep -q ' READY ' "$log"
     grep -qx 'KEYBOARD PASS' "$lab/events"
     if [[ $mode == full ]]; then
         /usr/bin/python3 -I -B -u /usr/local/lib/aegis/upgrade.py /usr/local/share/aegis-lab
+    elif [[ $mode == soak ]]; then
+        /usr/bin/python3 -I -B -u /usr/local/lib/aegis/soak.py
     elif [[ $mode == power ]]; then
         test -f "$HOME/.local/state/aegis/video-pending"
         touch "$lab/restart"

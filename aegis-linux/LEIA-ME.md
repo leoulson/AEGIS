@@ -2,9 +2,15 @@
 
 Execute os comandos na raiz do repositório ou do ZIP extraído, mantendo juntas as pastas `aegis`, `aegis-linux` e `content`. Use Raspberry Pi OS de 32 bits com sessão gráfica, Python 3.9+ com SQLite e GTK 3. Use seu usuário comum. A operação diária dispensa internet. Os links para as fontes externas da calculadora exigem conexão.
 
+## Testar a 0.5.0-alpha
+
+O atualizador da 0.4.9 aceita somente identificadores numéricos. A alpha está separada do canal de distribuição. Para testar sem trocar a instalação, use outra conta Linux e execute `python3 aegis-linux/aegis.py` na pasta extraída. A pasta extraída pode compartilhar o banco com a instalação da mesma conta. Faça backup antes de migrar.
+
+Em uma cópia descartável da instalação anterior, com o aplicativo fechado, execute `python3 aegis-linux/aegis.py --upgrade` a partir da nova pasta. Essa operação troca o aplicativo instalado e mantém a cópia anterior. Em instalações que exigem mídia assinada, mantenha a política vigente e aguarde uma versão numérica assinada.
+
 ## GTK leve para ARMv6
 
-No Raspberry Pi 1 Model B+, o AEGIS OS 0.4.9 usa o GTK 3 nativo. O lançador atual do pacote Linux também seleciona essa interface automaticamente em ARMv6. Para testar em uma sessão gráfica Linux com python3-gi e gir1.2-gtk-3.0, execute `AEGIS_VIEW=native /usr/bin/python3 aegis-linux/aegis.py`. O campo de pesquisa usa Ctrl+K, F2 abre a calculadora e F10 fecha a janela. A idade na calculadora leve é sempre informada em meses. A opção 9 da imagem permite gerenciar redes. Abra a central nativa com **Alt+S** e a rede com **Alt+W**. A versão para PC mantém sua própria central na interface completa. Formas de inicialização, recuperação e acesso aos registros constam no [guia da imagem](https://github.com/leoulson/AEGIS/blob/main/os/README.md).
+No Raspberry Pi 1 Model B+, o AEGIS OS 0.5.0-alpha usa o GTK 3 nativo. O lançador atual do pacote Linux também seleciona essa interface automaticamente em ARMv6. Para testar em uma sessão gráfica Linux com python3-gi e gir1.2-gtk-3.0, execute `AEGIS_VIEW=native /usr/bin/python3 aegis-linux/aegis.py`. O campo de pesquisa usa Ctrl+K, F2 abre a calculadora e F10 fecha a janela. A idade na calculadora leve é sempre informada em meses. A opção 9 da imagem permite gerenciar redes. Abra a central nativa com **Alt+S** e a rede com **Alt+W**. A versão para PC mantém sua própria central na interface completa. Formas de inicialização, recuperação e acesso aos registros constam no [guia da imagem](https://github.com/leoulson/AEGIS/blob/main/os/README.md).
 
 No painel nativo, **F9** mostra o menu de especialidades. Use **Ctrl+K** para buscar no acervo inteiro, **Ctrl+T** para alternar entre tema claro e escuro e **Ctrl++ / Ctrl+−** para ajustar o texto da leitura. O histórico já existente é compartilhado com a edição completa. A preferência visual é local. O estado da rede indica somente o enlace local.
 
@@ -12,7 +18,7 @@ Para abrir a lista clássica em uma sessão gráfica, execute `AEGIS_CLASSIC=1 A
 
 ### Simulados e caderno
 
-Abra **Simulados** (**F6** no painel nativo), escolha a área, o número máximo de questões e, se desejar, **Só o caderno de erros**. O relógio mede a duração sem impor um prazo. O banco inclui 100 questões. Uma área pode ter menos questões do que o limite escolhido. Ao concluir, confira a opção esperada e o comentário de cada alternativa. A lista guarda os últimos 20 resultados no banco local.
+Abra **Simulados** (**F6** no painel nativo), escolha a área, o número máximo de questões e, se desejar, **Só o caderno de erros**. O relógio mede a duração sem impor um prazo. O banco inclui 200 questões. As duas questões de uma mesma ficha têm correções independentes. Se ambas forem erradas no mesmo simulado, um único flashcard entra na revisão. Uma área pode ter menos questões do que o limite escolhido. Ao concluir, confira a opção esperada e o comentário de cada alternativa. A lista guarda os últimos 20 resultados no banco local.
 
 Questões erradas ou em branco entram no caderno de erros e recebem a avaliação **Errei** nos flashcards. Acertar a questão em outra tentativa a retira do caderno de erros. O acerto no simulado não altera o intervalo do flashcard. Se o conteúdo de uma ficha mudar, o AEGIS oculta a questão antiga até receber uma edição compatível.
 
@@ -20,13 +26,15 @@ Em **Meu caderno**, escolha a ficha, digite um trecho em destaque e escreva a an
 
 ### Desempenho e avisos
 
-Use **F8** no painel GTK ou **Desempenho e avisos** na interface completa. Alterne entre **7 dias** e **30 dias**. A agenda de sete dias inclui os cartões vencidos em hoje. A meta vem de **Meu caderno**. Para praticar, escolha **Treinar pontos fracos**. O treino usa até três áreas com erros, em ordem de menor percentual de acertos.
+Use **F8** no painel GTK ou **Desempenho e avisos** na interface completa. Alterne entre **7 dias** e **30 dias**. A agenda inclui os cartões vencidos na contagem de hoje. A meta vem de **Meu caderno**. Para praticar, escolha **Treinar pontos fracos**. O treino usa até três áreas com erros, em ordem de menor percentual de acertos.
+
+O **Plano de hoje** sugere até três fichas. Para cartões vencidos, o programa ordena o atraso em relação ao intervalo da revisão, somado à proporção de erros anteriores. Em seguida sugere novas leituras em áreas de dificuldade. Essa ordem é uma estimativa de prioridade, sem probabilidade individual calibrada. O resumo compara as revisões dos últimos sete dias com as dos sete anteriores. Em **Preferências**, os atalhos também podem abrir os simulados, os cálculos e o painel.
 
 O tempo de leitura é estimado, limitado a 30 minutos por sessão de leitura. A preferência de histórico também controla a gravação desse tempo e das últimas 12 buscas. Desativá-la apaga os termos guardados. A busca ainda pode sugerir títulos do catálogo. Os totais de leitura e de simulados começam na 0.4.9, sem reconstruir tentativas antigas. Os resultados detalhados recentes continuam limitados a 20. **Exportar CSV** cria um arquivo ao lado do banco, com os últimos 30 dias e os totais acumulados, sem termos de pesquisa ou anotações.
 
 ### Ferramentas de cálculo
 
-Abra **Cálculos clínicos** (**F7** no painel nativo) e selecione IMC, superfície corporal, CKD-EPI, Cockcroft-Gault, Glasgow, CURB-65, CHA₂DS₂-VASc, Wells para TEP, HAS-BLED, qSOFA, ânion gap sem potássio ou conversão de unidades. Leia a população de referência e as restrições de cada exercício. Preencha todos os campos com dados fictícios. Não use os resultados para orientar cuidados. Os valores destes exercícios não são gravados no caderno.
+Abra **Cálculos clínicos** (**F7** no painel nativo) e selecione IMC, superfície corporal, CKD-EPI, Cockcroft-Gault, Glasgow, CURB-65, CHA₂DS₂-VASc, Wells para TEP, HAS-BLED, qSOFA, ânion gap sem potássio, pressão arterial média, pressão de pulso, índice de choque, débito cardíaco, índice cardíaco, relação cintura-estatura ou conversão de unidades. Leia a população de referência e as restrições de cada exercício. Preencha todos os campos com dados fictícios. Não use os resultados para orientar cuidados. Os valores destes exercícios não são gravados no caderno.
 
 ### Revisão espaçada
 
@@ -149,7 +157,7 @@ Até a 0.3.7, iniciar pela pasta extraída desativava a atualização. Para inst
 python3 aegis-linux/aegis.py
 ```
 
-Pressione **Alt+U** e confirme que o painel mostra **Pasta extraída v0.4.9**. Use **Instalar v0.4.9 no Linux → Confirmar e reabrir**. A instalação da cópia local funciona sem internet e preserva a pasta de origem. Caso a janela não feche sozinha, use **Alt+F4**. Na reabertura, confira **Instalada v0.4.9**. Se o painel já identificar uma instalação igual ou mais recente, abra-a pelo menu do Linux. Em sistemas com chave pública provisionada, use uma atualização assinada.
+Pressione **Alt+U** e confirme que o painel mostra **Pasta extraída v0.5.0-alpha**. Use **Instalar v0.5.0-alpha no Linux → Confirmar e reabrir**. A instalação da cópia local funciona sem internet e preserva a pasta de origem. Caso a janela não feche sozinha, use **Alt+F4**. Na reabertura, confira **Instalada v0.5.0-alpha**. Se o painel já identificar uma instalação igual ou mais recente, abra-a pelo menu do Linux. Em sistemas com chave pública provisionada, use uma atualização assinada.
 
 ### Ensaio da 0.3.9 na interface completa
 

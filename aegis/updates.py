@@ -182,9 +182,10 @@ def fetch(name, limit, progress=None):
 
 
 def version(value):
-    if not isinstance(value, str) or not re.fullmatch(r"(0|[1-9]\d{0,5})(\.(0|[1-9]\d{0,5})){2}", value, re.ASCII):
+    if not isinstance(value, str) or not re.fullmatch(r"(0|[1-9]\d{0,5})(\.(0|[1-9]\d{0,5})){2}(?:-alpha)?", value, re.ASCII):
         raise ValueError("Versão inválida.")
-    return tuple(map(int, value.split(".")))
+    base, _, suffix = value.partition("-")
+    return (*map(int, base.split(".")), int(not suffix))
 
 
 def unique_fields(pairs):
@@ -225,7 +226,7 @@ def members(archive):
 
 
 def check_version(raw, release):
-    declared = re.findall(rb"""^__version__\s*=\s*['"]([0-9.]+)['"]\s*$""", raw, re.M)
+    declared = re.findall(rb"""^__version__\s*=\s*['"]([0-9.]+(?:-alpha)?)['"]\s*$""", raw, re.M)
     if declared != [release.encode("ascii")]:
         raise ValueError("A versão do aplicativo diverge do manifesto.")
 

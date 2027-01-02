@@ -1,0 +1,942 @@
+{
+  "format": "aegis.cards.v1",
+  "package": "aegis.anestesiologia",
+  "version": 1,
+  "cards": [
+    {
+      "id": "anestesiologia.viaaerea",
+      "title": "Via aérea difícil · informação que muda o planejamento",
+      "version": 1,
+      "category": "Anestesiologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "História anestésica",
+          "body": "Um relato de dificuldade de intubação em cirurgia anterior deve ser esclarecido antes de outro procedimento, mesmo quando a pessoa se sente bem.",
+          "sources": [
+            "a1",
+            "a1b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Mais de um problema"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Avaliação combinada"
+            },
+            {
+              "target": "manejo",
+              "label": "Plano da equipe"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Mais de um problema",
+          "body": "Ventilar por máscara, visualizar a laringe e posicionar um tubo são tarefas diferentes. Uma dificuldade pode ocorrer sem as demais.",
+          "sources": [
+            "a1",
+            "a1b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Entrevista dirigida",
+          "body": "Procure relatórios anteriores, descrição dos recursos utilizados e dificuldades na recuperação. Pergunte sobre cirurgias cervicais e mudanças de mobilidade.",
+          "sources": [
+            "a1",
+            "a1b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação combinada",
+          "body": "Abertura oral, mobilidade cervical, dentição e características faciais contribuem para a avaliação. Um teste normal isolado não afasta dificuldade.",
+          "sources": [
+            "a1",
+            "a1b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Anatomia e fisiologia",
+          "body": "Além da anatomia, importam a reserva respiratória e a capacidade de tolerar interrupções da ventilação durante o procedimento.",
+          "sources": [
+            "a1",
+            "a1b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Plano da equipe",
+          "body": "O anestesiologista organiza recursos, equipe de apoio, alternativas e estratégia de recuperação conforme os riscos identificados.",
+          "sources": [
+            "a1",
+            "a1b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Tentativas repetidas",
+          "body": "Trauma e edema podem tornar o acesso progressivamente mais difícil. A equipe reavalia a oxigenação e a estratégia continuamente.",
+          "sources": [
+            "a1",
+            "a1b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Comunicação futura",
+          "body": "Documentar a dificuldade específica e o que funcionou permite à pessoa transmitir informações úteis em atendimentos futuros.",
+          "sources": [
+            "a1",
+            "a1b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma pessoa relata intubação difícil em cirurgia anterior. Hoje abre bem a boca e movimenta o pescoço normalmente. Qual informação complementar mais ajuda a planejar a próxima anestesia?",
+          "sources": [
+            "a1",
+            "a1b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O registro do procedimento anterior permite caracterizar o problema e conhecer as estratégias que deram resultado. O exame atual complementa a história.",
+          "sources": [
+            "a1",
+            "a1b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "a1",
+          "citation": "2022 American Society of Anesthesiologists Practice Guidelines for Management of the Difficult Airway. PMID 34762729.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34762729/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "a1b",
+          "citation": "APSF. 2022 ASA guidelines for management of the difficult airway.",
+          "url": "https://www.apsf.org/article/anesthesia-patient-safety-foundation-update-2022-american-society-of-anesthesiologists-practice-guidelines-for-management-of-the-difficult-airway/",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "anestesiologia.apneia",
+      "title": "Apneia obstrutiva do sono · avaliação pré-operatória",
+      "version": 1,
+      "category": "Anestesiologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Sintomas antes da cirurgia",
+          "body": "Ronco intenso, pausas respiratórias presenciadas e sonolência diurna podem revelar apneia obstrutiva do sono ainda sem diagnóstico.",
+          "sources": [
+            "a2",
+            "a2b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Obstrução durante o sono"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Rastreamento"
+            },
+            {
+              "target": "manejo",
+              "label": "Decisão individual"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Obstrução durante o sono",
+          "body": "O estreitamento recorrente da via aérea superior reduz o fluxo respiratório. Sedação e analgesia podem aumentar a vulnerabilidade respiratória.",
+          "sources": [
+            "a2",
+            "a2b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Dados úteis",
+          "body": "Pergunte sobre estudo do sono, aparelho de pressão positiva, uso habitual e intercorrências em anestesias anteriores.",
+          "sources": [
+            "a2",
+            "a2b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Rastreamento",
+          "body": "O STOP-Bang combina sintomas e características clínicas para estimar risco. A confirmação da apneia requer avaliação diagnóstica apropriada.",
+          "sources": [
+            "a2",
+            "a2b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Outra causa de sonolência",
+          "body": "Privação de sono e medicamentos também provocam cansaço. O relato de pausas respiratórias acrescenta informação ao sintoma diurno.",
+          "sources": [
+            "a2",
+            "a2b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Decisão individual",
+          "body": "A equipe considera procedimento, condições associadas, necessidade de analgesia e possibilidade de monitorização ao definir o plano perioperatório.",
+          "sources": [
+            "a2",
+            "a2b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Após o procedimento",
+          "body": "Episódios de obstrução ou queda de saturação na recuperação exigem reavaliação pela equipe e podem modificar o nível de vigilância.",
+          "sources": [
+            "a2",
+            "a2b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Continuidade",
+          "body": "Registre a suspeita e oriente seguimento para investigação do sono. Se já houver tratamento, informe a equipe sobre o equipamento utilizado.",
+          "sources": [
+            "a2",
+            "a2b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um adulto com ronco e pausas respiratórias obtém resultado de alto risco no STOP-Bang antes de uma cirurgia. O que se pode concluir?",
+          "sources": [
+            "a2",
+            "a2b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O resultado sugere risco aumentado e deve informar o planejamento anestésico. Ele não estabelece sozinho a presença ou a gravidade da doença.",
+          "sources": [
+            "a2",
+            "a2b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "a2",
+          "citation": "Society of Anesthesia and Sleep Medicine Guidelines on Preoperative Screening and Assessment of Adult Patients With Obstructive Sleep Apnea. PMID 27442772.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27442772/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "a2b",
+          "citation": "APSF. How does sleep apnea affect my anesthetic?",
+          "url": "https://www.apsf.org/patient-guide/how-does-sleep-apnea-affect-my-anesthetic/",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "anestesiologia.nausea",
+      "title": "Náuseas e vômitos pós-operatórios · fatores de risco",
+      "version": 1,
+      "category": "Anestesiologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Memória de outra cirurgia",
+          "body": "Uma história de náuseas e vômitos depois de anestesia fornece uma pista útil para a prevenção em procedimentos futuros.",
+          "sources": [
+            "a3",
+            "a3b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Origens do sintoma"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Contagem correta"
+            },
+            {
+              "target": "manejo",
+              "label": "Prevenção planejada"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Origens do sintoma",
+          "body": "Estímulos vestibulares e viscerais, agentes anestésicos e opioides podem contribuir para a resposta emética.",
+          "sources": [
+            "a3",
+            "a3b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Quatro fatores de Apfel",
+          "body": "O modelo simplificado para adultos considera sexo feminino, ausência de tabagismo, antecedente de cinetose ou náuseas e vômitos pós-operatórios e previsão de opioides no pós-operatório.",
+          "sources": [
+            "a3",
+            "a3b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Contagem correta",
+          "body": "Cinetose e história prévia de vômitos pós-operatórios ocupam o mesmo item no escore. A presença de ambos conta uma vez.",
+          "sources": [
+            "a3",
+            "a3b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Probabilidade individual",
+          "body": "O risco aumenta com o número de fatores. O contexto da cirurgia e da anestesia influencia a frequência observada em cada serviço.",
+          "sources": [
+            "a3",
+            "a3b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Prevenção planejada",
+          "body": "A estratégia pode combinar redução de estímulos emetogênicos e intervenções preventivas de mecanismos diferentes, conforme avaliação anestésica.",
+          "sources": [
+            "a3",
+            "a3b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Sintomas persistentes",
+          "body": "Vômitos persistentes, distensão ou dor desproporcional exigem investigar complicações e outras causas no pós-operatório.",
+          "sources": [
+            "a3",
+            "a3b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Resultado percebido",
+          "body": "Pergunte sobre náusea mesmo quando não houve vômito. Documente o que foi usado e a resposta para orientar procedimentos seguintes.",
+          "sources": [
+            "a3",
+            "a3b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma mulher não fumante relata cinetose e vômitos após cirurgia anterior. Não há previsão de opioides no pós-operatório. Quantos fatores estão presentes no modelo simplificado de Apfel?",
+          "sources": [
+            "a3",
+            "a3b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Três fatores. Contam sexo feminino, ausência de tabagismo e o item de antecedente de cinetose ou náuseas e vômitos pós-operatórios.",
+          "sources": [
+            "a3",
+            "a3b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "a3",
+          "citation": "Fourth Consensus Guidelines for the Management of Postoperative Nausea and Vomiting. PMID 32467512.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32467512/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "a3b",
+          "citation": "Apfel et al. A simplified risk score for predicting postoperative nausea and vomiting. PMID 10485781.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10485781/",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "anestesiologia.delirium",
+      "title": "Delirium pós-operatório · apresentação hipoativa",
+      "version": 1,
+      "category": "Anestesiologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "Mudança em horas",
+          "body": "Uma alteração aguda e flutuante de atenção e consciência depois da cirurgia pode indicar delirium, mesmo sem comportamento agitado.",
+          "sources": [
+            "a4",
+            "a4b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Vulnerabilidade"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Avaliação seriada"
+            },
+            {
+              "target": "manejo",
+              "label": "Fatores modificáveis"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Vulnerabilidade",
+          "body": "Idade avançada, fragilidade e comprometimento cognitivo prévio reduzem a reserva diante do estresse cirúrgico e de intercorrências clínicas.",
+          "sources": [
+            "a4",
+            "a4b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Forma hipoativa",
+          "body": "Respostas lentas, pouca iniciativa e menor interação podem ser as principais pistas. Familiares ajudam a esclarecer o funcionamento habitual.",
+          "sources": [
+            "a4",
+            "a4b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Avaliação seriada",
+          "body": "Use um instrumento validado para o ambiente e registre flutuações. A avaliação clínica deve considerar o nível de sedação.",
+          "sources": [
+            "a4",
+            "a4b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Diagnósticos sobrepostos",
+          "body": "Demência e delirium podem coexistir. Uma piora abrupta sobre declínio antigo exige procurar uma causa aguda.",
+          "sources": [
+            "a4",
+            "a4b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Fatores modificáveis",
+          "body": "A equipe investiga dor, alterações de oxigenação, medicações, infecção e outras causas. Orientação frequente e acesso a óculos e aparelhos auditivos ajudam.",
+          "sources": [
+            "a4",
+            "a4b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Piora do nível de consciência",
+          "body": "Dificuldade nova de despertar exige avaliação imediata de causas respiratórias, circulatórias e neurológicas, independentemente do rastreio.",
+          "sources": [
+            "a4",
+            "a4b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Recuperação",
+          "body": "Documente o episódio na transição de cuidados e acompanhe cognição e autonomia se os sintomas persistirem.",
+          "sources": [
+            "a4",
+            "a4b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Uma paciente que conversava normalmente antes da cirurgia agora alterna períodos de interação e apatia. Perde o fio de perguntas simples e não apresenta agitação. Que síndrome merece avaliação?",
+          "sources": [
+            "a4",
+            "a4b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "Delirium hipoativo. A mudança aguda, a desatenção e a flutuação favorecem essa hipótese e exigem investigação dos precipitantes.",
+          "sources": [
+            "a4",
+            "a4b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "a4",
+          "citation": "Update of the European Society of Anaesthesiology and Intensive Care Medicine evidence-based and consensus-based guideline on postoperative delirium in adult patients. PMID 37599617.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37599617/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "a4b",
+          "citation": "NICE CG103. Delirium. Prevention, diagnosis and management.",
+          "url": "https://www.nice.org.uk/guidance/cg103/resources/delirium-prevention-diagnosis-and-management-pdf-35109327290821",
+          "accessed": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "anestesiologia.consciencia",
+      "title": "Consciência acidental durante anestesia geral · relato e acolhimento",
+      "version": 1,
+      "category": "Anestesiologia",
+      "status": "pending",
+      "summary": "Estudo em adultos · revisão clínica pendente. Material educacional. Decisões de saúde exigem avaliação individual.",
+      "license": "CC BY-NC-SA 4.0 · síntese educacional original. As fontes mantêm suas licenças. https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "sections": [
+        {
+          "id": "inicio",
+          "title": "O relato importa",
+          "body": "Uma lembrança explícita de eventos ocorridos durante anestesia geral planejada merece escuta cuidadosa e investigação pela equipe de anestesia.",
+          "sources": [
+            "a5",
+            "a5b"
+          ],
+          "choices": [
+            {
+              "target": "mecanismo",
+              "label": "Consciência e movimento"
+            },
+            {
+              "target": "diagnostico",
+              "label": "Reconstrução temporal"
+            },
+            {
+              "target": "manejo",
+              "label": "Resposta da equipe"
+            },
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "mecanismo",
+          "title": "Consciência e movimento",
+          "body": "Bloqueadores neuromusculares podem impedir o movimento sem fornecer hipnose. Imobilidade isolada é insuficiente para inferir inconsciência.",
+          "sources": [
+            "a5",
+            "a5b"
+          ],
+          "choices": [
+            {
+              "target": "pistas",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "pistas",
+          "title": "Como perguntar",
+          "body": "Convide a pessoa a narrar livremente o que recorda antes, durante e depois da cirurgia e como a experiência a afetou.",
+          "sources": [
+            "a5",
+            "a5b"
+          ],
+          "choices": [
+            {
+              "target": "diagnostico",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diagnostico",
+          "title": "Reconstrução temporal",
+          "body": "Compare a narrativa com o registro anestésico, a técnica prevista e os momentos de indução, manutenção e despertar.",
+          "sources": [
+            "a5",
+            "a5b"
+          ],
+          "choices": [
+            {
+              "target": "diferenciais",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "diferenciais",
+          "title": "Sedação e sonhos",
+          "body": "Durante sedação pode haver lembranças. A distinção entre sonhos, recordações do despertar e consciência acidental exige conhecer o plano anestésico.",
+          "sources": [
+            "a5",
+            "a5b"
+          ],
+          "choices": [
+            {
+              "target": "manejo",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "manejo",
+          "title": "Resposta da equipe",
+          "body": "Acolha a experiência, documente as palavras relevantes e solicite avaliação do anestesiologista. Evite concluir a causa antes da análise.",
+          "sources": [
+            "a5",
+            "a5b"
+          ],
+          "choices": [
+            {
+              "target": "risco",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "risco",
+          "title": "Sofrimento posterior",
+          "body": "Ansiedade intensa, pesadelos ou lembranças intrusivas podem persistir. A equipe avalia necessidade de apoio psicológico.",
+          "sources": [
+            "a5",
+            "a5b"
+          ],
+          "choices": [
+            {
+              "target": "seguimento",
+              "label": "Continuar o estudo"
+            }
+          ]
+        },
+        {
+          "id": "seguimento",
+          "title": "Contato posterior",
+          "body": "Combine seguimento para discutir os achados e orientar futuras anestesias. Algumas lembranças surgem apenas depois da alta.",
+          "sources": [
+            "a5",
+            "a5b"
+          ],
+          "choices": [
+            {
+              "target": "caso",
+              "label": "Resolver o caso"
+            }
+          ]
+        },
+        {
+          "id": "caso",
+          "title": "Caso fictício · teste seu raciocínio",
+          "body": "Um adulto relata ter ouvido falas e tentado se mover sem conseguir durante anestesia geral. O registro descreve bloqueio neuromuscular. Como interpretar a ausência de movimento?",
+          "sources": [
+            "a5",
+            "a5b"
+          ],
+          "choices": [
+            {
+              "target": "resposta",
+              "label": "Conferir resposta comentada"
+            }
+          ]
+        },
+        {
+          "id": "resposta",
+          "title": "Resposta comentada",
+          "body": "O bloqueio pode impedir a resposta motora mesmo havendo consciência. O relato merece documentação, avaliação especializada e acompanhamento.",
+          "sources": [
+            "a5",
+            "a5b"
+          ],
+          "choices": [
+            {
+              "target": "inicio",
+              "label": "Voltar ao início"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "a5",
+          "citation": "The 5th National Audit Project (NAP5) on accidental awareness during general anaesthesia: summary of main findings and risk factors. PMID 25204236.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25204236/",
+          "accessed": "2027-01-01"
+        },
+        {
+          "id": "a5b",
+          "citation": "Royal College of Anaesthetists. Accidental awareness.",
+          "url": "https://www.rcoa.ac.uk/patients/patient-information-resources/anaesthesia-risk/risks-associated-general-anaesthesia/accidental-awareness",
+          "accessed": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

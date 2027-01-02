@@ -21,7 +21,12 @@ xsetroot -solid '#123d40' || true
 xset s off || true
 xset -dpms || true
 cd /opt/aegis
-layout=$(/usr/bin/python3 -c 'from pathlib import Path; from aegis.control import preferences; print(preferences(Path.home()/".config/aegis")["layout"])')
+# On the first start there are no saved preferences. Avoid a separate Python
+# interpreter and imports of the control stack just to return the default.
+layout=br
+if [[ -f "$HOME/.config/aegis/display.json" ]]; then
+    layout=$(/usr/bin/python3 -c 'from pathlib import Path; from aegis.control import preferences; print(preferences(Path.home()/".config/aegis")["layout"])')
+fi
 setxkbmap -layout "$layout" || true
 app="$HOME/.local/share/aegis-prototipo/aegis.py"
 if [ ! -e "$app" ]; then

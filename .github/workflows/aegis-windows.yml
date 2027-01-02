@@ -1,0 +1,113 @@
+name: AEGIS Lab para Windows x64
+on:
+  workflow_call:
+    inputs:
+      source_run:
+        type: string
+        default: ''
+      image_sha:
+        required: true
+        type: string
+      image_name:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  disk:
+    permissions:
+      actions: read
+      contents: read
+    name: Preparar cartão virtual sem modificar a imagem publicada
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run || github.run_id }}
+          name: ${{ inputs.image_name }}
+          path: dist
+      - name: Conferir a imagem e gerar o disco QCOW2
+        env:
+          IMAGE_NAME: ${{ inputs.image_name }}
+          IMAGE_SHA: ${{ inputs.image_sha }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y qemu-utils device-tree-compiler mtools
+          python3 os/windows/test_launcher.py
+          bash os/windows/prepare.sh "dist/$IMAGE_NAME.img.xz" "$IMAGE_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AEGIS-Windows-base-interna
+          path: windows-base/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+  windows:
+    name: Montar o EXE e iniciar o Linux no QEMU para Windows x64
+    needs: disk
+    runs-on: windows-2025
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: AEGIS-Windows-base-interna
+          path: media
+      - name: Compilar iniciador com o resumo da base verificada
+        shell: pwsh
+        run: |
+          python -m pip install --disable-pip-version-check pyinstaller==6.16.0 Pillow==12.2.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python os/windows/test_launcher.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $hash = (Get-FileHash -Algorithm SHA256 media/SHA256SUMS).Hash.ToLowerInvariant()
+          Set-Content -Path os/windows/build_hash.py -Encoding ascii -Value "EXPECTED = '$hash'"
+          python -m PyInstaller --clean --noconfirm --noupx --onedir --console --name AEGIS-Lab os/windows/launcher.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Move-Item -Path media/* -Destination dist/AEGIS-Lab/
+      - uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e # v2
+        with:
+          msystem: UCRT64
+          release: false
+          update: true
+          cache: false
+          install: mingw-w64-ucrt-x86_64-qemu
+      - name: Testar o binário e a reabertura do perfil
+        shell: pwsh
+        run: |
+          $env:PYTHONUTF8 = '1'
+          & 'C:\msys64\ucrt64\bin\qemu-system-arm.exe' --version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          1..2 | ForEach-Object {
+            & .\dist\AEGIS-Lab\AEGIS-Lab.exe --verificar
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          Remove-Item -LiteralPath dist/AEGIS-Lab/perfil.qcow2,dist/AEGIS-Lab/sessao.lock
+      - name: Confirmar o painel e testar Enter, F6 e Esc no convidado
+        run: python -X utf8 os/windows/boot.py dist/AEGIS-Lab windows-evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AEGIS-Lab-Windows-0.5.0-alpha
+          path: dist/AEGIS-Lab/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AEGIS-Lab-Windows-0.5.0-alpha-teste
+          path: |
+            windows-evidence/*.png
+            windows-evidence/serial.log
+          if-no-files-found: warn
+          retention-days: 14

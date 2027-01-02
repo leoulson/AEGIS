@@ -3,7 +3,7 @@
 set -euo pipefail
 out=$1
 mkdir -p "$out/media"
-base=2123faea70fecba320e75a64583d597faec92dfa
+base=107ca75bb51c3a30a08b7c5e109b0e1d804687fe
 if [[ -n ${AEGIS_PREVIOUS:-} ]]; then
     cp "$AEGIS_PREVIOUS" "$out/media/previous.zip"
 else
@@ -11,7 +11,7 @@ else
 fi
 cp downloads/{update.json,AEGIS-Linux-atualizado.zip} "$out/media/"
 cd "$out/media"
-echo '8a8f32c5feda871f3a74a329de0733f58bb6245edc21a0fb7b0ac92727dffa77  previous.zip' | sha256sum -c -
+echo 'f8532c20c6af5d120a5c58bbc9243674445ae5835808e5e0233b485db9dd6099  previous.zip' | sha256sum -c -
 openssl genpkey -algorithm ED25519 -out ../test.key
 openssl pkey -in ../test.key -pubout -out test.pem
 openssl pkeyutl -sign -rawin -inkey ../test.key -in update.json -out update.sig

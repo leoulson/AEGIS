@@ -6,7 +6,7 @@ import sys
 
 
 def result(folder, mode):
-    if mode not in ("standard", "full", "power"):
+    if mode not in ("standard", "full", "power", "soak"):
         raise ValueError("Unknown lab mode")
     text = (folder / "serial.log").read_text(errors="replace")
     restart = folder / "recovery.log"
@@ -19,7 +19,11 @@ def result(folder, mode):
     panel = folder / "panel.png"
     exam = folder / "exam.png"
     failures = {"UNSEEN", "FAIL", "TIMEOUT", "STALL", "STARTERR", "RESCUE", "NOACK", "TEXTERR"}
+    limits = re.findall(r"guest_limit=(256|512)", (folder / "qemu.txt").read_text())
+    memory = int(limits[0]) if len(limits) == 1 else 0
+    observed = re.search(r"guest_MemTotal_KiB=(\d+)", text)
     checks = {
+        "memory_limit": bool(memory and observed and (memory - 120)*1024 < int(observed[1]) <= memory*1024),
         "offline": "AEGIS-PROBE PASS" in text,
         "PAINT": "PAINT" in stages,
         "READY": ("PAINT" in stages and "READY" in stages and
@@ -33,13 +37,15 @@ def result(folder, mode):
         "sqlite_recovery": "sqlite_interruption=OK" in text,
         "end": "AEGIS-LAB FINISHED" in text if mode != "power" else "AEGIS-LAB CUT" in text,
     }
+    if mode == "soak":
+        checks["four_hours"] = "AEGIS-SOAK PASS 14400" in text
     if mode == "full":
         checks["signed_upgrade_rollback"] = "AEGIS-LAB UPGRADE PASS" in text
     if mode == "power":
         checks["after_cut"] = ("AEGIS-PROBE POWER-CYCLE PASS" in after and
                                "AEGIS-LAB RECOVERED" in after and " RESCUE " in after
                                and " TEXTERR " not in after)
-    return dict(image=(folder / "image.txt").read_text().strip(), mode=mode,
+    return dict(memory_mib=memory, image=(folder / "image.txt").read_text().strip(), mode=mode,
                 environment="QEMU ARMv6", stages=stages, sqlite=sql,
                 checks=checks, success=all(checks.values()))
 

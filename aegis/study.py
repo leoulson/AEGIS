@@ -11,7 +11,7 @@ from uuid import uuid4
 
 from . import library, reviews
 
-ACTIONS = ("cards", "history", "calculator", "saved", "search", "updates", "wifi")
+ACTIONS = ("cards", "history", "calculator", "saved", "search", "updates", "wifi", "practice", "clinical", "learning")
 DEFAULTS = dict(font=100, shortcuts=["cards", "history", "calculator"], remember=True)
 
 

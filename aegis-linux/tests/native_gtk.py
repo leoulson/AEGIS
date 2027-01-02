@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
     os.environ["XDG_CONFIG_HOME"] = str(root/"config")
     db = root/"test.db"
-    assert library.prepare(db, bundled=library.BUNDLED) == 123
+    assert library.prepare(db, bundled=library.BUNDLED) == 153
     updater = updates.Updater(root/"updates", True)
     assert "gi.repository.WebKit2" not in sys.modules
     print("GTK", platform.machine(), "auto", startup.view(), flush=True)
@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as tmp:
         def exercise():
             splash(1, "")
             win = next(w for w in Gtk.Window.list_toplevels() if isinstance(w, native.Window))
-            assert win.get_mapped() and (1 <= len(win.rows) <= 3 if win.is_modern else len(win.rows) == 123)
+            assert win.get_mapped() and (1 <= len(win.rows) <= 3 if win.is_modern else len(win.rows) == 153)
             assert win.is_modern == (classic == "0")
             assert win.logo.get_pixbuf().get_width() == (132 if win.is_modern else 88)
             if win.is_modern:
@@ -42,7 +42,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert win.cover.get_pixbuf() is not None
                 assert all(image.get_pixbuf() is not None for image in win.icons.values())
                 assert win.stack.get_visible_child_name() == "home"
-                assert len(win.specialties) == 24 and len(win.recent.get_children()) > 0
+                assert len(win.specialties) == 30 and len(win.recent.get_children()) > 0
                 assert win.get_size()[0] <= win.get_screen().get_width()
                 assert win.get_size()[1] <= win.get_screen().get_height()
                 if os.environ.get("AEGIS_SHOTS"):
@@ -96,7 +96,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 win.navigation[2].clicked()
             else:
                 win.filter.set_active(2)
-            assert len(win.rows) == 120 and not any("answer" in item for item in win.rows)
+            assert len(win.rows) == 150 and not any("answer" in item for item in win.rows)
             win.open_row(0)
             win.actions.get_children()[2].clicked()
             assert len(win.actions.get_children()) == 5
@@ -124,7 +124,7 @@ with tempfile.TemporaryDirectory() as tmp:
 
                 key(Gdk.KEY_F7)
                 work = win.areas.get_visible_child()
-                assert len(work.tools) == 12
+                assert len(work.tools) == 18
                 for tool in work.tools:
                     assert work.picker.set_active_id(tool["id"])
                     for widget in work.fields.values():

@@ -11,19 +11,35 @@ CURB = dict(age="64", confusion="0", urea="7", rr="29", sbp="90", dbp="61")
 
 
 class TestClinical(unittest.TestCase):
+    def test_new_tools(self):
+        for tool, fields, value in [
+            ("pam", dict(sbp="120", dbp="80"), "93,3 mmHg"),
+            ("pulso", dict(sbp="120", dbp="80"), "40 mmHg"),
+            ("choque", dict(hr="90", sbp="120"), "0,75"),
+            ("debito", dict(hr="75", sv="70"), "5,25 L/min"),
+            ("indice", dict(co="5,25", bsa="1.75"), "3,00 L/min/m²"),
+            ("cintura", dict(waist="90", height="180"), "0,500")]:
+            self.assertTrue(calculate(tool, fields).endswith(value))
+            with self.assertRaises(ValueError):
+                calculate(tool, dict.fromkeys(fields, "0"))
+        for tool in ("pam", "pulso"):
+            with self.assertRaises(ValueError):
+                calculate(tool, dict(sbp="80", dbp="90"))
+
     def test_catalogue(self):
+        alpha = {"pam", "pulso", "choque", "debito", "indice", "cintura"}
         catalogue = tools()
-        self.assertEqual(len(catalogue), 12)
+        self.assertEqual(len(catalogue), 18)
         self.assertEqual({t["id"] for t in catalogue},
                          {"imc", "mosteller", "ckd_epi", "cockcroft", "glasgow",
-                          "curb65", "cha2ds2_vasc", "unidades", "wells", "has_bled", "qsofa", "anion_gap"})
+                          "curb65", "cha2ds2_vasc", "unidades", "wells", "has_bled", "qsofa", "anion_gap"} | alpha)
         self.assertEqual(json.loads(json.dumps(catalogue)), catalogue)
         for t in catalogue:
             for prop in ("title", "formula", "source", "population", "limits", "fields"):
                 self.assertTrue(t[prop])
             self.assertTrue(t["url"].startswith("https://"))
             new = t["id"] in ("wells", "has_bled", "qsofa", "anion_gap")
-            self.assertEqual(t["date"], "2026-12-31" if new else "2026-12-29")
+            self.assertEqual(t["date"], "2027-01-01" if t["id"] in alpha else "2026-12-31" if new else "2026-12-29")
             self.assertEqual(len({f["id"] for f in t["fields"]}), len(t["fields"]))
             for field in t["fields"]:
                 self.assertTrue(field["label"])

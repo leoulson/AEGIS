@@ -50,12 +50,12 @@ rescue() {
         /usr/bin/python3 /usr/local/lib/aegis/watch.py cancel
     fi
 }
-printf '\033[2J\033[H\n   A E G I S   O S     /     0.4.9\n\n'
+printf '\033[2J\033[H\n   A E G I S   O S     /     0.5.0-alpha\n\n'
 if [[ -r /proc/device-tree/model ]]; then tr -d '\000' < /proc/device-tree/model; fi
 printf '\n   Biblioteca médica offline · %s\n   Início sem internet · opção 8 para ler em texto no menu\n\n' "$(uname -m)"
 if ! read -rst 6 -n 1 -p '   Espaço para recuperação · abertura em 6 segundos…'; then
     if [[ -f /boot/firmware/AEGIS-TEXT.TXT ]]; then reader
-    elif [[ -e "$pending" ]]; then
+    elif [[ -e "$pending" || -e "$pending.new" ]]; then
         echo "Sessão anterior interrompida. D mostra o registro. Use 7 ou 1 para tentar o vídeo de novo."
         rescue
     elif [[ -f /boot/firmware/AEGIS-SAFE.TXT ]]; then run_session safe

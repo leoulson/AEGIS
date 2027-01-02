@@ -34,6 +34,11 @@ _UNITS = {
     "m": ("m", 0), "cm": ("m", -2), "mm": ("m", -3),
 }
 _CHOICES = [(unit, unit) for unit in _UNITS]
+_PRESSURE = [_field("sbp", "Pressão sistólica (mmHg)"), _field("dbp", "Pressão diastólica (mmHg)")]
+_RATE = _field("hr", "Frequência cardíaca (bpm)")
+_AHA = ("American Heart Association · Measurement of Blood Pressure in Humans",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11409525/")
+_CARDIAC = ("Patel et al. · Physiology, Cardiac Index", "https://www.ncbi.nlm.nih.gov/books/NBK539905/")
 _TOOLS = (
     _tool("imc", "IMC", [_AGE, _WEIGHT, _HEIGHT],
           "IMC = peso em kg ÷ (altura em metros)².",
@@ -143,6 +148,34 @@ _TOOLS = (
           "O intervalo de referência depende do método do laboratório.",
           "Kraut e Madias · Clin J Am Soc Nephrol, 2007 · PMID 17699401",
           "https://pubmed.ncbi.nlm.nih.gov/17699401/", date="2026-12-31"),
+    _tool("pam", "Pressão arterial média", _PRESSURE,
+          "PAM estimada = PAD + (PAS − PAD) ÷ 3.", "Adultos em repouso com frequência cardíaca habitual.",
+          "A aproximação perde precisão quando varia a duração relativa da sístole e da diástole.",
+          *_AHA, date="2027-01-01"),
+    _tool("pulso", "Pressão de pulso", _PRESSURE,
+          "PP = PAS − PAD.", "Exercício com medidas de pressão arterial em adultos.",
+          "Use valores da mesma aferição. A diferença isolada não define diagnóstico.",
+          *_AHA, date="2027-01-01"),
+    _tool("choque", "Índice de choque", [_RATE, _PRESSURE[0]],
+          "Índice de choque = frequência cardíaca ÷ pressão sistólica.",
+          "Exercícios de hemodinâmica em adultos.",
+          "Depende da idade e de outros fatores. O resultado isolado não confirma nem exclui choque.",
+          "Rappaport et al. · Am J Emerg Med, 2013 · PMID 23478110",
+          "https://pubmed.ncbi.nlm.nih.gov/23478110/", date="2027-01-01"),
+    _tool("debito", "Débito cardíaco", [_RATE, _field("sv", "Volume sistólico (mL por batimento)")],
+          "DC em L/min = frequência cardíaca × volume sistólico em mL ÷ 1000.",
+          "Exercícios de fisiologia cardiovascular de adultos.",
+          "Requer o volume e a frequência do mesmo período. Não estima o volume sistólico.",
+          *_CARDIAC, date="2027-01-01"),
+    _tool("indice", "Índice cardíaco", [_field("co", "Débito cardíaco (L/min)"), _field("bsa", "Superfície corporal (m²)")],
+          "IC = débito cardíaco ÷ superfície corporal.", "Exercícios com adultos.",
+          "A indexação depende da superfície informada. Não confundir m² com altura em metros.",
+          *_CARDIAC, date="2027-01-01"),
+    _tool("cintura", "Relação cintura-estatura", [_field("waist", "Cintura (cm)"), _HEIGHT],
+          "Relação = circunferência da cintura ÷ estatura, ambas em centímetros.",
+          "Adultos com IMC abaixo de 35 kg/m² segundo a diretriz NG246.",
+          "Estimativa de adiposidade central para estudo. Interpretar junto com o IMC.",
+          "NICE · NG246, seção 1.9", "https://www.nice.org.uk/guidance/ng246", date="2027-01-01"),
     _tool("unidades", "Conversão de unidades", [
         _field("value", "Valor"), _field("from", "De", _CHOICES), _field("to", "Para", _CHOICES)],
           "Multiplicar por 10 elevado à diferença entre os expoentes dos prefixos de origem e destino.",
@@ -158,7 +191,8 @@ def tools():
 
 
 # Input guardrails for the examples, not diagnostic ranges.
-_BOUNDS = {"weight": ("10", "600"), "height": ("50", "280"), "cr": ("0.1", "50"),
+_BOUNDS = {"sv": ("1", "350"), "co": ("0.1", "50"), "bsa": ("0.1", "5"), "waist": ("20", "400"),
+           "weight": ("10", "600"), "height": ("50", "280"), "cr": ("0.1", "50"),
            "hr": ("1", "400"), "na": ("60", "250"), "cl": ("20", "220"), "hco3": ("0.1", "100"),
            "urea": ("0.1", "200"), "rr": ("1", "150"), "sbp": ("1", "400"), "dbp": ("1", "300")}
 
@@ -209,6 +243,21 @@ def calculate(tool_id, values_dict):
 
 
 def _result(key, v):
+    if key in ("pam", "pulso"):
+        delta = v["sbp"] - v["dbp"]
+        if delta <= 0:
+            raise ValueError("A pressão sistólica precisa superar a diastólica.")
+        if key == "pam":
+            return f"Pressão arterial média estimada · {_fmt(v['dbp'] + delta / 3, 1)} mmHg"
+        return f"Pressão de pulso · {_fmt(delta)} mmHg"
+    if key == "choque":
+        return f"Índice de choque · {_fmt(v['hr'] / v['sbp'], 2)}"
+    if key == "debito":
+        return f"Débito cardíaco · {_fmt(v['hr'] * v['sv'] / 1000, 2)} L/min"
+    if key == "indice":
+        return f"Índice cardíaco · {_fmt(v['co'] / v['bsa'], 2)} L/min/m²"
+    if key == "cintura":
+        return f"Relação cintura-estatura · {_fmt(v['waist'] / v['height'], 3)}"
     if key == "imc":
         bmi = v["weight"] / (v["height"] / 100) ** 2
         return f"IMC estimado · {_fmt(bmi, 2)} kg/m²"

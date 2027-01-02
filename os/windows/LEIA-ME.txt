@@ -1,0 +1,65 @@
+AEGIS Lab para Windows 11 x64
+=============================
+
+Esta é uma máquina virtual de estudo. O pacote contém o iniciador, o
+sistema AEGIS OS e um cartão virtual. O QEMU é instalado separadamente.
+O iniciador é experimental e não tem assinatura de código para Windows.
+
+Preparação
+----------
+
+1. Instale o QEMU para Windows de 64 bits com suporte ARM e vídeo GTK ou
+   SDL. Use o link do instalador de 64 bits na página oficial
+   https://www.qemu.org/download/#windows
+   Mantenha a pasta padrão C:\Program Files\qemu. Quem já usa MSYS2
+   pode instalar mingw-w64-ucrt-x86_64-qemu em C:\msys64\ucrt64.
+
+2. Extraia TODO o ZIP do AEGIS Lab em uma pasta local gravável, por
+   exemplo, Documentos\AEGIS-Lab. Reserve alguns GB livres para o
+   disco e os dados que salvar. Evite pastas de sincronização em nuvem.
+
+3. Abra AEGIS-Lab.exe como usuário comum. Mantenha o terminal aberto.
+   O iniciador confere a base e cria perfil.qcow2 na primeira sessão.
+   Não é preciso WSL, VirtualBox, internet nem cartão microSD.
+
+Uso
+---
+
+A partida emulada pode levar vários minutos. Clique dentro da janela.
+Confirme com Enter somente quando a biblioteca estiver visível. Se
+perder a confirmação, use a opção 1 no menu para abrir outra vez.
+Use Ctrl+Alt+G para soltar o ponteiro se a janela do QEMU o capturar.
+
+Ctrl+K   Pesquisa
+F6       Simulados
+F7       Ferramentas de cálculo
+F8       Desempenho
+Esc      Voltar
+F10      Voltar ao console
+
+Para desligar, pressione F10, escolha 6 no menu, confirme e aguarde a
+saída. Se o QEMU continuar aberto após a mensagem de desligamento do
+Linux, feche a janela. Fechar durante uma gravação pode corromper o
+perfil virtual. A opção de reiniciar encerra o emulador. Abra o EXE
+novamente para iniciar outra sessão.
+
+O progresso fica em perfil.qcow2. Para copiar a sessão, desligue e copie
+a pasta inteira. Para testar do zero, com a VM fechada, renomeie o
+perfil para perfil-anterior.qcow2. Mantenha a base original junto do
+perfil e use uma pasta separada para cada nova versão.
+
+Diagnóstico
+-----------
+
+No PowerShell da pasta extraída, execute .\AEGIS-Lab.exe --verificar
+para verificar o pacote e os dispositivos virtuais sem iniciar o Linux.
+Se um arquivo estiver ausente ou incorreto, obtenha uma cópia íntegra
+do pacote original pelo GitHub. Não desative o antivírus.
+
+O perfil raspi1ap emula ARM1176 com 512 MiB, usa uma árvore externa de
+dispositivos adaptada do B+ e inicia diretamente o kernel. A imagem
+base usa o formato QCOW2 exclusivo para emulação. Não grave esses
+arquivos no cartão da placa. O laboratório não reproduz a alimentação,
+o firmware, o HDMI, as portas ou o desempenho do Raspberry Pi real.
+
+Material educacional com revisão clínica pendente. Use dados fictícios.

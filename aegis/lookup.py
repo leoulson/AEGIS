@@ -78,6 +78,10 @@ _ALIASES = {
 }
 
 
+def alias_title(text):
+    return _ALIASES.get(" ".join(text.split()), text)
+
+
 def _split_aliases(words):
     terms, aliases = [], []
     i = 0

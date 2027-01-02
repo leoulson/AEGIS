@@ -10,7 +10,8 @@ mode=${4:-standard}
 case "$version:$count:$mode" in
     0.4.7:83:standard) expected=e6fcddca37c2c389eb6d51c978f3307fdc32e366e3168eb3b7002410a85c4201 ;;
     0.4.8:103:standard) expected=0324c98b5d3be645b21857c2cde4d39ad8ead4539251a802ddcc2610bf3af01d ;;
-    0.4.9:123:standard|0.4.9:123:full|0.4.9:123:power) expected=$(cut -d' ' -f1 "$image.sha256") ;;
+    0.4.9:123:standard) expected=f2143bdf58d4e8acb82848b4a02ca7a3997a226172b6d99c29de736505b95d56 ;;
+    0.5.0-alpha:153:standard|0.5.0-alpha:153:full|0.5.0-alpha:153:power|0.5.0-alpha:153:soak) expected=$(cut -d' ' -f1 "$image.sha256") ;;
     *) exit 2 ;;
 esac
 test "$(sha256sum "$image" | cut -d' ' -f1)" = "$expected"
@@ -26,7 +27,7 @@ cleanup() {
         wait "$pid" || true
     fi
     rm -rf -- "$out"
-    if [[ $version == 0.4.9 && -f "$reports/serial.log" ]]; then
+    if [[ $version == 0.5.0-alpha && -f "$reports/serial.log" ]]; then
         python3 "$root/os/emulation/report.py" "$reports" "$mode"
         cat "$reports/report.md"
         if [[ -n ${GITHUB_STEP_SUMMARY:-} ]]; then cat "$reports/report.md" >> "$GITHUB_STEP_SUMMARY"; fi
@@ -57,6 +58,12 @@ pm=$(fdtget -l bplus.dtb /soc | grep '@7e100000$' | head -1)
 echo "Virtual machine only: disable /soc/$pm" >> "$reports/qemu.txt"
 sudo fdtput -t s bplus.dtb "/soc/$pm" status disabled
 opts=()
+case ${AEGIS_MEMORY:-512} in
+    256) memory_limit=mem=256M ;;
+    512) memory_limit= ;;
+    *) exit 2 ;;
+esac
+echo "guest_limit=${AEGIS_MEMORY:-512}" >> "$reports/qemu.txt"
 if [[ -s initramfs ]]; then opts=(-initrd initramfs); fi
 
 capture() {
@@ -89,11 +96,13 @@ boot_guest() {
     rm -f monitor.sock
     qemu-system-arm -M "$machine" -accel tcg -m 512M \
         -kernel kernel.img -dtb bplus.dtb "${opts[@]}" \
-        -append 'earlycon=pl011,0x20201000 console=tty1 console=ttyAMA0,115200 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait rw loglevel=7 panic=1 oops=panic systemd.show_status=yes systemd.mask=serial-getty@ttyAMA0.service' \
+        -append "$memory_limit earlycon=pl011,0x20201000 console=tty1 console=ttyAMA0,115200 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait rw loglevel=7 panic=1 oops=panic systemd.show_status=yes systemd.mask=serial-getty@ttyAMA0.service" \
         -drive "file=sd.img,if=sd,format=raw,snapshot=$snapshot" -nic none -display none \
         -no-reboot -monitor unix:monitor.sock,server=on,wait=off -serial stdio </dev/null > "$serial" 2>&1 &
     pid=$!
-    for i in $(seq 1 375); do
+    local attempts=620
+    if [[ $mode == soak ]]; then attempts=8150; fi
+    for i in $(seq 1 "$attempts"); do
         kill -0 "$pid" 2>/dev/null || break
         if grep -aqF 'AEGIS-LAB CUT' "$serial" && [[ $mode == power ]]; then
             kill -KILL "$pid"
@@ -102,7 +111,7 @@ boot_guest() {
         if grep -aqE 'AEGIS-LAB FINISHED|AEGIS-LAB RECOVERED|AEGIS-LAB FAIL|AEGIS-PROBE FAIL|Kernel panic|Internal error:' "$serial"; then break; fi
         if [[ ! -e "$reports/panel.png" ]] && grep -aqF 'AEGIS-LAB FRAME' "$serial"; then capture panel; fi
         if [[ ! -e "$reports/exam.png" ]] && grep -aqF 'AEGIS-LAB EXAM' "$serial"; then capture exam; fi
-        if (( i % 15 == 0 )); then tail -c 900 "$serial"; fi
+        if (( i % 60 == 0 )); then tail -c 900 "$serial"; fi
         if (( i == 60 )) && ! grep -aqE "systemd|AEGIS-LAB" "$serial"; then break; fi
         sleep 2
     done
@@ -119,7 +128,7 @@ if [[ $version != 0.4.7 ]]; then
     grep -aF ' PAINT ' "$log"
     test -s "$reports/panel.png"
 fi
-if [[ $version == 0.4.9 ]]; then
+if [[ $version == 0.5.0-alpha ]]; then
     grep -aF ' READY ' "$log"
     grep -aF 'KEYBOARD PASS' "$log"
     grep -aF 'EXAM GRADED 5' "$log"
