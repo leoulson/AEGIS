@@ -106,7 +106,7 @@ def main(root, reports):
             shutil.move(log, reports / "serial.log")
             lines = (reports / "serial.log").read_text(errors="replace").splitlines()
             for line in lines:
-                if "QEMU USB" in line or "input:" in line or "Failed to start" in line:
+                if any(term in line for term in ("QEMU USB", "input:", "Failed to start", "dwc2", "hid-generic")):
                     print(line, flush=True)
             print("\n".join(lines[-10:]), flush=True)
     (root / "perfil.qcow2").unlink()

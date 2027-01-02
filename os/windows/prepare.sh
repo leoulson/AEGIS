@@ -27,6 +27,20 @@ if mbr[510:] != b"\x55\xaa":
 start, count = struct.unpack_from("<II", mbr, 446+8)
 if not start or not count or (start+count)*512 > image.stat().st_size:
     raise SystemExit("Invalid boot partition")
+root, count = struct.unpack_from("<II", mbr, 462+8)
+if not root or not count or (root+count)*512 > image.stat().st_size:
+    raise SystemExit("Invalid root partition")
+# Check the actual guest, not the package list of the build host.
+fs = image.with_suffix(".ext4")
+subprocess.run(["dd", "if=" + str(image), "of=" + str(fs), "bs=4M",
+                "iflag=skip_bytes,count_bytes", "skip=" + str(root*512),
+                "count=" + str(count*512), "conv=sparse", "status=none"], check=True)
+inputs = subprocess.check_output(
+    ["debugfs", "-R", "ls -p /usr/lib/xorg/modules/input", str(fs)], text=True)
+print(inputs)
+if "libinput_drv.so" not in inputs:
+    raise SystemExit("Guest Xorg input driver missing")
+fs.unlink()
 fat = str(image) + "@@" + str(512*start)
 names = {"kernel.img": "kernel.img", "bcm2708-rpi-b-plus.dtb": "bplus.dtb"}
 listing = subprocess.check_output(["mdir", "-b", "-i", fat, "::/"], text=True)
@@ -41,6 +55,13 @@ PY
 pm=$(fdtget -l "$out/bplus.dtb" /soc | grep '@7e100000$' | head -1)
 fdtput -t s "$out/bplus.dtb" "/soc/$pm" status disabled
 test "$(fdtget "$out/bplus.dtb" "/soc/$pm" status)" = disabled
+# Match the Raspberry Pi dwc2 overlay in host mode on the external DTB only.
+usb=$(fdtget -t s "$out/bplus.dtb" /__symbols__ usb)
+[[ $usb == /soc/*@7e980000 ]]
+fdtput -t s "$out/bplus.dtb" "$usb" compatible brcm,bcm2835-usb
+fdtput -t s "$out/bplus.dtb" "$usb" dr_mode host
+fdtput -t s "$out/bplus.dtb" "$usb" status okay
+test "$(fdtget -t s "$out/bplus.dtb" "$usb" dr_mode)" = host
 qemu-img convert -f raw -O qcow2 -c "$tmp/sd.img" "$out/base.qcow2"
 qemu-img check -f qcow2 "$out/base.qcow2"
 qemu-img compare -f raw -F qcow2 "$tmp/sd.img" "$out/base.qcow2"

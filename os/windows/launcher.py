@@ -23,7 +23,7 @@ KERNEL_ARGS = (
     # This image already has the locked, preconfigured aegis kiosk account.
     "systemd.mask=userconfig.service "
     "systemd.default_device_timeout_sec=360s systemd.default_timeout_start_sec=360s "
-    "dwc_otg.lpm_enable=0 dwc_otg.fiq_enable=0 dwc_otg.fiq_fsm_enable=0"
+    "usbcore.autosuspend=-1"
 )
 
 
